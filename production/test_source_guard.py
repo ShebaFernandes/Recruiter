@@ -41,6 +41,12 @@ class SourceGuardTests(unittest.TestCase):
         self.ui.write_text('Older page without newer features')
         self.assertNotEqual(self.run_guard().returncode, 0)
 
+    def test_installed_python_dependencies_are_not_application_source(self):
+        dependency = self.root / 'source/.venv/lib/dependency.py'
+        dependency.parent.mkdir(parents=True)
+        dependency.write_text('Installed dependency')
+        self.assertEqual(self.run_guard().returncode, 0)
+
     def test_reviewed_source_passes(self):
         self.assertEqual(self.run_guard().returncode, 0)
 

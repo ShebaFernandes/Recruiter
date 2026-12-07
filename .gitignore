@@ -45,3 +45,7 @@ production/source/**/.env*
 production/source/frontend/node_modules
 production/source/frontend/dist/
 production/source/frontend/*.tsbuildinfo
+
+production/source/backend/db.sqlite3
+production/source/backend/media/
+production/source/backend/staticfiles/

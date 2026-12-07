@@ -10,7 +10,7 @@ MANIFEST = ROOT / 'source-manifest.json'
 
 
 def fingerprints():
-    ignored = {'node_modules', 'dist', '__pycache__', '.pytest_cache', '.ruff_cache'}
+    ignored = {'.venv', 'node_modules', 'dist', '__pycache__', '.pytest_cache', '.ruff_cache'}
     result = {}
     for path in SOURCE.rglob('*'):
         if not path.is_file() or any(p in ignored for p in path.relative_to(SOURCE).parts):
