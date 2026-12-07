@@ -1,5 +1,5 @@
 {
-  "review_reference": "User-approved main-source promotion; deployed application preserved; production suite 670 frontend and 202 backend tests passed",
+  "review_reference": "Canonical main promotion; CI cold-start sign-in test wait adjusted without changing runtime or assertions",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52296f3dd4efeed89f0c6bdc41a7bb3bd689ea1641db0e8c67ec10e243b9ecf6",
@@ -328,7 +328,7 @@
     "frontend/src/careerHistory.ts": "4c95bcb7c16cc43cde4576f0a073053fc7961cc65677a0cb9351c85cba6780f0",
     "frontend/src/design-tokens.test.ts": "dc3d540344a9c07811b284b8c03398366e3da2bd964aab5737ec22e30af8044d",
     "frontend/src/styles.css": "0f775b07c3d98a58af0dc8664abc6c4f6135129e9a8269ac531dd91ef6b9ee11",
-    "frontend/src/App.test.tsx": "863b49a898e8548979b9021e9a557225e13cd1b92dd94ef2b9fa42c79b3d1a1e",
+    "frontend/src/App.test.tsx": "08b1e11e82934320cd9b0e6f0fe8bbede796d51f81e33c27bfab7fd9c0d1dcaa",
     "frontend/src/EvidenceSearch.test.tsx": "d79001b3f9d48f17c9f5196d848bcef91412b62153cb1eab048de1a3bbf4952a",
     "frontend/src/opportunityRoutes.chart.test.ts": "46a2cee1c26194cccf3bdadbb3a5e02aa4d225773b21ac1e2fa50b45f9c75e7d",
     "frontend/src/engineering-summary.css": "1ab8e89c9988bad33ab5beff39986a485e4d6eef39f000de994e10a3e9547d8f",

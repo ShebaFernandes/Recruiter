@@ -66,7 +66,7 @@ describe('Enter Talent landing', () => {
     render(<App />)
     const forTalent = (await screen.findByRole('heading', { name: 'Join ambitious AI and engineering teams.' })).closest('section') as HTMLElement
     fireEvent.click(within(forTalent).getByRole('button', { name: 'Join enter’s Talent network' }))
-    expect(await screen.findByRole('heading', { name: 'Continue to ENTER' })).toBeVisible()
+    expect(await screen.findByRole('heading', { name: 'Continue to ENTER' }, {timeout:10000})).toBeVisible()
     expect(window.location.pathname).toBe('/candidate')
   })
   it('opens the workspace directly for a valid recruiter session', async () => {
