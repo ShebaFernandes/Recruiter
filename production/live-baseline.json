@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-07T12:25:06.316986+00:00",
+  "checked_at_utc": "2026-12-07T12:28:36.024536+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -10,8 +10,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:candidate-top-resumes-20261207-r1",
-      "image_id": "sha256:7305023cc869dca2fee09bc9d400d21797c69c9509cca832d0aa9347f8d2b366"
+      "image_reference": "enter-backend:candidate-top-resumes-20261207-r2",
+      "image_id": "sha256:57bd4ef73b05a627901c078f90ab6197ff9309d787b5e5493f96cb15a96174fd"
     }
   ],
   "all_frontend_public_hashes": {
@@ -626,7 +626,7 @@
     "talent/search_understanding.py": "a1062b58f24b4dfd2e12b241efb5bccdbe6cac584e0dd4826d67b7e0e8d0a314",
     "talent/intelligence_views.py": "da366a9ee2a4bb15c14519d749b8917ffff8ed2d8c15c17a528117830b942d44",
     "talent/job_alert_readiness.py": "7616739bbfd9aa7bc42dd6f8243504fbf7f63c6416b6c57dda3e673a04817e51",
-    "talent/admin_workspace.py": "2eeca10cc8dce66c07b51889a8bd45e5d0744087edcaed957b2ff2760d8b1cbc",
+    "talent/admin_workspace.py": "a4b9e5a59d74ea9564b355c3ee4412b2ebe465acc03772ba37d0cd74d65eeb1d",
     "talent/ownership_guard.py": "e961dd98b04c8f9de6d1112cd723331fb3655f215abd82bcb055ae2de7fcfa75",
     "talent/engineering_prompt.py": "39c53ad038e53ca2a44cc4ae641cc75b969a29d95a5be44be6edaa3a8e117dc4",
     "talent/role_alert_delivery.py": "c45c848aeb052d1babcbf4b9ba7aa1b02ef8bb16cfc85f2caa2d717bce615f08",
@@ -2659,7 +2659,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "5e567b38383221eb6768974cc1cf11b1d942e74746f9a459513b688776e365dc",
+  "compose_sha256": "e491c69c3a9889401cc4413b83e023086758413a4bae27f72017cba17d74d112",
   "backup_verifier_sha256": "8de2c5ff16ad058e20ba054760899d121f8ed586fcae359951bf66d6acefc85c",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
