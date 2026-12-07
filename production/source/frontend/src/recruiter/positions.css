@@ -1,0 +1,577 @@
+.positions-workspace{max-width:1380px;margin:auto;padding:24px}.position-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}.position-directory{padding:16px;border:1px solid var(--border,#d5e1dd);border-radius:12px;background:white}.position-directory input{width:100%;min-width:0;margin:8px 0 12px}.position-directory ul,.position-links{list-style:none;padding:0;margin:0}.position-directory li button{width:100%;text-align:left;display:grid;gap:5px;padding:12px;border:0;background:transparent}.position-directory li button[aria-pressed=true]{background:#e9f3ee;color:#174d3b}.position-directory span,.position-directory small{color:#546b65}.position-detail{min-width:0}.position-detail h2{margin:0 0 6px}.position-detail header p{margin:0 0 14px}.position-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}.position-section-heading h3{margin:0}.position-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:18px 0}.position-facts dt{font-size:12px;color:#627871;margin-bottom:5px}.position-facts dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}.position-links>li{padding:12px 0;border-bottom:1px solid #e0e9e5}.position-links button{margin:4px 8px}.position-links iframe{display:block;width:100%;height:55vh;border:1px solid #d5e1dd}.position-back{display:none}.positions-workspace .company-tabs{overflow-x:auto;white-space:nowrap}.positions-workspace .company-tabs button{flex-shrink:0}.company-dialog-content fieldset fieldset{display:block;border:1px solid #d5e1dd;padding:12px}.company-dialog-content input[type=checkbox]{width:auto}
+@media(max-width:1100px){.position-layout{grid-template-columns:1fr}.position-layout.has-selection>.position-directory{display:none}.position-back{display:inline-block;margin-bottom:16px}.position-layout:not(.has-selection)>.position-detail{display:none}}
+@media(max-width:600px){.positions-workspace{padding:12px}.position-facts{grid-template-columns:1fr}.position-section-heading{align-items:start}.company-page-heading{gap:12px}.position-detail h2{font-size:24px}}
+.positions-workspace .company-tabs{flex-wrap:nowrap}.positions-workspace .company-badge{display:inline-block;padding:2px 7px;border-radius:12px;background:#e9f3ee;font-size:12px;color:#225e48;margin-left:6px}.positions-workspace>.company-page-heading>.primary{white-space:nowrap;flex-shrink:0}
+@media(max-width:600px){.position-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.position-facts dd{font-size:14px}.position-facts>div:has(dd:only-child){grid-column:1/-1}}
+/* Compact saved hiring context, with no inferred requirements or progress. */
+.position-role-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px}.position-role-summary dd{font-weight:500}.position-checklist{border-left:3px solid #a6c9b8;padding:8px 14px;margin:18px 0}.position-checklist p{margin:5px 0;font-size:13px}.position-checklist ul{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0;list-style:none;margin:8px 0}.position-checklist li button{border:0;background:none;text-decoration:underline;padding:3px 0;font-size:12px;text-align:left}.position-requirement-group{margin:16px 0}.position-requirement-group h4{margin:0 0 10px;color:#214b45}.position-requirement-group>div{margin:10px 0}.position-field-label{font-size:12px;color:#546b65;display:block;margin-bottom:5px}.position-skill-chips{display:flex;flex-wrap:wrap;gap:6px}.position-skill-chips span{background:#e8f2ec;color:#225c48;padding:4px 9px;border-radius:14px;font-size:13px}.position-requirement-group ul{padding-left:20px;margin:5px 0}.position-requirement-group p{margin:5px 0}.position-review-steps{display:flex;flex-wrap:wrap;gap:10px 30px;padding-left:20px;margin:12px 0;font-size:13px;font-weight:600;color:#245b49}.position-review-note{font-size:13px;color:#546b65;max-width:70ch}.positions-workspace .position-section-heading{margin:12px 0}.positions-workspace .position-detail>header p{font-size:13px}.positions-workspace .position-links>li{padding:10px 0}
+@media(max-width:600px){.position-role-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.position-review-steps{gap:8px 24px}.position-checklist ul{display:block}}
+.position-primary-flow{margin:14px 0 20px;border-top:1px solid #d5e1dd;border-bottom:1px solid #d5e1dd;padding:14px 0}.position-flow-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0 0 18px;padding:0;gap:12px}.position-flow-steps li{display:grid;gap:4px;font-size:13px}.position-flow-steps span{font-size:12px;color:#566e65}.position-next-action h3{margin:0 0 6px}.position-next-action p{margin:0 0 12px;font-size:13px}.position-next-action button,.position-next-action a{margin-right:10px;margin-bottom:6px}.position-secondary>summary{font-size:12px;color:#566e65;margin-bottom:10px}.position-brief-gaps{border-left:3px solid #bda85e;padding-left:10px;font-size:13px}.company-dialog-content details{margin:12px 0}.company-dialog-content details>summary{font-weight:600;color:#245b49;margin-bottom:8px}.company-dialog-content .position-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.position-flow-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.position-next-action button{width:100%}}
+
+.position-mandate-overview { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.position-mandate-overview button { text-transform:capitalize; display:flex; gap:12px; align-items:center; }
+.position-mandate-overview button[aria-pressed=true] { background:#e9f3ee; border-color:#43856b; color:#174d3b; }
+
+.primary-roles-workspace { max-width:1000px; margin:0 auto; }
+.role-breadcrumb { color:var(--muted,#78817d); font-size:13px; padding:0 0 22px; border-bottom:1px solid var(--border,#e4e7e5); margin-bottom:24px; }
+.recruiter-operations .role-breadcrumb button { padding:0; border:0; background:transparent; color:inherit; }
+.role-summary-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0; }
+.recruiter-operations .role-summary-cards button { display:flex; flex-direction:column; align-items:flex-start; gap:10px; text-align:left; padding:16px; border:1px solid #e3e6e4; border-radius:14px; background:#fff; color:#222; }
+.role-summary-cards span,.role-card-metrics span { color:#777d79; font-size:13px; }
+.role-summary-cards strong { font-size:25px; }
+.role-status-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+.recruiter-operations .role-status-tabs button { border:0; border-radius:24px; background:transparent; padding:6px 15px; color:#838884; }
+.recruiter-operations .role-status-tabs button[aria-pressed=true] { background:#f1f3f1; color:#222; }
+.role-directory-filters { display:grid; gap:8px; margin:14px 0; }
+.recruiter-operations .role-directory-filters :is(input,select) { border-radius:24px; min-height:40px; background:#fff; border-color:#e1e4e2; }
+.primary-role-cards { list-style:none; padding:0; margin:0; display:grid; gap:14px; }
+.recruiter-operations .primary-role-card { width:100%; display:block; text-align:left; padding:16px; border:1px solid #e0e4e1; border-radius:15px; background:#fff; color:#222; }
+.recruiter-operations .primary-role-card:hover { border-color:#91aaa0; }
+.role-card-heading { display:flex; align-items:center; gap:10px; }
+.role-card-heading>div { display:grid; gap:5px; flex:1; min-width:0; }
+.role-card-heading>div>strong { font-size:15px; overflow-wrap:anywhere; }
+.role-card-heading>div>span { font-size:13px; color:#777d79; }
+.role-company-avatar { width:42px; height:42px; border-radius:9px; display:grid; place-items:center; background:#6c5ab3; color:white; font-weight:600; flex:none; }
+.primary-role-cards li:nth-child(3n+2) .role-company-avatar { background:#47869b; }
+.primary-role-cards li:nth-child(3n) .role-company-avatar { background:#946b48; }
+.role-priority { border-radius:20px; font-size:11px; padding:4px 9px; background:#f1f3f1; color:#5c6860; white-space:nowrap; }
+.role-priority-high,.role-priority-urgent { background:#fae9df; color:#a66a45; }
+.primary-role-card>p { color:#787f79; font-size:13px; margin:14px 0 18px; }
+.role-card-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid #e7eae8; padding-top:18px; gap:8px; }
+.role-card-metrics>div { display:grid; gap:5px; }
+.role-card-metrics strong { font-size:19px; font-weight:600; }
+.role-detail-context { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:18px 0; font-size:13px; }
+.role-count-note { color:#78817c; font-size:12px; }
+.role-back { margin-bottom:12px; }
+@media(max-width:600px) { .role-summary-cards { gap:6px; }.recruiter-operations .role-summary-cards button { padding:12px 9px; }.role-card-heading { flex-wrap:wrap; }.role-card-heading .role-priority { margin-left:52px; }.role-card-metrics span { font-size:11px; }.primary-roles-workspace .company-page-heading { align-items:flex-start; }.primary-roles-workspace .company-page-heading h1 { font-size:24px; } }
+
+@media(max-width:600px) {
+ .role-card-heading { display:grid; grid-template-columns:42px minmax(0,1fr) 12px; align-items:start; }
+ .role-card-heading>div { grid-column:2; }
+ .role-card-heading .role-company-avatar { grid-column:1; grid-row:1; }
+ .role-card-heading .role-priority { grid-column:2; grid-row:2; justify-self:start; margin:0; }
+ .role-card-heading>span:last-child { grid-column:3; grid-row:1; }
+}
+
+/* Primary Roles: compact mandate execution, scoped to this module. */
+.primary-roles-module { max-width:1200px; min-width:0; margin:auto; padding:24px; color:#172d38; background:#fafbf9; }
+.primary-roles-module :is(h1,h2,h3,p) { margin-top:0; }
+.primary-roles-module h1 { font-size:25px; line-height:1.25; letter-spacing:-.025em; margin-bottom:7px; color:#18343e; }
+.primary-roles-module h2 { font-size:16px; margin-bottom:14px; }
+.primary-roles-module h3 { font-size:13px; margin:16px 0 8px; }
+.primary-roles-module p { font-size:13px; color:#61726c; line-height:1.55; }
+.role-page-heading,.role-workspace-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:20px; }
+.role-page-heading p { margin:0; }
+.primary-roles-module a { text-decoration:none; color:#116348; }
+.role-admin-link,.role-primary-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; font-size:12px; min-height:34px; white-space:nowrap; }
+.primary-roles-module .role-primary-link { background:#096b4a; border:1px solid #096b4a; color:white; border-radius:7px; padding:8px 13px; font-weight:600; }
+.role-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+.recruiter-operations .role-summary button { min-height:78px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left; border-color:#e0e7e2; border-radius:9px; color:#60716a; background:#fff; }
+.role-summary strong { color:#163c32; font-size:25px; font-weight:650; }
+.role-status-navigation { display:flex; gap:4px; margin-bottom:14px; border-bottom:1px solid #e0e7e2; }
+.recruiter-operations .role-status-navigation button { border:0; border-radius:0; padding:10px 14px; color:#718078; background:transparent; border-bottom:2px solid transparent; }
+.recruiter-operations .role-status-navigation button[aria-pressed=true] { border-bottom-color:#08704c; color:#086247; font-weight:600; }
+.role-search-toolbar { display:flex; gap:8px; margin-bottom:14px; }
+.role-search-input { flex:1; margin:0!important; }
+.recruiter-operations .role-search-input input { min-height:36px; padding:8px 12px; border-color:#dfe6e0; border-radius:7px; background:white; }
+.recruiter-operations .role-filter-trigger { display:flex; align-items:center; gap:7px; min-height:36px; padding:7px 12px; border-color:#dfe6e0; }
+.role-filter-trigger>span { font-size:10px; background:#e5f0e8; border-radius:10px; padding:1px 5px; }
+.role-filter-panel { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; background:white; border:1px solid #dfe7e1; padding:14px; border-radius:8px; margin-bottom:14px; }
+.role-filter-panel label { flex:1; min-width:135px; margin:0; font-size:11px; }
+.role-filter-panel select { min-height:34px; font-size:12px; }
+.role-mandate-list { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+.recruiter-operations .role-mandate-card { width:100%; text-align:left; padding:16px 18px 0; border:1px solid #dfe6e1; border-radius:9px; background:white; color:#18313d; }
+.recruiter-operations .role-mandate-card:hover { border-color:#78a28d; box-shadow:0 2px 8px #193d3210; }
+.role-card-main { display:flex; align-items:center; gap:11px; }
+.role-company-mark,.role-person-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:7px; flex:none; background:#e4eee8; color:#136348; font-size:12px; font-weight:600; }
+.role-card-title { flex:1; min-width:0; display:grid; gap:4px; }
+.role-card-title>strong { font-size:14px; font-weight:650; }
+.role-card-title>span { font-size:12px; color:#6e7a74; }
+.role-card-badges { display:flex; gap:5px; }
+.role-badge { display:inline-flex; align-items:center; padding:3px 7px; border-radius:5px; background:#f0f3f0; color:#66756b; font-size:10px; line-height:1.4; text-transform:capitalize; white-space:nowrap; }
+.role-badge.role-priority-high { color:#13664e; background:#e4f0e8; }
+.role-badge.role-priority-urgent,.role-badge-alert { color:#945434; background:#fbede2; }
+.role-card-arrow { color:#80908a; flex:none; }
+.role-card-context { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; font-size:11px; color:#718077; padding:13px 0; }
+.role-team-avatars { display:flex; align-items:center; padding-left:4px; margin-left:auto; }
+.role-team-avatars>span { width:25px; height:25px; display:grid; place-items:center; margin-left:-4px; border:2px solid white; border-radius:50%; background:#e5ece7; color:#355f4b; font-size:9px; font-weight:600; }
+.role-progress-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:11px 0; border-top:1px solid #edf0ed; color:#758078; font-size:11px; }
+.role-progress-row>span { display:flex; align-items:baseline; gap:8px; }
+.role-progress-row strong { font-size:16px; color:#274d3b; font-weight:600; }
+.role-back-link { display:inline-flex; gap:7px; align-items:center; margin-bottom:18px; }
+.recruiter-operations .role-back-link { padding:0; border:0; color:#61746a; background:transparent; font-size:12px; }
+.role-workspace-heading p { margin:7px 0 12px; }
+.role-heading-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; color:#6b7a72; }
+.role-heading-meta .role-team-avatars { margin-left:4px; }
+.role-heading-actions { display:flex; gap:12px; align-items:center; }
+.role-workspace-tabs { display:flex; gap:7px; overflow-x:auto; border-bottom:1px solid #dfe6e1; margin-bottom:20px; }
+.recruiter-operations .role-workspace-tabs>button { border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color:#6f7e75; padding:12px 15px; font-size:12px; flex:none; }
+.recruiter-operations .role-workspace-tabs>button[aria-selected=true] { border-bottom-color:#08704c; color:#075e43; font-weight:600; }
+.role-brief-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+.primary-roles-module .role-section { border:1px solid #e0e6e1; border-radius:9px; background:white; padding:18px; margin:0 0 14px; min-width:0; }
+.role-brief-grid>.role-section,.role-brief-grid>.role-brief-stack { margin:0; }
+.role-section-wide { grid-column:1/-1; }
+.role-company-title { display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:14px; }
+.role-brief-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:14px 0; }
+.role-brief-facts dt { color:#7b857d; font-size:11px; margin-bottom:4px; }
+.role-brief-facts dd { font-size:12px; color:#293e33; margin:0; overflow-wrap:anywhere; white-space:pre-line; }
+.role-prose { white-space:pre-line; overflow-wrap:anywhere; }
+.role-inline-links,.role-contact-links { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; }
+.role-inline-links a { display:inline-flex; align-items:center; gap:5px; }
+.role-contact-links { flex-direction:column; gap:8px; }
+.role-team-list { list-style:none; padding:0; margin:0; display:grid; gap:14px; }
+.role-team-list li { display:flex; gap:10px; align-items:flex-start; }
+.role-team-list li>div { display:grid; gap:4px; font-size:12px; }
+.role-team-list small,.role-team-list li>div>span { color:#78837a; font-size:11px; }
+.role-person-mark { border-radius:50%; width:30px; height:30px; font-size:10px; }
+.role-interview-flow { display:flex; gap:8px; flex-wrap:wrap; list-style:none; padding:0; margin:0; }
+.role-interview-flow li { display:flex; gap:8px; align-items:center; font-size:12px; color:#375b49; background:#f4f7f3; border:1px solid #e4eae2; border-radius:6px; padding:8px 10px; }
+.role-interview-flow li>span { font-size:10px; color:#70907d; }
+.role-question-list { padding-left:18px; font-size:13px; line-height:1.7; display:grid; gap:9px; }
+.role-subtle { font-size:11px!important; color:#7c877e!important; }
+.role-approved-note { color:#19704d!important; font-size:11px!important; }
+.role-jd-files { display:grid; gap:8px; }
+.role-jd-files>div { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 0; border-bottom:1px solid #edf0ed; }
+.role-jd-files>div>span { display:flex; align-items:center; gap:7px; font-size:12px; overflow-wrap:anywhere; }
+.role-jd-files button { display:inline-flex; gap:5px; align-items:center; font-size:11px; }
+.role-section-toolbar { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:16px; }
+.role-section-toolbar h2 { margin-bottom:5px; }
+.role-section-toolbar p { margin:0; font-size:12px; }
+.role-toolbar-actions { display:flex; align-items:center; gap:10px; }
+.role-toolbar-actions>button { display:inline-flex; gap:6px; align-items:center; white-space:nowrap; }
+.role-view-toggle { display:flex; border:1px solid #dfe6e1; border-radius:6px; padding:2px; background:white; }
+.recruiter-operations .role-view-toggle>button { border:0; padding:6px 8px; display:flex; align-items:center; gap:5px; font-size:11px; background:transparent; }
+.recruiter-operations .role-view-toggle>button[aria-pressed=true] { background:#eaf1eb; color:#0b6547; }
+.role-kanban { display:flex; gap:10px; overflow-x:auto; padding-bottom:14px; max-width:100%; align-items:stretch; }
+.role-kanban-column { flex:0 0 235px; min-width:0; margin:0!important; padding:10px; border:1px solid #e1e7e1; border-radius:8px; background:#f3f6f1; min-height:280px; }
+.role-kanban-column>header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px 10px; }
+.role-kanban-column h3 { font-size:12px; margin:0; }
+.role-kanban-column>header>span { border-radius:4px; background:#e6ece4; color:#6c7e6d; padding:2px 5px; font-size:10px; }
+.role-kanban-candidates { display:grid; gap:8px; }
+.role-pipeline-candidate { border:1px solid #dfe6de; border-radius:7px; background:white; padding:11px; min-width:0; }
+.role-pipeline-candidate[draggable=true] { cursor:grab; }
+.recruiter-operations .role-candidate-open { display:grid; gap:6px; border:0; padding:0; text-align:left; width:100%; background:transparent; }
+.role-candidate-open strong { font-size:12px; color:#254233; }
+.role-candidate-open>span { font-size:11px; color:#7b867c; }
+.role-candidate-meta { display:grid; gap:7px; margin:12px 0; color:#748173; font-size:10px; }
+.role-candidate-meta>span { display:flex; gap:5px; align-items:center; }
+.role-pipeline-candidate p { font-size:10px; }
+.role-pipeline-candidate footer { display:flex; align-items:center; justify-content:space-between; gap:7px; border-top:1px solid #edf0eb; padding-top:8px; font-size:10px; color:#879085; }
+.recruiter-operations .role-pipeline-candidate footer button { display:flex; align-items:center; gap:4px; padding:3px 5px; font-size:10px; border:0; }
+.role-table-scroll { overflow-x:auto; }
+.role-data-table { width:100%; border-collapse:collapse; font-size:12px; }
+.role-data-table :is(th,td) { text-align:left; padding:11px 9px; border-bottom:1px solid #e5ebe3; vertical-align:top; }
+.role-data-table th { font-size:11px; font-weight:500; color:#81907e; }
+.role-data-table td small { display:block; color:#84907f; margin-top:5px; }
+.recruiter-operations .role-text-button { border:0; padding:0; color:#0d694c; background:transparent; font-size:12px; }
+.role-empty { padding:28px 16px; border:1px dashed #dce4dc; border-radius:8px; text-align:center; color:#7b877a; margin:16px 0; }
+.role-empty h2 { margin:12px 0 7px; }
+.role-empty p { margin-bottom:0; }
+.role-notice { border-left:3px solid #c3d4c4; padding:8px 12px; background:#f2f6f0; }
+.role-feedback-filters { display:flex; gap:10px; flex-wrap:wrap; }
+.role-feedback-filters label { flex:1; min-width:130px; font-size:11px; }
+.role-feedback-history { list-style:none; padding:0; margin:16px 0 0; }
+.role-feedback-history>li { padding:15px 0; border-top:1px solid #e4eae1; }
+.role-feedback-history>li>div { display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:13px; }
+.role-feedback-label { font-size:11px!important; margin:7px 0; }
+.role-feedback-history footer { display:flex; gap:15px; flex-wrap:wrap; font-size:10px; color:#81907c; }
+.role-activity-list { list-style:none; margin:0; padding:0; }
+.role-activity-list>li { display:flex; gap:15px; padding:0 0 20px; position:relative; }
+.role-activity-list>li:not(:last-child)::before { content:''; position:absolute; left:4px; top:13px; bottom:0; width:1px; background:#e2e9df; }
+.role-activity-dot { width:9px; height:9px; border-radius:50%; background:#86a48b; margin-top:5px; flex:none; }
+.role-activity-list strong { font-size:12px; }
+.role-activity-list p { margin:6px 0; font-size:12px; }
+.role-activity-list footer { display:flex; gap:12px; font-size:10px; color:#7d8c79; margin-top:7px; flex-wrap:wrap; }
+.role-screening-answer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 15px; }
+.role-screening-record { padding:10px 0; border-top:1px solid #e5ebe1; font-size:12px; }
+.role-compact-field { max-width:360px; }
+.role-candidate-picker ul { padding:0; list-style:none; }
+.role-candidate-picker li { display:flex; gap:10px; align-items:center; padding:12px 0; border-bottom:1px solid #e3e9df; }
+.role-candidate-picker li>div { flex:1; display:grid; gap:4px; font-size:13px; }
+.role-candidate-picker li>div>span { font-size:11px; color:#778772; }
+.role-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.primary-roles-module :is(button,a,input,select,summary):focus-visible { outline:2px solid #168359; outline-offset:3px; }
+@media(max-width:1000px) { .role-heading-actions { flex-direction:column; align-items:flex-end; }.role-brief-grid { grid-template-columns:1fr; }.role-section-wide { grid-column:auto; }.role-card-badges { flex-direction:column; align-items:flex-end; } }
+@media(max-width:600px) {
+ .primary-roles-module { padding:18px 12px; }.primary-roles-module h1 { font-size:22px; }.role-page-heading { gap:8px; }.role-page-heading>div { min-width:0; }
+ .role-summary { gap:7px; }.recruiter-operations .role-summary button { min-height:75px; flex-direction:column; align-items:flex-start; padding:10px; font-size:10px; gap:6px; }.role-summary strong { font-size:21px; }
+ .role-status-navigation { gap:0; }.recruiter-operations .role-status-navigation button { padding:9px 12px; font-size:12px; }
+ .recruiter-operations .role-mandate-card { padding:12px 12px 0; }.role-card-main { display:grid; grid-template-columns:32px minmax(0,1fr) 14px; align-items:start; gap:9px; }.role-company-mark { width:32px; height:32px; font-size:11px; }.role-card-title>strong { font-size:13px; }.role-card-title>span { font-size:11px; line-height:1.45; }.role-card-badges { grid-column:2; flex-direction:row; justify-content:flex-start; flex-wrap:wrap; }.role-card-arrow { grid-column:3; grid-row:1; }
+ .role-card-context { gap:8px 12px; font-size:10px; }.role-progress-row { gap:6px; font-size:9px; }.role-progress-row>span { flex-direction:column; gap:3px; }.role-progress-row strong { font-size:15px; }
+ .role-workspace-heading { flex-direction:column; gap:14px; }.role-heading-actions { flex-direction:row; width:100%; align-items:center; justify-content:space-between; }.role-workspace-tabs { gap:0; }.recruiter-operations .role-workspace-tabs>button { font-size:11px; padding:11px 12px; }
+ .primary-roles-module .role-section { padding:14px; }.role-section-toolbar { flex-direction:column; gap:12px; }.role-toolbar-actions { width:100%; justify-content:space-between; }.role-brief-facts { gap:12px; }.role-brief-facts dd { font-size:11px; }.role-brief-facts dt { font-size:10px; }.role-screening-answer-grid { grid-template-columns:1fr; }
+ .role-section .position-facts { gap:13px; }.role-section .position-facts dd { font-size:12px; }.role-section .position-facts dt { font-size:10px; }.role-filter-panel { gap:10px; }.role-filter-panel label { min-width:100%; }.role-feedback-filters label { min-width:100%; }
+}
+.recruiter-operations .primary-roles-module h2 { font-size:16px; margin-bottom:14px; }
+.recruiter-operations .primary-roles-module h3 { font-size:13px; }
+.primary-roles-module .position-facts dt { font-size:11px; color:#7b857d; }
+.primary-roles-module .position-facts dd { font-size:12px; font-weight:400; }
+/* Manager-approved Primary Roles landing layout. */
+.primary-roles-module .role-priority-filter{display:block;margin:-3px 0 12px}.primary-roles-module .role-priority-filter select{width:100%;min-height:32px;border:1px solid #e3e4e5;border-radius:18px;background:#fff;color:#333;padding:5px 12px;font-size:12px}.primary-roles-module .role-search-toolbar{margin-bottom:4px}.primary-roles-module .role-search-input input{border-radius:20px}.primary-roles-module .role-mandate-list{gap:12px}.primary-roles-module .role-company-mark{background:#e9edf3;color:#25394e}.primary-roles-module .role-mandate-card{border-color:#e5e5e5;border-radius:12px;box-shadow:none}.primary-roles-module .role-progress-row{padding:14px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.primary-roles-module .role-progress-row>span{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.primary-roles-module .role-card-context{padding:12px 0 16px;gap:6px}.primary-roles-module .role-card-context>span+span:before{content:'·';margin-right:6px}.primary-roles-module .role-badge.role-priority-high,.primary-roles-module .role-badge.role-priority-urgent{background:#fcece3;color:#a35d37}.primary-roles-module .role-summary button{box-shadow:none;background:white;border-color:#e5e5e5}.primary-roles-module .role-status-navigation button[aria-pressed=true]{background:#f2f2f2;color:#222}.primary-roles-module .role-primary-link{background:#20364b;border-color:#20364b}.primary-roles-module .role-section{box-shadow:none}.primary-roles-module .role-compact-field textarea{width:100%;resize:vertical}
+.recruiter-content:has(.primary-roles-module){background:#fff}.primary-roles-module{max-width:1000px;background:#fff;color:#252a2d}.primary-roles-module h1{color:#222}.role-breadcrumb{padding:0 0 18px;margin-bottom:22px;border-bottom:1px solid #e8e8e8;color:#777;font-size:12px}.recruiter-operations .primary-roles-module .role-summary button{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:72px;padding:10px 12px;color:#777}.primary-roles-module .role-summary strong{font-size:22px;color:#24282b}.primary-roles-module .role-status-navigation{border:0;margin-bottom:12px;gap:4px}.recruiter-operations .primary-roles-module .role-status-navigation button{border:0;border-radius:16px;padding:5px 13px;min-height:26px;background:transparent;color:#888}.recruiter-operations .primary-roles-module .role-status-navigation button[aria-pressed=true]{background:#f1f1f1;color:#252525}.recruiter-operations .primary-roles-module .role-search-input input{border-radius:20px;min-height:34px}.role-company-contact{border-top:1px solid #e8e8e8;padding-top:10px;margin-top:12px}
+/* Primary Roles uses its own workspace width; other recruiter modules retain their layout. */
+.recruiter-operations:has(>.primary-roles-module){max-width:none;width:100%;min-width:0;padding:20px 28px 48px;box-sizing:border-box}
+.recruiter-content:has(.primary-roles-module){min-width:0;max-width:100%}
+.primary-roles-module{max-width:none;margin:0;padding:0;min-width:0}
+.primary-roles-module .role-breadcrumb{padding-bottom:12px;margin-bottom:16px}
+.primary-roles-module .role-page-heading,.primary-roles-module .role-workspace-heading{margin-bottom:14px;gap:12px}
+.primary-roles-module .role-workspace-heading h1{font-size:22px}
+.primary-roles-module .role-workspace-heading p{margin:5px 0 9px}
+.primary-roles-module .role-search-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:10px;margin-bottom:12px;align-items:center}
+.primary-roles-module .role-priority-filter{margin:0}
+.primary-roles-module .role-priority-filter select{min-height:36px;border-radius:7px}
+.primary-roles-module .role-search-input input{border-radius:7px;min-height:36px}
+.primary-roles-module .role-summary{margin:12px 0}
+.primary-roles-module .role-mandate-list{gap:9px}
+.recruiter-operations .primary-roles-module .role-mandate-card{padding:12px 14px 0;border-radius:9px}
+.primary-roles-module .role-card-context{padding:8px 0 10px}
+.primary-roles-module .role-progress-row{padding:10px 0}
+.primary-roles-module .role-progress-row>span{flex-direction:row;align-items:center;gap:7px}
+.primary-roles-module .role-progress-row strong{font-size:16px}
+.primary-roles-module .role-workspace-tabs{position:sticky;top:0;z-index:10;background:white;margin:0 0 14px;scrollbar-width:thin}
+.primary-roles-module .role-section{padding:16px;margin:0 0 12px}
+.primary-roles-module .role-essential-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;margin:0 0 18px}
+.primary-roles-module .role-essential-facts dt{font-size:12px;color:#6d797e;margin-bottom:4px}
+.primary-roles-module .role-essential-facts dd{margin:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.primary-roles-module .role-skill-tags{display:flex;gap:6px;flex-wrap:wrap}
+.primary-roles-module .role-skill-tags>span{padding:4px 8px;background:#edf3f0;color:#24493e;border-radius:5px;font-size:12px;overflow-wrap:anywhere}
+.primary-roles-module .role-overview-details>details{margin:0;border-bottom:1px solid #e5e9e7;padding:5px 0}
+.primary-roles-module .role-overview-details>details:last-child{border:0}
+.primary-roles-module .role-overview-details summary{padding:10px 0;font-size:13px}
+.primary-roles-module .role-company-compact p{margin-bottom:8px}
+.primary-roles-module .role-prose{overflow-wrap:anywhere}
+.primary-roles-module .role-screening-selector{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.primary-roles-module .role-candidate-summary{display:grid;gap:5px;background:#f4f7f6;border:1px solid #e1e7e4;border-radius:7px;padding:12px;margin-bottom:12px;font-size:13px}
+.primary-roles-module .role-candidate-summary :is(span,small){color:#66766f}
+.primary-roles-module .role-screening-reference{border-bottom:1px solid #e0e6e2;padding-bottom:8px}
+.primary-roles-module .recruiter-operation-form{margin:12px 0;padding:0;border:0}
+.primary-roles-module .role-kanban-column{flex-basis:190px;padding:8px;min-height:180px;background:#f5f7f6;box-sizing:border-box}
+.primary-roles-module .role-kanban{gap:8px;overscroll-behavior-x:contain;min-width:0}
+.primary-roles-module .role-pipeline-candidate{padding:9px}
+.primary-roles-module .role-candidate-meta{margin:9px 0;gap:4px}
+.primary-roles-module .role-candidate-open>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.primary-roles-module .role-candidate-scope,.primary-roles-module .role-history-navigation{display:inline-flex;margin-bottom:12px}
+.primary-roles-module .role-candidate-actions{display:flex;flex-wrap:wrap;gap:8px}
+.primary-roles-module .role-feedback-history{margin-top:12px}
+.primary-roles-module .role-feedback-history>li{padding:12px 0}
+.primary-roles-module .role-feedback-filters{margin:12px 0}
+.primary-roles-module .role-table-scroll{max-width:100%}
+@media(min-width:1200px){.primary-roles-module .role-overview-compact{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:start}.role-overview-compact>.role-section:first-child{grid-row:span 2}.role-overview-compact>.role-section{margin-bottom:0}}
+@media(max-width:800px){.recruiter-operations:has(>.primary-roles-module){padding:18px 16px 40px}.primary-roles-module .role-essential-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.primary-roles-module .role-toolbar-actions{flex-wrap:wrap}.primary-roles-module .role-workspace-heading{gap:10px}}
+@media(max-width:600px){.recruiter-operations:has(>.primary-roles-module){padding:14px 12px 36px}.primary-roles-module .role-search-toolbar{grid-template-columns:1fr;gap:8px}.primary-roles-module .role-screening-selector{grid-template-columns:1fr;gap:0}.primary-roles-module .role-progress-row>span{flex-direction:column;align-items:flex-start}.primary-roles-module .role-workspace-heading h1{font-size:20px}.primary-roles-module .role-section{padding:12px}.primary-roles-module .role-workspace-tabs>button{min-height:44px;padding:10px;font-size:11px}.primary-roles-module .role-toolbar-actions{justify-content:flex-start;gap:8px}.primary-roles-module .role-kanban-column{flex-basis:180px}.primary-roles-module .role-data-table :is(th,td){padding:9px 6px}.primary-roles-module .role-data-table th:nth-child(4),.primary-roles-module .role-data-table td:nth-child(4){display:none}.primary-roles-module .role-data-table td:last-child button{display:block;margin-bottom:6px}.primary-roles-module button{min-height:36px}.primary-roles-module .role-candidate-actions{flex-direction:column}}
+.primary-roles-module .role-inline-check{display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:400;font-size:12px}
+.primary-roles-module .role-inline-check input{width:18px;min-height:18px;flex:none}
+.recruiter-operations .primary-roles-module .recruiter-operation-form>fieldset{display:block}
+.primary-roles-module .role-screening-answer-grid{column-gap:16px}
+@media(max-width:600px){.primary-roles-module .role-data-table thead{display:none}.primary-roles-module .role-data-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 0;border-bottom:1px solid #e5ebe3}.primary-roles-module .role-data-table td{border:0;overflow-wrap:anywhere}.primary-roles-module .role-data-table td:first-child,.primary-roles-module .role-data-table td:last-child{grid-column:1/-1}.primary-roles-module .role-data-table td:nth-child(2)::before{content:'Stage · ';color:#738078}.primary-roles-module .role-data-table td:nth-child(3)::before{content:'Recruiter · ';color:#738078}.primary-roles-module .role-data-table td:last-child{display:flex;gap:8px;flex-wrap:wrap}}
+.primary-roles-module .role-saved-notice{color:#126243;background:#edf6f0;padding:8px 12px;border-radius:6px;font-size:12px}
+.primary-roles-module .role-screening-candidates,.primary-roles-module .role-feedback-worklist{list-style:none;padding:0;margin:0}
+.primary-roles-module .role-screening-candidates>li,.primary-roles-module .role-feedback-worklist>li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #e5e9e7}
+.primary-roles-module .role-screening-candidates p,.primary-roles-module .role-feedback-worklist p{margin:5px 0}
+.primary-roles-module .role-screening-candidates small,.primary-roles-module .role-feedback-worklist small{display:block;color:#69776f;font-size:12px;margin-top:4px}
+.primary-roles-module .role-screening-candidates button,.primary-roles-module .role-feedback-worklist button{flex:none;white-space:nowrap}
+.role-screening-dialog .company-dialog-backdrop{align-items:stretch;justify-content:flex-end}
+.role-screening-dialog .company-dialog{width:min(660px,100%);max-height:100dvh;border-radius:0}
+.primary-roles-module .role-empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+
+
+.primary-roles-module .role-feedback-quick-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.primary-roles-module .role-feedback-quick-filters button{display:flex;gap:8px;border-radius:18px;font-size:12px;padding:6px 12px}
+.primary-roles-module .role-feedback-quick-filters button[aria-pressed=true]{background:#eaf3ed;border-color:#c5d9cd;color:#145d42}
+.primary-roles-module .role-feedback-state{font-size:12px;color:#8d652d}
+.primary-roles-module .role-feedback-received{color:#166443}.primary-roles-module .role-feedback-overdue{color:#a53e2c}
+@media(max-width:600px){.primary-roles-module .role-screening-candidates>li,.primary-roles-module .role-feedback-worklist>li{align-items:flex-start;flex-wrap:wrap;gap:8px}.primary-roles-module .role-screening-candidates>li>div,.primary-roles-module .role-feedback-worklist>li>div{width:100%}.role-screening-dialog .company-dialog{width:100%}.primary-roles-module .role-screening-candidates button,.primary-roles-module .role-feedback-worklist button{min-height:44px}}
+.primary-roles-module .role-pipeline-controls{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.primary-roles-module .role-pipeline-controls label{width:210px;margin:0;font-weight:400}
+.primary-roles-module .role-pipeline-controls select{min-height:36px;padding:7px 10px;font-size:12px}
+.primary-roles-module .role-pipeline-candidate{position:relative;padding:10px}
+.primary-roles-module .role-candidate-open{min-height:72px;padding-right:18px;gap:6px}
+.primary-roles-module .role-card-recruiter{display:flex;align-items:center;gap:5px;font-size:10px;color:#6a7771;margin-top:2px}
+.primary-roles-module .role-candidate-open small{font-size:10px;line-height:1.4;font-weight:400}
+.primary-roles-module .role-pending-note{color:#795b31}
+.primary-roles-module .role-completed-note{color:#176346}
+.recruiter-operations .primary-roles-module .role-card-menu{position:absolute;top:4px;right:3px;padding:4px;min-width:26px;min-height:26px;display:grid;place-items:center;border:0;background:transparent;color:#6c7973}
+.primary-roles-module .role-candidate-completed{background:#fbfdfb;border-color:#dbe6df}
+.primary-roles-module .role-kanban{scrollbar-width:thin;scrollbar-color:#bac9c0 transparent;touch-action:pan-x pan-y;scroll-behavior:smooth}
+@media(max-width:600px){.primary-roles-module .role-pipeline-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.primary-roles-module .role-pipeline-controls label{width:auto;min-width:0}.primary-roles-module .role-pipeline-controls select{font-size:11px;min-height:40px}.recruiter-operations .primary-roles-module .role-card-menu{min-height:32px;min-width:32px}.primary-roles-module .role-candidate-open{padding-right:22px}}
+.primary-roles-module .role-candidate-open>.role-card-recruiter{display:flex;-webkit-line-clamp:unset;overflow:visible}
+@media(prefers-reduced-motion:reduce){.primary-roles-module .role-kanban{scroll-behavior:auto}}
+
+.role-hiring-note{max-width:100%;padding:18px 4px;font-size:14px;line-height:1.6}.role-hiring-note>h2{font-size:20px;margin:0 0 20px}.role-hiring-note section{margin:0 0 22px}.role-hiring-note h3{font-size:14px;margin:0 0 7px}.role-hiring-note p{margin:5px 0}.role-hiring-note ol,.role-hiring-note ul{padding-left:22px;margin:6px 0}.role-hiring-note .role-prose{white-space:pre-line}
+
+.role-company-intro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Recruiter brief mirrors the manager's four-section Admin brief. */
+.role-hiring-note{max-width:720px;padding:20px 8px}
+.role-hiring-note section>h3{font-size:14px;font-weight:700;line-height:1.5;margin:0 0 12px}
+.role-hiring-note h4{font-size:13px;font-weight:500;line-height:1.5;margin:16px 0 7px}
+.role-overview-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0}
+.role-overview-facts .role-brief-field{min-width:0}
+.role-overview-facts dt{font-size:12px;color:var(--muted,#6d7777);margin:0 0 4px}
+.role-overview-facts dd{font-size:14px;margin:0;overflow-wrap:anywhere}
+.role-hiring-note .role-inline-links{margin-top:10px;display:flex;flex-wrap:wrap;gap:16px}
+.role-hiring-note .role-jd-files{border-top:1px solid var(--border,#e4e8e6);padding-top:16px}
+@media(max-width:480px){.role-hiring-note{padding:16px 0}.role-overview-facts{gap:14px 16px}}
+.recruiter-operations .primary-roles-module .role-hiring-note section>h3{font-size:14px;font-weight:700;line-height:1.5}
+
+/* Primary Roles directory follows the approved compact card-grid layout. */
+.primary-roles-module.role-directory{background:#fff;color:#17243d}
+.role-directory .role-page-heading{margin:24px 0 26px}
+.role-directory .role-page-heading h1{color:#14213a;font-size:28px}
+.role-directory .role-page-heading p{margin:10px 0 0}
+.role-directory .role-summary{max-width:780px;gap:20px;margin:0 0 30px}
+.recruiter-operations .role-directory .role-summary button{justify-content:flex-start;gap:16px;padding:16px 18px;min-height:84px;border:1px solid #e2e7ec;border-radius:14px}
+.role-directory .role-summary-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:11px;background:#e6f4e9;color:#327a46}
+.role-directory .role-summary-high{background:#fcf0e7;color:#b76235}
+.role-directory .role-summary-on_hold{background:#edf1ff;color:#455dba}
+.role-directory .role-summary-text{display:grid;gap:4px;font-size:12px;color:#5b6573}
+.role-directory .role-summary strong{color:#15283c;font-size:24px}
+.role-directory .role-status-navigation{border:0;gap:8px;margin:0 0 22px}
+.recruiter-operations .role-directory .role-status-navigation button{border:0;border-radius:24px;padding:10px 18px;color:#28354a}
+.recruiter-operations .role-directory .role-status-navigation button[aria-pressed=true]{background:#1b2749;color:#fff}
+.role-directory .role-search-toolbar{gap:24px;margin-bottom:28px;grid-template-columns:minmax(0,1fr) 180px}
+.role-directory .role-search-input{position:relative;min-width:0}
+.role-directory .role-search-input>svg{position:absolute;top:50%;left:15px;transform:translateY(-50%);color:#7b8796;pointer-events:none}
+.recruiter-operations .role-directory .role-search-input input{padding-left:43px;border-radius:24px;min-height:42px;border-color:#e0e5ec}
+.role-directory .role-priority-filter select{border-radius:24px;min-height:42px;border-color:#e0e5ec;color:#263349}
+.role-directory .role-mandate-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.role-directory .role-mandate-list>li{min-width:0;display:flex}
+.recruiter-operations .role-directory .role-mandate-card{padding:18px 18px 0;border-radius:14px;display:flex;flex-direction:column;border-color:#e1e6ed;min-width:0}
+.role-directory .role-card-main{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:start;gap:12px;width:100%}
+.role-directory .role-company-mark{width:42px;height:46px;border-radius:10px;background:#eaf0f7;color:#253551}
+.role-directory .role-card-title>strong{font-size:13px;line-height:1.5;color:#16243b}
+.role-directory .role-card-title>span{font-size:12px;line-height:1.5}
+.role-directory .role-card-arrow{display:none}
+.role-directory .role-card-badges{grid-column:3;grid-row:1}
+.role-directory .role-badge{font-size:10px;padding:4px 8px;background:#eaf5ed;color:#315844}
+.role-directory .role-priority-high,.role-directory .role-priority-urgent{background:#fcf0e8;color:#a65330}
+.role-directory .role-card-context{padding:9px 0 18px 54px;gap:4px 8px;text-align:left;font-size:11px;line-height:1.5}
+.role-directory .role-card-context>span+span:before{content:'·';margin-right:8px}
+.role-directory .role-progress-row{width:100%;margin-top:auto;gap:0;padding:15px 0;font-size:10px;white-space:nowrap}
+.role-directory .role-progress-row>span{gap:5px;justify-content:center;border-right:1px solid #edf0f4}
+.role-directory .role-progress-row>span:first-child{justify-content:flex-start}
+.role-directory .role-progress-row>span:last-child{border:0;justify-content:flex-end}
+.role-directory .role-progress-row strong{font-size:14px;color:#233947}
+@media(max-width:1250px){.role-directory .role-mandate-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .role-directory .role-mandate-list{grid-template-columns:minmax(0,1fr)}
+ .role-directory .role-summary{gap:8px;margin-bottom:22px}
+ .recruiter-operations .role-directory .role-summary button{padding:12px 10px;gap:8px;flex-direction:column;align-items:flex-start}
+ .role-directory .role-summary-icon{width:32px;height:32px;border-radius:8px}
+ .role-directory .role-summary-text{font-size:11px}
+ .role-directory .role-page-heading h1{font-size:25px}
+ .role-directory .role-search-toolbar{grid-template-columns:1fr;gap:10px;margin-bottom:18px}
+ .role-directory .role-status-navigation{gap:2px}
+ .recruiter-operations .role-directory .role-status-navigation button{padding:9px 14px}
+}
+@media(min-width:701px){.recruiter-operations .role-directory .role-summary button{flex-direction:row;align-items:center}}
+
+/* Quiet directory spacing and a centered shared mandate workspace. */
+.primary-roles-module.role-directory{max-width:1400px;margin:0 auto;padding:28px 40px}
+.role-directory .role-page-heading{margin:4px 0 22px}
+.role-directory .role-summary{max-width:600px;gap:14px;margin-bottom:24px}
+.recruiter-operations .role-directory .role-summary button{min-height:64px;padding:10px 14px;gap:12px;border-radius:11px}
+.role-directory .role-summary-icon{width:34px;height:34px;border-radius:9px}
+.role-directory .role-summary-text{font-size:11px;gap:2px}
+.role-directory .role-summary strong{font-size:21px}
+.role-directory .role-priority-filter{position:relative;min-width:0}
+.role-directory .role-priority-filter>svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:#516174}
+.role-directory .role-priority-filter select{appearance:none;padding:8px 38px 8px 16px;margin:0;box-shadow:none}
+.primary-roles-module .role-priority-filter select:focus{outline:none;box-shadow:none;border-color:#8da99c}
+.primary-roles-module .role-priority-filter select:focus-visible{outline:2px solid #8da99c;outline-offset:1px}
+.role-workspace-popup>.company-dialog-backdrop{position:fixed;inset:0;z-index:100;background:#17233355;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px}
+.role-workspace-popup>.company-dialog-backdrop>.company-dialog{width:min(1040px,100%);max-width:100%;max-height:calc(100dvh - 48px);border-radius:16px;background:white;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 65px #10203330}
+.role-workspace-popup>.company-dialog-backdrop>.company-dialog>.company-dialog-content{padding:18px 24px;overflow:auto;min-height:0}
+.role-workspace-popup>.company-dialog-backdrop>.company-dialog>header{padding:14px 24px;border-bottom:1px solid #e5e9ed;flex:none}
+.role-workspace-popup .role-hiring-note{max-width:100%;padding:12px 4px}
+.role-workspace-popup .role-workspace-heading{margin-bottom:18px}
+.role-workspace-popup .role-back-link{display:none}
+@media(max-width:700px){
+ .primary-roles-module.role-directory{padding:22px 16px}
+ .role-directory .role-summary{gap:8px}
+ .recruiter-operations .role-directory .role-summary button{padding:10px;min-height:70px;gap:7px}
+ .role-workspace-popup>.company-dialog-backdrop{padding:12px}
+ .role-workspace-popup>.company-dialog-backdrop>.company-dialog{max-height:calc(100dvh - 24px);border-radius:12px}
+ .role-workspace-popup>.company-dialog-backdrop>.company-dialog>.company-dialog-content{padding:14px}
+ .role-workspace-popup>.company-dialog-backdrop>.company-dialog>header{padding:12px 14px}
+}
+/* A smaller centered card with stable, balanced clearance from the viewport. */
+.role-workspace-popup>.company-dialog-backdrop{padding:32px}
+.role-workspace-popup>.company-dialog-backdrop>.company-dialog{box-sizing:border-box;width:min(800px,100%);height:min(560px,calc(100dvh - 64px));max-height:calc(100dvh - 64px);margin:0;border:1px solid #e3e8ec;border-radius:14px}
+.role-workspace-popup>.company-dialog-backdrop>.company-dialog>.company-dialog-content{flex:1;padding:16px 22px;overscroll-behavior:contain;scrollbar-width:thin}
+.role-workspace-popup>.company-dialog-backdrop>.company-dialog>header{padding:12px 22px}
+.role-workspace-popup .role-workspace-heading h1{font-size:20px}
+.role-workspace-popup .role-hiring-note section{margin-bottom:18px}
+@media(max-width:700px){.role-workspace-popup>.company-dialog-backdrop{padding:16px}.role-workspace-popup>.company-dialog-backdrop>.company-dialog{width:100%;height:min(640px,calc(100dvh - 32px));max-height:calc(100dvh - 32px)}.role-workspace-popup>.company-dialog-backdrop>.company-dialog>.company-dialog-content{padding:14px}.role-workspace-popup>.company-dialog-backdrop>.company-dialog>header{padding:12px 14px}}
+/* Keep directory search focus quiet without the outer green ring. */
+.recruiter-operations .primary-roles-module.role-directory .role-search-input input:focus,
+.recruiter-operations .primary-roles-module.role-directory .role-search-input input:focus-visible{outline:none;box-shadow:none;border-color:#8da99c}
+/* Match priority focus to the clean directory search field. */
+.recruiter-operations .primary-roles-module.role-directory .role-priority-filter select:focus,
+.recruiter-operations .primary-roles-module.role-directory .role-priority-filter select:focus-visible{outline:none;box-shadow:none;border-color:#8da99c}
+/* Keep clicked role cards free of the outer green ring. */
+.recruiter-operations .primary-roles-module.role-directory .role-mandate-card:focus,
+.recruiter-operations .primary-roles-module.role-directory .role-mandate-card:focus-visible{outline:none;box-shadow:none;border-color:#d0d9e1}
+/* Scroll only the selected tab panel, so content never passes behind the tabs. */
+.role-workspace-popup>.company-dialog-backdrop>.company-dialog>.company-dialog-content{display:flex;flex-direction:column;overflow:hidden;gap:0}
+.role-workspace-popup .role-workspace-heading{flex:none;margin-bottom:12px}
+.primary-roles-module .role-workspace-popup .role-workspace-tabs{position:static;flex:none;margin:0;border-bottom:1px solid #e4e9ed;background:#fff}
+.role-workspace-popup #role-workspace-panel{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:12px 4px 4px}
+.role-workspace-popup .role-hiring-note{padding:0}
+.role-workspace-popup>.company-dialog-backdrop>.company-dialog:focus{outline:none}
+
+.role-jd-files .role-jd-filename{display:inline-flex;align-items:center;gap:8px;max-width:100%;overflow-wrap:anywhere;font-weight:500;color:#1f5368;text-decoration:underline;text-underline-offset:3px}
+.role-jd-files .role-jd-filename svg{flex:none}
+/* Remove inherited section margins beneath the workspace tabs. */
+.primary-roles-module .role-workspace-popup #role-workspace-panel{margin:0;padding-top:10px}
+.primary-roles-module .role-workspace-popup .role-hiring-note>section{margin-top:0}
+
+/* Screening: a compact candidate worklist, with one clear action per person. */
+.primary-roles-module .role-screening-section{border:0;padding:0;margin:0;background:transparent}
+.role-screening-section>.role-section-toolbar{align-items:center;gap:12px;margin:0 0 14px}
+.role-screening-section .role-section-toolbar h2{font-size:15px;margin:0 0 4px}
+.role-screening-section .role-screening-caption{font-size:12px;margin:0;color:#748078}
+.recruiter-operations .role-screening-section>.role-section-toolbar>button{padding:8px 12px;border-radius:7px;font-size:12px;min-height:36px;white-space:nowrap}
+.primary-roles-module .role-screening-section>.role-screening-reference{margin:0 0 8px;padding:10px 12px;border:1px solid #e5eae7;border-radius:8px;background:#f8faf9}
+.role-screening-section>.role-screening-reference>summary{font-size:12px;font-weight:500;cursor:pointer;color:#416453}
+.primary-roles-module .role-screening-candidates>li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf0ed}
+.role-screening-avatar{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#edf2ef;color:#486354;font-size:11px;font-weight:600}
+.role-screening-person{min-width:0;flex:1}
+.role-screening-person>strong{font-size:13px;font-weight:600;color:#203b33}
+.primary-roles-module .role-screening-person p{font-size:11px;margin:3px 0;color:#758079;line-height:1.5}
+.role-screening-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:5px}
+.primary-roles-module .role-screening-meta small{font-size:10px;margin:0;color:#768179}
+.role-screening-status{font-size:10px;line-height:1.4;border-radius:4px;padding:2px 6px;background:#eff2f0;color:#68776e}
+.role-screening-status-advance{background:#e9f4ec;color:#357248}.role-screening-status-hold{background:#fff4e3;color:#966f32}.role-screening-status-reject{background:#faefec;color:#9e5e4d}
+.recruiter-operations .role-screening-candidates>li>button{font-size:11px;padding:7px 10px;min-height:34px;border-radius:6px;border-color:#dce5df;background:white;color:#2b624b;flex:none}
+.role-screening-section .role-empty{padding:22px 14px;margin:12px 0;border:1px dashed #e0e7e2;border-radius:8px}
+.role-screening-section .role-empty h3{font-size:14px;margin:0 0 8px}
+.role-screening-section .role-empty p{font-size:12px;margin:0}
+.role-screening-dialog .company-dialog-backdrop{align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px);z-index:150}
+.role-screening-dialog .company-dialog{width:min(680px,100%);max-height:calc(100dvh - 48px);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.role-screening-dialog .company-dialog-content{overflow:auto;min-height:0;padding:18px 22px;scrollbar-width:thin}
+.role-screening-dialog .role-candidate-summary{margin:0 0 16px;padding:10px 12px;background:#f7f9f8;border-radius:7px;font-size:12px}
+.role-screening-dialog .role-screening-answer-grid{gap:12px 16px}
+.role-screening-dialog .recruiter-operation-form h3{font-size:14px;margin:0 0 14px}
+.role-screening-dialog .recruiter-operation-form label{font-size:12px;margin:0 0 12px;line-height:1.5}
+.role-screening-dialog .recruiter-operation-form :is(input:not([type=checkbox]),select,textarea){font-size:12px;min-height:36px;border-radius:6px;padding:8px 10px}
+@media(max-width:600px){
+ .role-screening-section>.role-section-toolbar{flex-direction:row;align-items:flex-start}
+ .role-screening-section .role-screening-caption{font-size:11px}
+ .primary-roles-module .role-screening-candidates>li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px 10px}
+ .primary-roles-module .role-screening-candidates>li>.role-screening-person{width:auto}
+ .recruiter-operations .role-screening-candidates>li>button{grid-column:2;justify-self:start;min-height:38px}
+ .role-screening-dialog .company-dialog-backdrop{padding:12px}
+ .role-screening-dialog .company-dialog{max-height:calc(100dvh - 24px)}
+ .role-screening-dialog .company-dialog-content{padding:14px}
+ .role-screening-dialog .role-screening-answer-grid{grid-template-columns:1fr}
+}
+.primary-roles-module .role-screening-guide{padding:12px 0 2px;font-size:12px;line-height:1.6}
+.role-screening-guide .role-overview-facts{margin:10px 0;gap:10px 20px}
+.role-screening-guide h4{font-size:12px;margin:14px 0 6px}
+.role-screening-guide :is(p,li){font-size:12px}
+.role-screening-guide :is(ul,ol){margin:6px 0;padding-left:20px}
+.role-screening-guide .role-skill-tags{gap:5px}
+.role-screening-reference>summary>span{float:right;color:#7a887f;font-size:10px;font-weight:400}
+.role-screening-form-group{margin:0 0 16px!important;padding:0;border:0}
+.role-screening-dialog h4{font-size:13px;margin:0 0 12px;color:#284c3d}
+.role-screening-role-answers{display:grid;gap:4px}
+
+/* A short screening conversation, with secondary details disclosed on demand. */
+.role-screening-dialog .company-dialog{width:min(620px,100%);max-height:min(680px,calc(100dvh - 48px))}
+.role-screening-dialog .company-dialog>header{padding:13px 20px}
+.role-screening-dialog .company-dialog>header h2{font-size:15px;margin:0}
+.role-screening-dialog .company-dialog-content{padding:14px 20px}
+.role-screening-dialog .role-candidate-summary{border:0;border-radius:0;background:transparent;padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid #edf0ed}
+.role-screening-dialog .role-candidate-summary span{font-size:12px;color:#62736b}
+.role-screening-dialog .role-candidate-summary small{font-size:11px}
+.role-screening-dialog .role-screening-answer-grid{gap:8px 20px}
+.role-screening-dialog .recruiter-operation-form label{font-size:11px;font-weight:400;margin:0 0 8px;gap:4px;color:#65756c}
+.role-screening-dialog .recruiter-operation-form :is(input:not([type=checkbox]),textarea,select){border:0;border-bottom:1px solid #e4eae6;border-radius:0;background:transparent;box-shadow:none;min-height:30px;padding:5px 0;font-size:12px;color:#223b30}
+.role-screening-dialog .recruiter-operation-form :is(input,textarea,select):focus{outline:none;box-shadow:none;border-bottom-color:#8aa596}
+.role-screening-dialog .recruiter-operation-form :is(input,textarea,select):focus-visible{outline:1px solid #b7cabe;outline-offset:2px}
+.role-screening-dialog .role-screening-notes textarea{min-height:46px;resize:vertical}
+.role-screening-dialog .role-screening-more{margin:8px 0 14px;border:0;padding:0}
+.role-screening-dialog .role-screening-more>summary,.role-screening-dialog .role-screening-movement-help>summary{font-size:11px;color:#6d7e73;font-weight:400;cursor:pointer}
+.role-screening-dialog .role-screening-more>div{margin-top:12px}
+.role-screening-dialog .role-screening-form-group{margin-bottom:8px!important}
+.role-screening-dialog .role-screening-movement-help{margin:0 0 12px;padding:0;border:0}
+.role-screening-dialog .role-screening-movement-help p{font-size:10px;line-height:1.5;margin:6px 0}
+.role-screening-dialog .recruiter-operation-form .role-inline-check{font-size:11px;margin:10px 0 8px;align-items:center}
+.role-screening-dialog .recruiter-operation-form fieldset>button{font-size:12px;padding:8px 14px;min-height:34px;border-radius:6px;margin-top:6px}
+@media(max-width:600px){.role-screening-dialog .company-dialog{max-height:calc(100dvh - 24px)}.role-screening-dialog .company-dialog-content{padding:14px}.role-screening-dialog .role-screening-answer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.role-screening-dialog .role-screening-more .role-screening-answer-grid{grid-template-columns:1fr}}
+.primary-roles-module .role-screening-dialog .company-dialog{flex:0 0 auto;width:min(560px,calc(100vw - 48px));max-height:min(640px,calc(100dvh - 48px))}
+@media(max-width:600px){.primary-roles-module .role-screening-dialog .company-dialog{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}}
+/* Give the main mandate workspace more room; retain the compact candidate form. */
+.role-workspace-popup>.company-dialog-backdrop>.company-dialog{width:min(1000px,100%);height:min(700px,calc(100dvh - 64px));max-height:calc(100dvh - 64px)}
+@media(max-width:700px){.role-workspace-popup>.company-dialog-backdrop>.company-dialog{width:100%;height:calc(100dvh - 32px);max-height:calc(100dvh - 32px)}}
+/* Keep screening fields free of rectangular focus outlines. */
+.recruiter-operations .primary-roles-module .role-screening-dialog .recruiter-operation-form :is(input,textarea,select):focus,
+.recruiter-operations .primary-roles-module .role-screening-dialog .recruiter-operation-form :is(input,textarea,select):focus-visible{outline:none;box-shadow:none}
+
+/* Compact pipeline selectors with one consistently aligned chevron. */
+.primary-roles-module .role-pipeline-controls label{position:relative}
+.primary-roles-module .role-pipeline-controls label>svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:#697b73}
+.primary-roles-module .role-pipeline-controls select{appearance:none;padding:8px 34px 8px 12px;border:1px solid #dfe7e2;border-radius:7px;background:white;margin:0;box-shadow:none}
+.recruiter-operations .primary-roles-module .role-pipeline-controls select:focus,
+.recruiter-operations .primary-roles-module .role-pipeline-controls select:focus-visible{outline:none;box-shadow:none;border-color:#9eb5a7}
+/* Client decisions use the existing submission and interview records. */
+.primary-roles-module .role-feedback-workspace{min-width:0}
+.primary-roles-module .role-feedback-workspace>.role-view-switch{margin-bottom:16px;display:flex;gap:6px}
+.primary-roles-module .role-feedback-workspace>.role-view-switch button{padding:8px 12px;border:0;background:transparent;border-radius:6px;font-size:13px}
+.primary-roles-module .role-feedback-workspace>.role-view-switch button[aria-selected=true]{background:#edf4f0;color:#286348;font-weight:600}
+.primary-roles-module .role-feedback-kanban{min-width:0;max-width:100%;overscroll-behavior-inline:contain}
+.primary-roles-module .role-feedback-kanban .role-kanban-column{flex:0 0 205px;min-width:205px;min-height:240px}
+.primary-roles-module .role-feedback-card .role-candidate-open{padding-right:12px}
+.primary-roles-module .role-feedback-decision{display:block;padding:0 10px 10px;margin:0}
+.primary-roles-module .role-feedback-decision select{width:100%;font-size:12px;padding:5px 8px;border:1px solid #dce4df;border-radius:5px;background:#fff;min-height:32px}
+.primary-roles-module .role-feedback-history{margin-top:16px;font-size:13px}
+.primary-roles-module .role-feedback-history article{padding:10px 0;border-top:1px solid #e6ebe8}
+.primary-roles-module .role-feedback-kanban{gap:8px;align-items:stretch}
+.primary-roles-module .role-feedback-kanban .role-kanban-column{flex:1 0 178px;min-width:178px;padding:8px}
+.primary-roles-module .role-feedback-card{padding:9px;min-width:0}
+.primary-roles-module .role-feedback-card .role-candidate-open{min-height:0;padding:0;display:grid;gap:5px;text-align:left}
+.primary-roles-module .role-feedback-card .role-candidate-open>span{overflow-wrap:anywhere}
+.primary-roles-module .role-feedback-decision{padding:8px 0 0}
+.primary-roles-module .role-feedback-decision select{appearance:none;-webkit-appearance:none;box-sizing:border-box;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2365746c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;padding:6px 29px 6px 9px;margin:0;height:34px;line-height:20px;max-width:100%}
+.primary-roles-module .role-feedback-workspace .recruiter-operation-form select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2365746c' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:36px;box-sizing:border-box}
+@media(max-width:600px){.primary-roles-module .role-feedback-kanban .role-kanban-column{flex:0 0 175px}.primary-roles-module .role-feedback-decision select{min-height:40px}.primary-roles-module .role-feedback-workspace>.role-view-switch{margin-bottom:10px}}
+/* Compact screening lookup stays within the screening header. */
+.primary-roles-module .role-screening-section>.role-section-toolbar{align-items:flex-start;gap:16px;overflow:visible}
+.primary-roles-module .role-candidate-picker-compact{position:relative;width:300px;max-width:100%;flex-shrink:0;z-index:3}
+.primary-roles-module .role-candidate-picker-compact form{display:flex;align-items:center;gap:6px;margin:0}
+.primary-roles-module .role-candidate-picker-compact form label{flex:1;min-width:0;margin:0}
+.primary-roles-module .role-candidate-picker-compact input{width:100%;box-sizing:border-box;height:36px;min-height:36px;border:0;border-bottom:1px solid #dce4df;border-radius:0;padding:6px 4px;background:transparent;font-size:12px}
+.primary-roles-module .role-candidate-picker-compact form button{min-height:36px;padding:6px 10px;font-size:12px}
+.primary-roles-module .role-candidate-picker-compact ul{position:absolute;right:0;top:100%;width:340px;max-width:min(340px,calc(100vw - 64px));max-height:230px;overflow:auto;background:#fff;border:1px solid #e0e6e2;border-radius:8px;box-shadow:0 8px 24px #18382a14;padding:6px;margin:6px 0 0;box-sizing:border-box}
+.primary-roles-module .role-candidate-picker-compact li{padding:8px;gap:8px;font-size:12px}
+.primary-roles-module .role-candidate-picker-compact li button{padding:5px 9px;min-height:32px}
+.primary-roles-module .role-feedback-card{position:relative}
+.primary-roles-module .role-feedback-card .role-candidate-open{padding-right:20px}
+.primary-roles-module .role-feedback-actions{position:absolute;right:6px;top:5px;z-index:2}
+.primary-roles-module .role-feedback-actions summary{list-style:none;cursor:pointer;padding:2px 6px;font-size:18px;color:#6c7971;line-height:24px}
+.primary-roles-module .role-feedback-actions summary::-webkit-details-marker{display:none}
+.primary-roles-module .role-feedback-actions[open]{z-index:5}
+.primary-roles-module .role-feedback-actions .role-feedback-decision{position:absolute;right:0;top:30px;width:155px;padding:8px;background:#fff;border:1px solid #e0e6e2;border-radius:6px;box-shadow:0 5px 15px #18382a18}
+@media(max-width:600px){.primary-roles-module .role-screening-section>.role-section-toolbar{flex-wrap:wrap;gap:8px}.primary-roles-module .role-candidate-picker-compact{width:100%}.primary-roles-module .role-candidate-picker-compact ul{width:100%}}
+.primary-roles-module .role-screening-search-link{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;padding:8px 0 8px 12px;min-height:36px;box-sizing:border-box;border:0;border-radius:0;box-shadow:none;background:transparent;color:#244334;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.primary-roles-module .role-screening-search-link:hover{text-decoration:underline}
+.primary-roles-module .role-screening-search-link:focus{outline:none;box-shadow:none}
+.primary-roles-module .role-screening-search-link:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.primary-roles-module .role-screening-search-actions{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:0}
+.primary-roles-module .role-screening-search-actions .role-candidate-picker-compact{width:240px}
+.primary-roles-module .role-screening-search-actions .role-screening-search-link{margin:0;padding-left:0}
+@media(max-width:600px){.primary-roles-module .role-screening-search-actions{width:100%;flex-wrap:wrap;gap:6px}.primary-roles-module .role-screening-search-actions .role-candidate-picker-compact{flex:1;min-width:160px}.primary-roles-module .role-screening-search-actions .role-screening-search-link{font-size:12px}}
+.primary-roles-module .role-workspace-heading>.role-heading-actions{align-self:flex-start;flex-shrink:0}
+.primary-roles-module .role-heading-actions .role-screening-search-link{margin:0;padding:6px 0 6px 12px}
+/* Screening lookup uses clean, borderless controls. */
+.primary-roles-module .role-candidate-picker-compact form :is(input,button){border:0;border-radius:0;outline:none;box-shadow:none;background:transparent}
+.primary-roles-module .role-candidate-picker-compact form input:is(:focus,:focus-visible){border:0;outline:none;box-shadow:none}
+.primary-roles-module .role-candidate-picker-compact form button:is(:hover,:focus,:focus-visible,:active){border:0;outline:none;box-shadow:none;background:transparent}
+.primary-roles-module .role-candidate-picker-compact form input:focus-visible{background:#f6f8f7}
+.primary-roles-module .role-candidate-picker-compact form button:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.primary-roles-module .role-candidate-picker-compact form :is(input,button),
+.primary-roles-module .role-candidate-picker-compact form :is(input,button):is(:focus,:focus-visible,:active){outline:none!important;box-shadow:none!important;border:0!important}
+.primary-roles-module .role-candidate-picker-compact form :is(input,button){outline-width:0!important;outline-offset:0!important}

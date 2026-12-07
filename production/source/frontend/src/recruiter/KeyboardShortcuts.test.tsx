@@ -1,0 +1,7 @@
+import '@testing-library/jest-dom/vitest'
+import {afterEach,expect,it,vi} from 'vitest'
+import {cleanup,fireEvent,render,screen} from '@testing-library/react'
+import {KeyboardShortcuts} from './KeyboardShortcuts'
+afterEach(()=>{cleanup();vi.restoreAllMocks()})
+it('opens help only outside text entry and opens search using existing navigation',()=>{const show=vi.fn();HTMLDialogElement.prototype.showModal=show;const search=vi.fn();render(<><nav aria-label="Recruiter workspace"><button aria-label="Search" onClick={search}>Search</button></nav><input aria-label="Draft"/><KeyboardShortcuts/></>);fireEvent.keyDown(screen.getByLabelText('Draft'),{key:'?'});expect(show).not.toHaveBeenCalled();fireEvent.keyDown(document.body,{key:'?'});expect(show).toHaveBeenCalledOnce();fireEvent.keyDown(document.body,{key:'/'});expect(search).toHaveBeenCalledOnce()})
+it('uses normal form submission without bypassing validation and ignores disabled forms',()=>{const submit=vi.fn();render(<><form aria-label="Edit"><input aria-label="Value" required/></form><form aria-label="Busy"><fieldset disabled><input aria-label="Busy value"/></fieldset></form><KeyboardShortcuts/></>);(screen.getByRole('form',{name:'Edit'}) as HTMLFormElement).requestSubmit=submit;fireEvent.keyDown(screen.getByLabelText('Value'),{key:'Enter',ctrlKey:true});expect(submit).toHaveBeenCalledOnce();(screen.getByRole('form',{name:'Busy'}) as HTMLFormElement).requestSubmit=submit;fireEvent.keyDown(screen.getByLabelText('Busy value'),{key:'Enter',ctrlKey:true});expect(submit).toHaveBeenCalledOnce()})

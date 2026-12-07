@@ -1,0 +1,45 @@
+{
+  "decision": "approved",
+  "approved_at": "2026-11-18T17:05:00+05:30",
+  "decision_reference": "WhatsApp message thread with contact saved as 'Dikshita ENTER Verma' (Business account). Sheba Paul Fernandes sent a message at 17:03 IST describing the change: removing the lengthy notice from the Google signup button so candidates see a single Continue with Google button without an additional notice screen, sharing a screenshot of the current UI and asking: 'confirm whether you approve this change for production?' The contact replied 'sure' at 17:05 IST, shown as read (blue double-tick). The same thread contains the earlier 'Approved.' reply at 15:33 for the v1.5 with-notice release. Evidence form: screenshot of the WhatsApp conversation, supplied by Sheba Paul Fernandes on 18 November 2026. Caveat recorded in full in CEO_DECISION.txt: this establishes the WhatsApp account saved under that contact name replied 'sure' to the exact change described -- it does not independently establish exclusive control of the underlying phone number by Dikshita Verma, and no WhatsApp Business verification badge is visible in the screenshot.",
+  "conditions": "none",
+  "effective_date": "2026-11-18",
+  "reviewer_name": "Dikshita Verma",
+  "reviewer_role": "CEO of ENTER",
+  "mechanism_id": "enter-google-signup-no-notice-production-v1",
+  "notice_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "review_package_sha256": "e769d63851f2399b90de0f05c33fe4b2bb9ef4107190b310ebb282abd99ed3cb",
+  "documents": {
+    "terms": {
+      "version": "enter-candidate-terms-v1.6",
+      "sha256": "b011074f8b0faa8fbab9a823c5c896f5b4fdf6a97ab04e1f49c59cb38eb20404"
+    },
+    "privacy": {
+      "version": "enter-candidate-privacy-v1.6",
+      "sha256": "88d10c28670988252ea3d26343135d38b9283bdfc12eb60e73726b0660128576"
+    },
+    "age": {
+      "version": "enter-candidate-age-v1.0",
+      "sha256": "66b79e5cc63ddd3760ed02abb947604bf28ca152fc991dd09e59e5711e960bdf"
+    },
+    "submission": {
+      "version": "enter-candidate-submission-v1.0",
+      "sha256": "d1beaf60fbea2b351f039dc64f37a54e76d8e42083fe216da199ece72b1b70ba"
+    }
+  },
+  "intended_scope": "production at https://enter.careers; candidate signup only",
+  "status": "APPROVED",
+  "notes": [
+    "Removes the signup notice from the UI; candidates see only the Continue with",
+    "Google button. The backend records acceptance when the OAuth flow completes.",
+    "Terms v1.6 and Privacy v1.6 update three clauses that referenced notice display:",
+    "Terms 1 (removed 'after the signup notice is displayed'), Terms 9 (replaced",
+    "'with the signup notice displayed' with 'confirmed at ENTER's server when the",
+    "OAuth flow completes'), Privacy 7 (removed 'with the signup notice displayed').",
+    "No other clauses changed. Age, submission, resume_ai docs are unchanged.",
+    "review_package_sha256 is unchanged from v1.5 -- same google-single-button package.",
+    "notice_sha256 is sha256('') = e3b0c442... (empty notice for no-notice mechanism).",
+    "approved_at: 17:05 IST; Dikshita's reply 'sure' in the same WhatsApp thread",
+    "as the 15:33 'Approved.' reply for v1.5. See CEO_DECISION.txt for full record."
+  ]
+}

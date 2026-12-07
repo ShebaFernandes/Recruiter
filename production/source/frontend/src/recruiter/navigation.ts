@@ -1,0 +1,3 @@
+import {Building2,BriefcaseBusiness,FolderKanban,Users,FileInput,CalendarDays,ListTodo,ChartNoAxesColumn,Search,MessageCircle} from 'lucide-react'
+export const recruiterModules=[['messages','Messages',MessageCircle],['search','Search',Search],['companies','Companies',Building2],['positions','Positions',BriefcaseBusiness],['projects','Projects',FolderKanban],['candidates','Candidates',Users],['imports','Resume imports',FileInput],['interviews','Interviews',CalendarDays],['tasks','Tasks',ListTodo],['reports','Reports',ChartNoAxesColumn]] as const
+export type RecruiterModule=typeof recruiterModules[number][0]

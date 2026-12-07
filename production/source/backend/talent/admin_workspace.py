@@ -1,0 +1,1194 @@
+"""Permission-scoped business review. Never edit candidate consent or run cleanup here."""
+
+import json
+from types import MethodType
+
+from django.contrib import admin
+from django.contrib.admin.models import CHANGE, LogEntry
+from django.core.exceptions import PermissionDenied
+from django.db.models import Exists, OuterRef, Prefetch, Subquery
+from django.http import FileResponse, Http404, HttpResponse
+from django.template.response import TemplateResponse
+from django.urls import path, reverse
+from django.utils import timezone
+from django.utils.html import format_html, format_html_join
+from django.views.decorators.http import require_GET
+
+from . import models
+from .admin import (
+    CareerApplicationAdmin as OriginalCareerAdmin,
+)
+from .admin import (
+    EmployeeTransitionEnquiryAdmin as OriginalTransitionAdmin,
+)
+from .admin import (
+    HiringEnquiryAdmin as OriginalHiringAdmin,
+)
+from .admin import (
+    OpportunityApplicationAdmin as OriginalApplicationAdmin,
+)
+from .contact_fields import display_lpa
+from .opportunity_views import OPPORTUNITY_IDS
+from .serializers import CandidateProfileSerializer
+
+
+def permitted(request, model, action="view"):
+    opts = model._meta
+    return request.user.has_perm(f"{opts.app_label}.{action}_{opts.model_name}")
+
+
+def record_access(request, obj):
+    # Deliberately omit names, notes, filenames, object keys and document contents.
+    LogEntry.objects.log_actions(
+        user_id=request.user.pk,
+        queryset=type(obj).objects.filter(pk=obj.pk),
+        action_flag=CHANGE,
+        change_message="Authorized private attachment accessed.",
+    )
+
+
+def attachment_response(request, obj, field, filename, *, preview=False):
+    try:
+        handle = field.open("rb")
+    except FileNotFoundError:
+        raise Http404("Attachment unavailable") from None
+    except Exception:
+        # Storage/provider errors must not leak keys, credentials or document contents.
+        return HttpResponse("Attachment temporarily unavailable.", status=503)
+    if preview:
+        if handle.read(5) != b"%PDF-":
+            handle.close()
+            raise Http404("PDF preview unavailable")
+        handle.seek(0)
+    record_access(request, obj)
+    response = FileResponse(
+        handle, as_attachment=not preview, filename=filename,
+        content_type="application/pdf" if preview else None,
+    )
+    response["Cache-Control"] = "private, no-store"
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+class ImmutableAdmin(admin.ModelAdmin):
+    change_form_template = "admin/enter/change_form.html"
+    actions = None
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def history_view(self, request, object_id, extra_context=None):
+        if not request.user.is_superuser:
+            raise PermissionDenied
+        return super().history_view(request, object_id, extra_context)
+
+
+class GoogleLinkedFilter(admin.SimpleListFilter):
+    title = "Google account linked"
+    parameter_name = "google_linked"
+
+    def lookups(self, request, model_admin):
+        return (("yes", "Yes"), ("no", "No"))
+
+    def queryset(self, request, queryset):
+        linked = models.ExternalIdentity.objects.filter(
+            user_id=OuterRef("user_id"), provider="google"
+        )
+        if self.value() in {"yes", "no"}:
+            return queryset.annotate(has_google=Exists(linked)).filter(
+                has_google=self.value() == "yes"
+            )
+        return queryset
+
+
+class JourneyInline(admin.TabularInline):
+    model = models.WorkExperience
+    fields = ("company", "role", "start_date", "end_date", "is_current", "confidence_status")
+    readonly_fields = fields
+    extra = 0
+    can_delete = False
+    show_change_link = True
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+class CompactListAdminMixin:
+    """Keep list pages small; detail views still load the complete stored record."""
+
+    list_per_page = 25
+    show_full_result_count = False
+
+    def is_list_request(self, request):
+        return request.path_info == reverse(
+            f"admin:{self.opts.app_label}_{self.opts.model_name}_changelist"
+        )
+
+
+class CandidateApplicationPathFilter(admin.SimpleListFilter):
+    title = "Application path"
+    parameter_name = "application_path"
+
+    def lookups(self, request, model_admin):
+        return (
+            ("network", "Opportunities not listed"),
+            ("opportunity", "Applied to a listed opportunity"),
+        )
+
+    def queryset(self, request, queryset):
+        if self.value() == "network":
+            return queryset.exclude(talent_network_role="")
+        if self.value() == "opportunity":
+            return queryset.filter(Exists(models.OpportunityApplication.objects.filter(
+                candidate_id=OuterRef("pk"),
+            )))
+        return queryset
+
+
+class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
+    @admin.display(description="Application path")
+    def application_path(self, obj):
+        paths = []
+        if obj.talent_network_role:
+            paths.append("Opportunities not listed")
+        if obj.latest_applied_opportunity:
+            paths.append("Applied to a listed opportunity")
+        return " / ".join(paths) or "No recorded application path"
+
+    @admin.display(description="Job the candidate is looking for")
+    def network_job(self, obj):
+        return obj.talent_network_role or "—"
+
+    @admin.display(description="Jobs applied for")
+    def applied_jobs(self, obj):
+        return format_html_join(
+            "", "<div>{}</div>",
+            [(catalog_title(row.opportunity_id),) for row in obj.admin_applications],
+        ) or "—"
+
+    @admin.display(description="Job applied for (latest)")
+    def latest_opportunity(self, obj):
+        if obj.latest_applied_opportunity:
+            return catalog_title(obj.latest_applied_opportunity)
+        return "—"
+
+    @admin.display(description="Current compensation (₹ LPA)", ordering="current_salary_lpa")
+    def current_ctc_display(self, obj):
+        return display_lpa(obj.current_salary_lpa)
+
+    @admin.display(description="Expected compensation (₹ LPA)", ordering="expected_salary_lpa")
+    def expected_ctc_display(self, obj):
+        return display_lpa(obj.expected_salary_lpa)
+
+    list_display = (
+        "id",
+        "full_name",
+        "login_email",
+        "current_ctc_display",
+        "expected_ctc_display",
+        "profile_status",
+        "visibility",
+        "account_active",
+        "submitted_at",
+        "profile_updated_at",
+    )
+    def get_list_display(self, request):
+        columns = list(super().get_list_display(request))
+        job_column = {
+            "opportunity": "applied_jobs",
+            "network": "network_job",
+        }.get(request.GET.get("application_path"))
+        if job_column:
+            columns.insert(columns.index("login_email") + 1, job_column)
+        return tuple(columns)
+
+    list_display_links = ("id", "full_name")
+    list_filter = (
+        "profile_status",
+        "visibility",
+        "user__is_active",
+        "email_verified_at",
+        "submitted_at",
+        GoogleLinkedFilter,
+        CandidateApplicationPathFilter,
+    )
+    search_fields = ("=id", "=user__id", "full_name", "email", "user__email", "phone", "headline")
+    list_select_related = ("user",)
+    ordering = ("-profile_updated_at",)
+    inlines = (JourneyInline,)
+
+    def get_fieldsets(self, request, obj=None):
+        groups = [
+            (
+                "Identity and contact",
+                {
+                    "fields": (
+                        "id",
+                        "full_name",
+                        "login_email",
+                        "email",
+                        "phone",
+                        "registered_at",
+                        "account_active",
+                        "email_verified_at",
+                        "google_status",
+                    )
+                },
+            ),
+            (
+                "Profile and Career Journey",
+                {
+                    "fields": (
+                        "application_path",
+                        "network_job",
+                        "latest_opportunity",
+                        "headline",
+                        "current_company",
+                        "location",
+                        "total_experience",
+                        "experience_provenance",
+                        "skills",
+                        "summary",
+                        "education",
+                        "company_type",
+                        "industry",
+                        "linkedin_url",
+                        "github_url",
+                    )
+                },
+            ),
+            (
+                "Preferences and compensation",
+                {
+                    "fields": (
+                        "notice_period_days",
+                        "current_ctc_display",
+                        "expected_ctc_display",
+                        "employment_type",
+                        "work_preferences",
+                        "build_lead_preference",
+                        "shared_preferences",
+                    )
+                },
+            ),
+            (
+                "Submission, consent and visibility",
+                {
+                    "fields": (
+                        "completion",
+                        "profile_status",
+                        "submitted_at",
+                        "submission_consent_at",
+                        "submission_consent_version",
+                        "visibility",
+                        "registration_country_code",
+                        "legal_summary",
+                        "profile_updated_at",
+                    )
+                },
+            ),
+            ("Related records", {"fields": ("resume_records", "application_records")}),
+        ]
+        related = []
+        if permitted(request, models.Resume):
+            related.append("resume_records")
+        if permitted(request, models.OpportunityApplication):
+            related.append("application_records")
+        groups = [
+            (title, {**options, "fields": tuple(related)})
+            if title == "Related records"
+            else (title, options)
+            for title, options in groups
+            if title != "Related records" or related
+        ]
+        if request.user.has_perm("talent.view_private_career_preferences"):
+            groups.append(
+                (
+                    "Restricted owner-private career answers",
+                    {
+                        "fields": ("career_preferences", "meaningful_work"),
+                        "classes": ("collapse",),
+                    },
+                )
+            )
+        return groups
+
+    def get_readonly_fields(self, request, obj=None):
+        return tuple(
+            field for _, opts in self.get_fieldsets(request, obj) for field in opts["fields"]
+        )
+
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request).annotate(
+            latest_applied_opportunity=Subquery(
+                models.OpportunityApplication.objects.filter(candidate_id=OuterRef("pk"))
+                .order_by("-created_at", "-pk").values("opportunity_id")[:1]
+            ),
+        )
+        if self.is_list_request(request):
+            if request.GET.get("application_path") == "opportunity":
+                queryset = queryset.prefetch_related(Prefetch(
+                    "opportunityapplication_set",
+                    queryset=models.OpportunityApplication.objects.only(
+                        "id", "candidate_id", "opportunity_id",
+                    ).order_by("-created_at", "-pk"),
+                    to_attr="admin_applications",
+                ))
+            return queryset.only(
+                "id", "full_name", "user", "user__email", "user__is_active",
+                "profile_status", "visibility", "submitted_at", "profile_updated_at",
+                "current_salary_lpa", "expected_salary_lpa", "talent_network_role",
+            )
+        return queryset.prefetch_related("user__external_identities")
+
+    @admin.display(description="Login email", ordering="user__email")
+    def login_email(self, obj):
+        return obj.user.email
+
+    @admin.display(description="Registered", ordering="user__date_joined")
+    def registered_at(self, obj):
+        return obj.user.date_joined
+
+    @admin.display(description="Account active", boolean=True, ordering="user__is_active")
+    def account_active(self, obj):
+        return obj.user.is_active
+
+    @admin.display(description="Google authentication")
+    def google_status(self, obj):
+        return (
+            "Google linked"
+            if any(x.provider == "google" for x in obj.user.external_identities.all())
+            else "No linked Google identity"
+        )
+
+    @admin.display(description="Profile completion")
+    def completion(self, obj):
+        report = CandidateProfileSerializer().get_profile_completion(obj)
+        return f"{report['percent']}% — {report['required_missing']} required fields missing"
+
+    @admin.display(description="Recorded legal acceptances")
+    def legal_summary(self, obj):
+        rows = models.LegalAcceptance.objects.filter(user_id=obj.user_id).order_by("accepted_at")
+        return (
+            format_html_join(
+                "",
+                "<div>{}: {} — {}</div>",
+                [(row.purpose, row.version, row.accepted_at) for row in rows],
+            )
+            or "No separate legal acceptance recorded"
+        )
+
+    @admin.display(description="Shared career preferences")
+    def shared_preferences(self, obj):
+        return json.dumps(
+            CandidateProfileSerializer().get_search_preferences(obj), ensure_ascii=False
+        )
+
+    def get_fields(self, request, obj=None):
+        return [f for _, opts in self.get_fieldsets(request, obj) for f in opts["fields"]]
+
+    @admin.display(description="Candidate resumes")
+    def resume_records(self, obj):
+        # Links independently enforce model/file permissions; metadata navigation is not a file URL.
+        return (
+            format_html_join(
+                "",
+                '<div><a href="{}">Resume #{} — {}</a></div>',
+                [
+                    (
+                        reverse("admin:talent_resume_change", args=[r.pk]),
+                        r.pk,
+                        r.get_processing_status_display(),
+                    )
+                    for r in obj.resumes.all()
+                ],
+            )
+            or "No resumes"
+        )
+
+    @admin.display(description="Opportunity applications")
+    def application_records(self, obj):
+        return (
+            format_html_join(
+                "",
+                '<div><a href="{}">{} — Application #{} — {}</a></div>',
+                [
+                    (
+                        reverse("admin:talent_opportunityapplication_change", args=[r.pk]),
+                        catalog_title(r.opportunity_id),
+                        r.pk,
+                        r.get_review_status_display(),
+                    )
+                    for r in obj.opportunityapplication_set.all().order_by("-created_at")
+                ],
+            )
+            or "No opportunity applications"
+        )
+
+
+class ExperienceAdmin(ImmutableAdmin):
+    def has_module_permission(self, request):
+        # Navigate through the candidate Career Journey instead of a duplicate section.
+        return False
+
+    list_display = ("id", "candidate", "company", "role", "date_label", "confidence_status")
+    list_filter = ("is_current", "confidence_status")
+    search_fields = (
+        "=candidate__id",
+        "candidate__full_name",
+        "candidate__user__email",
+        "company",
+        "role",
+    )
+    fields = (
+        "candidate",
+        "company",
+        "role",
+        "start_date",
+        "end_date",
+        "is_current",
+        "date_label",
+        "employment_type",
+        "location",
+        "description",
+        "confidence_status",
+        "gap_reason",
+        "origin",
+    )
+    readonly_fields = fields
+    list_select_related = ("candidate",)
+
+
+class CandidateResumeAdmin(CompactListAdminMixin, ImmutableAdmin):
+    @admin.display(description="Candidate", ordering="candidate__full_name")
+    def candidate_record(self, obj):
+        return format_html(
+            '<a href="{}">{} (#{})</a>',
+            reverse("admin:talent_candidateprofile_change", args=[obj.candidate_id]),
+            obj.candidate.full_name or "Candidate",
+            obj.candidate_id,
+        )
+
+    list_display = (
+        "id",
+        "candidate_record",
+        "original_name",
+        "version",
+        "processing_status",
+        "scan_status",
+        "uploaded_at",
+    )
+    list_filter = ("processing_status", "scan_status", "uploaded_at")
+    search_fields = (
+        "=id",
+        "=candidate__id",
+        "candidate__full_name",
+        "candidate__user__email",
+        "original_name",
+    )
+    list_select_related = ("candidate",)
+    fields = (
+        "id",
+        "candidate_record",
+        "original_name",
+        "version",
+        "processing_status",
+        "scan_status",
+        "safe_error",
+        "uploaded_at",
+        "processing_updated_at",
+        "private_download",
+    )
+    readonly_fields = fields
+
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+        if self.is_list_request(request):
+            return queryset.only(
+                "id", "candidate", "candidate__full_name", "original_name", "version",
+                "processing_status", "scan_status", "uploaded_at",
+            )
+        return queryset
+
+    @admin.display(description="Processing error")
+    def safe_error(self, obj):
+        return (
+            "None recorded"
+            if not obj.processing_error
+            else "Processing failed — restricted support review required"
+        )
+
+    @admin.display(description="Private resume")
+    def private_download(self, obj):
+        # Display of this field is permission-gated below, including for metadata-only staff.
+        url = reverse("admin:talent_resume_private", args=[obj.pk])
+        if obj.original_name.lower().endswith(".pdf"):
+            return format_html(
+                '<a class="button" href="{}?preview=1" target="_blank" '
+                'rel="noopener">View resume</a> '
+                '<a class="button" href="{}">Download</a>', url, url,
+            )
+        return format_html('<a class="button" href="{}">Download</a>', url)
+
+    def get_fields(self, request, obj=None):
+        return [
+            f
+            for f in self.fields
+            if f != "private_download" or request.user.has_perm("talent.download_candidate_resume")
+        ]
+
+    def get_urls(self):
+        return [
+            path(
+                "<int:object_id>/private/",
+                self.admin_site.admin_view(self.download),
+                name="talent_resume_private",
+            )
+        ] + super().get_urls()
+
+    def authorized_resume(self, request, object_id):
+        if not self.has_view_permission(request) or not request.user.has_perm(
+            "talent.download_candidate_resume"
+        ):
+            raise PermissionDenied
+        obj = self.get_object(request, object_id)
+        if (
+            not obj
+            or not obj.candidate.user.is_active
+            or obj.scan_status != "clean"
+            or obj.processing_status != "completed"
+        ):
+            raise Http404
+        from .candidate_experience import resume_identity_issue
+
+        if resume_identity_issue(obj, obj.candidate):
+            raise Http404
+        if models.DeletionRequest.objects.filter(
+            subject_user_id=obj.candidate.user_id, subject_joined_at=obj.candidate.user.date_joined
+        ).exists():
+            raise Http404
+        from .account_recovery import recovery_quarantined
+
+        if recovery_quarantined():
+            raise PermissionDenied
+        return obj
+
+    def download(self, request, object_id):
+        obj = self.authorized_resume(request, object_id)
+        return attachment_response(
+            request, obj, obj.file, obj.original_name,
+            preview=request.GET.get("preview") == "1",
+        )
+
+
+
+class ReviewAdmin(admin.ModelAdmin):
+    change_form_template = "admin/enter/change_form.html"
+    """Only internal review fields are writable; original submissions stay immutable."""
+
+    actions = None
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def history_view(self, request, object_id, extra_context=None):
+        if not self.has_change_permission(request):
+            raise PermissionDenied
+        return super().history_view(request, object_id, extra_context)
+
+    def save_model(self, request, obj, form, change):
+        if {"review_status", "internal_note"}.intersection(form.changed_data):
+            obj.reviewed_at = timezone.now()
+        super().save_model(request, obj, form, change)
+
+
+class AppliedJobFilter(admin.SimpleListFilter):
+    title = "Job applied for"
+    parameter_name = "applied_job"
+
+    def lookups(self, request, model_admin):
+        references = model_admin.get_queryset(request).order_by().values_list(
+            "opportunity_id", flat=True,
+        ).distinct()
+        return sorted(((ref, catalog_title(ref)) for ref in references), key=lambda row: row[1])
+
+    def queryset(self, request, queryset):
+        if self.value():
+            return queryset.filter(opportunity_id=self.value())
+        return queryset
+
+
+class ApplicationAdmin(ReviewAdmin, OriginalApplicationAdmin):
+    list_display = (
+        "id",
+        "candidate_name",
+        "login_email",
+        "opportunity_title",
+        "review_status",
+        "created_at",
+    )
+    list_filter = ("review_status", AppliedJobFilter, "created_at")
+    search_fields = (
+        "=id",
+        "=candidate__id",
+        "candidate__full_name",
+        "candidate__email",
+        "candidate__user__email",
+        "opportunity_id",
+    )
+    list_select_related = ("candidate__user",)
+    readonly_fields = (
+        *OriginalApplicationAdmin.readonly_fields,
+        "opportunity_title",
+        "reviewed_at",
+        "resume_context",
+    )
+    fieldsets = (
+        (
+            "Submitted application",
+            {
+                "fields": (
+                    "candidate_details",
+                    "candidate_email",
+                    "opportunity_title",
+                    "opportunity_id",
+                    "note",
+                    "resume_context",
+                    "created_at",
+                )
+            },
+        ),
+        ("Internal review", {"fields": ("review_status", "internal_note", "reviewed_at")}),
+    )
+
+    @admin.display(description="Login email", ordering="candidate__user__email")
+    def login_email(self, obj):
+        return obj.candidate.user.email
+
+    @admin.display(description="Job applied for", ordering="opportunity_id")
+    def opportunity_title(self, obj):
+        return catalog_title(obj.opportunity_id)
+
+    @admin.display(description="Resume context")
+    def resume_context(self, obj):
+        if obj.submitted_resume_id:
+            return format_html(
+                '<a href="{}">Submitted resume #{} (authorized metadata)</a>',
+                reverse("admin:talent_resume_change", args=[obj.submitted_resume_id]),
+                obj.submitted_resume_id,
+            )
+        return (
+            "Legacy application: the application-time resume was not recorded. "
+            "The candidate profile contains current authorized resume metadata."
+        )
+
+    # Override the legacy superuser-only change restriction with Django model permissions.
+    def has_change_permission(self, request, obj=None):
+        return admin.ModelAdmin.has_change_permission(self, request, obj)
+
+
+def career_position_title(value):
+    title, separator, details = value.partition(" · ")
+    title = {
+        "Senior Strategic Partnership – Lead": "Sr. Strategic Partnership",
+        "Strategic Partnership – Lead": "Sr. Strategic Partnership",
+    }.get(title, title)
+    return title + separator + details
+
+
+class CareerPositionFilter(admin.SimpleListFilter):
+    title = "Applied position"
+    parameter_name = "career_position"
+
+    def lookups(self, request, model_admin):
+        positions = model_admin.get_queryset(request).exclude(position="").order_by().values_list(
+            "position", flat=True,
+        ).distinct()
+        return [(value, value) for value in sorted({career_position_title(p) for p in positions})]
+
+    def queryset(self, request, queryset):
+        value = self.value()
+        title = "Sr. Strategic Partnership"
+        if value and (value == title or value.startswith(title + " · ")):
+            suffix = value[len(title):]
+            return queryset.filter(position__in=[
+                value, "Senior Strategic Partnership – Lead" + suffix,
+                "Strategic Partnership – Lead" + suffix,
+            ])
+        return queryset.filter(position=value) if value else queryset
+
+
+class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
+    @admin.display(description="Current CTC (LPA)")
+    def current_ctc_lpa(self, obj):
+        return display_lpa(obj.current_ctc)
+
+    @admin.display(description="Expected CTC (LPA)")
+    def expected_ctc_lpa(self, obj):
+        return display_lpa(obj.expected_ctc)
+
+    list_display = (
+        "name_link", "email", "applied_position",
+        "current_ctc_lpa", "expected_ctc_lpa", "review_status", "created_at",
+    )
+    list_display_links = ("name_link",)
+    list_filter = ("review_status", "created_at", CareerPositionFilter)
+    search_fields = ("=id", "name", "email", "phone", "position", "motivation")
+    readonly_fields = (
+        *OriginalCareerAdmin.readonly_fields,
+        "current_ctc_lpa", "expected_ctc_lpa",
+        "position",
+        "applied_position",
+        "reviewed_at",
+    )
+    fields = (
+        "name",
+        "email",
+        "phone",
+        "applied_position",
+        "linkedin",
+        "current_ctc_lpa",
+        "expected_ctc_lpa",
+        "motivation",
+        "original_filename",
+        "download_resume",
+        "created_at",
+        "review_status",
+        "internal_note",
+        "reviewed_at",
+    )
+
+    class Media:
+        js = ("admin/enter/filter_toggle.js",)
+
+    def has_module_permission(self, request):
+        return admin.ModelAdmin.has_module_permission(self, request)
+
+    def has_view_permission(self, request, obj=None):
+        return admin.ModelAdmin.has_view_permission(self, request, obj)
+
+    def has_change_permission(self, request, obj=None):
+        return admin.ModelAdmin.has_change_permission(self, request, obj)
+
+    def get_fields(self, request, obj=None):
+        return [
+            f
+            for f in self.fields
+            if f != "download_resume" or request.user.has_perm("talent.download_career_resume")
+        ]
+
+    @admin.display(description="Name", ordering="name")
+    def name_link(self, obj):
+        return obj.name
+
+    @admin.display(description="Applied position")
+    def applied_position(self, obj):
+        # Legacy text remains untouched; only display its existing position prefix.
+        return career_position_title(obj.position or (
+            obj.motivation.splitlines()[0][10:]
+            if obj.motivation.startswith("Position: ")
+            else "Not collected on this legacy submission"
+        ))
+
+    @admin.display(description="Resume")
+    def download_resume(self, obj):
+        url = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
+        if obj.original_filename.lower().endswith(".pdf"):
+            return format_html(
+                '<a class="button" href="{}?preview=1" target="_blank" '
+                'rel="noopener">View resume</a> '
+                '<a class="button" href="{}">Download</a>', url, url,
+            )
+        return format_html('<a class="button" href="{}">Download</a>', url)
+
+    def resume_download(self, request, object_id):
+        if not self.has_view_permission(request) or not request.user.has_perm(
+            "talent.download_career_resume"
+        ):
+            raise PermissionDenied
+        obj = self.get_object(request, object_id)
+        if not obj or not obj.resume:
+            raise Http404
+        return attachment_response(
+            request, obj, obj.resume, obj.original_filename,
+            preview=request.GET.get("preview") == "1",
+        )
+
+
+def submitted_value_table(value):
+    if isinstance(value, dict):
+        rows = format_html_join(
+            "", '<tr><th scope="row">{}</th><td>{}</td></tr>',
+            [(str(key).replace("_", " ").capitalize(), submitted_value_table(item))
+             for key, item in value.items()],
+        )
+        return format_html('<table class="enter-submitted-details"><tbody>{}</tbody></table>', rows)
+    if isinstance(value, list):
+        return format_html_join("", "<div>{}</div>", [(submitted_value_table(v),) for v in value])
+    if isinstance(value, bool):
+        return "Yes" if value else "No"
+    return str(value) if value is not None and value != "" else "Not provided"
+
+
+
+
+class HiringAdmin(CompactListAdminMixin, ReviewAdmin, OriginalHiringAdmin):
+    list_select_related = ("alert",)
+    search_fields = ("=id", "company", "full_name", "work_email", "details__phone", "details__role")
+    readonly_fields = (*OriginalHiringAdmin.readonly_fields, "contact_phone", "submitted_details")
+    fieldsets = (
+        (
+            "Company and contact",
+            {"fields": ("company", "full_name", "work_email", "contact_phone")},
+        ),
+        (
+            "Original submitted request",
+            {"fields": ("kind", "submitted_details", "notes", "download_links")},
+        ),
+        (
+            "Internal follow-up",
+            {
+                "fields": (
+                    "status",
+                    "internal_note",
+                    "follow_up_due_at",
+                    "contacted_at",
+                    "alert_status",
+                )
+            },
+        ),
+        ("Dates", {"fields": ("created_at", "updated_at")}),
+    )
+
+    def has_module_permission(self, request):
+        return admin.ModelAdmin.has_module_permission(self, request)
+
+    def has_view_permission(self, request, obj=None):
+        return admin.ModelAdmin.has_view_permission(self, request, obj)
+
+    def has_change_permission(self, request, obj=None):
+        return admin.ModelAdmin.has_change_permission(self, request, obj)
+
+    @admin.display(description="Submitted requirements")
+    def submitted_details(self, obj):
+        return submitted_value_table(obj.details)
+
+    @admin.display(description="Phone (submitted)")
+    def contact_phone(self, obj):
+        return obj.details.get("phone", "") or "Not provided"
+
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+        if self.is_list_request(request):
+            return queryset.defer("details", "notes", "internal_note")
+        return queryset.prefetch_related("attachments")
+
+    @admin.display(description="Attachments")
+    def download_links(self, obj):
+        links = []
+        for item in obj.attachments.all():
+            url = reverse("admin:talent_hiringenquiry_attachment", args=[obj.pk, item.pk])
+            if item.original_filename.lower().endswith(".pdf"):
+                links.append(format_html(
+                    '<div>{} — <a href="{}?preview=1" target="_blank" '
+                    'rel="noopener">View JD</a> · <a href="{}">Download JD</a></div>',
+                    item.original_filename, url, url,
+                ))
+            else:
+                links.append(format_html(
+                    '<div>{} — <a href="{}">Download JD</a></div>',
+                    item.original_filename, url,
+                ))
+        return format_html_join("", "{}", ((link,) for link in links)) if links else (
+            "No attachment uploaded"
+        )
+
+    def download_attachment(self, request, object_id, attachment_id):
+        if not self.has_view_permission(request) or not request.user.has_perm(
+            "talent.download_hiring_attachment"
+        ):
+            raise PermissionDenied
+        obj = self.get_object(request, object_id)
+        item = obj.attachments.filter(pk=attachment_id).first() if obj else None
+        if not item:
+            raise Http404
+        return attachment_response(
+            request, item, item.file, item.original_filename,
+            preview=request.GET.get("preview") == "1",
+        )
+
+    def save_model(self, request, obj, form, change):
+        # Follow-up timestamps must not imply contacted merely by entering review.
+        if obj.status == "contacted" and obj.contacted_at is None:
+            obj.contacted_at = timezone.now()
+        admin.ModelAdmin.save_model(self, request, obj, form, change)
+
+
+class TransitionAdmin(HiringAdmin, OriginalTransitionAdmin):
+    list_display = OriginalTransitionAdmin.list_display
+    list_filter = OriginalTransitionAdmin.list_filter
+    search_fields = ("=id", "company", "full_name", "work_email", "phone")
+    fieldsets = OriginalTransitionAdmin.fieldsets
+    readonly_fields = OriginalTransitionAdmin.readonly_fields
+    list_select_related = ("alert",)
+
+    def get_queryset(self, request):
+        queryset = admin.ModelAdmin.get_queryset(self, request)
+        if self.is_list_request(request):
+            return queryset.defer("situation", "internal_note")
+        return queryset
+
+    def get_urls(self):
+        return [
+            path(
+                "<int:object_id>/list/",
+                self.admin_site.admin_view(self.download_employee_list),
+                name="talent_employeetransitionenquiry_list",
+            )
+        ] + admin.ModelAdmin.get_urls(self)
+
+    def download_employee_list(self, request, object_id):
+        if not self.has_view_permission(request) or not request.user.has_perm(
+            "talent.download_employee_list"
+        ):
+            raise PermissionDenied
+        obj = self.get_object(request, object_id)
+        if not obj or not obj.employee_list:
+            raise Http404
+        return attachment_response(request, obj, obj.employee_list, obj.original_filename)
+
+    download_list = OriginalTransitionAdmin.download_list
+
+
+class TechnicalAdmin(ImmutableAdmin):
+    def get_list_display(self, request):
+        fields = self.get_fields(request)
+        return fields or ("__str__",)
+
+    """Support-only metadata. Never expose raw JSON documents, errors or storage keys."""
+
+    def get_fields(self, request, obj=None):
+        return tuple(
+            f.name
+            for f in self.model._meta.fields
+            if f.name
+            in {
+                "id",
+                "state",
+                "status",
+                "attempts",
+                "available_at",
+                "created_at",
+                "updated_at",
+                "last_seen_at",
+                "worker_id",
+                "subject_user_id",
+                "subject_joined_at",
+                "requested_at",
+                "account_deleted_at",
+                "storage_cleanup_verified_at",
+                "purge_storage_versions",
+                "storage_verification_attempted_at",
+                "sent_at",
+                "follow_up_due_at",
+            }
+        )
+
+    def get_readonly_fields(self, request, obj=None):
+        return self.get_fields(request, obj)
+
+
+class InternalAdmin(TechnicalAdmin):
+    def has_module_permission(self, request):
+        return request.user.is_superuser
+
+    def has_view_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+
+# Opportunity listings are a published source catalog, not a mutable DB model.
+# Reuse a generated, test-verified display map; never synthesize titles from candidate data.
+def catalog_title(reference):
+    from .opportunity_catalog import OPPORTUNITY_TITLES
+
+    return OPPORTUNITY_TITLES.get(reference, reference)
+
+
+def install_workspace(site):
+    registry = {
+        models.CandidateProfile: CandidateAdmin,
+        models.WorkExperience: ExperienceAdmin,
+        models.Resume: CandidateResumeAdmin,
+        models.OpportunityApplication: ApplicationAdmin,
+        models.CareerApplication: CareersAdmin,
+        models.HiringEnquiry: HiringAdmin,
+        models.EmployeeTransitionEnquiry: TransitionAdmin,
+    }
+    for model, model_admin in registry.items():
+        site.unregister(model)
+        site.register(model, model_admin)
+    for model in (
+        models.Project,
+        models.Search,
+        models.ProfileView,
+        models.CandidateStatus,
+        models.CandidateUpdateNotification,
+    ):
+        site.unregister(model)
+        site.register(model, InternalAdmin)
+    for model in (
+        models.DeletionRequest,
+        models.FileCleanupJob,
+        models.WorkerHeartbeat,
+        models.EnquiryNotification,
+    ):
+        site.register(model, TechnicalAdmin)
+    # Authentication tokens must not be visible even to ordinary view-token staff.
+    from rest_framework.authtoken.models import TokenProxy
+
+    if site.is_registered(TokenProxy):
+        site.unregister(TokenProxy)
+
+    original_urls = site.get_urls
+
+    def workspace_urls():
+        return [
+            path("opportunities/", site.admin_view(opportunities), name="enter_opportunities")
+        ] + original_urls()
+
+    @require_GET
+    def opportunities(request):
+        if not permitted(request, models.OpportunityApplication):
+            raise PermissionDenied
+        return TemplateResponse(
+            request,
+            "admin/enter/opportunities.html",
+            {
+                **site.each_context(request),
+                "title": "Opportunities (published catalog)",
+                "rows": [(i, catalog_title(i)) for i in OPPORTUNITY_IDS],
+            },
+        )
+
+    site.get_urls = workspace_urls
+    original_list = site.get_app_list
+    daily = [
+        "CandidateProfile",
+        "Resume",
+        "OpportunityApplication",
+        "CareerApplication",
+        "HiringEnquiry",
+        "EmployeeTransitionEnquiry",
+    ]
+    ops = [
+        "ResumeProcessingJob",
+        "WorkerHeartbeat",
+        "EnquiryNotification",
+        "DeletionRequest",
+        "FileCleanupJob",
+    ]
+    labels = {
+        "CandidateProfile": "Candidates",
+        "Resume": "Candidate Resumes",
+        "HiringEnquiry": "Company Enquiries",
+        "EmployeeTransitionEnquiry": "Employee Layoff Support Enquiries",
+        "CareerApplication": "Career applications",
+        "OpportunityApplication": "Listed job applications",
+    }
+
+    def app_list(self, request, app_label=None):
+        result = []
+        for app in original_list(request, app_label):
+            if app["app_label"] != "talent":
+                result.append(app)
+                continue
+            for title, names in [
+                ("Recruitment workspace", daily),
+                ("Operational monitoring", ops),
+                ("Restricted technical records", None),
+            ]:
+                items = [
+                    dict(m)
+                    for m in app["models"]
+                    if (
+                        m["object_name"] in names
+                        if names is not None
+                        else m["object_name"] not in daily + ops
+                    )
+                ]
+                if not items:
+                    continue
+                if names:
+                    items.sort(key=lambda m: names.index(m["object_name"]))
+                for item in items:
+                    item["name"] = labels.get(item["object_name"], item["name"])
+                if title == "Recruitment workspace" and permitted(
+                    request, models.CandidateProfile
+                ):
+                    candidates = next(
+                        (item for item in items if item["object_name"] == "CandidateProfile"), None
+                    )
+                    if candidates:
+                        candidates["name"] = "All candidates"
+                        index = items.index(candidates) + 1
+                        items[index:index] = [
+                            {
+                                **candidates,
+                                "name": "Opportunities not listed",
+                                "object_name": "TalentNetworkCandidates",
+                                "admin_url": candidates["admin_url"] + "?application_path=network",
+                            },
+                            {
+                                **candidates,
+                                "name": "Opportunities listed",
+                                "object_name": "ListedJobCandidates",
+                                "admin_url": (
+                                    candidates["admin_url"] + "?application_path=opportunity"
+                                ),
+                            },
+                        ]
+                if title == "Recruitment workspace" and permitted(
+                    request, models.OpportunityApplication
+                ):
+                    items.append(
+                        {
+                            "name": "Opportunities (published catalog)",
+                            "object_name": "OpportunityCatalog",
+                            "perms": {"view": True},
+                            "admin_url": reverse("admin:enter_opportunities"),
+                            "add_url": None,
+                            "view_only": True,
+                        }
+                    )
+                result.append(
+                    {
+                        **app,
+                        "name": title,
+                        "models": items,
+                        "app_label": "talent_" + title.split()[0].lower(),
+                    }
+                )
+        priority = {
+            "Recruitment workspace": 0,
+            "Operational monitoring": 1,
+            "Authentication and Authorization": 2,
+            "Restricted technical records": 3,
+        }
+        return sorted(result, key=lambda app: priority.get(app["name"], 4))
+
+    site.get_app_list = MethodType(app_list, site)

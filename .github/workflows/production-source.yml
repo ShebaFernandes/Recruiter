@@ -1,0 +1,39 @@
+name: Canonical production source
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  source-and-release-checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: enter
+          POSTGRES_PASSWORD: enter
+          POSTGRES_DB: enter_release_test
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd 'pg_isready -U enter'
+          --health-interval 3s --health-timeout 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: production/source/frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.12.19
+      - run: python3 -m unittest production/test_source_guard.py
+      - run: python3 production/check_source.py
+      - run: npm ci
+        working-directory: production/source/frontend
+      - run: uv sync --frozen
+        working-directory: production/source
+      - run: make production-verify
+        env:
+          DATABASE_URL: postgresql://enter:enter@127.0.0.1:5433/enter_release_test

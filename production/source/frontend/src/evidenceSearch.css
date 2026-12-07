@@ -1,0 +1,67 @@
+.evidence-search { background: var(--surface, #fff); color: var(--text, #263238); padding: clamp(16px, 3vw, 32px); border: 1px solid #dce2df; border-radius: 16px; margin: 20px 0; overflow-wrap: anywhere; }
+.evidence-search h2 { margin: 12px 0; }.evidence-search p { margin: 12px 0; line-height: 1.6; }
+.evidence-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:16px; margin:20px 0; }
+.evidence-fields label { display:flex; flex-direction:column; gap:8px; }
+.evidence-search input:not([type=checkbox]), .evidence-search select { min-width:0; width:100%; padding:10px; border:1px solid #aebbb5; border-radius:8px; background:#fff; color:#263238; }
+.evidence-search button { padding:10px 16px; margin:12px 0; border-radius:8px; border:1px solid #80998b; cursor:pointer; }
+.evidence-notice { background:#f5f1df; padding:12px; border-radius:8px; }.evidence-signals { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:12px; margin:16px 0; max-height:340px; overflow:auto; }
+.evidence-result { padding:20px; border:1px solid #dce2df; border-radius:12px; margin:16px 0; background:#fafcfb; }.evidence-result summary { cursor:pointer; padding:10px 0; }.evidence-result blockquote { border-left:3px solid #80998b; padding:12px; margin:8px 0; }
+.evidence-detail { border-top:2px solid #80998b; }.evidence-detail main { margin:0!important; padding:8px!important; }.evidence-detail input { max-width:100%; }
+@media(max-width:600px) { .evidence-search { padding:16px; margin:12px 0; }.evidence-result { padding:12px; }.evidence-signals { grid-template-columns:1fr; } }
+
+.ranking-factor { padding:14px; border:1px solid #dce2df; border-radius:10px; min-width:0; background:#fff; }
+.ranking-factor h4 { margin:0 0 10px; }.ranking-breakdown { margin:18px 0; }.ranking-factor p { font-size:14px; }
+.ranking-breakdown .evidence-fields { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:900px) { .ranking-breakdown .evidence-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .ranking-breakdown .evidence-fields { grid-template-columns:1fr; } }
+
+.verification-workbench { padding:16px; border:1px solid #dce2df; border-radius:12px; margin:18px 0; background:#fff; }
+.verification-workbench > details { margin:16px 0; }.verification-workbench form > label { display:block; margin:12px 0; }
+.verification-workbench textarea { width:100%; padding:10px; border:1px solid #aebbb5; border-radius:8px; box-sizing:border-box; font:inherit; }
+.evidence-picker { min-width:0; max-height:320px; overflow:auto; margin:12px 0; border:1px solid #aebbb5; border-radius:8px; }
+.evidence-picker label { display:flex; align-items:flex-start; gap:8px; margin:10px 0; overflow-wrap:anywhere; }
+.evidence-picker input[type=checkbox] { flex-shrink:0; }.verification-workbench article { border-top:1px solid #dce2df; padding:12px 0; }
+
+.verification-workbench input:not([type=checkbox]), .verification-workbench select { width:100%; min-width:0; padding:10px; border:1px solid #aebbb5; border-radius:8px; box-sizing:border-box; font:inherit; }
+
+.evidence-search fieldset { min-width:0; max-width:100%; box-sizing:border-box; margin:12px 0; border:1px solid #dce2df; border-radius:8px; padding:12px; }
+
+.evidence-results-composer { display:flex; gap:12px; margin:16px 0; width:100%; }
+.evidence-results-composer input { flex:1; min-width:0; padding:12px 16px; border:1px solid #aebbb5; border-radius:10px; font:inherit; }
+.search-refinements { margin:12px 0 20px; }.search-refinements > summary { cursor:pointer; font-weight:600; }
+.candidate-evidence-summary { margin:12px 0; }.candidate-evidence-summary > summary { cursor:pointer; font-weight:600; }
+@media(max-width:600px) { .evidence-results-composer { gap:8px; }.evidence-search { margin-bottom:90px; } }
+
+.original-candidate-results .candidate-with-evidence { margin: 18px 0; }
+.original-candidate-results .candidate-card { margin-bottom: 0; }
+.original-candidate-results .candidate-evidence-summary { background: white; padding: 16px 22px; border: 1px solid var(--border, #d5d9d0); border-radius: 0 0 14px 14px; }
+.original-candidate-results .evidence-stage-filter { display:flex; justify-content:flex-end; align-items:center; gap:12px; margin:12px 0; }
+.original-candidate-results .evidence-stage-filter select { min-width:160px; }
+@media(max-width:600px) { .original-candidate-results .results-toolbar { flex-wrap:wrap; gap:12px; } .original-candidate-results .candidate-evidence-summary { padding:14px; } }
+
+.evidence-search.original-candidate-results { background:transparent; border:0; padding:0; border-radius:0; }
+.original-candidate-results > h2, .original-candidate-results > p { padding-inline:4px; }
+
+.profile-engineering-evidence { padding-top:24px; border-top:1px solid #d5d9d0; }
+.embedded-engineering-profile { min-width:0; overflow-wrap:anywhere; }
+.embedded-engineering-profile input:not([type=checkbox]), .embedded-engineering-profile select, .embedded-engineering-profile textarea { max-width:100%; box-sizing:border-box; }
+.embedded-engineering-profile blockquote { margin:12px 0; padding:12px; border-left:3px solid #80998b; background:#f5f7f5; }
+.embedded-engineering-profile details > summary { cursor:pointer; padding:10px 0; }
+@media(max-width:600px) { .embedded-engineering-profile .evidence-fields { grid-template-columns:1fr; } }
+
+.search-filter-group, .interpreted-condition-summary { margin:20px 0; padding:16px; border:1px solid var(--border, #d5d9d0); border-radius:12px; min-width:0; overflow-wrap:anywhere; }
+.search-filter-group h3, .interpreted-condition-summary h3 { margin-top:0; }
+.interpreted-condition-summary ul { padding-left:20px; }
+.interpreted-condition-summary li { margin:6px 0; }
+.search-refinements > form { background:var(--surface, #fff); padding:16px; border-radius:12px; }
+.search-filter-group, .interpreted-condition-summary { background:var(--surface, #fff); }
+.role-search-brief-note{font-size:12px;color:#68766f;margin:8px 0 14px;line-height:1.5}
+.role-search-match-count{font-size:12px;color:#68766f;margin:10px 0}
+.evidence-search .candidate-result-grid>.role-search-result-heading{display:block;font-size:15px;grid-column:1/-1;margin:10px 0}
+.candidate-with-evidence>.candidate-evidence-summary{font-size:12px;margin:4px 0 16px;padding:10px 12px;background:#fafbfa;border-radius:6px;overflow-wrap:anywhere}
+.role-search-verification-note{grid-column:1/-1;margin:0 0 12px;color:#728077;font-size:12px}
+.role-suitability-status{display:block;font-size:11px;color:#526b60;margin:0 0 5px}
+.recruiter-page .evidence-search .search-no-results{box-sizing:border-box;width:calc(100% - 48px);max-width:720px;margin:20px auto;padding:22px 24px}
+.recruiter-page .evidence-search .search-no-results h3{margin:0 0 10px;font-size:17px}
+.recruiter-page .evidence-search .search-no-results p{max-width:580px;font-size:13px;line-height:1.6}
+@media(max-width:600px){.recruiter-page .evidence-search .search-no-results{width:100%;padding:18px 16px}}

@@ -1,0 +1,393 @@
+/* Search results only. Composer geometry is deliberately owned by the existing search styles. */
+.recruiter-content:has(.recruiter-search-controls) .candidate-with-evidence {
+ border:1px solid #dbe2dc; border-radius:12px; background:#fff; margin:0 0 12px;
+ box-shadow:0 1px 3px #173e4908; overflow:hidden;
+}
+.recruiter-content:has(.recruiter-search-controls) .candidate-with-evidence:has(.selected),
+.recruiter-content:has(.recruiter-search-controls) .candidate-with-evidence:has(.profile-open) { border-color:#248361; box-shadow:0 0 0 2px #24836112; }
+.recruiter-page .recruiter-content:has(.recruiter-search-controls) .candidate-card {
+ display:grid; grid-template-columns:18px minmax(0,1fr); gap:10px 12px; padding:18px 20px;
+ border:0; border-radius:0; margin:0; min-height:0; box-shadow:none;
+}
+.recruiter-content:has(.recruiter-search-controls) .candidate-card>.reference-avatar { display:none; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-card>.compare-check { grid-column:1; grid-row:1; position:static; margin:2px 0 0; padding:0; align-self:start; }
+.recruiter-content:has(.recruiter-search-controls) .compare-check input { width:16px; height:16px; accent-color:#087452; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-main { grid-column:2; min-width:0; padding:0; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-top h3 { font:600 16px/1.4 var(--enter-font-ui); color:#123c49; }
+.recruiter-content:has(.recruiter-search-controls) .reference-headline { font-size:12px; color:#586b76; line-height:1.5; margin:3px 0; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-education { font-size:11px; color:#78868b; margin:0; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-facts { display:flex; flex-wrap:wrap; gap:6px 14px; margin:10px 0; font-size:12px; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-facts span { font-size:12px; color:#4d6570; line-height:1.5; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-facts svg { display:none; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-facts b { font-weight:450; }
+.recruiter-content:has(.recruiter-search-controls) .card-skills { margin:10px 0 0; display:flex; align-items:center; gap:8px; }
+.recruiter-content:has(.recruiter-search-controls) .card-skills>b { display:none; }
+.recruiter-content:has(.recruiter-search-controls) .skill-list span { border:0; border-radius:5px; background:#f0f3f4; color:#34515e; padding:4px 8px; font:400 11px/1.4 var(--enter-font-ui); }
+.recruiter-content:has(.recruiter-search-controls) .skill-list svg { display:none; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-card .career-row { display:block; margin:8px 0; padding:0; min-height:0; }
+.recruiter-content:has(.recruiter-search-controls) .career-row>summary { font-size:11px; color:#698276; cursor:pointer; }
+.recruiter-page .recruiter-content:has(.recruiter-search-controls) .candidate-actions {
+ grid-column:2; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:10px 16px;
+ border:0; border-top:1px solid #edf1ee; padding:12px 0 0; margin:0;
+}
+.recruiter-content:has(.recruiter-search-controls) .card-stage-label { display:flex; flex-direction:row; align-items:center; gap:8px; font-size:11px; }
+.recruiter-content:has(.recruiter-search-controls) .card-stage-label select { width:130px; min-height:32px; height:32px; background:#fff; border:1px solid #d5e1da; border-radius:7px; color:#365c4d; }
+.recruiter-page .recruiter-content:has(.recruiter-search-controls) .reference-card-actions { display:flex!important; flex-direction:row; align-items:center; gap:10px; margin-left:auto; }
+.recruiter-page .recruiter-content:has(.recruiter-search-controls) .reference-card-actions>button.primary.small { background:#fff; color:#176747; border:1px solid #c9ded2; border-radius:7px; min-height:32px; padding:6px 10px; font-size:11px; }
+.recruiter-content:has(.recruiter-search-controls) .stage-signals { flex-basis:100%; display:flex; align-items:center; gap:8px; margin:0; font-size:10px; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-evidence-summary { margin:0; padding:0 20px 14px 50px; font-size:12px; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-evidence-summary>summary { color:#426b59; font-weight:500; cursor:pointer; }
+/* A quieter, readable right-side profile; all existing tabs and actions are retained. */
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-overlay .profile-drawer { padding:0; background:#fcfcf9; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-head { grid-template-columns:minmax(0,1fr) 28px; gap:12px; padding:26px 24px 20px; background:#fcfcf9; border-color:#e0e6df; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-avatar { display:none; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-title { display:block; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-title h2 { font:500 27px/1.2 Georgia,serif; text-transform:none; color:#153947; margin:0 0 8px; overflow-wrap:anywhere; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-role { font-size:12px; line-height:1.6; color:#5b6f7c; margin:8px 0 0; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-links:empty { display:none; }
+.recruiter-page:has(.recruiter-search-controls) .resume-access-actions { margin-top:10px; flex-wrap:wrap; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-body { padding:18px 24px 28px; background:transparent; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-body>button { min-height:30px; font-size:11px; background:white; color:#30654f; border:1px solid #cfdfd5; border-radius:6px; margin-bottom:14px; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-tabs { display:flex; border-bottom:1px solid #dce3db; gap:22px; margin:0 0 18px; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-tabs button { border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; padding:0 0 12px; font:400 12px var(--enter-font-ui); color:#63737c; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-tabs button[aria-selected=true] { color:#087452; border-bottom-color:#087452; background:transparent; font-weight:600; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-facts { display:flex; flex-wrap:wrap; gap:12px 24px; margin:0 0 18px; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-facts>div { background:transparent; border:0; padding:0; min-width:120px; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-facts span { font-size:10px; color:#849087; letter-spacing:.06em; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-facts b { font-size:12px; color:#3b5360; font-weight:500; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-panel { border:0; padding:0; background:transparent; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-panel h3 { font:500 17px var(--enter-font-ui); color:#153947; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-panel h4 { margin:24px 0 10px; font:500 10px var(--enter-font-ui); color:#7b8d82; letter-spacing:.11em; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-panel :is(p,li) { color:#45606b; font-size:12px; line-height:1.7; }
+.recruiter-page:has(.recruiter-search-controls) .reference-profile-skills span { background:#eef3ef; color:#456451; border:0; border-radius:4px; font-size:11px; padding:4px 7px; }
+@media(max-width:700px) {
+ .recruiter-page .recruiter-content:has(.recruiter-search-controls) .candidate-card { padding:14px 12px; gap:8px; }
+ .recruiter-content:has(.recruiter-search-controls) .candidate-facts { gap:5px 10px; }
+ .recruiter-page .recruiter-content:has(.recruiter-search-controls) .candidate-actions { grid-column:1/-1; }
+ .recruiter-content:has(.recruiter-search-controls) .candidate-evidence-summary { padding:0 12px 14px; }
+ .recruiter-page:has(.recruiter-search-controls) .reference-profile-head { padding:20px 16px; }
+ .recruiter-page:has(.recruiter-search-controls) .reference-profile-body { padding:16px; }
+}
+
+.recruiter-content:has(.recruiter-search-controls) .candidate-name-link { padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.recruiter-content:has(.recruiter-search-controls) .candidate-name-link:hover { text-decoration:underline; text-underline-offset:3px; }
+
+/* Compact results workspace; landing search geometry stays unchanged. */
+.app-shell>.recruiter-page.recruiter-integrated .search-controls-results .search-quick-actions>button,
+.app-shell>.recruiter-page.recruiter-integrated .search-controls-results .framework-launch { display:none; }
+.app-shell>.recruiter-page.recruiter-integrated .search-controls-results .framework-selection>:is(.framework-role,.framework-domain) { display:none; }
+.app-shell>.recruiter-page.recruiter-integrated .search-controls-results { margin-block:0; }
+.app-shell>.recruiter-page.recruiter-integrated .evidence-results-composer { margin:12px auto 10px; }
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results { margin-block:8px; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-result-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; align-items:start; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-result-grid>h2 { grid-column:1/-1; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-result-grid>.candidate-with-evidence { margin:0; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card { padding:10px 12px; gap:6px 8px; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-top h3 { font-size:14px; margin:0; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-headline { margin:2px 0; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-education { display:block; font-size:10px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-facts { margin:5px 0; gap:3px 10px; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-facts span { font-size:10px; }
+.app-shell>.recruiter-page.recruiter-integrated .card-skills { margin:4px 0 0; }
+.app-shell>.recruiter-page.recruiter-integrated .skill-list { gap:4px; }
+.app-shell>.recruiter-page.recruiter-integrated .skill-list span { padding:2px 5px; font-size:10px; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-row { margin:3px 0; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-actions { gap:5px; padding-top:6px; }
+.app-shell>.recruiter-page.recruiter-integrated .card-stage-label { font-size:0; gap:0; }
+.app-shell>.recruiter-page.recruiter-integrated .card-stage-label select { width:112px; height:28px; min-height:28px; font-size:10px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-card-actions { gap:5px; }
+.app-shell>.recruiter-page.recruiter-integrated .contact-icon-row :is(a,button) { width:26px; height:26px; }
+.app-shell>.recruiter-page.recruiter-integrated .stage-signals { display:none; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-evidence-summary { padding:0 12px 8px 38px; font-size:10px; }
+/* A real side column prevents the filter form from covering result cards. */
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results.reference-filters-open { display:grid; grid-template-columns:minmax(0,1fr) 280px; column-gap:16px; padding:0; min-height:0; align-items:start; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>* { grid-column:1; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.reference-filter-panel { grid-column:2; grid-row:1/12; position:sticky; inset:auto; top:12px; width:280px; max-height:none; height:auto; overflow:visible; margin:0; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel fieldset { padding:5px 10px; margin:0; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel :is(input:not([type=radio]),select) { min-height:28px; height:28px; padding:4px 7px; font-size:11px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel :is(button,footer) { margin-block:4px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filters-open .candidate-result-grid { grid-template-columns:minmax(0,1fr); }
+.app-shell>.recruiter-page.recruiter-integrated>.reference-profile-overlay { display:flex; justify-content:flex-end; align-items:stretch; padding:0; background:#183c4912; }
+.app-shell>.recruiter-page.recruiter-integrated>.reference-profile-overlay>.profile-drawer { width:min(440px,100vw); max-width:440px; height:100dvh; max-height:100dvh; margin:0; border-radius:0; animation:recruiter-profile-slide .22s ease-out; }
+@keyframes recruiter-profile-slide { from { transform:translateX(30px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+@media(min-width:1200px) {
+ .app-shell>.recruiter-page.recruiter-integrated:has(>.reference-profile-overlay)>.recruiter-content { margin-right:456px; }
+ .app-shell>.recruiter-page.recruiter-integrated:has(>.reference-profile-overlay) .candidate-result-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:1100px) {
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-result-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:900px) {
+ .app-shell>.recruiter-page.recruiter-integrated .original-candidate-results.reference-filters-open { display:block; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.reference-filter-panel { position:static; width:100%; margin-bottom:12px; }
+}
+@media(prefers-reduced-motion:reduce) { .app-shell>.recruiter-page.recruiter-integrated>.reference-profile-overlay>.profile-drawer { animation:none; } }
+
+/* Reference layout: identity, evidence and a dedicated action column. */
+@media(min-width:901px) {
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card { grid-template-columns:38px minmax(0,1fr) 150px; gap:8px 12px; padding:10px 14px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card>.reference-avatar { display:grid; grid-column:1; grid-row:1; width:38px; height:38px; border-radius:7px; background:#e6ece1; color:#111342; font-size:14px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-main { grid-column:2; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-actions { grid-column:3; grid-row:1; display:flex; flex-direction:column; align-items:stretch; gap:5px; border:0; border-left:1px solid #dce4dd; padding:0 0 0 12px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-actions .compare-check { position:static; display:flex; align-items:center; gap:6px; font-size:11px; padding:0; margin:0; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-actions .compare-check input { width:14px; height:14px; }
+ .app-shell>.recruiter-page.recruiter-integrated .card-stage-label select { width:100%; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-card-actions { flex-direction:column; align-items:stretch; margin-left:0; width:100%; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-card-actions>button.primary.small { background:#111342; color:white; border-color:#111342; min-height:30px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 10px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-facts svg { display:inline; width:12px; height:12px; }
+ .app-shell>.recruiter-page.recruiter-integrated .card-skills>b { display:block; font-size:10px; }
+ .app-shell>.recruiter-page.recruiter-integrated .skill-list span { border-radius:20px; background:#e6f0ea; color:#356851; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-evidence-summary { padding-left:64px; }
+ .app-shell>.recruiter-page.recruiter-integrated .career-row .career-journey { min-height:36px; }
+}
+@media(max-width:900px) {
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-actions>.compare-check { position:static; margin:0; display:flex; gap:4px; font-size:10px; }
+}
+/* Generic evidence-form button margins must not inflate result cards or timelines. */
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card button { margin:0; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-name-link { line-height:1.3; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-journey.shared.calendar-timeline.marker-only { height:48px; margin:0; padding-block:0; overflow:clip; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-calendar { height:48px!important; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-job>small { top:29px!important; font-size:9px; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-end-year { top:29px!important; font-size:9px; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-top p { font-size:11px; line-height:1.3; margin:2px 0; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-evidence-summary>summary { padding:0; }
+.app-shell>.recruiter-page.recruiter-integrated>.recruiter-content { height:auto; max-height:none; overflow:visible; min-width:0; }
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results { max-width:100%; min-width:0; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel form { overflow:visible; max-height:none; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel { overscroll-behavior:auto; }
+@media(min-width:701px) {
+ .app-shell>.recruiter-page.recruiter-integrated>.recruiter-rail { position:sticky; top:0; align-self:start; overflow-x:hidden; scrollbar-width:thin; }
+}
+/* Results controls occupy a compact strip, rather than another landing hero. */
+.app-shell>.recruiter-page.recruiter-integrated:not(.recruiter-search-mode)>.recruiter-content { padding-top:8px; }
+.app-shell>.recruiter-page.recruiter-integrated .evidence-results-composer { padding:6px 10px; min-height:46px; margin:0 auto 6px; }
+.app-shell>.recruiter-page.recruiter-integrated .evidence-results-composer input { min-height:32px; padding:5px 8px; font-size:13px; }
+.app-shell>.recruiter-page.recruiter-integrated .evidence-results-composer .search-enter-button { height:34px; min-height:34px; width:70px; }
+.app-shell>.recruiter-page.recruiter-integrated .search-controls-results .framework-selection { margin:4px 0; gap:6px; }
+.app-shell>.recruiter-page.recruiter-integrated .search-controls-results .framework-selection button { min-height:26px; padding:4px 8px; margin:0; font-size:11px; }
+.app-shell>.recruiter-page.recruiter-integrated .search-active-chips { margin:4px 0; gap:5px; }
+.app-shell>.recruiter-page.recruiter-integrated .search-active-chips button { margin:0; min-height:26px; padding:4px 8px; font-size:11px; }
+.app-shell>.recruiter-page.recruiter-integrated .results-toolbar { position:static; inset:auto; z-index:auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:0; margin:6px 0 10px; min-height:34px; }
+.app-shell>.recruiter-page.recruiter-integrated .results-toolbar h1 { margin:0; font:600 18px/1.3 var(--enter-font-ui); flex:1; }
+.app-shell>.recruiter-page.recruiter-integrated .results-toolbar-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0; }
+.app-shell>.recruiter-page.recruiter-integrated .results-toolbar-actions :is(button,select) { margin:0; min-height:32px; height:32px; padding:4px 8px; font-size:11px; }
+.app-shell>.recruiter-page.recruiter-integrated .results-toolbar-actions select { width:150px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.results-toolbar { grid-column:1; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-result-grid { margin:0; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-journey.shared.calendar-timeline.marker-only { height:36px; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-calendar { height:36px!important; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-job { top:-7px!important; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-axis,
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-period-line { top:14px!important; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-job>small { top:24px!important; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-end-year { top:21px!important; }
+/* Use the workspace width when filters are open, with a clean right-hand form. */
+@media(min-width:901px) {
+ .app-shell>.recruiter-page.recruiter-integrated .original-candidate-results.reference-filters-open { width:calc(100% - 48px); max-width:none; margin:8px 24px; grid-template-columns:minmax(0,1fr) 300px; gap:12px 18px; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.reference-filter-panel { width:300px; grid-row:1 / span 20; top:8px; background:#fff; border:1px solid #d7dfd8; border-radius:7px; box-shadow:0 3px 12px #183c4908; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.results-toolbar { background:#fff; border:1px solid #d7dfd8; border-radius:7px; padding:10px 12px; margin:0; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.search-active-chips:empty { display:none; }
+}
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel .reference-filter-header { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-bottom:1px solid #d7dfd8; background:#fff; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-header h2 { margin:0; flex:1; text-align:center; font:600 15px/1.4 var(--enter-font-ui); color:#111342; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel fieldset { background:#fff; padding:8px 12px; border-bottom:1px solid #d7dfd8; border-radius:0; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel legend { font-size:11px; margin:0 0 5px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel :is(input:not([type=radio]),select) { border:1px solid #cbd3cc; border-radius:3px; background:#fff; height:30px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel footer { background:#fff; border-top:1px solid #d7dfd8; padding:8px 12px; }
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-history { height:36px; min-height:0; }
+@media(min-width:901px) {
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.results-toolbar { grid-row:1; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.candidate-result-grid:first-of-type { grid-row:2; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.reference-filter-panel { grid-row:2 / span 20; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open:has(>.search-active-chips:not(:empty))>.results-toolbar { grid-row:2; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open:has(>.search-active-chips:not(:empty))>.candidate-result-grid:first-of-type { grid-row:3; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open:has(>.search-active-chips:not(:empty))>.reference-filter-panel { grid-row:3 / span 20; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.search-active-chips:not(:empty) { grid-row:1; }
+}
+/* Header icons are controls, not oversized text glyphs from the form styles. */
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel .reference-filter-header { min-height:44px; padding:6px 10px; gap:8px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-header h2 { text-align:left; font-size:14px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-header>button { display:grid; place-items:center; flex:0 0 32px; width:32px; height:32px; min-height:32px; padding:0; margin:0; border:0; border-radius:6px; background:transparent; color:#5b6e67; box-shadow:none; line-height:1; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-header>button svg { display:block; width:18px; height:18px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-header>button:hover { background:#edf4f0; box-shadow:none; color:#365c4d; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel button:focus-visible { outline:2px solid #16805a; outline-offset:2px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel footer { position:static; display:flex; align-items:center; gap:8px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel footer b { margin-right:auto; font-size:11px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel footer button { display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:5px 10px; margin:0; font-size:11px; }
+.app-shell>.recruiter-page.recruiter-integrated .reference-filter-panel footer button.primary { background:#087452; color:white; border-color:#087452; }
+/* A single, calm search control aligned with the results workspace. */
+.app-shell>.recruiter-page.recruiter-integrated:not(.recruiter-search-mode)>.recruiter-content>form.evidence-results-composer {
+ display:flex; align-items:center; gap:10px; width:calc(100% - 48px); max-width:960px;
+ min-height:52px; padding:6px 8px 6px 14px; margin:8px auto;
+ border:1px solid #d9e2dd; border-radius:15px; background:#fff;
+ box-shadow:0 2px 8px #173e4908;
+}
+.app-shell>.recruiter-page.recruiter-integrated:not(.recruiter-search-mode) .evidence-results-composer:focus-within { border-color:#88b7a1; box-shadow:0 0 0 3px #16805a0d; }
+.app-shell>.recruiter-page.recruiter-integrated .evidence-results-composer input {
+ flex:1; width:0; min-width:0; height:36px; border:0; border-radius:0; padding:6px 0;
+ outline:none; box-shadow:none; background:transparent; color:#183c49; font-size:14px; line-height:1.4;
+}
+.app-shell>.recruiter-page.recruiter-integrated .evidence-results-composer .search-enter-button {
+ flex:0 0 76px; width:76px; height:36px; min-height:36px; padding:0; margin:0;
+ display:grid; place-items:center; border:1px solid #d6dfda; border-radius:20px;
+ background:#fff; box-shadow:0 1px 3px #1113420b;
+}
+.app-shell>.recruiter-page.recruiter-integrated .evidence-results-composer .search-enter-button img { width:56px; height:26px; object-fit:contain; }
+.app-shell>.recruiter-page.recruiter-integrated .evidence-results-composer .search-enter-button:hover:not(:disabled) { background:#f2f7f4; border-color:#9ec8b3; transform:none; }
+.app-shell>.recruiter-page.recruiter-integrated .search-controls-results,
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results:not(.reference-filters-open) { width:calc(100% - 48px); max-width:1100px; margin-inline:auto; padding-inline:0; }
+.app-shell>.recruiter-page.recruiter-integrated .search-controls-results .search-quick-actions { margin:0; padding:0; justify-content:flex-start; }
+.app-shell>.recruiter-page.recruiter-integrated>.recruiter-content:has(.reference-filters-open)>.search-controls-results { max-width:none; }
+@media(max-width:700px) {
+ .app-shell>.recruiter-page.recruiter-integrated:not(.recruiter-search-mode)>.recruiter-content>form.evidence-results-composer,
+ .app-shell>.recruiter-page.recruiter-integrated .search-controls-results,
+ .app-shell>.recruiter-page.recruiter-integrated .original-candidate-results:not(.reference-filters-open) { width:calc(100% - 24px); }
+}
+
+/* Keep candidate rows comfortably narrow without changing the search controls. */
+.app-shell>.recruiter-page.recruiter-integrated .candidate-result-grid {
+ width:100%; max-width:960px; margin-inline:auto;
+}
+
+/* Align refinements and result actions with the centered candidate rows. */
+.app-shell>.recruiter-page.recruiter-integrated .search-controls-results { max-width:960px; margin:4px auto; padding:0; }
+.app-shell>.recruiter-page.recruiter-integrated .search-controls-results .framework-selection { margin:0; padding:0; gap:6px; }
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results:not(.reference-filters-open) { padding-block:0; margin-top:0; }
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results>.search-active-chips { width:100%; max-width:960px; margin:4px auto 6px; padding:0; }
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results>.results-toolbar { width:100%; max-width:960px; margin:6px auto 10px; box-sizing:border-box; }
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results>.search-active-chips:empty { display:none; margin:0; }
+.app-shell>.recruiter-page.recruiter-integrated .results-toolbar h1 { font-size:16px; }
+@media(min-width:901px) {
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.search-active-chips,
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.results-toolbar { margin-inline:0; }
+ .app-shell>.recruiter-page.recruiter-integrated .reference-filters-open>.results-toolbar { margin-block:0; }
+}
+
+
+/* Engineering and standard refinements share one wrapping row. */
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results>.search-active-chips {
+ display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px;
+}
+.app-shell>.recruiter-page.recruiter-integrated .search-active-chips>.framework-selection { display:contents; }
+.app-shell>.recruiter-page.recruiter-integrated .search-active-chips .framework-selection>:is(.framework-role,.framework-domain) { display:none; }
+.app-shell>.recruiter-page.recruiter-integrated .search-active-chips .framework-chip { min-height:26px; margin:0; padding:4px 8px; font-size:11px; }
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results>.search-active-chips:empty { display:none; }
+/* Filters grow with their fields; the page owns scrolling. */
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results .reference-filter-panel{position:static;inset:auto;height:auto;max-height:none;overflow:visible;align-self:start}
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results .reference-filter-panel form{height:auto;max-height:none;overflow:visible;min-height:0}
+.app-shell>.recruiter-page.recruiter-integrated .original-candidate-results .reference-filter-panel footer{position:static}
+.app-shell>.recruiter-page.recruiter-integrated .search-refinements,.app-shell>.recruiter-page.recruiter-integrated .search-refinements>form{height:auto;max-height:none;overflow:visible}
+
+/* Role metadata uses the same compact rhythm as normal search cards. */
+.app-shell>.recruiter-page.recruiter-integrated .candidate-actions .role-search-progress {
+ margin:0; font-size:12px; line-height:1.4;
+}
+
+/* Role results retain the normal card footprint, with extra context inline. */
+.app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) {
+ position:relative;
+}
+.app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress)>.role-suitability-status {
+ margin:0; padding:6px 14px 0; font-size:10px; line-height:1.2;
+}
+.app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .candidate-card {
+ min-height:0; align-items:start; margin:0;
+}
+.app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .candidate-actions {
+ justify-content:flex-start; gap:4px;
+}
+.app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .role-search-progress {
+ font-size:11px; line-height:1.3; margin:0;
+}
+.app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .reference-card-actions {
+ flex-direction:row; flex-wrap:wrap; align-items:center; gap:4px;
+}
+.app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress)>.candidate-evidence-summary {
+ margin:0; padding:0 14px 6px 64px; border:0; font-size:10px;
+}
+
+@media(min-width:1000px) {
+ .app-shell>.recruiter-page.recruiter-integrated .role-search-context-banner { margin:4px auto; padding:6px 14px; }
+ .app-shell>.recruiter-page.recruiter-integrated .role-search-context-banner>div:first-child { display:flex; align-items:center; gap:10px; }
+ .app-shell>.recruiter-page.recruiter-integrated .original-candidate-results .results-toolbar { min-height:40px; padding-block:6px; margin-bottom:8px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-result-grid { gap:8px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card { min-height:0; padding:8px 12px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-actions { gap:3px; justify-content:flex-start; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-actions .reference-card-actions { flex-direction:row; flex-wrap:wrap; align-items:center; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-actions :is(button,select) { min-height:28px; height:28px; padding-block:3px; font-size:11px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-facts { margin-block:4px; gap:3px 14px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card .career-row { margin-block:2px; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card .card-skills { margin-top:2px; }
+}
+
+@media(min-width:1000px) {
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .candidate-actions {
+  display:grid; grid-template-columns:1fr 1fr; align-content:start; align-items:center; gap:6px;
+ }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .candidate-actions>.compare-check,
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .candidate-actions>.role-search-progress,
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .candidate-actions>.card-stage-label,
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .candidate-actions>.stage-signals {
+  grid-column:1/-1; min-width:0;
+ }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .reference-card-actions {
+  display:contents!important;
+ }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .reference-card-actions>.contact-icon-row {
+  grid-column:1/-1;
+ }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .reference-card-actions>button.primary.small {
+  width:100%!important; min-width:0; padding:5px!important; font-size:10px; height:30px;
+ }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .candidate-actions>button {
+  width:100%; min-width:0; padding:5px; font-size:10px; height:30px;
+ }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress) .stage-select {
+  width:100%; min-width:0; padding-inline:6px; font-size:10px;
+ }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-with-evidence:has(.role-search-progress)>.candidate-evidence-summary {
+  padding-top:4px; padding-bottom:8px;
+ }
+}
+
+/* Shared search card controls: readable interaction values in both modes. */
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .candidate-actions {
+ display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:6px;
+}
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .card-stage-label {
+ display:flex; flex-direction:column; gap:4px; font-size:11px; line-height:1.3; color:#426b59;
+}
+.app-shell>.recruiter-page.recruiter-integrated .candidate-card .stage-select {
+ width:100%; min-width:0; height:34px; font-size:12px; padding:5px 24px 5px 7px;
+}
+.app-shell>.recruiter-page.recruiter-integrated .search-role-assignment { width:100%; }
+@media(min-width:1000px) {
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card { grid-template-columns:38px minmax(0,1fr) 235px; }
+}
+@media(min-width:1000px) {
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card .candidate-actions {
+  display:grid; grid-template-columns:1fr 1fr; align-content:start; align-items:start;
+ }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card .candidate-actions>:is(.compare-check,.role-search-progress,.card-stage-label,.stage-signals,.search-role-assignment) { grid-column:1/-1; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card .candidate-actions .reference-card-actions { display:contents!important; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card .candidate-actions .contact-icon-row { grid-column:1/-1; }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card .candidate-actions .reference-card-actions>button.primary.small,
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card .candidate-actions>.role-search-assign button {
+  width:100%!important; min-width:0; max-width:none; height:30px; min-height:30px; padding:4px 8px; font-size:11px;
+ }
+ .app-shell>.recruiter-page.recruiter-integrated .candidate-card .card-stage-label { align-items:stretch; text-align:left; }
+}
+
+/* Unframed result filter without extra outer spacing. */
+.app-shell>.recruiter-page.recruiter-integrated .results-toolbar select[aria-label="Quick result filter"] {
+ margin:0; border:0; outline:none; box-shadow:none; background-color:transparent;
+}
+.app-shell>.recruiter-page.recruiter-integrated .results-toolbar select[aria-label="Quick result filter"]:focus-visible {
+ outline:2px solid #253e72; outline-offset:2px;
+}
+
+.app-shell>.recruiter-page.recruiter-integrated .evidence-results-composer:focus-within {
+ outline:none; outline-offset:0; box-shadow:none; border-color:#d9e2dd;
+}

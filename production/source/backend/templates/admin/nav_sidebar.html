@@ -1,0 +1,34 @@
+{% load i18n %}
+<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="{% translate 'Toggle navigation' %}"></button>
+<nav class="sticky" id="nav-sidebar" aria-label="{% translate 'Sidebar' %}">
+  <input type="search" id="nav-filter" placeholder="{% translate 'Start typing to filter…' %}" aria-label="{% translate 'Filter navigation items' %}">
+  {% for app in available_apps %}
+    {% if app.name == 'Recruitment workspace' %}
+      <div class="module"><table>
+        <caption>Recruitment workspace</caption>
+        <tbody>
+        {% for model in app.models %}
+          {% if model.object_name != 'Resume' and model.object_name != 'OpportunityCatalog' and model.object_name != 'OpportunityApplication' %}
+            <tr class="model-{{ model.object_name|lower }}"><th scope="row"><a href="{{ model.admin_url }}"{% if model.admin_url == request.get_full_path %} aria-current="page"{% endif %}>{{ model.name }}</a></th></tr>
+          {% endif %}
+        {% endfor %}
+        </tbody>
+      </table></div>
+    {% endif %}
+  {% endfor %}
+  <details class="enter-admin-tools">
+    <summary>Administration tools</summary>
+    {% for app in available_apps %}
+      <div class="module"><table>
+        <caption>{% if app.name == 'Recruitment workspace' %}Resumes and job catalog{% else %}{{ app.name }}{% endif %}</caption>
+        <tbody>
+        {% for model in app.models %}
+          {% if app.name != 'Recruitment workspace' or model.object_name == 'Resume' or model.object_name == 'OpportunityCatalog' %}
+            <tr class="model-{{ model.object_name|lower }}"><th scope="row"><a href="{{ model.admin_url }}"{% if model.admin_url == request.get_full_path %} aria-current="page"{% endif %}>{{ model.name }}</a></th></tr>
+          {% endif %}
+        {% endfor %}
+        </tbody>
+      </table></div>
+    {% endfor %}
+  </details>
+</nav>

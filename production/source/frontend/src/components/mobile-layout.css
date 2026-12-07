@@ -1,0 +1,579 @@
+/* Shared small-screen rhythm. Desktop art direction stays in each section stylesheet. */
+.simple-landing .ce-mobile-nav { display: none; }
+@media (max-width: 760px) {
+  .simple-landing { --mobile-gutter: 20px; --mobile-section-space: 36px; }
+  .simple-landing .ce-masthead { padding: 16px var(--mobile-gutter); gap: 16px; align-items: center; }
+  .simple-landing .ce-masthead > nav { display: none; }
+  .simple-landing .ce-mobile-nav { display: block; position: relative; margin-left: auto; z-index: 30; font: 600 14px var(--sans); }
+  .ce-mobile-nav summary { display: flex; align-items: center; justify-content: center; min-width: 64px; min-height: 44px; border: 1px solid #17213b33; border-radius: 12px; cursor: pointer; list-style: none; }
+  .ce-mobile-nav summary::-webkit-details-marker { display: none; }
+  .ce-mobile-nav[open] summary { background: #17213b; color: white; }
+  .ce-mobile-nav__items { position: absolute; right: 0; top: calc(100% + 8px); width: min(260px, calc(100vw - 40px)); padding: 8px; border: 1px solid #17213b22; border-radius: 16px; background: #fffefa; box-shadow: 0 12px 32px #17213b22; }
+  .ce-mobile-nav__items button { display: block; width: 100%; min-height: 44px; text-align: left; border: 0; padding: 12px; border-radius: 8px; background: transparent; color: #17213b; font: inherit; }
+  .ce-mobile-nav__items button:is(:hover,:focus-visible) { background: #edf3ed; }
+  .simple-landing .ce-mountain-hero { min-height: 0; }
+  .simple-landing .ce-intro { padding: 36px 20px 40px; min-height: 0; }
+  .simple-landing .ce-intro h1 { font-size: clamp(27px, 7.5vw, 32px); line-height: 1.08; letter-spacing: -.035em; }
+  .simple-landing .ce-intro-aside { margin-top: 24px; }
+  .simple-landing .ce-supporting-headline { font-size: 16px; line-height: 1.4; max-width: 32ch; margin-inline: auto; }
+  .simple-landing .ce-intro-aside > p:not(.ce-supporting-headline) { font-size: 14px; line-height: 1.6; max-width: 36ch; margin: 12px auto 0; }
+  .simple-landing .ce-landing-ctas { margin-top: 24px; gap: 12px; }
+  .simple-landing .ce-landing-cta { min-height: 44px; min-width: 0; width: min(100%, 164px); padding: 8px 14px; font-size: 11px; }
+  .simple-landing .ce-brand-lockup { min-width: 0; }
+  .simple-landing .ce-brand-lockup .ce-masthead-note { font-size: 8px; }
+  .simple-landing .ce-masthead .ce-header-logo { width: 76px; height: auto; }
+  .simple-landing .what-building__inner,
+  .simple-landing .opening-landscape-wrap .what-building__inner { width: calc(100% - 40px); padding-block: var(--mobile-section-space); }
+  .simple-landing :is(.what-building h2,.opening-landscape-wrap .what-building h2,.growth-stages__header h2,.talent-principles__header h2,.ambition-hires h2,.when-teams-change h2,.testimonials-section h2,.for-talent h2,.closing-cta h2) { font-size: clamp(23px, 6vw, 27px); line-height: 1.15; letter-spacing: -.025em; }
+  .simple-landing :is(.what-building__intro,.growth-stages__intro,.for-talent__intro) { font-size: 15px; line-height: 1.6; }
+  .simple-landing .what-building__tabs { display: grid; grid-template-columns: 1fr 1.25fr 2.5fr; width: 100%; border-radius: 12px; padding: 4px; margin-top: 24px; gap: 2px; }
+  .simple-landing .what-building__tabs button { min-width: 0; min-height: 40px; padding: 8px 2px; font-size: clamp(8px, 2.3vw, 10px); white-space: nowrap; }
+  .simple-landing .what-building__tabs button:last-child { grid-column: auto; }
+  .simple-landing .what-building__sentence,
+  .simple-landing .opening-landscape-wrap .what-building__sentence { font-size: 20px; line-height: 1.5; }
+  .simple-landing .what-building__panel { min-height: 0; padding-top: 24px; }
+  .simple-landing .wb-listbox__menu { min-width: 0; max-width: calc(100vw - 40px); }
+  .simple-landing :is(.growth-stages,.talent-principles,.ambition-hires,.when-teams-change,.for-talent) { padding-block: var(--mobile-section-space); }
+  .simple-landing :is(.growth-stages__inner,.talent-principles__inner,.ambition-hires__inner,.when-teams-change__inner,.for-talent__inner) { width: calc(100% - 40px); max-width: 100%; padding-block: 0; margin-inline: auto; }
+  .simple-landing .growth-stages__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; }
+  .simple-landing .growth-stage-card { min-height: 0; padding: 18px; }
+  .simple-landing .growth-stage-card__body { padding: 0; }
+  .simple-landing .growth-stage-card h3 { font-size: 22px; line-height: 1.2; }
+  .simple-landing .growth-stage-card p { font-size: 14px; line-height: 1.6; }
+  .simple-landing .talent-principles__top { gap: 24px; }
+  .simple-landing .talent-principle { padding-block: 16px; }
+  .simple-landing .talent-principle__comparison { font-size: 16px; line-height: 1.45; }
+  .simple-landing .talent-evidence__cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .simple-landing .talent-evidence-card { min-height: 0; padding: 16px; }
+  .simple-landing .talent-evidence-card p { font-size: 14px; line-height: 1.6; }
+  .simple-landing :is(.for-talent__network,.for-talent__signup-card) { padding: 18px; min-height: 0; }
+  .simple-landing .closing-cta { padding: 48px 20px; min-height: 0; }
+  .simple-landing .enter-footer { padding: 32px 20px 24px; }
+  .simple-landing .enter-footer__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 16px; }
+  .simple-landing .enter-footer__brand { grid-column: 1 / -1; }
+  .simple-landing .enter-footer__column :is(a,button) { min-height: 40px; display: flex; align-items: center; }
+  .simple-landing :is(input,select,textarea) { font-size: 16px; }
+}
+@media (max-width: 430px) {
+  .simple-landing .ce-landing-ctas { flex-direction: column; align-items: center; }
+}
+@media (max-width: 760px) {
+  .simple-landing .ce-intro-grid { min-height: 0; gap: 0; padding: 0; }
+  .simple-landing .ce-intro-aside { padding-top: 0; }
+  .simple-landing .ce-company-preview { padding-block: 12px; }
+  .simple-landing .brand-statement { min-height: 0; padding-block: 40px; }
+  .simple-landing .brand-statement__inner { min-height: 0; padding-block: 0; }
+  .simple-landing .growth-stages__grid:not(.growth-stages__grid--enquiry) .growth-stage-card { grid-template-rows: auto 110px; }
+  .simple-landing .growth-stage-card__specializations { font-size: 10px; line-height: 1.5; letter-spacing: .08em; }
+  .simple-landing .growth-stage-card__cta { min-height: 44px; }
+  .simple-landing .talent-principles__eyebrow { font-size: 10px; letter-spacing: .12em; }
+  .simple-landing .talent-principles__header h2 { margin-block: 20px; }
+  .simple-landing .talent-principles__closing { margin-top: 28px; }
+  .simple-landing .when-teams-change__inner { padding-block: 0; }
+  .simple-landing .testimonials-carousel { padding-block: 40px; }
+  .simple-landing .testimonials-carousel__intro { margin-bottom: 24px; }
+  .simple-landing .testimonials-carousel__viewport { overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 20px; }
+  .simple-landing .testimonials-carousel .ui-marquee__track { animation: none; transform: none; width: max-content; }
+  .simple-landing .testimonials-carousel .ui-marquee__group { gap: 16px; padding-bottom: 12px; }
+  .simple-landing .testimonials-carousel .ui-marquee__group[aria-hidden=true] { display: none; }
+  .simple-landing .testimonial-glass-card { width: min(300px, calc(100vw - 56px)); min-height: 0; scroll-snap-align: center; }
+  .simple-landing .testimonial-glass-card__content { min-height: 0; padding: 16px; }
+  .simple-landing .testimonial-reader__close { width: 44px; height: 44px; }
+  .simple-landing .for-talent__copy h2 { font-size: 26px; line-height: 1.15; }
+  .simple-landing .closing-cta__content { width: 100%; padding-block: 0; }
+  .simple-landing .enter-footer { box-sizing: border-box; width: 100%; }
+  .simple-landing .enter-footer__column { gap: 0; }
+  .simple-landing .enter-footer__column :is(a,button) { font-size: 12px; }
+  .simple-landing :is(.growth-enquiry,.hiring-enquiry-card) :is(input:not([type=checkbox]),select,textarea) { font-size: 16px; min-height: 44px; }
+}
+@media (max-width: 760px) {
+  .simple-landing .for-talent .for-talent__content h2 { font-size: 26px; line-height: 1.15; }
+  .simple-landing .for-talent__heading-line { white-space: normal; }
+  .simple-landing .for-talent__eyebrow { font-size: 11px; }
+  .simple-landing .for-talent .for-talent__network h3 { font-size: 25px; line-height: 1.2; }
+  .simple-landing .testimonial-glass-card blockquote { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .simple-landing .for-talent .for-talent__content h2 { font-size: 26px; line-height: 1.15; }
+  .simple-landing .for-talent__heading-line { white-space: normal; }
+  .simple-landing .for-talent__eyebrow { font-size: 11px; }
+  .simple-landing .for-talent .for-talent__network h3 { font-size: 25px; line-height: 1.2; }
+  .simple-landing .enter-footer__column :is(a,button) { min-height: 44px; }
+  .growth-enquiry-modal .growth-enquiry :is(input:not([type=checkbox]),select,textarea),
+  .enquiry-drawer :is(input:not([type=checkbox]),select,textarea) { font-size: 16px; min-height: 44px; }
+}
+@media (max-width: 760px) {
+  .simple-landing .landing-surface,
+  .simple-landing .landing-surface > .platform-content { min-height: 0; }
+  .simple-landing .ce-mountain-hero .ce-intro-grid { margin-top: 16px; }
+  .simple-landing .ce-mountain-hero .ce-intro { padding-block: 24px 40px; }
+  .simple-landing .growth-stage-card { position: relative; isolation: isolate; }
+  .simple-landing .growth-stage-card--leadership .growth-stage-card__image { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .simple-landing .growth-stage-card__body { position: relative; z-index: 2; }
+  .simple-landing .growth-stage-card::after { z-index: 1; }
+  .simple-landing .talent-principle { padding-block: 12px; }
+  .simple-landing .talent-principles__list { gap: 0; }
+  .simple-landing .talent-principles__closing { margin-top: 24px; }
+  .simple-landing .talent-evidence { margin-top: 28px; }
+  .simple-landing .talent-evidence-card { padding: 16px; }
+  .simple-landing .talent-evidence-card__stage { margin-top: 12px; font-size: 10px; letter-spacing: .1em; }
+}
+.talent-evidence-disclosure > summary,
+.testimonial-mobile-hint { display: none; }
+@media (max-width: 760px) {
+  .talent-evidence-disclosure > summary { display: list-item; cursor: pointer; padding: 14px 16px; min-height: 44px; box-sizing: border-box; border: 1px solid #cbd5ce; border-radius: 12px; color: #17213b; font: 600 14px/1.4 var(--enter-font-ui); }
+  .talent-evidence-disclosure[open] > summary { margin-bottom: 16px; }
+  .talent-evidence-disclosure > summary:focus-visible { outline: 2px solid #245d4b; outline-offset: 3px; }
+  .simple-landing .testimonial-glass-card blockquote p:not(:first-child) { display: none; }
+  .testimonial-mobile-hint { display: block; margin-top: 14px; color: #c9ded3; font: 600 12px/1.4 var(--enter-font-ui); }
+}
+
+/* Compact two-line navigation, with a generous touch target. */
+@media (max-width: 760px) {
+  .simple-landing .ce-mobile-nav summary {
+    width: 44px; min-width: 44px; height: 44px; padding: 10px;
+    border: 0; border-radius: 0; background: transparent; color: #17213b;
+  }
+  .ce-menu-lines { display: flex; flex-direction: column; gap: 7px; width: 24px; }
+  .ce-menu-lines > span { display: block; width: 24px; height: 2px; background: currentColor; }
+  .simple-landing .ce-mobile-nav[open] summary { background: transparent; color: #17213b; }
+  .ce-mobile-nav summary:focus-visible { outline: 2px solid #245d4b; outline-offset: 2px; }
+  .simple-landing .ce-mobile-nav__items { max-height: calc(100dvh - 100px); overflow-y: auto; }
+  .simple-landing .ce-brand-lockup { flex: 1; }
+  .simple-landing .ce-masthead-note { white-space: normal; }
+  .simple-landing .enter-footer__column { min-width: 0; }
+  .simple-landing .enter-footer__column a { overflow-wrap: anywhere; }
+}
+@media (max-width: 760px) {
+  .simple-landing .ce-masthead .ce-mobile-nav__items { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; width: min(180px, calc(100vw - 40px)); padding: 4px; border-radius: 10px; }
+  .simple-landing .ce-masthead .ce-mobile-nav__items button { width: 100%; min-width: 0; min-height: 36px; margin: 0; padding: 8px 10px; font-size: 12px; line-height: 1.4; white-space: normal; text-align: left; }
+}
+
+/* Keep the three footer link groups in independent columns. */
+@media (max-width: 760px) {
+  .simple-landing .enter-footer { padding: 24px 20px 20px; }
+  .simple-landing .enter-footer__grid {
+    min-height: 0; grid-template-columns: 1.25fr 1.2fr .65fr;
+    grid-template-rows: auto auto; gap: 20px 12px; align-items: start;
+  }
+  .simple-landing .enter-footer__brand { grid-column: 1 / -1; grid-row: 1; }
+  .simple-landing .enter-footer__column:first-of-type {
+    grid-column: 1; grid-row: 2;
+  }
+  .simple-landing .enter-footer__column:nth-of-type(2) { grid-column: 2; grid-row: 2; }
+  .simple-landing .enter-footer__column:nth-of-type(3) { grid-column: 3; grid-row: 2; }
+  .simple-landing .enter-footer__column { gap: 0; }
+  .simple-landing .enter-footer__column h3 { margin-bottom: 4px; }
+  .simple-landing .enter-footer__column :is(a, button) {
+    min-height: 0; padding-block: 2px; line-height: 1.45;
+  }
+  .simple-landing .enter-footer__legal { margin-top: 24px; padding-top: 20px; gap: 8px; }
+}
+
+@media (max-width: 760px) {
+  .simple-landing .enter-footer__column h3 { font-size: 10px; white-space: normal; }
+  .simple-landing .enter-footer__column :is(a, button) { font-size: 11px; }
+}
+
+/* Keep testimonials moving on phones; reduced-motion users retain swipe browsing. */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .simple-landing .testimonials-carousel__viewport { overflow-x: hidden; scroll-snap-type: none; }
+  .simple-landing .testimonials-carousel .ui-marquee__track {
+    animation: ui-marquee-flow 75s linear infinite;
+  }
+  .simple-landing .testimonials-carousel .ui-marquee__group {
+    gap: 16px; padding-right: 16px;
+  }
+  .simple-landing .testimonials-carousel .ui-marquee__group[aria-hidden=true] { display: flex; }
+  .simple-landing .testimonials-carousel__viewport:focus-within .ui-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@media (max-width: 760px) {
+  .simple-landing .ce-supporting-headline { font-size: 14px; }
+  .simple-landing .ce-intro-aside > p:not(.ce-supporting-headline),
+  .simple-landing :is(.what-building__intro,.growth-stages__intro,.for-talent__intro),
+  .simple-landing .growth-stage-card p { font-size: 13px; line-height: 1.55; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card {
+    width: min(78vw, 300px); flex-basis: min(78vw, 300px);
+  }
+  .simple-landing .testimonials-carousel .testimonial-glass-card__content { padding: 16px; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card blockquote { font-size: 12px; line-height: 1.55; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card__avatar {
+    width: 36px; height: 36px; min-width: 36px; flex-basis: 36px;
+  }
+  .simple-landing .testimonials-carousel .testimonial-glass-card__identity strong { font-size: 13px; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card__identity span { font-size: 11px; }
+  .simple-landing .growth-stages__grid { gap: 16px; margin-top: 18px; }
+  .simple-landing .closing-cta { padding: 36px 20px; }
+  .simple-landing .closing-cta__actions { margin-top: 24px; gap: 12px; width: min(100%, 240px); }
+  .simple-landing .closing-cta__actions button { min-height: 44px; padding: 10px 16px; font-size: 13px; }
+}
+
+@media (max-width: 760px) {
+  .simple-landing .growth-stages__grid:not(.growth-stages__grid--enquiry) .growth-stage-card {
+    grid-template-rows: auto 96px; padding: 0; border-radius: 18px; min-height: 0;
+  }
+  .simple-landing .growth-stage-card .growth-stage-card__body { padding: 18px; }
+  .simple-landing .growth-stage-card .growth-stage-card__marker {
+    margin: 0; font-size: 10px; line-height: 1.4;
+  }
+  .simple-landing .growth-stage-card .growth-stage-card__category {
+    margin: 6px 0 0; font-size: 10px; line-height: 1.4; letter-spacing: .12em;
+  }
+  .simple-landing .growth-stage-card h3 {
+    margin: 12px 0 0; font-size: 21px; line-height: 1.18; text-wrap: pretty;
+  }
+  .simple-landing .growth-stage-card .growth-stage-card__description {
+    margin: 12px 0 0; font-size: 13px; line-height: 1.55;
+  }
+  .simple-landing .growth-stage-card .growth-stage-card__specializations {
+    margin: 12px 0 0; padding: 0; font-size: 9px; line-height: 1.5; letter-spacing: .06em;
+  }
+  .simple-landing .growth-stage-card .growth-stage-card__cta {
+    width: auto; max-width: 100%; margin-top: 14px; padding: 10px 16px;
+    min-height: 40px; font-size: 12px; line-height: 1.3; box-shadow: none;
+  }
+  .simple-landing .growth-stage-card--founding .growth-stage-card__image {
+    display: block; width: 100%; height: 96px; min-height: 0; object-fit: cover;
+    object-position: center bottom; margin: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .simple-landing .ce-company-preview { --company-cell: 112px; }
+  .simple-landing .ce-company-preview .ce-company-logo { height: 44px; }
+  .simple-landing .ce-company-preview .ce-company-logo img { height: 22px; max-width: 96px; }
+  .simple-landing .ce-company-preview .ce-nanonets-lockup { font-size: 18px; }
+}
+
+.talent-principles__mobile-toggle { display: none; }
+@media (max-width: 760px) {
+  .simple-landing .talent-principles__desktop-label { display: none; }
+  .simple-landing .talent-principles__mobile-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 0; border: 0; background: transparent; color: #3046c9; font-family: inherit; text-align: left; cursor: pointer; }
+  .simple-landing .talent-principles__mobile-toggle span { font-size: 16px; }
+  .simple-landing .talent-principles[data-principles-expanded=false] .talent-principles__header h2,
+  .simple-landing .talent-principles[data-principles-expanded=false] .talent-principles__list { display: none; }
+}
+
+/* Consistent compact phone typography without changing desktop or form input sizing. */
+@media (max-width: 760px) {
+  .simple-landing { --mobile-section-space: 30px; }
+  .simple-landing .ce-mountain-hero .ce-intro { padding-block: 20px 30px; }
+  .simple-landing .ce-mountain-hero .ce-intro h1 { font-size: clamp(24px, 6.7vw, 28px); line-height: 1.12; }
+  .simple-landing .ce-mountain-hero .ce-intro .ce-supporting-headline { font-size: 14px; line-height: 1.4; }
+  .simple-landing .ce-intro-aside { margin-top: 18px; }
+  .simple-landing .ce-landing-ctas { margin-top: 18px; gap: 8px; }
+  .simple-landing .ce-landing-cta { width: min(100%, 150px); padding: 8px 12px; }
+  .simple-landing :is(.what-building,.opening-landscape-wrap .what-building,.growth-stages__header,.talent-principles__header,.ambition-hires,.when-teams-change,.testimonials-carousel__intro,.for-talent .for-talent__content,.closing-cta) h2 {
+    font-size: 22px; line-height: 1.2;
+  }
+  .simple-landing .brand-statement .brand-statement__copy { font-size: 24px; line-height: 1.2; }
+  .simple-landing .growth-stage-card h3,
+  .simple-landing .for-talent .for-talent__network h3,
+  .simple-landing .testimonials-carousel__start h3 { font-size: 20px; line-height: 1.2; }
+  .simple-landing .talent-principles__closing p,
+  .simple-landing .when-teams-change__landscape p,
+  .simple-landing .when-teams-change__copy p,
+  .simple-landing .for-talent .for-talent__description,
+  .simple-landing .for-talent__network p,
+  .simple-landing .testimonials-carousel__start p,
+  .simple-landing .closing-cta p { font-size: 13px; line-height: 1.55; }
+  .simple-landing .what-building .what-building__sentence { font-size: 18px; line-height: 1.5; }
+  .simple-landing .what-building .wb-listbox__trigger { font-size: 16px; }
+  .simple-landing :is(.for-talent__content,.for-talent__network,.closing-cta__actions,.testimonials-carousel__start,.when-teams-change__copy) button {
+    min-height: 44px; padding: 8px 14px; font-size: 12px; line-height: 1.4;
+  }
+  .simple-landing .brand-statement { padding-block: 30px; }
+  .simple-landing .testimonials-carousel { padding-block: 30px; }
+  .simple-landing .closing-cta { padding-block: 30px; }
+}
+
+@media(max-width:760px) {
+  .simple-landing .ce-mountain-hero .ce-intro h1 {
+    font-size:clamp(32px,8.4vw,40px); line-height:1.06; letter-spacing:-.035em;
+    white-space:normal; max-width:100%;
+  }
+  .simple-landing .ce-mountain-hero .ce-intro h1 br { display:inline; }
+}
+
+/* Compact mobile page rhythm and paired audience actions. */
+@media(max-width:760px) {
+  .simple-landing { --mobile-section-space:24px; --mobile-gutter:20px; }
+  .simple-landing .ce-mountain-hero .ce-intro { padding:18px 20px 24px; }
+  .simple-landing .ce-mountain-hero .ce-landing-ctas,
+  .simple-landing .closing-cta .closing-cta__actions {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    width:min(100%,300px); gap:8px; margin:18px auto 0; align-items:center;
+  }
+  .simple-landing .ce-mountain-hero .ce-landing-ctas .ce-landing-cta,
+  .simple-landing .closing-cta .closing-cta__actions button {
+    box-sizing:border-box; width:100%; min-width:0; min-height:34px; height:34px;
+    padding:7px 8px; font-size:10px; line-height:1.3; white-space:nowrap;
+  }
+  .simple-landing :is(.growth-stages,.talent-principles,.ambition-hires,.when-teams-change,.for-talent,.testimonials-carousel) { padding-block:24px; }
+  .simple-landing :is(.growth-stages__inner,.talent-principles__inner,.ambition-hires__inner,.for-talent__inner,.what-building__inner) {
+    box-sizing:border-box; width:calc(100% - 40px); max-width:340px; margin-inline:auto;
+  }
+  .simple-landing .when-teams-change__content { width:calc(100% - 40px); max-width:340px; padding-block:12px 0; }
+  .simple-landing .opening-landscape-wrap .what-building__inner { width:calc(100% - 40px); max-width:340px; padding-block:24px; }
+  .simple-landing .brand-statement { padding-block:24px; }
+  .simple-landing .brand-statement__inner { width:calc(100% - 40px); max-width:340px; margin-inline:auto; }
+  .simple-landing .growth-stages .growth-stages__grid { max-width:300px; margin-inline:auto; }
+  .simple-landing .growth-stages__progress { margin-top:20px; margin-bottom:14px; }
+  .simple-landing .closing-cta { min-height:0; padding:28px 20px; }
+  .simple-landing .closing-cta .closing-cta__content { width:100%; max-width:340px; padding-block:0; margin-inline:auto; }
+  .simple-landing .testimonials-carousel__intro { margin-bottom:18px; }
+  .simple-landing .testimonials-carousel__start { max-width:340px; width:calc(100% - 40px); margin:24px auto 0; }
+  .simple-landing .for-talent__inner { gap:20px; }
+  .simple-landing .enter-footer { padding:24px 20px 20px; }
+  .simple-landing .enter-footer__grid { gap:18px 14px; }
+}
+@media(max-width:760px) {
+  .simple-landing .for-talent .for-talent__browse,
+  .simple-landing .for-talent .for-talent__network > button {
+    display:inline-flex; align-items:center; justify-content:center;
+    box-sizing:border-box; width:auto; max-width:100%; min-height:34px;
+    padding:7px 14px; font-size:10px; line-height:1.4;
+  }
+  .simple-landing .for-talent .for-talent__network { padding:14px; }
+  .simple-landing .for-talent .for-talent__description,
+  .simple-landing .for-talent .for-talent__network > p { font-size:12px; line-height:1.55; }
+}
+
+/* A concise talent pitch and signup card on phones. */
+@media(max-width:760px) {
+  .simple-landing .for-talent { padding-block:20px; }
+  .simple-landing .for-talent .for-talent__inner { gap:14px; }
+  .simple-landing .for-talent .for-talent__eyebrow { font-size:10px; margin:0 0 10px; letter-spacing:.16em; }
+  .simple-landing .for-talent #for-talent-title { font-size:22px; line-height:1.12; margin:0 0 12px; max-width:300px; }
+  .simple-landing .for-talent #for-talent-title br { display:none; }
+  .simple-landing .for-talent .for-talent__description { font-size:12px; line-height:1.5; margin:0 0 12px; }
+  .simple-landing .for-talent .for-talent__tracks { flex-wrap:nowrap; gap:5px; margin:0 0 12px; }
+  .simple-landing .for-talent .for-talent__tracks span { padding:4px 7px; font-size:9px; line-height:1.4; white-space:nowrap; }
+  .simple-landing .for-talent .for-talent__availability { font-size:10px; line-height:1.45; margin:10px 0 0!important; gap:6px; }
+  .simple-landing .for-talent .for-talent__network { padding:14px; border-radius:14px; }
+  .simple-landing .for-talent .for-talent__network h3 { font-size:18px; line-height:1.2; margin:0 0 8px; }
+  .simple-landing .for-talent .for-talent__network > p { font-size:11px; line-height:1.5; margin:0 0 10px; }
+  .simple-landing .for-talent .for-talent__network > button { margin-top:0; min-height:32px; padding:6px 12px; }
+  .simple-landing .for-talent .for-talent__network > .for-talent__hint { font-size:10px; line-height:1.5; margin:10px 0 0; }
+  .simple-landing .for-talent .for-talent__network .for-talent__signup { min-height:0; padding:0; }
+}
+
+@media(max-width:760px) {
+  .simple-landing .testimonials-carousel { padding-block:20px; }
+  .simple-landing .testimonials-carousel__intro { margin-bottom:12px; }
+  .simple-landing .testimonials-carousel__eyebrow { font-size:9px; margin-bottom:8px; }
+  .simple-landing .testimonials-carousel__subtitle { font-size:11px; margin-top:8px; }
+  .simple-landing .testimonials-carousel .testimonials-carousel__viewport { padding-block:4px 8px; }
+  .simple-landing .testimonials-carousel .ui-marquee__group { gap:12px; padding-top:0; padding-bottom:0; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card { width:min(76vw,280px); flex-basis:min(76vw,280px); min-height:0; top:0; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card__content { padding:12px; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card__person { margin-bottom:8px; gap:7px; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card__avatar { width:28px; height:28px; min-width:28px; flex-basis:28px; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card__identity strong { font-size:11px; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card__identity span { font-size:9px; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card blockquote { margin:0; font-size:11px; line-height:1.5; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:6; overflow:hidden; }
+  .simple-landing .testimonials-carousel__start { margin-top:16px; padding-top:0; }
+  .simple-landing .testimonials-carousel__start h3 { font-size:18px; line-height:1.2; margin-bottom:8px; }
+  .simple-landing .testimonials-carousel__start > p { font-size:11px; line-height:1.5; margin-bottom:12px; }
+  .simple-landing .testimonials-carousel__email { box-sizing:border-box; width:100%; padding:4px 4px 4px 12px; gap:6px; flex-wrap:nowrap; border-radius:999px; }
+  .simple-landing .testimonials-carousel__email input { width:0; flex:1 1 0; min-width:0; min-height:30px; padding:4px 0; font-size:12px; line-height:1.5; }
+  .simple-landing .testimonials-carousel .testimonials-carousel__email button { width:auto; flex:none; min-height:30px; height:30px; padding:6px 12px; font-size:10px; line-height:1.4; white-space:nowrap; }
+}
+
+/* Keep the hiring-goal selector compact without reducing its functionality. */
+@media(max-width:760px) {
+  .simple-landing .opening-landscape-wrap .what-building .what-building__inner { padding-block:20px; }
+  .simple-landing .what-building .what-building__eyebrow { font-size:9px; margin-bottom:10px; }
+  .simple-landing .what-building #what-building-title { font-size:20px; line-height:1.2; }
+  .simple-landing .what-building .what-building__intro { font-size:12px; line-height:1.5; margin-top:10px; }
+  .simple-landing .what-building .what-building__tabs { margin-top:16px; gap:2px; padding:3px; border-radius:16px; }
+  .simple-landing .what-building .what-building__tabs button { min-height:32px; padding:6px 2px; font-size:clamp(7px,2vw,9px); line-height:1.3; }
+  .simple-landing .what-building .what-building__panel { margin-top:16px; padding-top:0; min-height:0; }
+  .simple-landing .what-building .what-building__sentence { font-size:16px; line-height:1.6; }
+  .simple-landing .what-building .wb-listbox__trigger { font-size:14px; padding-block:2px; min-height:28px; }
+  .simple-landing .what-building .wb-listbox__trigger svg { width:14px; height:14px; }
+  .simple-landing .what-building .what-building__cta { min-width:110px; width:auto; min-height:32px; height:32px; margin-top:16px; padding:6px 14px; font-size:11px; line-height:1.4; }
+}
+
+/* Compact mobile popup choices; retain the desktop filled triangle treatment. */
+@media(max-width:760px) {
+  .simple-landing .what-building .what-building__sentence .wb-inline-field > button > svg,
+  .simple-landing .what-building .what-building__sentence .wb-custom-role-reset > svg {
+    width:20px; height:7px; margin-inline:10px; background:var(--wb-blue);
+    clip-path:polygon(0 0,100% 0,50% 100%); stroke:none;
+  }
+  .simple-landing .what-building .wb-listbox__menu { min-width:0; width:max-content; max-width:min(180px,calc(100vw - 48px)); max-height:132px; padding:3px; font-size:10px; }
+  .simple-landing .what-building .wb-listbox__menu [role=option] { min-height:25px; padding:5px 7px; font-size:10px; line-height:1.4; white-space:normal; }
+  .simple-landing .growth-stages .growth-enquiry-modal .growth-enquiry .growth-dropdown details[open] .growth-dropdown__menu {
+    box-sizing:border-box; width:100%; min-width:0; max-width:100%; max-height:110px; padding:3px; border-radius:6px;
+  }
+  .simple-landing .growth-stages .growth-enquiry-modal .growth-enquiry .growth-dropdown__menu button {
+    min-height:23px; padding:4px 6px; font-size:9px; line-height:1.4;
+  }
+  .simple-landing .enquiry-scene .enquiry-drawer .enquiry-description-menu {
+    box-sizing:border-box; width:150px; max-width:100%; max-height:120px; padding:3px; border-radius:6px;
+  }
+  .simple-landing .enquiry-scene .enquiry-drawer .enquiry-description-menu button { min-height:25px; padding:5px 7px; font-size:10px; line-height:1.4; }
+}
+
+@media(max-width:760px) {
+  .simple-landing .talent-principles { padding-block:20px 16px; }
+  .simple-landing .talent-principles .talent-principles__mobile-toggle { font-size:9px; letter-spacing:.1em; padding:5px 0; gap:8px; }
+  .simple-landing .talent-principles .talent-principles__mobile-toggle span { font-size:14px; }
+  .simple-landing .talent-principles .talent-evidence { margin-top:16px; }
+  .simple-landing .talent-principles .talent-evidence > h3 { font-size:10px; line-height:1.4; letter-spacing:.12em; margin:0 0 10px; }
+  .simple-landing .talent-principles .talent-evidence-disclosure > summary { min-height:32px; padding:8px 10px; border-radius:9px; font-size:11px; line-height:1.4; }
+  .simple-landing .talent-principles .talent-evidence-disclosure[open] > summary { margin-bottom:10px; }
+  .simple-landing .talent-principles .talent-principles__closing { margin-top:16px; }
+  .simple-landing .talent-principles .talent-principles__closing p { font-size:14px; line-height:1.4; margin:0 0 12px; }
+  .simple-landing .talent-principles .talent-principles__closing > div { font-size:11px; line-height:1.5; }
+  .simple-landing .talent-principles .talent-evidence-card { padding:12px; }
+  .simple-landing .talent-principles .talent-evidence-card p { font-size:12px; line-height:1.5; }
+  .simple-landing .ambition-hires { padding-block:18px; }
+  .simple-landing .ambition-hires .ambition-hires__inner { padding-block:0; }
+  .simple-landing .ambition-hires .ambition-hires__header > p { font-size:10px; margin-bottom:8px; letter-spacing:.16em; }
+  .simple-landing .ambition-hires #ambition-hires-title { font-size:21px; line-height:1.2; margin-top:8px; }
+  .simple-landing .ambition-hires .ambition-hires__panel { margin-top:16px; padding:4px 12px; border-radius:14px; }
+  .simple-landing .ambition-hires .ambition-hires__panel li { padding-block:9px; gap:10px; }
+  .simple-landing .ambition-hires .ambition-hires__panel li > p strong { font-size:12px; }
+  .simple-landing .ambition-hires .ambition-hires__panel li > p span:last-child { font-size:10px; }
+  .simple-landing .ambition-hires .ambition-hires__panel li > div { font-size:11px; white-space:nowrap; }
+  .simple-landing .ambition-hires .ambition-hires__panel li > div strong { font-size:17px; }
+}
+
+/* Expanded talent principles: uniform phone typography and natural wrapping. */
+@media(max-width:760px) {
+  .simple-landing .talent-principles .talent-principles__top { gap:12px; }
+  .simple-landing .talent-principles #talent-principles-title { font-size:21px; line-height:1.2; margin:12px 0 0; }
+  .simple-landing .talent-principles #talent-principles-title br { display:none; }
+  .simple-landing .talent-principles .talent-principles__list { min-width:0; padding:0; margin:0; }
+  .simple-landing .talent-principles .talent-principle { padding:12px 0; }
+  .simple-landing .talent-principles .talent-principle .talent-principle__comparison { display:flex; flex-direction:column; align-items:flex-start; gap:4px; font-size:12px; line-height:1.5; white-space:normal; }
+  .simple-landing .talent-principles .talent-principle .talent-principle__conventional { font-size:12px; line-height:1.5; white-space:normal; }
+  .simple-landing .talent-principles .talent-principle .talent-principle__enter { display:block; font-size:14px; line-height:1.45; margin:0; flex-basis:auto; white-space:normal; }
+  .simple-landing .talent-principles .talent-principle > p { font-size:9px; line-height:1.6; letter-spacing:.025em; margin:6px 0 0; overflow-wrap:anywhere; }
+}
+
+/* Final phone type scale: compact copy stays readable rather than shrinking to fit. */
+@media(max-width:760px) {
+  .simple-landing { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  .simple-landing :is(.ce-intro-aside > p:not(.ce-supporting-headline),.what-building__intro,.growth-stages__intro,.for-talent__description) { font-size:12px; line-height:1.55; }
+  .simple-landing .what-building .what-building__tabs button { font-size:clamp(8px,2.2vw,10px); }
+  .simple-landing .ce-mountain-hero .ce-landing-ctas .ce-landing-cta,
+  .simple-landing .closing-cta .closing-cta__actions button { font-size:11px; }
+  .simple-landing .growth-stages .growth-motion-slide .growth-stage-card__description { font-size:11px; line-height:1.5; }
+  .simple-landing .growth-stages .growth-motion-slide .growth-stage-card__specializations { font-size:9px; letter-spacing:.04em; }
+  .simple-landing .growth-stages .growth-motion-slide .growth-stage-card__cta { font-size:10px; min-height:32px; height:32px; }
+  .simple-landing .when-teams-change #when-teams-change-title { font-size:18px; line-height:1.25; }
+  .simple-landing .when-teams-change .when-teams-change__header h2 > span { white-space:normal; }
+  .simple-landing .when-teams-change .when-teams-change__supporting,
+  .simple-landing .when-teams-change .when-teams-change__copy > p { font-size:12px; line-height:1.55; }
+  .simple-landing .when-teams-change .when-teams-change__copy { margin-top:4px; }
+  .simple-landing .when-teams-change .when-teams-change__action > button { font-size:11px; min-height:34px; height:auto; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card blockquote { font-size:12px; line-height:1.5; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card__identity span { font-size:10px; }
+  .simple-landing .testimonials-carousel__start > p { font-size:12px; }
+  .simple-landing .testimonials-carousel .testimonials-carousel__email button { font-size:11px; min-height:32px; height:32px; }
+  .simple-landing .for-talent .for-talent__tracks span { font-size:10px; padding:4px 6px; }
+  .simple-landing .for-talent .for-talent__network > p { font-size:12px; }
+  .simple-landing .for-talent .for-talent__browse,
+  .simple-landing .for-talent .for-talent__network > button { font-size:11px; }
+  .simple-landing .talent-principles .talent-principle > p { font-size:10px; }
+  .simple-landing .talent-principles .talent-evidence-disclosure > summary { min-height:36px; font-size:12px; }
+  .simple-landing .what-building .wb-listbox__menu [role=option] { font-size:11px; min-height:28px; }
+  .simple-landing .growth-stages .growth-enquiry-modal .growth-enquiry .growth-dropdown__menu button { font-size:10px; min-height:26px; }
+}
+@media(max-width:350px) {
+  .simple-landing .for-talent .for-talent__tracks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .simple-landing .for-talent .for-talent__tracks span { text-align:center; }
+}
+
+/* Align the mobile header to the screen edges, without doubled inset spacing. */
+@media(max-width:760px) {
+  .simple-landing .ce-mountain-hero .ce-masthead {
+    box-sizing:border-box; width:100%; margin:0; min-height:68px;
+    padding:12px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));
+    display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+  }
+  .simple-landing .ce-masthead .ce-brand-lockup { flex:0 1 auto; margin:0; }
+  .simple-landing .ce-masthead .ce-mobile-nav { flex:none; margin:0 0 0 auto; }
+  .simple-landing .ce-masthead .ce-mobile-nav summary { width:36px; min-width:36px; height:36px; min-height:36px; padding:6px; }
+}
+
+@media(max-width:760px) {
+  .simple-landing .enter-footer .enter-footer__column h3 { font-size:9px; line-height:1.4; }
+  .simple-landing .enter-footer .enter-footer__column :is(a,button) { font-size:10px; line-height:1.5; min-height:28px; }
+  .simple-landing .enter-footer .enter-footer__legal {
+    display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between;
+    gap:5px; margin-top:18px; padding-top:12px; font-size:clamp(5.5px,1.8vw,9px); line-height:1.6; white-space:nowrap;
+  }
+  .simple-landing .enter-footer .enter-footer__legal > span { flex:none; }
+  .simple-landing .enter-footer .enter-footer__legal nav { display:flex; flex:none; gap:5px; }
+  .simple-landing .enter-footer .enter-footer__legal a { font-size:inherit; white-space:nowrap; }
+  .simple-landing .enter-footer .enter-footer__legal a + a::before { margin-right:5px; }
+}
+@media(max-width:760px) {
+  .simple-landing .enter-footer .enter-footer__grid { row-gap:14px; column-gap:12px; }
+  .simple-landing .enter-footer .enter-footer__column { gap:0; align-content:start; }
+  .simple-landing .enter-footer .enter-footer__column h3 { margin:0 0 7px; }
+  .simple-landing .enter-footer .enter-footer__column :is(a,button) { min-height:21px; padding-block:2px; margin:0; line-height:1.4; }
+}
+
+/* Smaller mobile enquiry cards; portal forms are intentionally scoped directly. */
+@media(max-width:760px) {
+  .enquiry-backdrop .enquiry-scene { width:min(320px,calc(100vw - 24px)); margin-inline:auto; }
+  .enquiry-backdrop .enquiry-scene .enquiry-drawer { padding:14px; border-radius:14px; }
+  .enquiry-backdrop .enquiry-scene .enquiry-header { margin-bottom:8px; }
+  .enquiry-backdrop .enquiry-scene .enquiry-header h2 { font-size:17px; line-height:1.2; }
+  .enquiry-backdrop .enquiry-scene .enquiry-header .enquiry-context { font-size:12px; margin-top:6px; }
+  .enquiry-backdrop .enquiry-scene .enquiry-form { gap:6px 8px; }
+  .enquiry-backdrop .enquiry-scene .enquiry-field input,
+  .enquiry-backdrop .enquiry-scene .enquiry-field select,
+  .enquiry-backdrop .enquiry-scene .enquiry-description-dropdown summary { min-height:32px; height:32px; padding:5px 7px; font-size:11px; }
+  .enquiry-backdrop .enquiry-scene .enquiry-field textarea { min-height:44px; height:44px; padding:6px 7px; font-size:11px; }
+  .enquiry-backdrop .enquiry-scene .enquiry-pills button { min-height:26px; padding:4px 7px; font-size:10px; }
+  .enquiry-backdrop .enquiry-scene .enquiry-actions { gap:6px; margin-top:4px; }
+  .enquiry-backdrop .enquiry-scene .enquiry-submit { min-height:32px; padding:6px 12px; font-size:11px; }
+  .when-teams-change__dialog-backdrop .when-teams-change__dialog { width:min(320px,100%); padding:14px; border-radius:14px; }
+  .when-teams-change__dialog .when-teams-change__dialog-heading h2 { font-size:17px; }
+  .when-teams-change__dialog .when-teams-change__form-grid { gap:6px; }
+}
+@media(max-width:760px) and (min-height:700px) {
+  .simple-landing .growth-stages .growth-enquiry-modal { width:min(300px,calc(100vw - 24px),calc((100dvh - 112px) * .40277778)); }
+  .simple-landing .growth-stages .growth-enquiry-modal .growth-enquiry,
+  .simple-landing .growth-stages .growth-enquiry-modal .growth-enquiry-photo { height:calc((100dvh - 112px) / 2); }
+  .simple-landing .growth-stages .growth-enquiry-modal .growth-enquiry { padding:10px; gap:2px; }
+  .simple-landing .growth-stages .growth-enquiry-modal .growth-enquiry > * { zoom:clamp(.65,calc((100dvh - 112px) / 840px),1); }
+}
+
+/* Use the desktop testimonial interaction on phone-sized layouts. */
+@media (max-width: 760px) {
+  .simple-landing .testimonials-carousel .testimonial-glass-card blockquote p:not(:first-child) {
+    display: block;
+  }
+  .simple-landing .testimonials-carousel .testimonial-mobile-hint { display: none; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card:is(:active, :focus, .is-highlighted, .is-touching) {
+    background: #f5f0e6;
+    border-color: #e4d7be;
+    box-shadow: 0 12px 32px #0003;
+  }
+  .simple-landing .testimonials-carousel .testimonial-glass-card:is(:active, :focus, .is-highlighted, .is-touching) :is(blockquote, blockquote p, .testimonial-glass-card__identity strong) { color: #30312e; }
+  .simple-landing .testimonials-carousel .testimonial-glass-card:is(:active, :focus, .is-highlighted, .is-touching) .testimonial-glass-card__identity span { color: #67665e; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .simple-landing .testimonials-carousel__viewport { overflow-x: hidden; scroll-snap-type: none; }
+  .simple-landing .testimonials-carousel .ui-marquee__track { animation: ui-marquee-flow 75s linear infinite; }
+  .simple-landing .testimonials-carousel .ui-marquee__group[aria-hidden=true] { display: flex; }
+  .simple-landing .testimonials-carousel__viewport:focus-within .ui-marquee__track,
+  .simple-landing .testimonials-carousel__viewport:has(.testimonial-glass-card:is(:active, .is-highlighted, .is-touching)) .ui-marquee__track { animation-play-state: paused; }
+}
+
+/* Highlight cards without stopping the rest of the testimonial row. */
+@media (prefers-reduced-motion: no-preference) {
+  .simple-landing .testimonials-carousel .ui-marquee__track {
+    animation-play-state: running !important;
+  }
+}

@@ -1,0 +1,12 @@
+import {useEffect,useState} from 'react'
+import type {RecruiterModule} from './navigation'
+import {Companies,Positions} from './Directory'
+import {Projects} from './Projects'
+import {MyCandidates as Candidates} from './MyCandidates'
+import {Imports} from './Imports'
+import {Interviews} from './Interviews'
+import {Tasks} from './Tasks'
+import {Reports} from './Reports'
+import './workspace.css'
+import {Messages} from './Messages'
+export function RecruiterOperations({module,candidateId,interviewScope,openCandidate,openInterview}:{module:RecruiterModule;candidateId?:number;interviewScope?:[number,number];openCandidate:(id:number)=>void;openInterview:(p:number,c:number)=>void}){const [message,setMessage]=useState(''),[denied,setDenied]=useState(false);useEffect(()=>{const saved=(event:Event)=>{setMessage(`${(event as CustomEvent<string>).detail} saved.`);setDenied(false)};const failed=()=>{setMessage('');setDenied(true)};window.addEventListener('enter-recruiter-saved',saved);window.addEventListener('enter-recruiter-access-changed',failed);return()=>{window.removeEventListener('enter-recruiter-saved',saved);window.removeEventListener('enter-recruiter-access-changed',failed)}},[]);return <div className="recruiter-operations" key={`${module}-${candidateId||''}-${interviewScope?.join('-')||''}`}>{message&&module!=='companies'&&module!=='positions'&&module!=='projects'&&<p role="status" aria-label="Workspace update">{message}</p>}{denied&&<p role="alert">This action is unavailable or not permitted. The workspace has refreshed its access checks.</p>}{module==='messages'?<Messages/>:module==='companies'?<Companies/>:module==='positions'?<Positions openCandidate={openCandidate}/>:module==='projects'?<Projects openCandidate={openCandidate}/>:module==='candidates'?<Candidates initialId={candidateId} onInterview={openInterview}/>:module==='imports'?<Imports/>:module==='interviews'?<Interviews initialProject={interviewScope?.[0]} initialCandidate={interviewScope?.[1]}/>:module==='tasks'?<Tasks openInterview={openInterview} openCandidate={openCandidate}/>:module==='reports'?<Reports/>:null}</div>}

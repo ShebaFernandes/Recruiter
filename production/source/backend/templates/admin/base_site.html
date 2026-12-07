@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | ENTER Admin{% endblock %}
+{% block extrahead %}{{ block.super }}
+<link rel="icon" type="image/png" sizes="16x16" href="{% static 'admin/enter/favicon-16.png' %}">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'admin/enter/favicon-32.png' %}">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'admin/enter/apple-touch-icon.png' %}">
+<link rel="stylesheet" href="{% static 'admin/enter/brand.css' %}">
+<script defer src="{% static 'admin/enter/filter_toggle.js' %}"></script>
+<script defer src="{% static 'admin/enter/linkedin_links.js' %}"></script>
+{% endblock %}
+{% block branding %}
+<div id="site-name"><a class="enter-admin-brand" href="{% url 'admin:index' %}" aria-label="ENTER Administration">
+<svg viewBox="145 145 1110 310" role="img" aria-label="ENTER" focusable="false"><image href="{% static 'admin/enter/enter-wordmark.svg' %}" width="1400" height="600"></image></svg>
+<span>Administration</span></a></div>
+{% endblock %}
+{% block nav-global %}{% endblock %}

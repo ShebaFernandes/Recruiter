@@ -1,0 +1,39 @@
+.recruiter-home-recents { width:min(880px,calc(100% - 64px)); margin:32px auto 48px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px; }
+.recruiter-home-recents>section { min-width:0; }
+.recruiter-home-recents h2 { margin:0 0 12px; font:500 10px/1.5 var(--enter-font-ui); text-transform:uppercase; letter-spacing:.12em; color:#7c8e94; }
+.recruiter-home-recents ul { list-style:none; margin:0; padding:0; }
+.recruiter-home-recents li { border-top:1px solid #e1e7e2; }
+.recruiter-home-recents button { display:block; width:100%; text-align:left; padding:12px 0; border:0; border-radius:0; background:transparent; color:#365361; font:400 12px/1.6 var(--enter-font-ui); min-height:42px; overflow-wrap:anywhere; }
+.recruiter-home-recents button:hover { color:#087452; background:#eef6f180; }
+.recruiter-home-recents button:focus-visible { outline:2px solid #087452; outline-offset:3px; border-radius:3px; }
+.recruiter-home-recents button span { display:block; }
+.recruiter-home-recents small { display:block; margin-top:3px; font-size:11px; color:#82918f; }
+.recruiter-home-recents p { padding-top:12px; border-top:1px solid #e1e7e2; color:#7b8a8b; font:400 12px/1.7 var(--enter-font-ui); margin:0; }
+@media(max-width:700px) { .recruiter-home-recents { width:calc(100% - 32px); grid-template-columns:minmax(0,1fr); gap:28px; margin-top:26px; } }
+.recruiter-home-recents .recents-view-all { width:auto; min-height:32px; margin-top:6px; padding:5px 0; color:#087452; font-size:11px; text-decoration:underline; text-underline-offset:3px; }
+.recruiter-home-recents.projects-only { display:block; }
+.recruiter-home-recents.projects-only>section { max-width:420px; }
+.sidebar-recent-searches { width:100%; margin:14px 0 20px; min-width:0; }
+.sidebar-recents-expanded { border-top:1px solid #dce5df; padding-top:14px; }
+.sidebar-recents-expanded>summary { cursor:pointer; color:#738680; font:500 11px/1.6 var(--enter-font-ui); padding:0 6px 10px; }
+.sidebar-recents-expanded ul { margin:0; padding:0; list-style:none; }
+.sidebar-recents-expanded li { margin:0; }
+.sidebar-recents-expanded button { display:block; width:100%; min-height:34px; padding:8px 8px; border:0; border-radius:6px; background:transparent; text-align:left; font:400 11px/1.5 var(--enter-font-ui); color:#4e6872; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sidebar-recents-expanded button:hover { background:#e4efe8; color:#087452; }
+.sidebar-recents-expanded p { font-size:11px; color:#7b8b86; padding:0 8px; line-height:1.6; }
+.sidebar-recent-searches>.sidebar-recents-shortcut { display:none; }
+.recruiter-rail.rail-collapsed .sidebar-recents-expanded { display:none; }
+.recruiter-rail.rail-collapsed .sidebar-recent-searches>.sidebar-recents-shortcut { display:flex; justify-content:center; align-items:center; width:44px; height:42px; padding:10px; border:0; border-radius:8px; background:transparent; color:#617582; margin:auto; }
+.sidebar-recents-shortcut svg { width:20px; height:20px; }
+.recruiter-rail.rail-collapsed .sidebar-recents-shortcut>span { display:none; }
+.recruiter-rail-tooltip { position:fixed; z-index:200; transform:translateY(-50%); padding:7px 11px; border-radius:6px; background:#f5f8f6; color:#526575; border:1px solid #dce5df; font:500 12px/1.4 var(--enter-font-ui); box-shadow:0 2px 8px #163b4910; pointer-events:none; white-space:nowrap; }
+@media(max-width:700px) {
+ .sidebar-recent-searches { width:82px; flex:0 0 82px; margin:0; }
+ .sidebar-recents-expanded { display:none; }
+ .sidebar-recent-searches>.sidebar-recents-shortcut,.recruiter-rail.rail-collapsed .sidebar-recent-searches>.sidebar-recents-shortcut { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; width:82px; height:54px; min-height:54px; margin:0; padding:6px; background:transparent; border:0; color:#617582; }
+ .sidebar-recents-shortcut>span,.recruiter-rail.rail-collapsed .sidebar-recents-shortcut>span { display:block; font-size:10px; }
+}
+
+.sidebar-projects { margin-top:16px; }
+.sidebar-projects small { display:block; color:#7b8b86; font-size:10px; margin-top:2px; }
+.sidebar-recents-expanded button:focus-visible { outline:2px solid #087452; outline-offset:-2px; }

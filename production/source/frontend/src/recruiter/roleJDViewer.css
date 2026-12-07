@@ -1,0 +1,10 @@
+.role-jd-viewer{height:100dvh;display:flex;flex-direction:column;background:#f3f5f7;color:#1d3044}
+.role-jd-viewer>header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;background:white;border-bottom:1px solid #e1e6eb;flex:none}
+.role-jd-viewer>header>div{display:flex;align-items:center;gap:10px;min-width:0}
+.role-jd-viewer h1{margin:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.role-jd-viewer button{display:inline-flex;align-items:center;gap:8px;background:#20364a;color:white;border:0;border-radius:7px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.role-jd-viewer button:focus-visible{outline:2px solid #6c8b9e;outline-offset:3px}
+.role-jd-viewer iframe{flex:1;min-height:0;width:100%;border:0}
+.role-jd-viewer>p,.role-jd-viewer>section{padding:24px;margin:24px auto;max-width:680px;text-align:center}
+.role-jd-viewer h2{font-size:18px;overflow-wrap:anywhere}
+@media(max-width:600px){.role-jd-viewer>header{padding:12px;align-items:flex-start;flex-wrap:wrap}.role-jd-viewer h1{font-size:13px}.role-jd-viewer button{font-size:12px}}

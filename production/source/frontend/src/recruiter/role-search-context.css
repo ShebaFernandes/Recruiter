@@ -1,0 +1,18 @@
+.role-search-context{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;margin:12px 0;border:1px solid #e1e7e3;border-radius:8px;background:#f7faf8;font-size:12px;color:#32483d}
+.role-search-context>div:first-child{display:grid;gap:3px;min-width:0}
+.role-search-context small,.role-search-context span{color:#728077;font-size:11px}
+.role-search-context strong{font-size:13px;overflow-wrap:anywhere}
+.role-search-context a{color:#296048;text-underline-offset:3px;font-size:12px}
+.role-search-context-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.role-search-context>p[role=alert]{flex-basis:100%;margin:0;color:#a23d34}
+.recruiter-page :is(.role-search-context,.candidate-card) :is(button,select,input):focus{outline:none;box-shadow:none}
+.recruiter-page :is(.role-search-context,.candidate-card) :is(button,select,input):focus-visible{outline:none;box-shadow:inset 0 -2px #20364b}
+.recruiter-page .candidate-card select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2365746c' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:32px;box-sizing:border-box}
+.recruiter-content>.role-search-context-banner{box-sizing:border-box;width:calc(100% - 48px);max-width:960px;margin:18px auto 10px;padding:10px 14px;background:transparent;border:0;border-bottom:1px solid #e1e7e3;border-radius:0}
+.role-search-context-banner>a{flex-shrink:0}
+@media(max-width:600px){.recruiter-content>.role-search-context-banner{width:calc(100% - 24px);margin-top:10px;padding:8px 0}.role-search-context-banner>a{margin-top:4px}}
+.role-search-assign{margin-top:6px}.role-search-assign>span{font-size:12px;color:#296048}.role-search-assign p{font-size:12px;color:#a23d34}
+.recruiter-page .candidate-actions>.role-search-assign{width:100%;margin:0}
+.recruiter-page .candidate-actions>.role-search-assign>button{display:flex;align-items:center;justify-content:center;width:100%;min-height:32px;height:auto;margin:0;padding:6px 10px;font-size:12px;line-height:1.3;white-space:nowrap;border:1px solid #c9ded2;border-radius:7px;background:#edf5ef;color:#176747}
+.recruiter-page .candidate-actions>.role-search-assign>span{display:block;padding:4px 0}
+.role-suitability-status{padding:6px 14px 0}

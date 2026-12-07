@@ -1,0 +1,1225 @@
+.opportunity-application-page { min-height: 100vh; color: var(--text, #202b47); }
+.opp-application-shell { max-width: 880px; margin: 32px auto; padding: clamp(20px, 4vw, 40px); background: #fffdf8; border: 1px solid #dedbd3; border-radius: 24px; }
+.opp-application-shell h1 { font-size: clamp(24px, 4vw, 36px); line-height: 1.2; overflow-wrap: anywhere; }
+.opp-application-steps { display: flex; flex-wrap: wrap; gap: 12px 24px; list-style: none; padding: 0; margin: 24px 0; color: #65708a; }
+.opp-application-steps [aria-current="step"] { color: #454fc3; font-weight: 700; }
+.opp-application-shell .opp-application { margin-top: 24px; }
+.opp-application-shell button, .opp-cv-upload { min-height: 44px; }
+.opp-cv-upload { display: flex; flex-direction: column; gap: 8px; border: 1px dashed #aab3d0; padding: 14px; border-radius: 12px; cursor: pointer; }
+.opp-cv-upload input { max-width: 100%; }
+.opp-profile-step { margin-bottom: 24px; }
+.opp-profile-step h1 { font-size: clamp(24px, 4vw, 32px); overflow-wrap: anywhere; }
+.opp-application-shell .cp-check { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0; }
+.opp-application-shell .cp-check input { flex: 0 0 auto; margin-top: 5px; }
+@media (max-width: 600px) {
+  .opp-application-shell { margin: 16px 12px; border-radius: 18px; }
+  .opportunity-application-page .opp-header { gap: 12px; padding: 16px; }
+  .opportunity-application-page .opp-header button { max-width: 60%; }
+  .opp-application-shell .cp-actions { flex-direction: column; align-items: stretch; }
+}
+.opportunity-application-page { --enter-primary: #3046c9; --enter-primary-hover: #293db3; }
+.opp-application-shell *, .opp-profile-step { box-sizing: border-box; min-width: 0; }
+.opp-application-shell button, .opp-profile-step button.primary { width: auto; max-width: 100%; border: 1px solid #d4d8e7; border-radius: 999px; padding: 11px 20px; font: inherit; cursor: pointer; }
+.opp-application-shell button.primary, .opp-profile-step button.primary { background: #3046c9; color: #fff; }
+.opp-application-shell button:disabled, .opp-profile-step button:disabled { opacity: .55; cursor: default; }
+.opp-application-shell .cp-actions > * { flex: 0 1 auto; max-width: 100%; }
+.opp-application-shell .opp-application .cp-check { flex-direction: row; }
+.opp-application-shell .opp-application textarea { border-radius: 10px; background: #fffefa; resize: vertical; }
+.opp-application-shell .opp-application > label { margin: 18px 0; }
+.opportunity-application-page .opp-header > button { border: 0; background: transparent; font: inherit; cursor: pointer; }
+
+/* Application workspace: Careers typography and a warm ivory canvas. */
+.opportunity-application-page { background: #faf8f4; color: #575b5c; font-family: var(--enter-font-ui); display: flex; flex-direction: column; }
+.opportunity-application-page > .opp-header { width: 100%; max-width: none; margin: 0; padding: 18px max(24px, calc((100vw - 1160px) / 2)); background: #fff; border-bottom: 1px solid #e4e0d8; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.opp-application-brand, .opp-application-navigation { display: flex; align-items: center; gap: 20px; }
+.opp-application-brand svg { width: 96px; height: 34px; }
+.opp-application-brand > span { border-left: 1px solid #dfdfdf; padding-left: 20px; font-size: 13px; color: #707579; }
+.opp-applicant-name { font-size: 13px; }
+.opportunity-application-page .opp-header > .opp-application-navigation button { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; font: 13px var(--enter-font-ui); color: #575b5c; padding: 10px 0; cursor: pointer; }
+.opp-application-shell { width: calc(100% - 48px); max-width: 880px; background: #fffdfa; border-color: #e3dfd6; color: #575b5c; }
+.opportunity-application-page h1, .opp-profile-step h1 { font-family: var(--enter-font-editorial); font-weight: 400; letter-spacing: -.03em; color: #303536; }
+.opp-application-shell h1 { font-size: clamp(30px, 3.5vw, 44px); }
+.opp-application-shell h2 { font: 500 24px/1.3 var(--enter-font-editorial); letter-spacing: -.02em; color: #303536; }
+.opp-application-shell .opp-eyebrow { color: #454fc3; font-size: 11px; letter-spacing: .22em; font-weight: 600; }
+.is-cv .opp-application-shell { max-width: 920px; padding: 0; margin: 56px auto 64px; border: 0; border-radius: 0; background: transparent; text-align: center; }
+.is-cv .opp-application-shell h1 { margin: 14px 0 12px; font-size: clamp(36px, 4vw, 50px); line-height: 1.12; }
+.opp-application-intro { margin: 0 0 12px; font-size: 16px; color: #707579; }
+.opp-selected-role { font-size: 13px; margin: 0; color: #74787a; }
+.opp-selected-role strong { font-weight: 500; color: #575b5c; }
+.is-cv .opp-application-steps { justify-content: center; margin: 26px 0 30px; font-size: 12px; }
+.opp-cv-panel { padding: 26px; text-align: left; background: #f1f2f2; border: 1px solid #e6e5e1; border-radius: 16px; }
+.opp-cv-panel > header { display: flex; gap: 16px; align-items: center; margin: 0 0 22px; }
+.opp-cv-panel > header > svg { flex: 0 0 auto; width: 27px; height: 32px; color: #424a50; }
+.opp-cv-panel > header h2 { font: 600 20px/1.3 var(--enter-font-ui); letter-spacing: -.02em; margin: 0 0 6px; }
+.opp-cv-panel > header p { margin: 0; font-size: 14px; color: #74797c; }
+.opp-cv-dropzone { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 28px 24px; background: #fffdfa; border: 1px solid transparent; border-radius: 16px; text-align: center; transition: border-color .15s, background .15s; }
+.opp-cv-dropzone.is-dragging { border-color: #454fc3; background: #f3f2fc; }
+.opp-cv-dropzone > svg { width: 40px; height: 40px; color: #424a50; }
+.opp-cv-dropzone > p { font-size: 16px; font-weight: 600; margin: 0; }
+.opp-cv-dropzone small { font-size: 12px; color: #74797c; }
+.opp-cv-upload { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 14px 24px; min-height: 48px; border: 0; border-radius: 8px; background: #343c43; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+.opp-cv-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.opp-cv-upload:has(input:focus-visible) { outline: 2px solid #454fc3; outline-offset: 4px; }
+.opp-cv-upload:has(input:disabled) { opacity: .6; cursor: wait; }
+.opp-cv-privacy { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 22px 0 0; font-size: 12px; color: #74797c; text-align: center; }
+.opp-current-cv { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 0 0 22px; }
+.opp-current-cv span { font-size: 10px; letter-spacing: .15em; color: #74797c; }
+.opp-current-cv p { margin: 6px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+.opportunity-application-page .candidate-experience { font-family: var(--enter-font-ui); color: #575b5c; }
+.opportunity-application-page .candidate-experience h2 { font-family: var(--enter-font-editorial); font-weight: 400; }
+@media (max-width: 600px) {
+  .opportunity-application-page > .opp-header { padding: 14px 18px; gap: 12px; flex-wrap: wrap; }
+  .opp-application-brand { gap: 10px; }
+  .opp-application-brand > span { padding-left: 10px; font-size: 11px; }
+  .opp-application-navigation { width: 100%; justify-content: space-between; gap: 12px; }
+  .opp-applicant-name { font-size: 12px; overflow-wrap: anywhere; }
+  .is-cv .opp-application-shell { width: calc(100% - 32px); margin: 34px auto 40px; }
+  .opp-application-steps { gap: 10px 14px; }
+  .opp-cv-panel { padding: 18px; }
+  .opp-cv-panel > header { gap: 12px; }
+  .opp-cv-panel > header h2 { font-size: 18px; }
+  .opp-cv-panel > header p { font-size: 13px; }
+  .opp-cv-dropzone { padding: 26px 14px; }
+  .opp-cv-privacy { align-items: flex-start; line-height: 1.5; }
+  .opp-cv-privacy svg { flex: 0 0 auto; margin-top: 1px; }
+  .opp-current-cv .primary { width: 100%; }
+}
+.opportunity-application-page .opp-application-navigation button { width: auto; min-width: 0; flex-shrink: 0; white-space: nowrap; line-height: 20px; }
+.opportunity-application-page .opp-application-navigation button svg { width: 16px; height: 16px; flex: 0 0 16px; }
+
+/* Use the shared Careers header and footer treatment. */
+.opportunity-application-page > .opp-header { background: #1f1f21; border-bottom: 0; padding-block: 20px; }
+.opportunity-application-page .opp-application-brand svg { width: 106px; height: 34px; filter: brightness(0) invert(1); }
+.opportunity-application-page .opp-application-navigation button { color: #eee; }
+.opportunity-application-page .opp-application-navigation button:focus-visible { outline: 2px solid #eee; outline-offset: 5px; }
+.opportunity-application-page > .site-footer-surface { margin-top: auto; background: #1f1f21; color: #bdbdbd; border-top: 1px solid #444446; }
+.opportunity-application-page > .site-footer-surface .site-footer { width: calc(100% - 48px); max-width: 1160px; padding: 26px 0; border: 0; }
+.opportunity-application-page .site-footer-brand svg { width: 106px; height: 34px; filter: brightness(0) invert(1); }
+.opportunity-application-page .site-footer-links a { color: #bdbdbd; }
+@media (max-width: 600px) {
+  .opportunity-application-page > .opp-header { flex-wrap: nowrap; padding: 18px; }
+  .opportunity-application-page .opp-application-navigation { width: auto; }
+  .opportunity-application-page .opp-application-navigation button { font-size: 12px; }
+  .opportunity-application-page .opp-application-brand svg { width: 90px; height: 30px; }
+  .opportunity-application-page > .site-footer-surface .site-footer { width: calc(100% - 36px); padding: 26px 0; }
+}
+.opportunity-application-page > .opp-header > .opp-application-navigation button { color: #eee; }
+
+/* Keep application chrome fixed within the window; scroll only the workspace. */
+.opportunity-application-page { height: 100dvh; min-height: 0; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.opportunity-application-page > .opp-header, .opportunity-application-page > .site-footer-surface { min-height: 0; }
+.opportunity-application-page > .site-footer-surface { margin-top: 0; }
+.opportunity-application-workspace { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.is-cv .opp-application-workspace { display: flex; align-items: safe center; }
+.is-cv .opp-application-shell { margin: 24px auto; }
+@media (min-width: 761px) and (min-height: 650px) {
+  .is-cv .opp-application-shell { max-width: 860px; margin-block: 18px; }
+  .is-cv .opp-application-shell h1 { font-size: clamp(32px, 3vw, 44px); margin-block: 8px; }
+  .is-cv .opp-application-intro { font-size: 14px; margin-bottom: 8px; }
+  .is-cv .opp-application-steps { margin: 16px 0 20px; }
+  .is-cv .opp-cv-panel { padding: 20px; }
+  .is-cv .opp-cv-panel > header { margin-bottom: 16px; }
+  .is-cv .opp-cv-dropzone { padding: 20px; gap: 14px; }
+  .is-cv .opp-cv-dropzone > svg { width: 32px; height: 32px; }
+  .is-cv .opp-cv-privacy { margin-top: 16px; }
+  .is-cv .opp-current-cv { padding-bottom: 16px; }
+}
+@media (max-width: 600px) {
+  .opportunity-application-page > .site-footer-surface .site-footer { grid-template-columns: auto 1fr; padding: 14px 0; gap: 8px 16px; }
+  .opportunity-application-page .site-footer .site-footer-brand { justify-self: start; }
+  .opportunity-application-page .site-footer-brand svg { width: 78px; height: 26px; }
+  .opportunity-application-page .site-footer .site-footer-tagline { grid-column: 1 / -1; grid-row: 2; font-size: 10px; }
+  .opportunity-application-page .site-footer .site-footer-links { justify-content: flex-end; gap: 12px; font-size: 11px; }
+}
+
+/* Match the Careers page's editorial headings and restrained UI type. */
+.opportunity-application-page { font: 400 14px/1.5 var(--enter-font-ui); }
+.opportunity-application-page .opp-application-shell > h1,
+.opportunity-application-page .opp-profile-step h1 { font: 400 36px/1.08 var(--enter-font-editorial); letter-spacing: -.025em; }
+.opportunity-application-page .opp-application-shell .opp-eyebrow { font: 500 14px/1.5 var(--enter-font-ui); letter-spacing: .2em; color: #3046c9; }
+.opportunity-application-page .opp-application-intro { font: 400 18px/1.5 var(--enter-font-editorial); }
+.opportunity-application-page .opp-selected-role { font: 400 14px/1.5 var(--enter-font-ui); }
+.opportunity-application-page .opp-selected-role strong { font-weight: 500; }
+.opportunity-application-page .opp-application-steps { font: 400 12px/1.5 var(--enter-font-ui); }
+.opportunity-application-page .opp-application-steps [aria-current="step"] { font-weight: 500; }
+.opportunity-application-page .opp-application-shell h2,
+.opportunity-application-page .opp-cv-panel > header h2 { font: 400 30px/1.15 var(--enter-font-editorial); letter-spacing: -.025em; }
+.opportunity-application-page .opp-cv-panel > header p { font: 400 14px/1.5 var(--enter-font-ui); }
+.opportunity-application-page .opp-cv-dropzone > p { font: 500 15px/1.5 var(--enter-font-ui); letter-spacing: -.01em; }
+.opportunity-application-page .opp-cv-upload { font: 500 14px/1.5 var(--enter-font-ui); }
+.opportunity-application-page .opp-cv-dropzone small,
+.opportunity-application-page .opp-cv-privacy { font: 400 12px/1.5 var(--enter-font-ui); }
+@media (max-width: 760px) {
+  .opportunity-application-page .opp-application-shell > h1,
+  .opportunity-application-page .opp-profile-step h1 { font-size: 30px; }
+  .opportunity-application-page .opp-cv-panel > header h2 { font-size: 26px; }
+}
+
+/* Give profile review and processing a single, aligned workspace. */
+.is-profile .opp-application-shell { max-width: 1120px; margin: 24px auto 0; padding: 0 0 20px; border: 0; border-bottom: 1px solid #e4dfd6; border-radius: 0; background: transparent; }
+.is-profile .opp-application-shell > h1 { font-size: 30px; margin: 8px 0 16px; }
+.is-profile .opp-application-steps { margin: 0; }
+.is-profile .candidate-experience { width: calc(100% - 48px); max-width: 1120px; margin: 0 auto; padding: 24px 0 40px; min-height: 0; }
+.is-profile .candidate-experience .opp-profile-step { position: relative; margin: 0 0 24px; padding: 24px; border: 1px solid #e4dfd6; border-radius: 14px; background: #fffdfa; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 24px; align-items: center; }
+.is-profile .opp-profile-step > .opp-eyebrow { margin: 0; font-size: 10px; letter-spacing: .17em; }
+.is-profile .opp-profile-step > h1 { font-size: 28px; margin: 0; grid-column: 1; }
+.is-profile .opp-profile-step > p { margin: 0; font-size: 13px; line-height: 1.6; grid-column: 1; }
+.is-profile .opp-profile-step > .cp-actions { grid-column: 2; grid-row: 1 / 5; margin: 0; }
+.is-profile .opp-profile-step > button { grid-column: 2; justify-self: stretch; }
+.is-profile .opp-profile-step .cp-replace-control { padding: 12px 16px; background: #f7f5f0; border-color: #e4dfd6; }
+.is-profile .candidate-experience .cp-welcome { margin: 0 0 8px; }
+.is-profile .candidate-experience .cp-welcome h1 { font-size: 26px; margin: 0; }
+.is-profile .candidate-experience .cp-profile-heading { margin: 0 0 20px; font-size: 20px; color: #74797c; }
+.is-profile .candidate-experience .cp-profile-workspace { gap: 20px; align-items: start; }
+.is-profile .candidate-experience .cp-resume-updates { padding: 20px; margin: 0 0 20px; border: 1px solid #dfc7a0; border-radius: 12px; background: #fff8ec; line-height: 1.6; }
+.is-profile .candidate-experience.is-processing { display: block; padding-top: 28px; }
+.is-profile .candidate-experience .processing-card { max-width: 760px; margin: 0 auto; padding: 28px 32px; border: 1px solid #e4dfd6; border-radius: 16px; background: #fffdfa; text-align: center; }
+.is-profile .candidate-experience .processing-card .onboarding-processing-copy { width: 100%; max-width: none; margin: 0; }
+.is-profile .candidate-experience .processing-card h2 { font: 400 32px/1.15 var(--enter-font-editorial); letter-spacing: -.025em; max-width: none; margin: 0 0 12px; }
+.is-profile .processing-card .cp-processing-intro { font-size: 14px; }
+.is-profile .processing-card .cp-loading-section { margin: 24px 0; }
+.is-profile .processing-card .cp-loading-orbit { width: 48px; height: 48px; margin-bottom: 20px; }
+.is-profile .processing-card .cp-processing-status { font-size: 13px; line-height: 1.6; }
+.is-profile .processing-card .cp-processing-file { font-size: 12px; overflow-wrap: anywhere; color: #74797c; }
+@media (max-width: 700px) {
+  .is-profile .opp-application-shell, .is-profile .candidate-experience { width: calc(100% - 32px); }
+  .is-profile .candidate-experience .opp-profile-step { display: flex; flex-direction: column; align-items: stretch; padding: 18px; gap: 12px; }
+  .is-profile .opp-profile-step > h1 { font-size: 25px; }
+  .is-profile .opp-profile-step > .cp-actions { align-self: flex-start; }
+  .is-profile .candidate-experience .processing-card { padding: 24px 18px; }
+  .is-profile .candidate-experience .processing-card h2 { font-size: 28px; }
+}
+body:has(.opportunity-application-page) { height: 100dvh; overflow: hidden; }
+html:has(.opportunity-application-page) { overflow: hidden; }
+
+/* Keep the application title and profile workspace visually continuous. */
+.opportunity-application-page.is-profile .opp-application-shell { border-bottom: 0; }
+
+/* Refine application profile surfaces without changing their geometry. */
+.opportunity-application-page.is-profile .candidate-experience {
+  --enter-border: #dddeda;
+  --enter-border-strong: #b9c1bd;
+  --enter-highlight-wash: #eff7f4;
+  --enter-blue-wash: #f3f5f7;
+  color: #48514f;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-section {
+  border-color: #dddeda;
+  box-shadow: 0 2px 8px rgb(30 43 37 / 3%);
+}
+.opportunity-application-page.is-profile .candidate-experience :is(.cp-professional-read, .cp-highlight, .cp-beyond-next) {
+  background: #eff7f4;
+}
+.opportunity-application-page.is-profile .candidate-experience :is(.cp-section h2, .cp-section h3, .cp-setting-row strong) {
+  color: #303b37;
+}
+.opportunity-application-page.is-profile .candidate-experience button:not(.primary):not([aria-pressed=true]) {
+  border-color: #d5dcd7;
+}
+.opportunity-application-page.is-profile .candidate-experience button:focus-visible {
+  outline: 2px solid #147c78;
+  outline-offset: 3px;
+}
+.opportunity-application-page.is-profile .candidate-experience button.primary:not(:disabled) {
+  box-shadow: 0 2px 4px rgb(25 37 32 / 12%);
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-brief {
+  background: #fffefa;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-brief form {
+  border-color: #dddeda;
+}
+
+/* Programmatic heading focus should not draw a decorative frame. */
+.opp-application-shell > h1[tabindex="-1"]:focus { outline: none; }
+
+/* Separate the selected opportunity from the CV selection panel. */
+.is-cv .opp-application-shell .opp-selected-role {
+  margin: 20px 0 24px;
+  line-height: 1.6;
+  color: #69716e;
+  overflow-wrap: anywhere;
+}
+.is-cv .opp-selected-role strong { color: #343c39; font-weight: 600; }
+
+/* Give the candidate workspace a more cohesive visual hierarchy. */
+.opportunity-application-page.is-profile .candidate-experience :is(.cp-identity-card, .cp-career-surface, .cp-settings) {
+  border-color: #dce2dd;
+  box-shadow: 0 4px 16px rgb(33 49 41 / 4%);
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-identity h3 {
+  color: #263c34;
+  letter-spacing: -.025em;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-professional-title {
+  color: #52615a;
+}
+.opportunity-application-page.is-profile .candidate-experience :is(.cp-professional-read, .cp-highlight) {
+  background: linear-gradient(120deg, #edf6f2, #f5f9f6);
+  box-shadow: inset 0 0 0 1px #e6efea;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-setting-row > span:first-child,
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-setting-edit {
+  color: #23776e;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel button.cp-setting-row:hover {
+  background: #f4f8f5;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-setting-resume .cp-replace-control {
+  background: #edf5f1;
+  border-color: #d6e5dc;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-skill-chips span {
+  background: #286d64;
+  border-color: #286d64;
+}
+
+/* Refine the career settings panel while retaining all existing dimensions. */
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-settings {
+  background: #fffefa;
+  border-color: #d8e2db;
+  box-shadow: 0 5px 20px rgb(32 55 43 / 5%);
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-setting-row {
+  border-bottom-color: #e3e8e2;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-setting-row strong {
+  color: #2e4439;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-setting-row p {
+  color: #606c65;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-setting-edit {
+  color: #226d60;
+  text-decoration-color: #9abbb0;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-setting-row[aria-expanded=true] {
+  background: #edf5ef;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-spectrum input[type=range] {
+  accent-color: #286d64;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-setting-resume .cp-replace-control {
+  background: linear-gradient(115deg, #eaf4ee, #f4f8f4);
+  border-color: #cfdfd4;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%);
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-setting-resume .cp-replace-control:hover {
+  background: #e5f0e9;
+  border-color: #9dbbab;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="availability"] {
+  background: linear-gradient(110deg, #e8f3ec, #f3f8f3);
+  box-shadow: inset 3px 0 #739e88;
+}
+
+/* Match the profile cards to the career settings panel surface. */
+.opportunity-application-page.is-profile .candidate-experience :is(.cp-identity-card, .cp-career-surface) {
+  background: #fffefa;
+}
+
+/* Inset the status header evenly within the settings card. */
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-summary {
+  padding-top: 12px;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="availability"] {
+  border-radius: 8px;
+  border-bottom-color: transparent;
+  box-shadow: inset 0 0 0 1px #d7e5dc;
+}
+
+/* Indicate that Job Search Status opens its existing choices. */
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="availability"]::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  justify-self: end;
+  margin-right: 4px;
+  border-right: 1.5px solid #858b88;
+  border-bottom: 1.5px solid #858b88;
+  transform: rotate(45deg);
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="availability"][aria-expanded="true"]::after {
+  transform: rotate(225deg);
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="availability"] { position: relative; padding-right: 28px; }
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="availability"]::after { position: absolute; right: 12px; top: 50%; margin-top: -5px; margin-right: 0; }
+
+/* Keep required-profile notices clear within the neutral card palette. */
+.opportunity-application-page.is-profile .candidate-experience :is(.cp-profile-required, .cp-brief > div[role="status"]) {
+  background: #f0f3f1;
+  border-color: #d7dfda;
+  color: #43564b;
+}
+
+/* Let the status choices appear gently without changing their layout. */
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-availability {
+  background: #f3f7f4;
+  border-color: #dce6de;
+  border-radius: 0 0 8px 8px;
+  animation: status-choices-open 180ms ease-out;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-availability .cp-choice {
+  border-color: #d7dfda;
+  box-shadow: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-availability .cp-choice:hover {
+  background: #e5efe8;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-availability .cp-choice:has(input:checked) {
+  background: #286d64;
+  border-color: #286d64;
+  color: #fff;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="availability"]::after {
+  transition: transform 180ms ease;
+}
+@keyframes status-choices-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opportunity-application-page.is-profile .candidate-experience #settings-editor-availability { animation: none; }
+  .opportunity-application-page.is-profile .candidate-experience #settings-editor-availability .cp-choice,
+  .opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="availability"]::after { transition: none; }
+}
+
+/* Continue the warm profile-card surface through the Resume section. */
+.opportunity-application-page.is-profile .candidate-experience .cp-resume-row {
+  background: #fffefa;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-resume-toolbar {
+  background: #fffefa;
+}
+
+/* Bring compensation fields into the settings panel palette. */
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current {
+  background: #f5f8f5;
+  border-color: #dce4dd;
+  border-radius: 0 0 8px 8px;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current label {
+  color: #43564b;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current input {
+  background: #fffefa;
+  border-color: #cdd9d0;
+  color: #303e36;
+  border-radius: 8px;
+  box-shadow: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current input:focus {
+  outline: 2px solid #779b88;
+  outline-offset: 1px;
+  border-color: #779b88;
+}
+@media (prefers-reduced-motion: reduce) {
+  .opportunity-application-page.is-profile .candidate-experience #settings-editor-current input { transition: none; }
+}
+
+/* Plain compensation inputs retain a quiet active-field cue. */
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current input {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current input:focus {
+  outline: none;
+  border-color: transparent;
+  border-bottom-color: #779b88;
+  box-shadow: none;
+}
+
+/* Keep compensation editing on the panel's existing neutral surface. */
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current,
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="current"],
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="current"]:hover,
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel [data-setting="current"][aria-expanded="true"] {
+  background: transparent;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel button.cp-setting-row[data-setting="current"][aria-expanded="true"],
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel button.cp-setting-row[data-setting="current"]:hover { background: transparent; }
+
+/* Use simple underlines for professional links. */
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-linkedin input {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: #929995;
+  border-radius: 0;
+  box-shadow: none;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-linkedin input:focus {
+  outline: none;
+  border-color: transparent;
+  border-bottom-color: #526f60;
+  box-shadow: none;
+}
+
+/* Consistent, understated fields across career settings. */
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-settings-inline-editor,
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel button.cp-setting-row[aria-expanded="true"] {
+  background: #fffefa;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-settings-inline-editor :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select) {
+  background-color: #fffefa;
+  border: 1px solid transparent;
+  border-bottom-color: #b2bcb5;
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0;
+  font-weight: 400;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-settings-inline-editor select {
+  padding-right: 28px;
+  background-image: linear-gradient(45deg, transparent 50%, #858b88 50%), linear-gradient(135deg, #858b88 50%, transparent 50%);
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-settings-inline-editor :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select):focus {
+  outline: none;
+  border-color: transparent;
+  border-bottom-color: #526f60;
+  box-shadow: none;
+  background-color: #fffefa;
+}
+
+/* Keep expanded settings visually consistent with the card. */
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-availability {
+  background: #fffefa;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel button.cp-setting-row[data-setting="work_preferences"],
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel button.cp-setting-row[data-setting="work_preferences"]:hover,
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel button.cp-setting-row[data-setting="work_preferences"][aria-expanded="true"] {
+  background: transparent;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-linkedin input {
+  border-bottom-color: #bbc3bd;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-linkedin input:focus {
+  border-bottom-color: #708579;
+}
+
+/* Keep location suggestions compact and easy to scan. */
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-locations ul {
+  max-height: 132px;
+  padding: 3px;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-locations li[role="option"] {
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* A compact footer leaves more room for the application workspace. */
+.opportunity-application-page > .site-footer-surface .site-footer {
+  min-height: 0;
+  padding-block: 12px;
+}
+.opportunity-application-page > .site-footer-surface .site-footer .enter-logo {
+  width: 76px;
+}
+@media (max-width: 600px) {
+  .opportunity-application-page > .site-footer-surface .site-footer {
+    padding-block: 10px;
+    gap: 8px;
+  }
+}
+.opportunity-application-page .site-footer-brand svg { width: 76px; height: 25px; }
+
+/* Keep professional links compact like the contact editor. */
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-linkedin .cp-fields { gap: 6px; }
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-linkedin label { font-size: 12px; gap: 2px; }
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-linkedin input { min-height: 28px; height: 28px; padding-block: 3px; font-size: 12px; line-height: 20px; }
+@media (max-width: 600px) {
+  .opportunity-application-page.is-profile .candidate-experience #settings-editor-linkedin input { min-height: 44px; height: 44px; }
+}
+
+/* Remove unused vertical space from compensation editing. */
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current {
+  padding-block: 6px;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current .cp-fields { gap: 4px; }
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current label { gap: 2px; }
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current input {
+  min-height: 28px;
+  height: 28px;
+  padding-block: 3px;
+}
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-current .cp-autosave-status:empty { display: none; }
+@media (max-width: 600px) {
+  .opportunity-application-page.is-profile .candidate-experience #settings-editor-current input { min-height: 44px; height: 44px; }
+}
+
+/* Field underlines provide separation without an extra editor divider. */
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-linkedin,
+.opportunity-application-page.is-profile .candidate-experience #settings-editor-email {
+  border-bottom-color: transparent;
+}
+
+/* Avoid duplicate dividers below inline settings editors. */
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel .cp-settings-inline-editor {
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+.opportunity-application-page.is-profile .candidate-experience .cp-settings-panel :is(#settings-editor-current, #settings-editor-availability, #settings-editor-notice_period_days, #settings-editor-work_preferences, #settings-editor-email, #settings-editor-linkedin) {
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+/* Carry the candidate login background through the application workspace. */
+.platform-surface .opportunity-application-page { background: transparent; }
+
+.opportunity-application-page .application-help-footer { width: calc(100% - 48px); max-width: 1120px; margin: 0 auto; padding: 0 0 24px; min-height: 0; }
+.opportunity-application-page .application-help-footer .cp-footer { margin-top: 20px; }
+
+/* Match the candidate dashboard header surface and proportions. */
+.platform-surface .opportunity-application-page > .opp-header {
+  height: 66px;
+  padding: 0 max(24px, calc((100% - 1112px) / 2));
+  background: var(--enter-surface);
+  border-bottom: 1px solid var(--line);
+  color: var(--enter-text);
+}
+.opportunity-application-page > .opp-header > .opp-application-navigation button {
+  color: var(--enter-text-muted);
+}
+.opportunity-application-page .opp-application-navigation button:focus-visible {
+  outline: var(--enter-focus-ring);
+  outline-offset: var(--enter-focus-offset);
+}
+@media (max-width: 700px) {
+  .platform-surface .opportunity-application-page > .opp-header { padding-inline: 16px; }
+}
+
+/* Compact application confirmation, using the existing candidate palette. */
+.opportunity-application-page.is-confirm .opp-application-shell,
+.opportunity-application-page.is-success .opp-application-shell { width:calc(100% - 32px); max-width:640px; margin:28px auto; padding:28px; border-radius:18px; box-sizing:border-box; }
+.opportunity-application-page.is-confirm .opp-application-shell>h1 { font:650 26px/1.25 var(--enter-font-ui); margin:0 0 20px; letter-spacing:-.5px; }
+.opportunity-application-page.is-confirm .opp-application-shell h2 { font:600 19px/1.35 var(--enter-font-ui); margin:0 0 16px; }
+.opportunity-application-page.is-confirm .opp-application { display:flex; flex-direction:column; gap:14px; }
+.opportunity-application-page.is-confirm .opp-application p { margin:0; font-size:14px; line-height:1.5; }
+.opportunity-application-page.is-confirm .opp-application textarea { min-height:88px; height:88px; padding:12px; border-radius:10px; font:inherit; }
+.opportunity-application-page.is-confirm .opp-application button { align-self:flex-start; padding:10px 16px; font-size:14px; border-radius:9px; }
+.opportunity-application-page.is-confirm .opp-application .cp-check { display:flex; align-items:flex-start; gap:10px; font-size:13px; line-height:1.5; }
+.opportunity-application-page.is-confirm .opp-application .cp-check input { flex:0 0 auto; margin-top:3px; }
+@media(max-width:600px) { .opportunity-application-page.is-confirm .opp-application-shell { padding:20px; margin:16px auto; } }
+
+.opportunity-application-page.is-confirm .opp-cv-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.opportunity-application-page.is-confirm .opp-cv-actions a { color:var(--enter-primary); padding:8px 4px; font-size:13px; }
+.opportunity-application-page.is-confirm .opp-cv-actions button { padding:8px 12px; font-size:13px; }
+.opportunity-application-page.is-confirm .opp-application>label { margin:0; font-size:13px; }
+.opportunity-application-page.is-confirm .opp-application-shell { margin-top:20px; }
+
+.opp-embedded-back { width:calc(100% - 32px); max-width:640px; margin:20px auto 0; }
+.opp-embedded-back button { border:0; padding:4px 0; background:transparent; color:var(--enter-text-muted); font:inherit; font-size:13px; cursor:pointer; }
+
+@media (max-width: 700px) {
+  .opportunity-application-page .opp-application-shell { box-sizing: border-box; max-width: calc(100% - 32px); }
+  .opportunity-application-page .opp-application-shell :is(input:not([type=checkbox]),select,textarea) { font-size: 16px; min-height: 44px; }
+  .opportunity-application-page .opp-application-shell button { min-height: 44px; }
+  .opportunity-application-page.is-confirm .opp-application-shell > h1 { font-size: 24px; }
+  .opportunity-application-page .opp-applicant-name { overflow-wrap: anywhere; }
+}
+
+/* Application CV entry: simple corner navigation and a white footer at the page bottom. */
+.opportunity-application-page.is-cv { min-height:100dvh; display:flex; flex-direction:column; padding-bottom:0; }
+.opportunity-application-page.is-cv .opportunity-application-workspace { flex:1; }
+.opportunity-application-page.is-cv .opp-embedded-back { position:absolute; top:16px; left:24px; margin:0; padding:0; z-index:5; }
+.opportunity-application-page.is-cv .opp-embedded-back button { color:#171717; }
+.opportunity-application-page.is-cv .application-site-footer { margin-top:auto; width:100%; background:#fff; color:#222; }
+.application-site-footer .site-footer-surface { background:#fff; color:#222; }
+.application-site-footer .site-footer { padding:16px 24px; }
+.application-site-footer .site-footer-brand svg { filter:none; width:90px; height:30px; }
+@media(max-width:600px) {
+ .opportunity-application-page.is-cv .opp-embedded-back { left:16px; top:12px; }
+ .opportunity-application-page.is-cv { padding-top:48px; }
+}
+.opportunity-application-page.is-cv .application-site-footer .site-footer { display:grid; border:0; padding:16px 24px; }
+.opportunity-application-page.is-cv .application-site-footer { flex-shrink:0; }
+.opportunity-application-page.is-cv .application-site-footer :is(.site-footer-links,.site-footer-links a,.site-footer-tagline) { color:#222; }
+
+/* Centre the CV entry within the space above the warm ivory footer. */
+.opportunity-application-page.is-cv .opportunity-application-workspace { display:flex; flex-direction:column; justify-content:center; padding:60px 0 32px; }
+.opportunity-application-page.is-cv .opp-application-shell { width:100%; margin:0 auto; }
+.opportunity-application-page.is-cv .opp-cv-panel { background:#faf7f0; }
+.opportunity-application-page.is-cv .opp-cv-dropzone { background:#fffdf8; }
+.opportunity-application-page.is-cv .application-site-footer,
+.opportunity-application-page.is-cv .application-site-footer .site-footer-surface { background:#faf7f0; }
+@media(max-width:600px) {
+ .opportunity-application-page.is-cv .opportunity-application-workspace { padding:12px 0 24px; }
+}
+
+.opportunity-application-page.is-cv .application-site-footer .site-footer { background:#faf7f0; }
+
+.opportunity-application-page.is-cv .opp-embedded-back button { display:inline-flex; align-items:center; gap:10px; }
+.opportunity-application-page.is-cv .opp-embedded-back button svg { flex-shrink:0; }
+
+/* Back navigation shows the arrow before the doorway bracket. */
+.opportunity-application-page .opp-embedded-back button svg,
+.opportunity-application-page .opp-application-navigation button svg { transform:scaleX(-1); }
+
+/* A warmer ivory tone across the full CV application footer. */
+.opportunity-application-page.is-cv .application-site-footer,
+.opportunity-application-page.is-cv .application-site-footer .site-footer-surface,
+.opportunity-application-page.is-cv .application-site-footer .site-footer { background:#f5efe3; }
+
+.opportunity-application-page.is-cv .opp-embedded-back button:hover,
+.opportunity-application-page.is-cv .opp-embedded-back button:active { background:transparent; color:#171717; box-shadow:none; }
+
+/* Keep application navigation in the page's top-left corner at every step. */
+.opportunity-application-page .opp-embedded-back,
+.opportunity-application-page.is-cv .opp-embedded-back {
+  position:absolute; top:16px; left:24px; width:auto; max-width:none;
+  margin:0; padding:0; z-index:5;
+}
+.opportunity-application-page .opp-embedded-back button {
+  display:inline-flex; align-items:center; gap:10px; color:#171717;
+}
+.opportunity-application-page.is-profile .opportunity-application-workspace { padding-top:48px; }
+@media(max-width:600px) {
+  .opportunity-application-page .opp-embedded-back,
+  .opportunity-application-page.is-cv .opp-embedded-back { left:16px; top:12px; }
+}
+
+.opportunity-application-workspace:focus { outline:none; }
+
+/* Centre the received confirmation above a bottom-aligned footer. */
+.opportunity-application-page.is-success { display:flex; flex-direction:column; height:100dvh; }
+.opportunity-application-page.is-success .opportunity-application-workspace {
+  flex:1; display:flex; flex-direction:column; justify-content:safe center;
+  padding:64px 0 24px;
+}
+.opportunity-application-page.is-success .opp-application-shell { margin:0 auto; text-align:center; flex-shrink:0; }
+.opportunity-application-page.is-success > .application-help-footer { flex-shrink:0; padding-bottom:16px; }
+.opportunity-application-page.is-success > .application-help-footer .cp-footer { margin-top:0; }
+@media(max-width:600px) {
+  .opportunity-application-page.is-success .opp-application-shell { padding:24px 20px; }
+  .opportunity-application-page.is-success > .application-help-footer { width:calc(100% - 32px); }
+}
+
+.opportunity-application-page.is-success > .application-help-footer {
+  width:100%; max-width:none; padding:0; background:var(--enter-surface, #faf7f0);
+}
+.opportunity-application-page.is-success > .application-help-footer .cp-footer {
+  width:100%; margin:0; padding:16px 24px; border:0; border-radius:0; box-sizing:border-box;
+}
+.opportunity-application-page.is-success .cp-footer-row { max-width:1120px; margin:auto; }
+@media(max-width:600px) {
+  .opportunity-application-page.is-success > .application-help-footer .cp-footer { padding:10px 16px; }
+  .opportunity-application-page.is-success .cp-footer-row { flex-direction:row; align-items:center; gap:12px; }
+  .opportunity-application-page.is-success .cp-footer img { width:60px; }
+  .opportunity-application-page.is-success .cp-footer-links { margin-left:auto; }
+  .opportunity-application-page.is-success .cp-footer button { font-size:11px; white-space:nowrap; }
+  .opportunity-application-page.is-success .cp-connect { padding-left:10px; border-left:1px solid var(--enter-border); }
+  .opportunity-application-page.is-success .cp-connect > strong { display:none; }
+  .opportunity-application-page.is-success .cp-connect > div { gap:6px; }
+}
+
+.opportunity-application-page.is-success .opp-success-celebration {
+  background: transparent;
+  box-shadow: none;
+  mask: none;
+  border-radius: 12px;
+}
+.opportunity-application-page.is-success .opp-application-shell .primary {
+  background: #55585d;
+  border-color: #55585d;
+  color: #fff;
+}
+.opportunity-application-page.is-success .opp-application-shell .primary:hover {
+  background: #414449;
+  border-color: #414449;
+}
+.opportunity-application-page.is-success .opp-application-shell .primary:focus-visible {
+  outline: 2px solid #55585d;
+  outline-offset: 3px;
+}
+
+.opportunity-application-page .application-help-footer .cp-connect {
+  margin-left: auto;
+  padding-left: 0;
+  border-left: 0;
+}
+.application-details{max-width:1120px;margin:0 auto;padding:24px;color:#253b34}.application-steps{display:flex;justify-content:center;gap:48px;list-style:none;padding:12px 0 32px;font-size:14px;color:#61716a}.application-steps li[aria-current]{color:#145d45;font-weight:600}.application-details-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:24px}.application-details-card{background:#fff;border:1px solid #e5e9e6;border-radius:14px;padding:24px;margin-bottom:18px;box-shadow:0 3px 14px #263a3006}.application-details-card h1{font:600 26px/1.3 var(--enter-font-ui);margin:0 0 10px}.application-details-card h2{font-size:16px}.application-details-card p{font-size:13px;line-height:1.6;color:#67716c}.application-details fieldset{border:0;padding:0;margin:24px 0 0;min-width:0}.application-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}.application-fields label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:8px}.application-fields input,.application-fields select{width:100%;box-sizing:border-box;border:1px solid #dce3de;border-radius:8px;background:#fff;padding:11px;font:inherit;font-weight:400}.application-wide{grid-column:1/-1}.application-check{display:flex;align-items:flex-start;gap:8px;font-size:12px;font-weight:400;line-height:1.6}.application-check input{width:15px;height:15px;flex:none;accent-color:#126044}.application-consent{margin:26px 0 12px}.application-submit{display:block;width:100%;margin-top:20px;padding:14px}.application-resume{padding:14px;background:#edf6f1;border-radius:9px;font-size:14px;overflow-wrap:anywhere}.application-resume button{border:0;background:transparent;color:#176147;text-decoration:underline;cursor:pointer}.application-skills{display:flex;flex-wrap:wrap;gap:6px}.application-skills span{border:1px solid #e1e6e2;border-radius:20px;padding:5px 10px;font-size:11px}.application-personalise{background:#eef7f1}.application-personalise a,.application-details a{color:#176147;font-size:12px}.application-success{max-width:850px;margin:30px auto;padding:42px;background:#fff;border:1px solid #e3e8e4;border-radius:18px;text-align:center}.application-success-icon{display:inline-grid;place-items:center;width:44px;height:44px;background:#146b47;color:white;border-radius:50%;font-size:26px}.application-success h2{font-size:28px}.application-success p{line-height:1.7;color:#64716a}.application-success hr{border:0;border-top:1px solid #e3e8e4;margin:34px 0}.application-success .primary{display:block;padding:14px;text-decoration:none}.application-success>button{margin-top:16px;border:0;background:transparent;color:#64716a;cursor:pointer}@media(max-width:700px){.application-details-grid{grid-template-columns:1fr}.application-fields{grid-template-columns:1fr}.application-steps{gap:16px;font-size:11px}.application-details{padding:14px}.application-details-card{padding:18px}}
+.application-details,.application-success{font-family:var(--enter-font-ui,Arial,sans-serif)}.application-details-card h1{font-family:var(--enter-font-ui,Arial,sans-serif)}.application-details .application-submit,.application-success>a.primary{background:#105d45;color:#fff;border:0;border-radius:9px;font-size:15px;font-weight:600;cursor:pointer}.application-details .application-submit:disabled{opacity:.5;cursor:wait}
+
+/* Anchor the application to the viewport; keep scrolling inside its cards. */
+body:has(.opportunity-application-page) { overflow: hidden; }
+.opportunity-application-page {
+  position: fixed;
+  inset: 64px 0 0;
+  height: auto;
+  max-height: calc(100dvh - 64px);
+}
+.opportunity-application-page.is-profile { grid-template-rows: auto minmax(0, 1fr); }
+.is-profile .opportunity-application-workspace { overflow: hidden; display: flex; flex-direction: column; }
+.is-profile .application-details { width: 100%; box-sizing: border-box; min-height: 0; flex: 1; display: flex; flex-direction: column; padding-block: 12px; }
+.is-profile .application-steps { flex: none; margin: 0; padding: 8px 0 18px; }
+.is-profile .application-details-grid { min-height: 0; flex: 1; overflow: hidden; }
+.is-profile .application-details-grid > .application-details-card,
+.is-profile .application-details-grid > aside { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.is-profile .application-help-footer { display: none; }
+@media(max-width:700px) {
+  .is-profile .application-details-grid { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .is-profile .application-details-grid > .application-details-card,
+  .is-profile .application-details-grid > aside { overflow: visible; }
+}
+
+/* Fit the confirmation card comfortably within a desktop viewport. */
+@media (min-width: 761px) and (min-height: 650px) {
+  .is-profile .application-details { max-width: 1120px; padding: 8px 24px 16px; }
+  .is-profile .application-steps { padding: 4px 0 14px; }
+  .is-profile .application-details-grid { align-items: start; }
+  .is-profile .application-details-grid > .application-details-card,
+  .is-profile .application-details-grid > aside { overflow: visible; scrollbar-gutter: auto; }
+  .is-profile .application-details-card { padding: 20px 24px; margin-bottom: 12px; }
+  .is-profile .application-details-card h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; padding: 0; }
+  .is-profile .application-details-card > p { margin: 0 0 16px; font-size: 12px; line-height: 1.5; }
+  .is-profile .application-details fieldset { margin-top: 0; }
+  .is-profile .application-fields { gap: 14px 18px; }
+  .is-profile .application-fields label { gap: 6px; font-size: 12px; }
+  .is-profile .application-fields input,
+  .is-profile .application-fields select { height: 38px; min-height: 38px; padding: 8px 10px; font-size: 13px; }
+  .is-profile .application-consent { margin: 18px 0 8px; font-size: 11px; }
+  .is-profile .application-submit { margin-top: 14px; padding: 11px; min-height: 42px; }
+  .is-profile .application-details-card h2 { margin: 14px 0 8px; }
+}
+
+.opportunity-application-page .opp-embedded-back {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 28px;
+  margin: 0;
+}
+.opp-applying-role { font-size: 15px; font-weight: 600; line-height: 1.4; color: #253b34; }
+.opportunity-application-page .opp-embedded-back > button { margin-left: auto; flex: none; }
+@media(max-width:700px) {
+  .opportunity-application-page .opp-embedded-back { padding: 10px 16px; gap: 12px; }
+  .opp-applying-role { font-size: 12px; }
+  .opportunity-application-page .opp-embedded-back > button { font-size: 11px; }
+}
+
+.opportunity-application-page .opp-embedded-back { justify-content: flex-start; }
+.opportunity-application-page .opp-embedded-back > button { order: -1; margin-left: 0; }
+.opportunity-application-page .opp-applying-role { border-left: 1px solid #cdd8d0; padding-left: 20px; }
+@media(max-width:700px) {
+  .opportunity-application-page .opp-applying-role { padding-left: 12px; }
+}
+
+.opportunity-application-page .opp-embedded-back {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.opportunity-application-page .opp-embedded-back > button { grid-column: 1; grid-row: 1; justify-self: start; }
+.opportunity-application-page .opp-applying-role { grid-column: 2; grid-row: 1; text-align: center; border-left: 0; padding-left: 0; }
+@media(max-width:700px) {
+  .opportunity-application-page .opp-embedded-back { grid-template-columns: 1fr; gap: 8px; }
+  .opportunity-application-page .opp-applying-role { grid-column: 1; grid-row: 2; }
+}
+
+/* Use the same centered content edges for navigation and application cards. */
+.opportunity-application-page .opp-embedded-back {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  padding: 12px 24px 8px;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, auto) minmax(180px, 1fr);
+  align-items: center;
+  min-height: 48px;
+}
+.opportunity-application-page .opp-embedded-back > button {
+  padding: 6px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.opportunity-application-page .opp-applying-role { font-size: 15px; line-height: 1.5; }
+.is-profile .application-steps { align-items: center; justify-content: center; gap: 36px; }
+.is-profile .application-details-grid { gap: 24px; }
+.is-profile .application-details-grid > aside { display: flex; flex-direction: column; gap: 14px; }
+.is-profile .application-details-grid > aside > .application-details-card { margin: 0; }
+@media(max-width:760px) {
+  .opportunity-application-page .opp-embedded-back { grid-template-columns: 1fr; padding: 8px 16px; gap: 8px; }
+  .opportunity-application-page .opp-applying-role { grid-column: 1; grid-row: 2; font-size: 13px; }
+  .is-profile .application-steps { gap: 16px; }
+}
+@media(min-width:761px) {
+  .opportunity-application-page.is-profile > nav.opp-embedded-back {
+    display: grid;
+    width: min(1120px, 100%);
+    max-width: 1120px;
+    margin: 0 auto;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  }
+  .opportunity-application-page.is-profile > nav.opp-embedded-back > .opp-applying-role { justify-self: center; }
+}
+
+.opportunity-application-page.is-profile > nav.opp-embedded-back {
+  position: relative;
+  inset: auto;
+  justify-self: center;
+  box-sizing: border-box;
+}
+.opportunity-application-page.is-profile { grid-template-rows: 48px minmax(0, 1fr); }
+.opportunity-application-page.is-profile > nav.opp-embedded-back { height: 48px; min-height: 48px; max-height: 48px; padding-block: 8px; }
+
+/* Align application navigation with the account avatar row. */
+.opportunity-application-page.is-profile > nav.opp-embedded-back > button {
+  position: fixed;
+  top: 16px;
+  left: 28px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  z-index: 50;
+}
+@media(max-width:700px) {
+  .opportunity-application-page.is-profile > nav.opp-embedded-back > button { left: 16px; font-size: 11px; }
+}
+.application-resume-summary .application-resume { display:flex; align-items:center; gap:12px; padding:14px 12px; }
+.application-resume .application-file-icon { width:24px; height:28px; flex:none; color:#39745f; }
+.application-resume > div { min-width:0; flex:1; }
+.application-resume strong { display:flex; align-items:center; gap:6px; font-size:14px; }
+.application-resume p { margin:5px 0 0; font-size:11px; overflow-wrap:anywhere; }
+.application-resume button { flex:none; font-size:12px; font-weight:600; padding:0; }
+.is-profile .application-resume-summary h2 { border-top:1px solid #edf0ed; padding-top:16px; margin-top:18px; }
+.application-resume-facts p { display:flex; align-items:center; gap:12px; margin:14px 0; }
+.application-resume-facts svg { width:18px; height:18px; flex:none; color:#69736c; }
+.application-resume-summary .application-skills { margin-top:16px; }
+.application-resume-summary .application-skills span { font-weight:600; }
+.application-personalise { display:flex; gap:12px; border:7px solid #fff; }
+.application-personalise-icon { flex:none; width:20px; height:20px; color:#39745f; margin-top:14px; }
+.application-personalise a { display:inline-flex; align-items:center; gap:7px; font-weight:600; }
+
+/* Balance both columns and align their outer edges. */
+@media(min-width:761px) and (min-height:650px) {
+  .is-profile .application-details-grid { align-items: stretch; flex: initial; }
+  .is-profile .application-details-grid > .application-details-card { margin-bottom: 0; }
+  .is-profile .application-details-grid > aside { display: grid; grid-template-rows: minmax(0,1fr) auto; gap: 14px; }
+  .is-profile .application-resume-summary { padding: 18px 20px; }
+  .is-profile .application-resume-summary .application-resume { padding: 12px; }
+  .is-profile .application-resume-summary h2 { margin: 14px 0 10px; padding-top: 14px; }
+  .is-profile .application-resume-facts p { margin: 12px 0; line-height: 1.4; }
+  .is-profile .application-resume-summary .application-skills { margin-top: 12px; gap: 6px; }
+  .is-profile .application-personalise { padding: 14px 16px; gap: 10px; border-width: 6px; }
+  .is-profile .application-personalise h2 { margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
+  .is-profile .application-personalise p { margin: 0 0 12px; font-size: 12px; line-height: 1.5; }
+  .is-profile .application-personalise-icon { margin-top: 0; }
+}
+
+/* Warm ivory surfaces for the application confirmation. */
+.application-details .application-details-card:not(.application-personalise) {
+  background: #faf7ef;
+  border-color: #e7e1d5;
+}
+.application-details .application-personalise { border-color: #faf7ef; }
+.application-details .application-skills span { background: #fdfbf6; border-color: #e3dfd5; }
+
+.application-details input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+.application-details input[type="number"]::-webkit-inner-spin-button,
+.application-details input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.application-details .application-fields select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23627369' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  padding-right: 32px;
+}
+.application-fields .application-work-preferences { margin:0; padding:0; border:0; display:grid; grid-template-columns:1fr 1fr; gap:6px; min-width:0; }
+.application-work-preferences legend { font-size:12px; font-weight:600; margin-bottom:6px; padding:0; }
+.application-work-preferences input[name="locations"] { grid-column:1/-1; grid-row:2; }
+.application-work-preferences select { min-width:0; }
+.application-fields .application-work-preferences { grid-template-columns: minmax(0,1fr); }
+
+/* Optional profile enrichment is offered only after application submission. */
+.is-profile .application-details-grid > aside { display:block; }
+.is-profile .application-details-grid > aside > .application-resume-summary { height:auto; box-sizing:border-box; }
+
+/* One clear confirmation surface, without duplicate role headings. */
+.opportunity-application-page.is-success { grid-template-rows:48px minmax(0,1fr); }
+.opportunity-application-page.is-success > nav.opp-embedded-back { position:relative; inset:auto; justify-self:center; width:min(1120px,100%); margin:0 auto; height:48px; padding:8px 24px; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+.opportunity-application-page.is-success > nav.opp-embedded-back > button { position:fixed; top:16px; left:28px; margin:0; padding:0; z-index:50; }
+.is-success .opportunity-application-workspace { display:flex; align-items:safe center; justify-content:center; padding:20px 24px 32px; box-sizing:border-box; }
+.is-success .opp-application-shell { width:100%; max-width:760px; margin:0; padding:0; border:0; background:transparent; box-shadow:none; }
+.is-success .application-success { box-sizing:border-box; max-width:720px; margin:0 auto; padding:32px 40px; background:#faf7ef; border:1px solid #e6e0d4; border-radius:18px; box-shadow:0 8px 32px #23382c0d; }
+.is-success .application-success h2 { font:600 28px/1.3 var(--enter-font-ui); margin:14px 0 18px; }
+.is-success .application-success p { font-size:14px; line-height:1.7; margin:12px 0; }
+.is-success .application-success hr { margin:24px 0; border-top-color:#e3dfd3; }
+.is-success .application-success h3 { font-size:17px; margin:0 0 10px; }
+.is-success .application-success > a.primary { background:#2c624c; color:#fff; margin-top:20px; border-radius:8px; padding:12px 20px; font-size:14px; }
+.is-success .application-success > button { display:block; margin:14px auto 0; padding:7px; font-size:12px; }
+@media(max-width:700px){.is-success .application-success{padding:24px 20px}.is-success .application-success h2{font-size:24px}.is-success .opportunity-application-workspace{padding:12px 16px 24px}}
+
+/* Bring confirmation content closer to its role heading. */
+.opportunity-application-page.is-profile .opportunity-application-workspace { padding-top:0; }
+.opportunity-application-page.is-profile .application-details { padding-top:0; margin-top:0; }
+.opportunity-application-page.is-profile .application-steps { margin:0; padding-top:0; padding-bottom:10px; }
+.opportunity-application-page.is-profile > nav.opp-embedded-back { height:36px; min-height:36px; max-height:36px; padding-block:4px; }
+.opportunity-application-page.is-profile { grid-template-rows:36px minmax(0,1fr); }
+
+/* Share the account-row baseline with the back link. */
+.opportunity-application-page.is-profile .opp-applying-role,
+.opportunity-application-page.is-success .opp-applying-role {
+  position:fixed;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%);
+  margin:0;
+  padding:0;
+  line-height:32px;
+  text-align:center;
+  width:max-content;
+  max-width:calc(100vw - 520px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  z-index:45;
+}
+@media(max-width:700px){
+ .opportunity-application-page.is-profile .opp-applying-role,
+ .opportunity-application-page.is-success .opp-applying-role{position:static;transform:none;max-width:100%;width:auto;white-space:normal;line-height:1.4}
+}
+@media(min-width:701px){
+ .opportunity-application-page.is-profile .opp-applying-role,
+ .opportunity-application-page.is-success .opp-applying-role { top:32px; }
+}
+
+/* Success uses one account header and one full-width footer. */
+.app-shell:has(.opportunity-application-page.is-success)>header { height:64px; min-height:64px; background:transparent; border:0; box-shadow:none; }
+.app-shell:has(.opportunity-application-page.is-success)>header>.brand,
+.app-shell:has(.opportunity-application-page.is-success)>header>.candidate-platform-nav { visibility:hidden; }
+.app-shell:has(.opportunity-application-page.is-success)>header .header-user,
+.app-shell:has(.opportunity-application-page.is-success) .candidate-account-trigger,
+.app-shell:has(.opportunity-application-page.is-success) .candidate-menu-avatar { color:#253b34; }
+.opportunity-application-page.is-success { grid-template-rows:36px minmax(0,1fr) auto; }
+.opportunity-application-page.is-success > nav.opp-embedded-back { height:36px; min-height:36px; padding-block:0; }
+.opportunity-application-page.is-success .opp-applying-role { top:16px; }
+.is-success .opportunity-application-workspace { padding:12px 24px 20px; }
+.is-success .application-success { padding:26px 36px; }
+.is-success .application-success > a.primary { background:#2c624c!important; color:#fff; }
+.application-success-footer { width:100%; background:#f5efe3; border-top:1px solid #e5dfd3; }
+.application-success-footer .site-footer { max-width:1120px; padding:14px 24px; border:0; color:#38483e; font-size:11px; }
+.application-success-footer .site-footer-brand svg { width:78px; height:26px; filter:none; }
+.is-success .application-success.enter-ticket { mask:none; }
+.is-success .application-success-heading { font:600 18px/1.4 var(--enter-font-ui); text-align:center; color:#2d4437; margin:0 0 16px; padding:0; }
+
+/* Keep the confirmation and footer in one stable desktop view. */
+@media(min-width:761px) and (min-height:650px) {
+ .opportunity-application-page.is-success .opportunity-application-workspace { overflow:hidden; padding:8px 24px 14px; align-items:center; }
+ .opportunity-application-page.is-success .opp-application-shell { max-width:680px; }
+ .opportunity-application-page.is-success .application-success-heading { font:600 21px/1.3 var(--enter-font-ui); margin:0 0 12px; }
+ .opportunity-application-page.is-success .application-success { padding:22px 30px; }
+ .opportunity-application-page.is-success .application-success-icon { width:36px; height:36px; font-size:22px; }
+ .opportunity-application-page.is-success .application-success h2 { font-size:24px; margin:10px 0 14px; }
+ .opportunity-application-page.is-success .application-success p { font-size:12px; line-height:1.6; margin:10px 0; }
+ .opportunity-application-page.is-success .application-success hr { margin:18px 0; }
+ .opportunity-application-page.is-success .application-success h3 { font-size:15px; }
+ .opportunity-application-page.is-success .application-success>a.primary { margin-top:14px; padding:10px 16px; font-size:13px; }
+ .opportunity-application-page.is-success .application-success>button { margin-top:10px; padding:5px; }
+ .opportunity-application-page.is-success .application-success-footer .site-footer { padding-block:10px; }
+}
+/* Embedded opportunity listings hide their own footer; confirmation keeps its footer. */
+.opportunity-application-page.is-success .application-success-footer .site-footer { display:grid; }
+
+/* Confirmation form follows the reference: contacts, annual compensation, then availability. */
+.application-fields.application-reference-fields { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.application-reference-fields>label { grid-column:span 3; }
+.application-reference-fields>.application-wide { grid-column:1/-1; }
+.application-reference-fields>.application-third { grid-column:span 2; }
+.application-phone-input,.application-money-input { position:relative; }
+.application-phone-input>span,.application-money-input>span { position:absolute; left:12px; top:50%; transform:translateY(-50%); font-weight:400; color:#253b34; pointer-events:none; }
+.application-fields .application-phone-input input { padding-left:43px; }
+.application-fields .application-money-input input { padding-left:27px; }
+@media(max-width:700px){ .application-fields.application-reference-fields { grid-template-columns:minmax(0,1fr); } .application-reference-fields>label,.application-reference-fields>.application-third { grid-column:1/-1; } }
+
+.application-meaningful-card { margin-top:16px; padding:18px 20px; }
+.application-meaningful-card label { display:block; font-size:14px; font-weight:600; line-height:1.5; margin-bottom:10px; }
+.application-meaningful-card label span { font-weight:400; font-size:12px; color:#65736d; white-space:nowrap; }
+.application-meaningful-card textarea { display:block; box-sizing:border-box; width:100%; height:64px; min-height:64px; max-height:110px; border:0; border-bottom:1px solid #bfcac2; background:#fff; padding:9px 10px; font:400 13px/1.5 var(--enter-font-ui); color:#253b34; resize:none; }
+.application-meaningful-card textarea:focus { outline:none; box-shadow:none; border-bottom:2px solid #2c624c; }
+
+.opportunity-application-page.is-profile .application-details-grid>aside>.application-meaningful-card { margin-top:16px; }
+
+.application-select { position:relative; display:block; width:100%; min-width:0; font-weight:400; }
+.application-fields .application-select-native { position:absolute; inset:0; opacity:0; pointer-events:none; width:100%; height:100%; margin:0; }
+.application-select .application-select-trigger { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; height:38px; min-height:38px; padding:8px 10px; border:1px solid #dce3de; border-radius:8px; background:#fff; color:#253b34; font:400 13px/1.4 var(--enter-font-ui); text-align:left; cursor:pointer; }
+.application-select-trigger>svg { flex:none; color:#6e8175; }
+.application-select-trigger:focus-visible { outline:2px solid #6a9381; outline-offset:1px; }
+.application-select-menu { position:absolute; z-index:80; top:calc(100% + 4px); left:0; width:190px; max-width:100%; max-height:184px; overflow:auto; box-sizing:border-box; list-style:none; margin:0; padding:4px; border:1px solid #d5dfd7; border-radius:8px; background:#fffdf8; box-shadow:0 5px 16px #263c3020; color:#253b34; font:400 12px/1.4 var(--enter-font-ui); }
+.application-select-menu>li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; border-radius:4px; cursor:pointer; }
+.application-select-menu>li.is-active { background:#eaf2ec; }
+.application-select-menu>li[aria-selected=true] { color:#265e47; }
+.application-check.application-consent { display:grid; grid-template-columns:16px minmax(0,1fr); align-items:start; column-gap:9px; }
+.application-check.application-consent>input { width:16px; height:16px; min-width:16px; margin:1px 0 0; padding:0; accent-color:#2c624c; }
+.application-check.application-consent>span { line-height:18px; }
+
+.application-select .application-select-menu.is-up { top:auto; bottom:calc(100% + 4px); }
+
+.application-reference-fields>.application-select-field { grid-column:span 3; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.application-select-field>label { cursor:pointer; }
+@media(max-width:700px){ .application-reference-fields>.application-select-field { grid-column:1/-1; } }
+
+/* The anchored menu is portalled outside card overflow clipping. */
+.application-select-menu { box-sizing:border-box; }
+
+/* Compact downward menus take space only while open. */
+.application-select-menu { position:absolute; top:calc(100% + 4px); bottom:auto; left:0; width:172px; max-width:100%; max-height:100px; margin:0; padding:3px; font-size:11px; line-height:1.35; overflow-y:auto; scrollbar-width:thin; overscroll-behavior:contain; }
+.application-select-menu>li { padding:4px 7px; min-height:22px; box-sizing:border-box; }
+.application-fields .application-select-native { height:38px; bottom:auto; }
+.application-reference-fields { align-items:start; }
+
+
+
+
+
+.application-character-limit { display:block; margin-top:5px; font-size:11px; line-height:1.4; color:#65736d; text-align:right; }
+
+/* Raise and centre the complete confirmation layout beneath the account header. */
+@media (min-width:761px) {
+ .opportunity-application-page.is-profile { grid-template-rows:20px minmax(0,1fr); }
+ .opportunity-application-page.is-profile>nav.opp-embedded-back { height:20px; min-height:20px; max-height:20px; padding-block:0; }
+ .opportunity-application-page.is-profile .opportunity-application-workspace { padding-inline:0; align-items:center; }
+ .opportunity-application-page.is-profile .application-details { width:100%; max-width:1120px; margin-inline:auto; padding-inline:24px; }
+ .opportunity-application-page.is-profile .application-steps { width:100%; padding-bottom:10px; }
+}
+/* Mobile application chrome stays still; long forms have one content scroller. */
+@media(max-width:760px) {
+ body:has(.opportunity-application-page) { overflow:hidden; }
+ .opportunity-application-page { position:fixed; inset:64px 0 0; width:100%; height:calc(100dvh - 64px); min-height:0; max-height:none; overflow:hidden; box-sizing:border-box; }
+ .opportunity-application-page .opportunity-application-workspace { min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+ .opportunity-application-page .opp-embedded-back,
+ .opportunity-application-page.is-profile .opp-embedded-back,
+ .opportunity-application-page.is-cv .opp-embedded-back { position:relative; inset:auto; display:block; width:100%; height:auto; min-height:0; max-height:none; padding:8px 16px; margin:0; box-sizing:border-box; }
+ .opportunity-application-page .opp-embedded-back>button { position:fixed; top:12px; left:16px; max-width:52vw; min-height:40px; padding:0; font-size:12px; z-index:46; }
+ .opportunity-application-page .opp-applying-role,
+ .opportunity-application-page.is-profile .opp-applying-role { position:static; display:block; transform:none; width:auto; max-width:none; margin:0; padding:0; font-size:13px; line-height:1.45; white-space:normal; overflow-wrap:anywhere; text-align:center; }
+ .opportunity-application-page.is-profile { display:flex; flex-direction:column; }
+ .opportunity-application-page.is-profile .application-details { padding:0 12px 20px; flex:none; width:100%; }
+ .opportunity-application-page.is-profile .application-steps { padding:4px 0 12px; gap:14px; font-size:11px; flex-wrap:wrap; }
+ .opportunity-application-page.is-profile .application-details-grid { display:flex; flex-direction:column; overflow:visible; flex:none; gap:16px; }
+ .opportunity-application-page.is-profile .application-details-grid>.application-details-card,
+ .opportunity-application-page.is-profile .application-details-grid>aside { width:100%; overflow:visible; scrollbar-gutter:auto; }
+ .opportunity-application-page.is-profile .application-details-card { padding:18px 16px; margin:0; }
+ .opportunity-application-page.is-profile .application-details-card h1 { font-size:23px; line-height:1.25; }
+ .opportunity-application-page.is-profile .application-details-card>p { font-size:12px; margin-bottom:18px; }
+ .opportunity-application-page .application-fields { gap:14px; }
+ .opportunity-application-page .application-fields :is(input:not([type=checkbox]),select),
+ .opportunity-application-page .application-select .application-select-trigger { height:44px; min-height:44px; font-size:16px; }
+ .opportunity-application-page .application-fields .application-select-native { height:44px; }
+ .opportunity-application-page .application-consent { margin:18px 0 12px; font-size:12px; }
+ .opportunity-application-page .application-consent>input { width:18px; height:18px; }
+ .opportunity-application-page .application-submit { min-height:46px; font-size:15px; }
+ .opportunity-application-page .application-select-menu { max-height:140px; width:190px; font-size:13px; }
+ .opportunity-application-page .application-select-menu>li { min-height:34px; padding:7px 9px; }
+ .opportunity-application-page .application-resume { grid-template-columns:24px minmax(0,1fr); gap:10px; }
+ .opportunity-application-page .application-resume>button { grid-column:2; justify-self:start; min-height:36px; }
+ .opportunity-application-page .application-meaningful-card textarea { font-size:16px; min-height:72px; height:72px; }
+ /* CV entry has one title and no overlapping duplicate role heading. */
+ .opportunity-application-page.is-cv { inset:0; height:100dvh; min-height:0; padding-top:64px; display:flex; flex-direction:column; }
+ .opportunity-application-page.is-cv .opp-embedded-back { display:none; }
+ .opportunity-application-page.is-cv .opp-embedded-back>button { display:inline-flex; }
+ .opportunity-application-page.is-cv .opp-embedded-back { display:block; height:0; padding:0; flex:none; }
+ .opportunity-application-page.is-cv .opp-applying-role { display:none; }
+ .opportunity-application-page.is-cv .opportunity-application-workspace { flex:1; justify-content:center; padding:8px 0 12px; }
+ .opportunity-application-page.is-cv .opp-application-shell { width:100%; max-width:calc(100% - 28px); margin:0 auto; padding:0; }
+ .opportunity-application-page.is-cv .opp-application-shell>h1 { font-size:28px; line-height:1.15; margin:0 0 8px; }
+ .opportunity-application-page.is-cv .opp-application-intro { font-size:14px; line-height:1.4; margin:0 0 12px; }
+ .opportunity-application-page.is-cv .opp-selected-role { font-size:12px; line-height:1.4; margin:0 0 16px; }
+ .opportunity-application-page.is-cv .opp-cv-panel { padding:16px; border-radius:14px; }
+ .opportunity-application-page.is-cv .opp-cv-panel h2 { font-size:23px; margin:0 0 6px; }
+ .opportunity-application-page.is-cv .opp-cv-panel p { font-size:12px; line-height:1.4; }
+ .opportunity-application-page.is-cv .opp-cv-dropzone { min-height:0; padding:18px 12px; gap:12px; }
+ .opportunity-application-page.is-cv .opp-cv-dropzone>svg { width:36px; height:36px; }
+ .opportunity-application-page.is-cv .opp-cv-dropzone button { min-height:44px; padding:10px 18px; font-size:14px; }
+ .opportunity-application-page.is-cv .opp-cv-private { margin-top:12px; font-size:11px; }
+ .opportunity-application-page :is(.application-site-footer,.application-success-footer) { flex:none; width:100%; }
+ .opportunity-application-page :is(.application-site-footer,.application-success-footer) .site-footer { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 16px; width:100%; padding:12px 16px; box-sizing:border-box; text-align:center; }
+ .opportunity-application-page .site-footer-brand svg { width:68px; height:24px; }
+ .opportunity-application-page .site-footer-tagline { order:3; width:100%; font-size:10px; white-space:normal; }
+ .opportunity-application-page .site-footer-links { display:flex; flex-wrap:wrap; gap:12px; font-size:11px; }
+ .opportunity-application-page.is-success { display:flex; flex-direction:column; }
+ .opportunity-application-page.is-success .opportunity-application-workspace { display:block; padding:12px 16px 20px; }
+ .opportunity-application-page.is-success .application-success-heading { font-size:21px; text-align:center; margin:0 0 14px; }
+ .opportunity-application-page.is-success .opp-application-shell { width:100%; max-width:none; margin:0; }
+ .opportunity-application-page.is-success .application-success { padding:22px 18px; margin:0; }
+ .opportunity-application-page.is-success .application-success h2 { font-size:25px; }
+ .opportunity-application-page.is-success .application-success p { font-size:13px; line-height:1.55; }
+}
+@media(max-width:760px) and (max-height:740px) {
+ .opportunity-application-page.is-cv .opportunity-application-workspace { justify-content:flex-start; }
+ .opportunity-application-page.is-cv .opp-application-shell>h1 { font-size:25px; }
+ .opportunity-application-page.is-cv .opp-cv-dropzone { padding:12px; gap:8px; }
+}
+
+@media(max-width:760px){
+ .app-shell:has(.opportunity-application-page)>header .header-user { position:fixed; top:12px; right:12px; max-width:42vw; z-index:47; }
+ .app-shell:has(.opportunity-application-page)>header .candidate-account-trigger { min-height:40px; font-size:12px; gap:6px; }
+ .app-shell:has(.opportunity-application-page)>header .candidate-account-trigger>span:not(.candidate-menu-avatar) { max-width:24vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+ .opportunity-application-page.is-cv .opp-cv-upload { min-height:44px; padding:10px 18px; font-size:14px; }
+ .opportunity-application-page.is-cv .opp-cv-privacy { margin:12px 0 0; font-size:11px; line-height:1.4; }
+ .opportunity-application-page.is-cv .opp-cv-panel>header { gap:10px; margin-bottom:14px; }
+}
+
+/* Compact mobile confirmation and a thin, two-row application footer. */
+@media(max-width:760px){
+ .opportunity-application-page.is-profile .application-details { padding-inline:10px; padding-bottom:14px; }
+ .opportunity-application-page.is-profile .application-details-card { padding:14px; border-radius:12px; }
+ .opportunity-application-page.is-profile .application-details-card h1 { font-size:21px; margin-bottom:6px; }
+ .opportunity-application-page.is-profile .application-details-card>p { font-size:11px; line-height:1.45; margin:0 0 14px; }
+ .opportunity-application-page.is-profile .application-fields.application-reference-fields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 12px; }
+ .opportunity-application-page.is-profile .application-reference-fields>label { grid-column:1/-1; font-size:11px; gap:4px; }
+ .opportunity-application-page.is-profile .application-reference-fields>.application-third { grid-column:span 1; }
+ .opportunity-application-page.is-profile .application-select-field { grid-column:span 1; gap:4px; }
+ .opportunity-application-page.is-profile .application-select-field>label { font-size:11px; }
+ .opportunity-application-page.is-profile .application-reference-fields>label:has(input[name=experience]) { grid-column:1; grid-row:4; }
+ .opportunity-application-page.is-profile .application-select-field:has(select[name=notice]) { grid-column:2; grid-row:4; }
+ .opportunity-application-page.is-profile .application-reference-fields>label:has(input[name=current]) { grid-column:1; grid-row:5; }
+ .opportunity-application-page.is-profile .application-reference-fields>label:has(input[name=expected]) { grid-column:2; grid-row:5; }
+ .opportunity-application-page.is-profile .application-select-field:has(select[name=location]) { grid-column:1/-1; grid-row:6; }
+ .opportunity-application-page.is-profile .application-reference-fields:has(input[name=desired_role])>label,
+ .opportunity-application-page.is-profile .application-reference-fields:has(input[name=desired_role])>.application-select-field { grid-row:auto; }
+ .opportunity-application-page.is-profile .application-consent { font-size:11px; margin:14px 0 8px; }
+ .opportunity-application-page.is-profile .application-submit { min-height:44px; margin-top:10px; padding:10px; font-size:14px; }
+ .opportunity-application-page.is-profile .application-steps { padding-bottom:10px; gap:12px; font-size:10px; }
+ .opportunity-application-page.is-profile .application-details-grid { gap:12px; }
+ .opportunity-application-page.is-profile .application-meaningful-card { margin-top:12px; }
+ .opportunity-application-page.is-profile .application-meaningful-card label { font-size:13px; margin-bottom:8px; }
+ .opportunity-application-page :is(.application-site-footer,.application-success-footer) .site-footer { display:grid; grid-template-columns:auto 1fr; gap:5px 12px; padding:8px 14px; }
+ .opportunity-application-page .site-footer-brand { grid-column:1; grid-row:1; justify-self:start; }
+ .opportunity-application-page .site-footer-brand svg { width:56px; height:20px; }
+ .opportunity-application-page .site-footer-links { grid-column:2; grid-row:1; justify-content:flex-end; gap:12px; font-size:10px; }
+ .opportunity-application-page .site-footer-tagline { grid-column:1/-1; grid-row:2; width:auto; margin:0; font-size:9px; line-height:1.4; }
+}
+
+@media(max-width:760px){
+ .opportunity-application-page.is-cv .application-site-footer .site-footer,
+ .opportunity-application-page.is-success .application-success-footer .site-footer { padding:7px 14px; gap:4px 12px; font-size:10px; }
+}
+
+/* Smaller mobile fields and tighter form rhythm. */
+@media(max-width:760px){
+ .opportunity-application-page.is-profile .application-details-card { padding:12px; }
+ .opportunity-application-page.is-profile .application-details-card h1 { font-size:19px; line-height:1.25; margin-bottom:6px; }
+ .opportunity-application-page.is-profile .application-details-card>p { font-size:11px; line-height:1.4; margin-bottom:12px; }
+ .opportunity-application-page.is-profile .application-details form>fieldset { margin:0; }
+ .opportunity-application-page.is-profile .application-fields.application-reference-fields { gap:8px 10px; }
+ .opportunity-application-page.is-profile .application-fields label,
+ .opportunity-application-page.is-profile .application-select-field>label { font-size:10px; line-height:1.4; }
+ .opportunity-application-page.is-profile .application-fields :is(input:not([type=checkbox]),select),
+ .opportunity-application-page.is-profile .application-select .application-select-trigger { height:38px; min-height:38px; padding:7px 9px; font-size:13px; line-height:1.3; border-radius:7px; }
+ .opportunity-application-page.is-profile .application-fields .application-phone-input input { padding-left:38px; }
+ .opportunity-application-page.is-profile .application-phone-input>span { font-size:11px; left:10px; }
+ .opportunity-application-page.is-profile .application-fields .application-select-native { height:38px; }
+ .opportunity-application-page.is-profile .application-select-trigger>span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+ .opportunity-application-page.is-profile .application-consent { margin-top:12px; font-size:10px; }
+ .opportunity-application-page.is-profile .application-consent>span { line-height:1.5; }
+ .opportunity-application-page.is-profile .application-submit { min-height:40px; font-size:13px; padding:9px; }
+ .opportunity-application-page.is-profile .application-meaningful-card textarea { height:48px; min-height:48px; padding:7px 8px; font-size:12px; line-height:1.4; }
+}

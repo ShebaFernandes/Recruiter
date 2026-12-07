@@ -1,0 +1,24 @@
+<fieldset class="module enter-review-fieldset {{ fieldset.classes }}"{% if fieldset.name %} aria-labelledby="review-heading-{{ id_suffix }}"{% endif %}>
+  {% if fieldset.is_collapsible %}<details><summary>{% endif %}
+  {% if fieldset.name %}<h2 id="review-heading-{{ id_suffix }}">{{ fieldset.name }}</h2>{% endif %}
+  {% if fieldset.is_collapsible %}</summary>{% endif %}
+  {% if fieldset.description %}<div class="description">{{ fieldset.description|safe }}</div>{% endif %}
+  <table class="enter-review-table"{% if fieldset.name %} aria-labelledby="review-heading-{{ id_suffix }}"{% endif %}>
+    <thead><tr><th scope="col">Field</th><th scope="col">Information</th></tr></thead>
+    <tbody>
+    {% for line in fieldset %}
+      {% for field in line %}
+      <tr{% if field.field.is_hidden %} class="hidden"{% endif %}>
+        <th scope="row">{{ field.label_tag }}</th>
+        <td>
+          {% if field.is_readonly %}<div class="readonly">{{ field.contents }}</div>
+          {% else %}{{ field.errors }}{{ field.field }}{% endif %}
+          {% if field.field.help_text %}<div class="help"{% if field.field.id_for_label %} id="{{ field.field.id_for_label }}_helptext"{% endif %}>{{ field.field.help_text|safe }}</div>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if fieldset.is_collapsible %}</details>{% endif %}
+</fieldset>

@@ -1,0 +1,39 @@
+import '@testing-library/jest-dom/vitest'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, expect, it, vi } from 'vitest'
+import { api } from '../api'
+import Careers from './Careers'
+
+vi.mock('../api', () => ({ api: { submitCareerApplication: vi.fn() } }))
+afterEach(() => { vi.clearAllMocks(); vi.unstubAllGlobals() })
+
+it('submits the selected position separately without altering the Why ENTER answer', async () => {
+  vi.mocked(api.submitCareerApplication).mockResolvedValue({ id: 1, detail: 'Received' })
+  // jsdom does not populate FormData from programmatically assigned FileLists.
+  const BrowserFormData = globalThis.FormData
+  vi.stubGlobal('FormData', class extends BrowserFormData {
+    constructor(form?: HTMLFormElement) {
+      super(form)
+      if (form) for (const input of form.querySelectorAll<HTMLInputElement>('input[type="file"]')) {
+        if (input.files?.[0]) this.set(input.name, input.files[0])
+      }
+    }
+  })
+  render(<Careers />)
+  fireEvent.click(screen.getByRole('button', { name: /Recruitment Specialist/ }))
+  fireEvent.click(screen.getByRole('tab', { name: 'Application' }))
+  fireEvent.change(screen.getByLabelText('Name', { exact: true }), { target: { value: 'Fictional Applicant' } })
+  fireEvent.change(screen.getByLabelText('Email', { exact: true }), { target: { value: 'fictional@example.test' } })
+  fireEvent.change(screen.getByLabelText('Phone', { exact: true }), { target: { value: '9000000000' } })
+  fireEvent.change(screen.getByLabelText(/Current CTC/), { target: { value: '12.5' } })
+  fireEvent.change(screen.getByLabelText(/Expected CTC/), { target: { value: '18' } })
+  fireEvent.change(screen.getByLabelText('LinkedIn Profile'), { target: { value: 'https://linkedin.com/in/fictional' } })
+  fireEvent.change(screen.getByLabelText(/Why ENTER\?/), { target: { value: 'My original answer' } })
+  fireEvent.change(screen.getByLabelText(/Resume Upload/), { target: { files: [new File(['%PDF-1.4 fictional'], 'fictional.pdf', { type: 'application/pdf' })] } })
+  fireEvent.submit(document.querySelector('#career-application')!)
+  await waitFor(() => expect(api.submitCareerApplication).toHaveBeenCalledOnce())
+  await waitFor(() => expect(screen.queryByRole('region', { name: 'Job details' })).not.toBeInTheDocument())
+  const body = vi.mocked(api.submitCareerApplication).mock.calls[0][0]
+  expect(body.get('position')).toBe('Recruitment Specialist · Recruiters-IND · Bengaluru -IND')
+  expect(body.get('motivation')).toBe('My original answer')
+})

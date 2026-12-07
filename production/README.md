@@ -1,0 +1,22 @@
+# Authoritative production source
+
+GitHub `main` and `production/source/` are the source of future production releases. This tree contains the merged release deployed on 7 December 2026, including all 48 reviewed jobs and the newer candidate website features. The root development tree and its branch history are retained for ongoing/local work; production Dockerfiles ship only this canonical tree.
+
+For a production request, edit `production/source/frontend/` or `production/source/backend/`. Preserve both the restored job/page behavior and the newer candidate flows. The normal production build fails when source differs from the reviewed manifest. After an authorized change, review the diff, run the affected tests, intentionally update any job contract, then record its task/PR reference:
+
+```sh
+python3 production/check_source.py --record-reviewed TASK_OR_PR_REFERENCE
+make production-check
+cd production/source/frontend && npm ci && cd ../../..
+DATABASE_URL=postgresql://enter:enter@127.0.0.1:5433/enter_release_test make production-verify
+```
+
+The default backend suite here is the 202-test production suite; the complete older development test collection remains in the root development tree and Git history. The frontend suite contains all 670 tests without exclusions. Tests use synthetic providers/email and a disposable local PostgreSQL database.
+
+Build from the repository root with `frontend/Dockerfile` and `backend/Dockerfile.production`. Both use this source tree and fail its manifest check. The runtime image IDs are pinned to the deployed release, preserving its dependency, proxy, security and legal configuration. Build on the approved builder where those images are already present. Changing a runtime/dependency base requires separate review and matching acceptance checks. Never copy a saved index.html or reuse an older frozen package as the production source.
+
+No command here activates a release. Before an explicitly approved activation, acquire the exclusive deployment lock, run `make production-drift`, verify fresh backup/readback/isolated restore, and recheck drift immediately before replacing services. Preserve the live Compose configuration and change only reviewed image references. Do not use the historical generic Compose examples to replace the active stack. Preserve the rollback images/configuration, existing data, held notifications and email history; never replay mail or reverse data-bearing migrations.
+
+`live-baseline.json` pins the current images, all public files, backend source, job catalog, Compose hash and backup verifier. A drift mismatch means stop and reconcile, not overwrite or silently reset the baseline. After a verified deployment, record its new baseline and source commit in this directory as part of the next source update. The backup database limit is now 100 MiB; the 50 MiB archive cap and 1280 MiB available-memory check remain in force.
+
+The deployed source archive and rollback evidence are retained on the production host under `/var/lib/enter-merged-opportunities-20261207-r5/`; the current-source pointer is `/var/lib/enter-merged-opportunities-current.json`. The checked-in baseline has only hashes and public job data. SSH keys, secrets, resumes, private backups, built assets and node_modules must never be committed.

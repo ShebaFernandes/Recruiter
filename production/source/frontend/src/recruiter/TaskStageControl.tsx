@@ -1,0 +1,3 @@
+import type {Row} from './client'
+import {taskActionForTarget,taskMoveAllowed,taskStates,taskStatusLabel} from './taskSupport'
+export function TaskStageControl({row,enabled,ready,move}:{row:Row;enabled:boolean;ready:boolean;move:(r:Row,a:string)=>void}){return enabled?<select className="task-stage-control" aria-label={`Move ${String(row.title)} to`} value={String(row.status)} onChange={e=>{const action=taskActionForTarget(row,e.target.value);if(taskMoveAllowed(row,action,ready))move(row,action)}}>{taskStates.map(state=><option value={state} key={state} disabled={state!==row.status&&!taskMoveAllowed(row,taskActionForTarget(row,state),ready)}>{taskStatusLabel(state)}</option>)}</select>:<small className="task-muted">Read-only</small>}

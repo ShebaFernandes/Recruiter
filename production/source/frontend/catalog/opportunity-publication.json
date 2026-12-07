@@ -1,0 +1,199 @@
+{
+  "$schema": "./opportunity-publication.schema.json",
+  "schemaVersion": 1,
+  "reviewStatus": "reviewed",
+  "opportunities": {
+    "lead-product-manager-consumer": {
+      "approved": true,
+      "published": true
+    },
+    "lead-product-manager-consumer-healthtech": {
+      "approved": true,
+      "published": true
+    },
+    "ai-product-manager-agentic-ai": {
+      "approved": true,
+      "published": true
+    },
+    "product-manager-internal-tools-ai-platform": {
+      "approved": true,
+      "published": true
+    },
+    "product-manager-ai-products": {
+      "approved": true,
+      "published": true
+    },
+    "lead-product-manager-b2b-growth": {
+      "approved": true,
+      "published": true
+    },
+    "senior-product-designer-b2c": {
+      "approved": true,
+      "published": true
+    },
+    "senior-product-designer-b2b-saas": {
+      "approved": true,
+      "published": true
+    },
+    "product-designer-ai-products": {
+      "approved": true,
+      "published": true
+    },
+    "founding-backend-engineer": {
+      "approved": true,
+      "published": true
+    },
+    "founding-full-stack-engineer": {
+      "approved": true,
+      "published": true
+    },
+    "senior-engineering-manager-ai-ml": {
+      "approved": true,
+      "published": true
+    },
+    "director-of-engineering-ai-platform": {
+      "approved": true,
+      "published": true
+    },
+    "vp-engineering-enterprise-ai": {
+      "approved": true,
+      "published": true
+    },
+    "head-of-data-ai-lending": {
+      "approved": true,
+      "published": true
+    },
+    "engineering-manager-enterprise-saas": {
+      "approved": true,
+      "published": true
+    },
+    "ai-ml-engineer": {
+      "approved": true,
+      "published": true
+    },
+    "deep-learning-engineer": {
+      "approved": true,
+      "published": true
+    },
+    "ml-engineer-voice-ai": {
+      "approved": true,
+      "published": true
+    },
+    "voice-ai-engineer": {
+      "approved": true,
+      "published": true
+    },
+    "ai-ml-engineer-speech-models": {
+      "approved": true,
+      "published": true
+    },
+    "data-scientist": {
+      "approved": true,
+      "published": true
+    },
+    "lead-data-scientist-recommendations": {
+      "approved": true,
+      "published": true
+    },
+    "founding-ai-evals-engineer": {
+      "approved": true,
+      "published": true
+    },
+    "ai-evaluation-engineer-healthtech": {
+      "approved": true,
+      "published": true
+    },
+    "backend-engineer": {
+      "approved": true,
+      "published": true
+    },
+    "senior-backend-engineer": {
+      "approved": true,
+      "published": true
+    },
+    "frontend-engineer-sde-iii": {
+      "approved": true,
+      "published": true
+    },
+    "mobile-engineer-flutter": {
+      "approved": true,
+      "published": true
+    },
+    "senior-sre-devops-engineer": {
+      "approved": true,
+      "published": true
+    },
+    "backend-engineer-java-distributed-systems": {
+      "approved": true,
+      "published": true
+    },
+    "mobile-platform-engineer-react-native-ios": {
+      "approved": true,
+      "published": true
+    },
+    "devops-lead-cloud-infrastructure": {
+      "approved": true,
+      "published": true
+    },
+    "security-engineer-application-cloud-ai": {
+      "approved": true,
+      "published": true
+    },
+    "product-manager-ai-powered-experiences": {
+      "approved": true,
+      "published": true
+    },
+    "enterprise-sales-b2b-technology": {
+      "approved": true,
+      "published": true
+    },
+    "backend-engineer-python-distributed-systems": {
+      "approved": true,
+      "published": true
+    },
+    "senior-ai-product-designer-ux-ui": {
+      "approved": true,
+      "published": true
+    },
+    "head-of-growth": {
+      "approved": true,
+      "published": true
+    },
+    "vp-of-engineering-ai": {
+      "approved": true,
+      "published": true
+    },
+    "ml-engineer-signal-processing-sensor-fusion": {
+      "approved": true,
+      "published": true
+    },
+    "ml-lead-signal-processing-edge-ml": {
+      "approved": true,
+      "published": true
+    },
+    "full-stack-engineer-ruby-on-rails-react": {
+      "approved": true,
+      "published": true
+    },
+    "enterprise-sales-leader": {
+      "approved": true,
+      "published": true
+    },
+    "cyber-grc-lead": {
+      "approved": true,
+      "published": true
+    },
+    "head-of-ai-document-legal-ai": {
+      "approved": true,
+      "published": true
+    },
+    "ai-full-stack-architect": {
+      "approved": true,
+      "published": true
+    },
+    "devops-architect": {
+      "approved": true,
+      "published": true
+    }
+  }
+}

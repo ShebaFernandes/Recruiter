@@ -1,0 +1,400 @@
+/* Candidate-only presentation. Shared shell and approved recruiter/auth pages stay untouched. */
+.app-shell:has(> .candidate-ui) { background: var(--enter-bg); }
+.candidate-ui {
+  --ink: var(--enter-text);
+  --muted: var(--enter-text-muted);
+  --line: var(--enter-border);
+  --sage: var(--enter-primary);
+  --sage-soft: var(--enter-primary-soft);
+  --candidate-accent: var(--enter-primary);
+  color: var(--ink);
+  font-size: var(--enter-text-base);
+  line-height: 1.55;
+}
+.candidate-ui.candidate-upload-first {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 28px;
+  padding: 48px 24px 64px;
+  background: var(--enter-bg);
+}
+.candidate-ui.candidate-studio { max-width: 1120px; padding: 36px 24px 64px; }
+.candidate-ui .candidate-welcome { min-width: 0; }
+.candidate-upload-first .candidate-welcome { width: min(1000px, 100%); text-align: center; }
+.candidate-ui .candidate-welcome h1 {
+  font: 500 clamp(36px, 4vw, 54px)/1.08 var(--enter-font-editorial);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin: 0;
+}
+.candidate-ui .candidate-welcome p {
+  font: 400 14px/1.6 var(--enter-font-ui);
+  color: var(--muted);
+  margin: 14px 0 0;
+  max-width: none;
+}
+.candidate-ui .studio-hero { align-items: center; gap: 24px; margin-bottom: 26px; }
+.candidate-ui .completion-card { min-width: 240px; padding: 12px; box-shadow: none; gap: 10px; }
+.candidate-ui .completion-ring { width: 44px; height: 44px; flex: none; }
+.candidate-ui .completion-ring span, .candidate-ui .completion-card>div:last-child span { font-size: var(--enter-text-xs); }
+.candidate-ui .completion-card b { font: 600 14px/1.4 var(--enter-font-ui); }
+.candidate-ui .candidate-upload-card { width: min(1000px, 100%); padding: 24px; border-radius: var(--enter-radius-card); box-shadow: var(--enter-shadow-card); }
+.candidate-ui .cv-dropzone { grid-template-columns: minmax(0, 1fr); min-height: 260px; padding: 28px 90px; background: var(--enter-bg); border: 1px dashed var(--enter-border); border-radius: var(--enter-radius-control); transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+.candidate-ui .cv-dropzone:focus-within { border-color: var(--candidate-accent); box-shadow: var(--enter-focus-halo); }
+@media (hover: hover) and (pointer: fine) { .candidate-ui .cv-dropzone:not(.busy):not(.failed):hover { border-color: var(--candidate-accent); background: var(--sage-soft); } }
+.candidate-ui .cv-dropzone.dragging { background: var(--sage-soft); border-color: var(--candidate-accent); box-shadow: inset 0 0 0 1px var(--candidate-accent); }
+.candidate-ui .cv-dropzone.busy { border-style: solid; background: var(--enter-primary-soft); border-color: var(--enter-border); }
+.candidate-ui .cv-dropzone.failed { border-style: solid; background: var(--enter-error-soft); border-color: var(--enter-error); }
+.candidate-ui .cv-mark { width: 48px; height: 48px; top: 24px; left: 24px; background: var(--sage-soft); color: var(--sage); font-size: 19px; }
+.candidate-ui .cv-drop-content { min-width: 0; width: 100%; }
+.candidate-ui .cv-drop-content h2 { font: 500 30px/1.15 var(--enter-font-editorial); margin: 0; }
+.candidate-ui .cv-drop-content p { font-size: var(--enter-text-base); line-height: 1.6; margin: 10px 0 20px; }
+.candidate-ui .cv-drop-content strong { font-size: var(--enter-text-base); overflow-wrap: anywhere; }
+.candidate-ui .cv-drop-content>small { font-size: var(--enter-text-xs); color: var(--muted); }
+.candidate-ui .cv-file-button { min-height: var(--enter-control-standard); padding: 10px 16px; border-color: var(--line); background: var(--enter-surface); font-size: var(--enter-text-base); }
+.candidate-ui .candidate-upload-points { gap: 12px; margin-top: 20px; }
+.candidate-ui .candidate-upload-points>div { min-height: 0; padding: 16px; background: var(--enter-bg); gap: 7px; border-radius: var(--enter-radius-control); }
+.candidate-ui .candidate-upload-points span { font-size: var(--enter-text-xs); color: var(--muted); letter-spacing: .05em; }
+.candidate-ui .candidate-upload-points b { font-size: var(--enter-text-base); font-weight: 500; }
+.candidate-ui .processing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.candidate-ui .resume-launch.has-resume { padding: 20px; gap: 14px; border-radius: var(--enter-radius-card); box-shadow: none; background: var(--enter-surface); }
+.candidate-ui .resume-icon { width: 42px; height: 42px; min-width: 42px; border-radius: var(--enter-radius-control); }
+.candidate-ui .resume-launch-copy { gap: 12px; }
+.candidate-ui .resume-launch-copy span { font-size: var(--enter-text-xs); letter-spacing: .08em; }
+.candidate-ui .resume-launch h2 { font-size: 26px; line-height: 1.2; }
+.candidate-ui .resume-launch p { font-size: var(--enter-text-base); line-height: 1.5; }
+.candidate-ui .resume-action { font-size: var(--enter-text-base); min-height: var(--enter-control-standard); background: var(--enter-surface); font-weight: 600; }
+.candidate-ui .resume-file>span { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; font-size: var(--enter-text-sm); }
+.candidate-ui .resume-file small { font-size: var(--enter-text-xs); }
+.candidate-ui .resume-file a { flex: none; width: 44px; height: 44px; border-radius: var(--enter-radius-control); }
+.candidate-ui .success, .candidate-ui .error { font-size: var(--enter-text-base); line-height: 1.5; overflow-wrap: anywhere; }
+.candidate-ui .success { color: var(--enter-success); background: var(--enter-success-soft); }
+.candidate-ui .missing-callout { background: var(--enter-primary-soft); border-color: var(--enter-border); padding: 20px; gap: 14px; }
+.candidate-ui .missing-callout-icon { width: 36px; height: 36px; background: var(--sage-soft); color: var(--sage); }
+.candidate-ui .missing-callout span { font-size: var(--enter-text-xs); letter-spacing: .06em; }
+.candidate-ui .missing-callout p { font-size: var(--enter-text-base); color: var(--muted); }
+.candidate-ui .missing-preview span { letter-spacing: 0; font-size: var(--enter-text-xs); line-height: 1.5; color: var(--muted); background: var(--enter-surface); }
+.candidate-ui .missing-preview small { font-size: var(--enter-text-xs); color: var(--muted); }
+.candidate-ui .quick-step { padding: 24px; border-color: var(--enter-border); background: var(--enter-surface); box-shadow: none; scroll-margin-top: 82px; }
+.candidate-ui .quick-step-count { font-size: var(--enter-text-xs); }
+.candidate-ui .quick-step h2 { font-size: 28px; line-height: 1.2; padding-right: 28px; }
+.candidate-ui .quick-step p { font-size: var(--enter-text-base); }
+.candidate-ui .quick-step-close { width: 44px; height: 44px; }
+.candidate-ui .quick-step-form { flex-wrap: wrap; }
+.candidate-ui .quick-step-form>input { min-width: 0; }
+.candidate-ui .skip-detail { font-size: var(--enter-text-base); min-height: 44px; }
+.candidate-ui .profile-board { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.candidate-ui .profile-section { grid-column: 1; padding: 20px; box-shadow: none; min-width: 0; }
+.candidate-ui .profile-section-head>div { min-width: 0; }
+.candidate-ui .profile-section-head>div>span, .candidate-ui .proud-card>span { font-size: var(--enter-text-xs); letter-spacing: .08em; }
+.candidate-ui .profile-section h2 { font-size: 27px; line-height: 1.2; margin: 4px 0; overflow-wrap: anywhere; }
+.candidate-ui .profile-section-head p, .candidate-ui .profile-summary { font-size: var(--enter-text-base); }
+.candidate-ui .profile-section-head>button, .candidate-ui .proud-answer button { font-size: var(--enter-text-base); min-height: var(--enter-control-standard); padding: 9px 12px; flex: none; background: var(--enter-surface); }
+.candidate-ui .profile-headline { font-family: var(--enter-font-ui); font-size: 17px; margin: 12px 0 10px; }
+.candidate-ui .profile-fact-chips span { font-size: var(--enter-text-sm); background: var(--enter-primary-soft); }
+.candidate-ui .profile-summary { margin-top: 12px; }
+.candidate-ui .card-edit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; margin-top: 16px; }
+.candidate-ui .card-edit-grid label, .candidate-ui .experience-edit-row label, .candidate-ui .account-controls form label { font-size: var(--enter-text-sm); min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.candidate-ui input:not([type=file]):not([type=checkbox]), .candidate-ui textarea {
+  min-width: 0; max-width: 100%; font-size: var(--enter-text-base); font-weight: 400; color: var(--ink); background: var(--enter-surface);
+  border: 1px solid var(--enter-border); border-radius: var(--enter-radius-control); padding: 10px 12px;
+  transition: border-color var(--enter-transition), box-shadow var(--enter-transition);
+}
+.candidate-ui textarea { resize: vertical; line-height: 1.6; }
+.candidate-ui .card-edit-actions { margin-top: 12px; gap: 10px; flex-wrap: wrap; }
+.candidate-ui .card-edit-actions>button:not(.primary) { font-size: var(--enter-text-base); min-height: var(--enter-control-standard); }
+.candidate-ui .editable-chips { margin-top: 12px; }
+.candidate-ui .editable-chips>button { font-size: var(--enter-text-base); min-height: 40px; border-color: var(--enter-border); background: var(--enter-primary-soft); font-weight: 500; }
+.candidate-ui .editable-chips input { width: 150px; border-radius: 999px 0 0 999px; border-right: 0; }
+.candidate-ui .editable-chips form button { min-width: 44px; border-color: var(--enter-border); border-style: solid; }
+.candidate-ui .experience-list { margin-top: 14px; }
+.candidate-ui .experience-list article { padding-bottom: 16px; }
+.candidate-ui .experience-list article:last-child { padding-bottom: 0; }
+.candidate-ui .experience-list small { font-size: var(--enter-text-xs); }
+.candidate-ui .experience-list h3 { font: 600 16px/1.5 var(--enter-font-ui); margin: 2px 0; }
+.candidate-ui .experience-list b, .candidate-ui .experience-list p { font-size: var(--enter-text-base); }
+.candidate-ui .experience-list article>div { min-width: 0; overflow-wrap: anywhere; }
+.candidate-ui .experience-mark { margin-top: 6px; border-color: var(--enter-border); }
+.candidate-ui .experience-edit-row { grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--enter-bg); padding: 16px; gap: 12px; border: 1px solid var(--line); }
+.candidate-ui .experience-description, .candidate-ui .experience-gap-reason { grid-column: 1/-1; }
+.candidate-ui .experience-edit-row>button { width: 44px; height: 44px; justify-self: end; grid-column: 1/-1; grid-row: auto; }
+.candidate-ui .experience-editor .add-row, .candidate-ui .empty-section { font-size: var(--enter-text-base); min-height: 44px; background: var(--enter-primary-soft); }
+.candidate-ui .education-list span { font-size: var(--enter-text-base); background: var(--enter-bg); padding: 12px; overflow-wrap: anywhere; }
+.candidate-ui .education-list svg { flex: none; }
+.candidate-ui .proud-card { background: var(--enter-surface); }
+.candidate-ui .proud-badge { width: 32px; height: 32px; background: var(--sage-soft); color: var(--sage); margin-bottom: 12px; }
+.candidate-ui .proud-badge svg { width: 18px; }
+.candidate-ui .proud-card>p { font-size: var(--enter-text-base); margin-bottom: 12px; }
+.candidate-ui .proud-card form { align-items: flex-start; flex-direction: column; gap: 12px; }
+.candidate-ui .proud-input { width: 100%; min-width: 0; }
+.candidate-ui .proud-input textarea { width: 100%; min-height: 130px; background: var(--enter-primary-soft); }
+.candidate-ui .proud-input span { font-size: var(--enter-text-xs); }
+.candidate-ui .proud-answer { margin-top: 14px; border-left-width: 2px; }
+.candidate-ui .proud-answer p { font-size: 20px; overflow-wrap: anywhere; }
+.candidate-ui .preferences-card>h3 { font-size: var(--enter-text-base); margin: 20px 0 10px; }
+.candidate-ui .visibility-grid>button { min-width: 0; padding: 14px; background: var(--enter-surface); gap: 5px; }
+.candidate-ui .visibility-grid>button:hover { background: var(--enter-primary-soft); border-color: var(--enter-primary); box-shadow: none; }
+.candidate-ui .visibility-grid>button.selected { border-color: var(--candidate-accent); background: var(--enter-primary-soft); box-shadow: inset 0 0 0 1px var(--candidate-accent); }
+.candidate-ui .visibility-grid b { font-size: var(--enter-text-base); }
+.candidate-ui .visibility-grid small { font-size: var(--enter-text-xs); line-height: 1.5; }
+.candidate-ui .visibility-icon { background: var(--sage-soft); }
+.candidate-ui .work-mode-row button, .candidate-ui .choice-row button { font-size: var(--enter-text-base); min-height: var(--enter-control-standard); background: var(--enter-surface); }
+.candidate-ui .work-mode-row button.selected, .candidate-ui .choice-row button.selected { background: var(--enter-primary-soft); border-color: var(--candidate-accent); color: var(--sage); box-shadow: inset 0 0 0 1px var(--candidate-accent); }
+.candidate-ui .paused-note { font-size: var(--enter-text-base); align-items: flex-start; }
+.candidate-ui .paused-note svg { flex: none; margin-top: 3px; }
+.candidate-ui .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.candidate-ui .contact-links span { font-size: var(--enter-text-base); background: var(--enter-bg); overflow: visible; overflow-wrap: anywhere; min-width: 0; }
+.candidate-ui .submission-stage { background: var(--enter-primary-soft); color: var(--ink); padding: 20px; border: 1px solid var(--enter-border); box-shadow: none; }
+.candidate-ui .submission-stage.submitted { background: var(--enter-success-soft); }
+.candidate-ui .submission-mark { background: var(--enter-surface); color: var(--sage); width: 40px; height: 40px; }
+.candidate-ui .submission-stage span, .candidate-ui .review-submit-head span, .candidate-ui .account-controls>div>span { font-size: var(--enter-text-xs); color: var(--sage); letter-spacing: .08em; }
+.candidate-ui .submission-stage.submitted :is(.submission-mark, span) { color: var(--enter-success); }
+.candidate-ui .submission-stage p { font-size: var(--enter-text-base); color: var(--muted); }
+.candidate-ui .submission-stage small { font-size: var(--enter-text-xs); color: var(--muted); }
+.candidate-ui .submission-stage>button:not(.primary) { color: var(--ink); border-color: var(--line); background: var(--enter-surface); font-size: var(--enter-text-base); min-height: var(--enter-control-standard); }
+.candidate-ui .submission-visibility-note { color: var(--enter-warning) !important; }
+.candidate-ui .review-submit { padding: 24px; box-shadow: none; scroll-margin-top: 82px; }
+.candidate-ui .review-submit-head h2 { font-size: 30px; line-height: 1.2; }
+.candidate-ui .review-submit-head p { font-size: var(--enter-text-base); }
+.candidate-ui .review-submit-head>button { width: 44px; height: 44px; flex: none; }
+.candidate-ui .review-snapshot>div { background: var(--enter-bg); align-items: flex-start; }
+.candidate-ui .review-snapshot small { font-size: var(--enter-text-xs); }
+.candidate-ui .review-snapshot b { font-size: var(--enter-text-base); white-space: normal; overflow-wrap: anywhere; }
+.candidate-ui .review-requirements h3 { font-size: var(--enter-text-base); }
+.candidate-ui .review-requirements button { margin-top: 8px; font-size: var(--enter-text-base); }
+.candidate-ui .review-requirements button small { font-size: var(--enter-text-xs); }
+.candidate-ui .review-requirements ul { font-size: var(--enter-text-base); columns: 1; }
+.candidate-ui .requirement-ready { font-size: var(--enter-text-base); align-items: flex-start; color: var(--enter-success); }
+.candidate-ui .requirement-ready svg { flex: none; }
+.candidate-ui .submission-consent { background: var(--enter-primary-soft); border-color: var(--enter-border); }
+.candidate-ui .submission-consent>span { font-size: var(--enter-text-base); color: var(--muted); }
+.candidate-ui .submission-consent b { font-size: var(--enter-text-base); }
+.candidate-ui .submission-consent small { font-size: var(--enter-text-xs); }
+.candidate-ui .review-submit-actions>button:not(.primary) { font-size: var(--enter-text-base); min-height: var(--enter-control-standard); }
+.candidate-ui .account-controls { padding: 20px; align-items: flex-start; }
+.candidate-ui .account-controls p { font-size: var(--enter-text-base); }
+.candidate-ui .account-controls form { min-width: 0; flex: 1 0 42%; grid-template-columns: minmax(0,1fr); }
+.candidate-ui .account-controls form button, .candidate-ui .delete-account-trigger { font-size: var(--enter-text-base); min-height: var(--enter-control-standard); white-space: normal; }
+.candidate-ui .primary { background: var(--enter-primary); font-size: var(--enter-text-base); min-height: var(--enter-control-standard); padding: 11px 16px; font-weight: 600; }
+.candidate-ui .primary:hover { background: var(--enter-primary-hover); transform: none; }
+.candidate-ui button, .candidate-ui a, .candidate-ui .resume-action, .candidate-ui .cv-file-button { transition: background-color var(--enter-transition), border-color var(--enter-transition), color var(--enter-transition); }
+.candidate-ui button:focus-visible, .candidate-ui a:focus-visible, .candidate-ui input:focus-visible, .candidate-ui textarea:focus-visible, .candidate-ui .cv-file-button:focus-within, .candidate-ui .resume-action:focus-within { outline: var(--enter-focus-ring); outline-offset: var(--enter-focus-offset); box-shadow: none; }
+.candidate-ui .resume-action:hover, .candidate-ui .cv-file-button:hover { transform: none; border-color: var(--enter-primary); background: var(--enter-primary-soft); }
+.candidate-ui .profile-section, .candidate-ui .review-submit, .candidate-ui .quick-step { scroll-margin-top: 82px; }
+@media (max-width: 1050px) {
+  .candidate-ui .studio-hero { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .candidate-ui .completion-card { min-width: 0; margin: 0; width: auto; }
+  .candidate-ui .review-snapshot { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .candidate-ui.candidate-upload-first, .candidate-ui.candidate-studio { padding: 28px 16px 48px; }
+  .candidate-ui .candidate-welcome h1 { font-size: 39px; }
+  .candidate-ui .candidate-welcome p { font-size: var(--enter-text-sm); max-width: 320px; }
+  .candidate-upload-first .candidate-welcome p { margin-inline: auto; }
+  .candidate-ui .candidate-upload-card { padding: 16px; }
+  .candidate-ui .cv-dropzone { padding: 20px 16px; gap: 14px; min-height: 0; }
+  .candidate-ui .cv-mark { position: static; transform: none; }
+  .candidate-ui .cv-drop-content h2 { font-size: 28px; }
+  .candidate-ui .candidate-upload-points { grid-template-columns: 1fr; gap: 8px; }
+  .candidate-ui .candidate-upload-points>div { padding: 12px; }
+  .candidate-ui .resume-launch.has-resume { padding: 16px; grid-template-columns: minmax(0,1fr); }
+  .candidate-ui .resume-launch-copy { align-items: flex-start; }
+  .candidate-ui .resume-icon { width: 32px; height: 32px; min-width: 32px; }
+  .candidate-ui .resume-launch h2 { font-size: 24px; }
+  .candidate-ui .resume-action { white-space: normal; }
+  .candidate-ui .missing-callout { padding: 16px; grid-template-columns: minmax(0,1fr); }
+  .candidate-ui .missing-preview { display: flex; }
+  .candidate-ui .missing-preview span { flex-wrap: wrap; }
+  .candidate-ui .quick-step, .candidate-ui .profile-section, .candidate-ui .review-submit, .candidate-ui .account-controls { padding: 18px; }
+  .candidate-ui .quick-step-close { top: 8px; right: 8px; }
+  .candidate-ui .card-edit-grid, .candidate-ui .experience-edit-row, .candidate-ui .contact-links { grid-template-columns: minmax(0,1fr); }
+  .candidate-ui .experience-edit-row { padding: 12px; }
+  .candidate-ui input:not([type=file]):not([type=checkbox]), .candidate-ui textarea { font-size: var(--enter-text-input); }
+  .candidate-ui .editable-chips>button { min-height: var(--enter-control-standard); }
+  .candidate-ui .profile-section-head { gap: 10px; }
+  .candidate-ui .visibility-grid { grid-template-columns: minmax(0,1fr); }
+  .candidate-ui .proud-card form>.primary { margin: 0; }
+  .candidate-ui .submission-stage { grid-template-columns: minmax(0,1fr); padding: 18px; gap: 12px; }
+  .candidate-ui .review-submit-head { gap: 8px; }
+  .candidate-ui .review-submit-head h2 { font-size: 27px; }
+  .candidate-ui .account-controls { display: block; }
+  .candidate-ui .account-controls form>div { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .candidate-ui *, .candidate-ui *::before, .candidate-ui *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Keep the signed-in candidate navigation visible throughout page scrolling. */
+.app-shell:has(.candidate-platform-nav) { padding-top:66px; }
+.app-shell:has(.candidate-platform-nav)>header { position:fixed; top:0; left:0; right:0; z-index:100; }
+@media(max-width:760px) {
+ .app-shell:has(.candidate-platform-nav) { padding-top:104px; }
+}
+
+/* Keep only the blue Opportunities label in the page introduction. */
+.app-shell>header .candidate-platform-nav:empty { display:none; }
+@media(max-width:760px) {
+ .app-shell:has(.candidate-platform-nav:empty) { padding-top:52px; }
+ .app-shell:has(.candidate-platform-nav:empty)>header { min-height:52px; height:52px; grid-template-rows:52px; }
+}
+
+/* Continuous charcoal framing for the signed-in candidate header. */
+.app-shell:has(.candidate-platform-nav)>header { background:#222224; border-bottom-color:#ffffff16; color:#f6f4ef; }
+.app-shell:has(.candidate-platform-nav)>header .brand,
+.app-shell:has(.candidate-platform-nav)>header .header-user,
+.app-shell:has(.candidate-platform-nav)>header .candidate-account-trigger { color:#f6f4ef; }
+.app-shell:has(.candidate-platform-nav)>header .brand img,
+.app-shell:has(.candidate-platform-nav)>header .brand svg { filter:brightness(0) invert(1); }
+.app-shell:has(.candidate-platform-nav)>header .candidate-menu-avatar { background:#3b3b3e; color:#f6f4ef; }
+.app-shell:has(.candidate-platform-nav)>header .candidate-platform-nav>button { color:#f6f4ef; }
+.app-shell:has(.candidate-platform-nav)>header .brand img { filter:invert(1); mix-blend-mode:screen; }
+
+/* Let the candidate account bar scroll away with the page. */
+.app-shell:has(.candidate-platform-nav) { padding-top:0; }
+.app-shell:has(.candidate-platform-nav)>header { position:relative; top:auto; left:auto; right:auto; }
+
+/* Plain initials, or the candidate's private uploaded photo. */
+.app-shell:has(.candidate-platform-nav)>header .candidate-menu-avatar { background:transparent; border:0; box-shadow:none; color:#f6f4ef; font-weight:600; }
+.candidate-menu-avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+
+/* White ENTER wordmark on the charcoal candidate header. */
+.app-shell:has(.candidate-platform-nav)>header .brand img { filter:grayscale(1) invert(1) contrast(1.2); mix-blend-mode:screen; }
+
+/* Continuous charcoal header without a divider. */
+.app-shell:has(.candidate-platform-nav)>header { border-bottom:0; }
+
+/* Bring the Opportunities introduction into the logo row on desktop. */
+@media(min-width:761px) {
+ .app-shell:has(.candidate-platform-nav:empty)>header { height:0; min-height:0; padding:0; overflow:visible; }
+ .app-shell:has(.candidate-platform-nav:empty)>header>.brand { position:absolute; top:16px; left:28px; }
+ .app-shell:has(.candidate-platform-nav:empty)>header>.header-user { position:absolute; top:14px; right:28px; }
+ .candidate-platform-opportunities .opp-directory-redesign .opp-hero { padding-top:18px; }
+}
+.app-shell:has(.candidate-platform-nav:empty)>header>.brand { mix-blend-mode:screen; }
+.app-shell:has(.candidate-platform-nav:empty) { padding-top:0; }
+
+/* Transparent official wordmark, with no rectangular image background. */
+.app-shell:has(.candidate-platform-nav)>header .brand svg { display:block; width:82px; height:34px; filter:brightness(0) invert(1); background:transparent; }
+.app-shell:has(.candidate-platform-nav)>header .brand { background:transparent; mix-blend-mode:normal; }
+
+/* White framing for the initial CV-upload screen only. */
+.app-shell:has(.onboarding-upload)>header { background:#fff; color:#303840; }
+.app-shell:has(.onboarding-upload)>header .brand svg { filter:none; }
+.app-shell:has(.onboarding-upload)>header .candidate-account-trigger,
+.app-shell:has(.onboarding-upload)>header .header-user,
+.app-shell:has(.onboarding-upload)>header .candidate-menu-avatar { color:#303840; }
+.cv-upload-footer { width:100vw; position:relative; left:50%; margin-left:-50vw; margin-top:40px; background:#fff; color:#303840; }
+.cv-upload-footer .site-footer-surface { background:#fff; }
+.cv-upload-footer .site-footer { border:0; padding:28px 32px; }
+.cv-upload-footer .site-footer-brand svg { width:92px; height:32px; }
+
+/* Slim warm-ivory framing, with the upload footer flush to the page bottom. */
+.app-shell:has(.onboarding-upload)>header { background:#faf7f0; height:58px; min-height:58px; display:flex; }
+.app-shell:has(.onboarding-upload) .candidate-tab-panel { min-height:0; }
+.candidate-experience:has(.onboarding-upload) { display:flex; flex-direction:column; min-height:calc(100dvh - 58px); padding-bottom:0; }
+.candidate-experience:has(.onboarding-upload) .cp-profile-workspace { width:100%; }
+.cv-upload-footer { margin-top:auto; flex-shrink:0; background:#faf7f0; }
+.cv-upload-footer .site-footer-surface { background:#faf7f0; }
+.cv-upload-footer .site-footer { padding:12px 32px; gap:12px 24px; }
+.cv-upload-footer .site-footer-brand svg { width:78px; height:26px; }
+@media(max-width:600px) {
+ .cv-upload-footer .site-footer { padding:12px 20px; gap:8px; }
+}
+
+/* Align ENTER marks with the upload page's framing. */
+.app-shell:has(.onboarding-upload)>header { align-items:center; padding-inline:max(24px,calc((100vw - 1240px)/2)); }
+.app-shell:has(.onboarding-upload)>header .brand { display:flex; align-items:center; justify-content:center; height:32px; padding:0; margin:0; line-height:0; flex-shrink:0; }
+.app-shell:has(.onboarding-upload)>header .brand svg { width:82px; height:26px; }
+.cv-upload-footer .site-footer { max-width:1240px; padding-inline:0; }
+.cv-upload-footer .site-footer-brand { display:flex; align-items:center; line-height:0; }
+.cv-upload-footer .site-footer-brand svg { width:82px; height:26px; }
+@media(max-width:1288px) { .cv-upload-footer .site-footer { padding-inline:24px; } }
+@media(max-width:600px) {
+ .app-shell:has(.onboarding-upload)>header { padding-inline:20px; }
+ .cv-upload-footer .site-footer-brand { justify-self:center; }
+}
+
+/* CV upload keeps only a floating account control above the content. */
+.app-shell:has(.onboarding-upload)>header { height:0; min-height:0; padding:0; background:transparent; border:0; overflow:visible; }
+.app-shell:has(.onboarding-upload)>header>.brand,
+.app-shell:has(.onboarding-upload)>header>.candidate-platform-nav { display:none; }
+.app-shell:has(.onboarding-upload)>header>.header-user { position:absolute; top:16px; right:24px; }
+.candidate-experience:has(.onboarding-upload) { min-height:100dvh; }
+@media(max-width:600px) {
+ .app-shell:has(.onboarding-upload)>header>.header-user { top:12px; right:16px; }
+ .candidate-experience:has(.onboarding-upload) { padding-top:56px; }
+}
+
+.candidate-platform-opportunities .opp-directory-redesign .opp-hero { padding-top:42px; }
+
+/* Keep only the account control over the application CV entry background. */
+.app-shell:has(.opportunity-application-page.is-cv)>header { height:0; min-height:0; padding:0; background:transparent; border:0; overflow:visible; }
+.app-shell:has(.opportunity-application-page.is-cv)>header>.brand,
+.app-shell:has(.opportunity-application-page.is-cv)>header>.candidate-platform-nav { display:none; }
+.app-shell:has(.opportunity-application-page.is-cv)>header>.header-user { position:absolute; top:16px; right:24px; color:#171717; }
+.app-shell:has(.opportunity-application-page.is-cv) .candidate-account-trigger,
+.app-shell:has(.opportunity-application-page.is-cv) .candidate-menu-avatar { color:#171717; }
+
+.cv-upload-footer,
+.cv-upload-footer .site-footer-surface,
+.cv-upload-footer .site-footer { background:#f5efe3; }
+
+/* Talent Network entry mirrors the CV application entry. */
+.candidate-experience:has(.onboarding-upload) { padding-top:60px; }
+.candidate-experience:has(.onboarding-upload) .cp-profile-workspace { flex:1; display:flex; align-items:center; justify-content:center; }
+.candidate-experience:has(.onboarding-upload) .cp-profile-main { width:100%; }
+.onboarding-upload.upload-chapter { overflow:visible; padding:0 24px 32px; gap:28px; }
+.upload-chapter .upload-chapter-panel { max-width:860px; background:#faf7f0; }
+.upload-chapter .cp-upload { background:#fffdf8; }
+.upload-chapter .onboarding-upload-copy>p:last-child { font-family:var(--enter-font-editorial); font-size:18px; }
+.upload-chapter-panel h2 { font-family:var(--enter-font-editorial); font-size:30px; font-weight:400; }
+.talent-upload-back { position:fixed; top:16px; left:24px; z-index:5; display:inline-flex; align-items:center; gap:10px; background:transparent; border:0; padding:4px 0; color:#171717; font-size:13px; }
+.talent-upload-back svg { transform:scaleX(-1); }
+@media(max-width:600px) {
+ .candidate-experience:has(.onboarding-upload) { padding-top:60px; }
+ .onboarding-upload.upload-chapter { padding-inline:16px; }
+ .talent-upload-back { left:16px; top:12px; }
+}
+.candidate-experience .talent-upload-back { position:absolute; top:16px; left:24px; background:transparent; border:0; box-shadow:none; padding:4px 0; color:#171717; font-size:13px; font-weight:400; }
+.candidate-experience:has(.onboarding-upload) { position:relative; }
+.candidate-experience .talent-upload-back { position:fixed; }
+
+.candidate-experience .talent-upload-back:hover,
+.candidate-experience .talent-upload-back:active { background:transparent; color:#171717; box-shadow:none; }
+
+.candidate-experience button.talent-upload-back,
+.candidate-experience button.talent-upload-back:hover:not(:disabled),
+.candidate-experience button.talent-upload-back:active:not(:disabled) { background:transparent; border-color:transparent; box-shadow:none; color:#171717; }
+
+/* Candidate profile uses the background directly, with a floating account control. */
+.app-shell:has(.candidate-experience)>header { height:0; min-height:0; padding:0; background:transparent; border:0; overflow:visible; }
+.app-shell:has(.candidate-experience)>header>.brand,
+.app-shell:has(.candidate-experience)>header>.candidate-platform-nav { display:none; }
+.app-shell:has(.candidate-experience)>header>.header-user { position:absolute; top:16px; right:24px; color:#171717; }
+.app-shell:has(.candidate-experience) .candidate-account-trigger,
+.app-shell:has(.candidate-experience) .candidate-menu-avatar { color:#171717; }
+.candidate-experience:not(:has(.onboarding-upload)) { padding-top:60px; }
+@media(max-width:600px) {
+ .app-shell:has(.candidate-experience)>header>.header-user { top:12px; right:16px; }
+}
+
+.app-shell:has(.candidate-experience)>header .candidate-account-trigger,
+.app-shell:has(.candidate-experience)>header .candidate-menu-avatar,
+.app-shell:has(.candidate-experience)>header .candidate-account-trigger>svg,
+.app-shell:has(.opportunity-application-page.is-cv)>header .candidate-account-trigger,
+.app-shell:has(.opportunity-application-page.is-cv)>header .candidate-menu-avatar,
+.app-shell:has(.opportunity-application-page.is-cv)>header .candidate-account-trigger>svg { color:#171717; }
+
+/* Standard full-width footer for saved candidate profiles as well as CV entry. */
+.candidate-experience:has(.cv-upload-footer) { display:flex; flex-direction:column; min-height:100dvh; padding-bottom:0; }
+.candidate-experience .cv-upload-footer { margin-top:auto; flex-shrink:0; }
+.candidate-experience .cv-upload-footer .site-footer { display:grid; }
+
+@media(max-width:760px){
+ .app-shell:has(.candidate-platform-nav)>header .candidate-account-name,
+ .app-shell:has(.candidate-experience)>header .candidate-account-name,
+ .app-shell:has(.opportunity-application-page)>header .candidate-account-name { max-width:90px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+ .app-shell:has(.candidate-experience)>header .candidate-account-trigger { font-size:12px; min-height:40px; }
+}

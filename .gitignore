@@ -1,10 +1,15 @@
 .DS_Store
 .env
+.env.production
+frontend/.env.local
+*.dump
+backups/
 .venv/
 __pycache__/
 *.py[cod]
 backend/db.sqlite3
 backend/media/
+backend/staticfiles/
 frontend/node_modules/
 frontend/dist/
 frontend/*.tsbuildinfo
@@ -12,5 +17,31 @@ frontend/vite.config.js
 frontend/vite.config.d.ts
 test-results/
 playwright-report/
+.local-benchmark/
 .pytest_cache/
 .ruff_cache/
+*.mov
+
+.local-*.log
+
+# Public local embedding weights are prepared separately, not committed.
+backend/semantic_models/
+.env.smtp.local
+.smtp-test.local.json
+
+# Local screenshots, resume samples and copied verification outputs may contain personal data.
+review/
+
+# Editor backup of local credentials.
+.env.save
+
+# Canonical production source includes only reviewed, public legal/Google artifacts.
+!production/source/review/
+!production/source/review/**
+production/.last-live-check.json
+production/source/.venv/
+production/source/**/.env*
+
+production/source/frontend/node_modules
+production/source/frontend/dist/
+production/source/frontend/*.tsbuildinfo

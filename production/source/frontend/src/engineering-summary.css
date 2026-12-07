@@ -1,0 +1,9 @@
+.embedded-engineering-profile .engineering-tools { margin: 12px 0; }
+.embedded-engineering-profile summary { cursor: pointer; line-height: 1.5; }
+.engineering-finding { margin: 12px 0; padding: 16px; border: 1px solid var(--border, #dce2e6); border-radius: 12px; background: var(--surface, #fff); overflow-wrap: anywhere; }
+.engineering-finding > summary strong { font-weight: 500; }
+.engineering-finding > summary span { display: block; margin-top: 8px; font-size: .88em; text-transform: capitalize; color: var(--text-muted, #626a72); }
+.engineering-finding > summary .engineering-open { color: var(--accent, #33757b); }
+.engineering-finding[open] > summary { margin-bottom: 18px; }
+.engineering-finding input, .engineering-finding select { max-width: 100%; box-sizing: border-box; }
+.engineering-finding blockquote { margin-inline: 12px; }

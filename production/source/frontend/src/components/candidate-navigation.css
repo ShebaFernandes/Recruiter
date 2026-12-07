@@ -1,0 +1,20 @@
+.simple-landing .ce-candidates-menu { position:relative; }
+.simple-landing .ce-candidates-menu > summary { display:flex; align-items:center; gap:6px; cursor:pointer; list-style:none; }
+.ce-candidates-menu > summary::-webkit-details-marker { display:none; }
+.ce-candidates-menu > summary svg { transition:transform .16s ease; }
+.ce-candidates-menu[open] > summary svg { transform:rotate(180deg); }
+.ce-candidates-menu__items { position:absolute; top:calc(100% - 6px); left:0; right:auto; z-index:60; min-width:0; width:max-content; padding:3px; border:1px solid #dce0e4; border-radius:6px; background:#fffefa; box-shadow:0 8px 24px #17213b16; }
+.simple-landing .ce-candidates-menu__items a { display:block; margin:0; padding:6px 8px; border-radius:4px; color:#303944; font:inherit; font-size:13px; font-weight:400; line-height:1.4; text-decoration:none; white-space:nowrap; }
+.simple-landing .ce-candidates-menu__items a:is(:hover,:focus-visible) { background:#edf1ee; color:#17213b; text-decoration:none; }
+.ce-candidates-menu > summary:focus-visible { outline:2px solid #285e58; outline-offset:5px; border-radius:3px; }
+@media(max-width:760px) {
+ .simple-landing .ce-masthead .ce-candidates-menu--mobile > summary { justify-content:space-between; width:100%; min-width:0; min-height:36px; height:auto; margin:0; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:#17213b; font:inherit; font-size:12px; text-align:left; box-sizing:border-box; }
+ .ce-candidates-menu--mobile .ce-candidates-menu__items { position:static; min-width:0; padding:0 0 4px 8px; border:0; background:transparent; box-shadow:none; }
+ .simple-landing .ce-candidates-menu--mobile .ce-candidates-menu__items a { padding:8px 12px; font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) { .ce-candidates-menu > summary svg { transition:none; } }
+
+.simple-landing .ce-masthead .ce-candidates-menu > summary::after { content:none!important; display:none!important; }
+.ce-candidates-menu__items a:focus-visible { outline:2px solid #285e58; outline-offset:2px; }
+
+.simple-landing .ce-masthead .ce-candidates-menu > summary svg { display:block; flex:none; }

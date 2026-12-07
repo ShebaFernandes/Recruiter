@@ -1,0 +1,17 @@
+/* Recruiter-only outline treatment; original layout, borders and shadows stay intact. */
+.app-shell .recruiter-page.recruiter-integrated,
+.app-shell .recruiter-page.recruiter-integrated :where(*) {
+  outline: none !important;
+}
+/* Remove focus halos without changing ordinary card or panel shadows. */
+.app-shell .recruiter-page.recruiter-integrated :is(input,select,textarea,button):focus,
+.app-shell .recruiter-page.recruiter-integrated :is(form,.company-search,.search-composer):focus-within {
+  box-shadow: none !important;
+}
+/* Keep keyboard navigation visible without drawing an outline. */
+.app-shell .recruiter-page.recruiter-integrated :is(button,a,input,select,textarea,[tabindex]):focus-visible {
+  background-color: #e7eef4 !important;
+  color: #142d40 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}

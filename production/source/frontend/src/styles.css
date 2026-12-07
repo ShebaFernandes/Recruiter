@@ -1,0 +1,23 @@
+@import './assets/fonts/fonts.css';
+
+@import './design-tokens.css';
+
+:root{font-family:var(--enter-font-ui);color:var(--enter-text);background:var(--enter-bg);font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,textarea,select{font:inherit}button,a{transition:var(--enter-transition)}button{cursor:pointer;color:inherit}h1,h2,h3,p{margin-top:0}em{font-family:var(--serif);font-weight:500;color:var(--sage)}.primary{border:0;border-radius:var(--enter-radius-control);background:var(--enter-primary);color:var(--enter-surface);padding:13px 18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary:hover{background:var(--enter-primary-hover);transform:none}.primary:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary.small{padding:9px 13px;font-size:var(--enter-text-sm)}.text-button{border:0;background:none;color:var(--sage);font-weight:700}.eyebrow,.section-kicker{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--sage);display:flex;align-items:center;gap:7px}.muted{color:var(--muted)}.error,.success{margin:14px 0;padding:11px 13px;border-radius:var(--enter-radius-control);font-size:var(--enter-text-sm)}.error{background:var(--enter-error-soft);color:var(--enter-error)}.success{background:var(--enter-success-soft);color:var(--enter-success);display:flex;align-items:center;gap:8px}
+
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:130px;height:52px;object-fit:cover;object-position:center}.brand span{font-size:var(--enter-text-sm);color:var(--muted);border-left:1px solid var(--line);padding-left:10px}.brand-compact img{width:82px;height:34px}.brand-compact span{font-size:var(--enter-text-xs)}.brand-link{border:0;background:transparent;padding:0;font:inherit;text-align:left}.brand-link:hover img{opacity:.85}
+
+.auth-page{min-height:100vh;display:grid;place-items:center;padding:50px;background:radial-gradient(circle at 15% 80%,var(--enter-highlight-soft),transparent 30%),var(--paper)}.back-link{position:absolute;top:28px;left:35px;border:0;background:none}.auth-card{width:min(440px,100%);background:var(--enter-surface);border:1px solid var(--line);border-radius:var(--enter-radius-card);padding:32px;box-shadow:var(--enter-shadow-card)}.auth-card>.eyebrow{margin-top:26px}.auth-card h1{font-family:var(--serif);font-size:38px;margin:8px 0}.auth-card>p{color:var(--muted);font-size:var(--enter-text-base)}.auth-card label,.filter-bar label{font-size:var(--enter-text-xs);font-weight:700;color:var(--enter-text-muted);display:flex;flex-direction:column;gap:6px;margin-top:13px}.auth-card input,.filter-bar input,.clarification input{border:1px solid var(--line);border-radius:var(--enter-radius-control);background:var(--enter-surface);padding:11px 12px;color:var(--ink);outline:none}.auth-card input:focus,.filter-bar input:focus,.clarification input:focus{border-color:var(--sage);box-shadow:var(--enter-focus-halo)}.auth-card .primary{width:100%;margin-top:17px}.auth-card .text-button{width:100%;margin-top:14px}
+
+
+/* Phone forms remain readable without browser zoom or clipped controls. */
+@media (max-width: 760px) {
+  .auth-page { min-height: 100dvh; padding: 76px 16px 28px; align-items: start; }
+  .auth-card { min-width: 0; padding: 24px 20px; }
+  .auth-card h1 { font-size: clamp(28px, 8vw, 36px); line-height: 1.12; overflow-wrap: break-word; }
+  .auth-card > p { line-height: 1.6; overflow-wrap: anywhere; }
+  .auth-card input:not([type=checkbox]), .auth-card select, .auth-card textarea {
+    min-width: 0; max-width: 100%; min-height: 44px; font-size: 16px;
+  }
+  .auth-card button { min-height: 44px; white-space: normal; }
+  .back-link { top: 20px; left: 20px; min-height: 44px; }
+}

@@ -1,0 +1,308 @@
+.recruiter-operations .company-workspace { color:#1b3d49; }
+.recruiter-operations .company-page-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; }
+.recruiter-operations .company-page-heading h1 { font-size:28px; margin:5px 0 8px; letter-spacing:-.5px; }
+.recruiter-operations .company-page-heading p { color:#6a7c83; margin:0; font-size:13px; }
+.company-eyebrow { font-size:10px; letter-spacing:.14em; color:#708b7e; }
+.recruiter-operations .company-workspace button.company-primary { display:flex; align-items:center; justify-content:center; gap:7px; background:#123f4b; color:#fff; border-color:#123f4b; white-space:nowrap; }
+.company-workspace-grid { display:grid; grid-template-columns:280px minmax(0,1fr); gap:26px; align-items:start; }
+.company-directory { border:1px solid #dbe4df; border-radius:10px; background:#fff; padding:16px; min-width:0; }
+.recruiter-operations .company-directory label { font-size:11px; margin:0 0 8px; }
+.company-search { display:flex; align-items:center; gap:5px; border:1px solid #d5dfd9; border-radius:7px; padding:4px 5px; }
+.recruiter-operations .company-search input { border:0; min-height:32px; padding:5px; width:100%; min-width:0; font-size:12px; background:transparent; }
+.recruiter-operations .company-search button { padding:5px 7px; font-size:11px; min-height:30px; }
+.recruiter-operations .company-count { font-size:11px; color:#7d8d87; margin:14px 0 8px; }
+.company-directory ul { list-style:none; padding:0; margin:0; }
+.recruiter-operations .company-directory li>button { display:flex; align-items:start; width:100%; text-align:left; gap:10px; border:0; background:transparent; padding:12px 8px; border-radius:7px; }
+.company-directory li>button>svg { flex:none; margin-top:2px; color:#708982; }
+.company-directory li>button strong { font-size:12px; display:block; overflow-wrap:anywhere; }
+.company-directory li>button small { display:block; font-size:10px; color:#788a83; margin-top:5px; }
+.recruiter-operations .company-directory li>button:hover { background:#f1f6f3; }
+.recruiter-operations .company-directory li>button[aria-current=page] { background:#e7f2ec; color:#176848; }
+.company-pagination { display:flex; justify-content:space-between; gap:10px; margin-top:14px; }
+.recruiter-operations .company-pagination button { font-size:11px; min-height:30px; padding:5px 8px; }
+.company-detail { min-width:0; }
+.recruiter-operations .company-welcome { min-height:320px; display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px dashed #d4e0d8; border-radius:10px; padding:30px; text-align:center; }
+.recruiter-operations .company-empty p { color:#72827f; font-size:13px; max-width:420px; }
+.company-profile-heading { display:flex; justify-content:space-between; gap:14px; align-items:start; padding:6px 0 18px; }
+.recruiter-operations .company-profile-heading h2 { font-size:25px; letter-spacing:-.4px; margin:0 0 7px; overflow-wrap:anywhere; }
+.company-profile-heading p { font-size:12px; color:#73857e; margin:0 0 8px; }
+.company-profile-heading a { font-size:11px; color:#246b4d; display:inline-flex; align-items:center; gap:4px; }
+.recruiter-operations .company-profile-heading button { flex:none; font-size:11px; }
+.company-tabs { display:flex; flex-wrap:wrap; gap:6px 18px; border-bottom:1px solid #d9e3dc; margin-bottom:22px; }
+.recruiter-operations .company-tabs button { border:0; border-bottom:2px solid transparent; background:transparent; border-radius:0; padding:9px 0 12px; font-size:12px; color:#78847f; }
+.recruiter-operations .company-tabs button[aria-selected=true] { border-bottom-color:#2c7954; color:#216748; font-weight:600; }
+.recruiter-operations .company-tab-content section { margin:0 0 22px; }
+.recruiter-operations .company-tab-content h3 { font-size:15px; margin:0 0 12px; }
+.recruiter-operations .company-tab-content p { font-size:12px; color:#657973; }
+.recruiter-operations .company-info-block { padding:18px; border:1px solid #dce5de; background:#fff; border-radius:9px; }
+.recruiter-operations .company-description { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.8; }
+.company-workspace .operation-facts { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.company-workspace .operation-facts dt { font-size:10px; color:#8a9791; }
+.company-workspace .operation-facts dd { font-size:12px; }
+.recruiter-operations .company-info-block>button { margin-right:8px; margin-top:8px; font-size:11px; }
+.company-section-heading { display:flex; align-items:start; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.company-section-heading p { margin:0; }.company-section-heading a { font-size:11px; color:#287150; }
+.recruiter-operations .company-section-heading button { font-size:11px; white-space:nowrap; }
+.company-record-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px; }
+.company-tag { display:inline-block; background:#f0f4f1; color:#74867b; border:1px solid #e0e8e2; border-radius:15px; font-size:10px; padding:3px 7px; text-transform:capitalize; }
+.company-tag.reviewed { background:#e5f1e9; color:#266b47; }
+.recruiter-operations .company-success { background:#eaf4ee; border:1px solid #cce1d3; padding:10px 14px; border-radius:7px; color:#27684a; font-size:12px; }
+.company-projects { padding:0; list-style:none; }.company-projects li { display:flex; flex-wrap:wrap; gap:9px; padding:9px 0; font-size:12px; }
+.company-restricted { padding-top:14px; border-top:1px solid #dbe3dd; color:#74827b; font-size:11px; }
+.recruiter-operations .company-mobile-back { display:none; }
+.company-dialog-backdrop { position:fixed; inset:0; z-index:180; display:grid; place-items:center; background:#173b4933; backdrop-filter:blur(4px); padding:24px; }
+.company-dialog { width:min(540px,100%); max-height:calc(100dvh - 48px); display:flex; flex-direction:column; min-height:0; background:#fff; border:1px solid #dae5dd; border-radius:12px; box-shadow:0 20px 70px #173b4926; }
+.company-dialog>header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid #e2e9e4; }
+.recruiter-operations .company-dialog h2 { margin:0; font-size:20px; }
+.recruiter-operations .company-dialog>header>button { display:grid; place-items:center; padding:0; width:32px; height:32px; border:0; background:transparent; }
+.company-dialog-content { overflow-y:auto; min-height:0; padding:16px 20px 20px; }
+.recruiter-operations .company-dialog .recruiter-operation-form { background:transparent; border:0; padding:0; margin:0; }
+.recruiter-operations .company-dialog .recruiter-operation-form>h3 { display:none; }
+.recruiter-operations .company-dialog label { font-size:11px; margin-bottom:10px; }
+.recruiter-operations .company-dialog input,.recruiter-operations .company-dialog select { min-height:36px; font-size:12px; }
+.recruiter-operations .company-dialog textarea { font-size:12px; min-height:80px; }
+.recruiter-operations .company-form-help { font-size:12px; color:#73857b; line-height:1.6; margin:0 0 16px; }
+.company-existing { margin-top:16px; border-top:1px solid #dce5df; padding-top:14px; }
+.recruiter-operations .company-existing h3 { font-size:13px; }.company-existing button { margin:4px 5px 0 0; }
+@media(max-width:1100px) { .company-workspace-grid { grid-template-columns:240px minmax(0,1fr); gap:18px; } }
+@media(max-width:700px) {
+ .company-workspace-grid { display:block; }.company-workspace-grid.has-selection>.company-directory { display:none; }
+ .recruiter-operations .company-mobile-back { display:inline-flex; align-items:center; gap:5px; font-size:11px; margin-bottom:16px; }
+ .company-page-heading { align-items:start; }.recruiter-operations .company-page-heading h1 { font-size:24px; }
+ .recruiter-operations .company-page-heading p { font-size:12px; }.recruiter-operations .company-page-heading .company-primary { font-size:11px; padding:8px; }
+ .company-detail:has(.company-welcome) { margin-top:18px; }.company-dialog-backdrop { padding:12px; }.company-dialog { max-height:calc(100dvh - 24px); }
+ .company-dialog-content { padding:14px; }.company-workspace .operation-facts { grid-template-columns:1fr; }
+}
+@media(min-width:701px) and (max-width:1100px) {
+ .company-workspace-grid { display:block; }
+ .company-workspace-grid.has-selection>.company-directory { display:none; }
+ .recruiter-operations .company-mobile-back { display:inline-flex; align-items:center; gap:5px; font-size:11px; margin-bottom:16px; }
+ .company-detail:has(.company-welcome) { margin-top:18px; }
+}
+.recruiter-operations .company-tabs button { transition:none; }
+.recruiter-operations .company-tab-content section[aria-label="Company contacts"]>h3,
+.recruiter-operations .company-tab-content section[aria-label="Recorded intelligence"]>h3,
+.recruiter-operations .company-tab-content section[aria-label="Company positions"]>h3 { display:none; }
+/* Company 360 is a reading workspace, with a single hierarchy and light separators. */
+.recruiter-operations .company-page-heading { margin-bottom:18px; }
+.recruiter-operations .company-profile-heading { padding:0 0 12px; }
+.recruiter-operations .company-profile-heading h2 { font-size:23px; }
+.recruiter-operations .company-profile-heading p { margin:0 0 5px; }
+.recruiter-operations .company-tabs { margin-bottom:16px; }
+.recruiter-operations .company-welcome { min-height:140px; padding:18px 0; align-items:flex-start; text-align:left; border:0; }
+.recruiter-operations .company-welcome>svg { display:none; }
+.recruiter-operations .company-about { padding:0; border:0; background:transparent; }
+.recruiter-operations .company-about h3 { font-size:14px; margin-bottom:9px; }
+.recruiter-operations .company-founded { color:#7b8c83; font-size:11px; margin-top:12px; }
+.recruiter-operations .company-section-heading { margin-bottom:10px; align-items:center; }
+.recruiter-operations .company-section-heading h3 { font-size:14px; margin-bottom:5px; }
+.recruiter-operations .company-section-heading p { font-size:11px; }
+.recruiter-operations .company-records { margin:0 0 18px; }
+.company-records>ul { list-style:none; padding:0; margin:0; }
+.company-records>ul>li { padding:12px 0; border-bottom:1px solid #e2e9e3; }
+.company-records>ul>li:first-child { padding-top:4px; }
+.company-contact-row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.recruiter-operations .company-contact-row p { margin:4px 0; }
+.company-contact-row address { display:flex; gap:6px 16px; flex-wrap:wrap; font-style:normal; font-size:12px; color:#61796d; }
+.company-contact-row address a { color:#396c56; text-decoration:none; overflow-wrap:anywhere; }
+.company-contact-row address a:hover { text-decoration:underline; }
+.recruiter-operations .company-contact-row>button { padding:5px 9px; min-height:30px; font-size:11px; flex:none; }
+.recruiter-operations .company-record-heading h4 { margin:0; text-transform:capitalize; font-size:13px; }
+.recruiter-operations .company-records .operation-facts { margin:10px 0; gap:8px 20px; }
+.recruiter-operations .company-records .company-source { margin:4px 0; font-size:11px; }
+.recruiter-operations .company-records details { margin:8px 0; }
+.recruiter-operations .company-records summary { font-size:11px; font-weight:400; padding:3px 0; color:#708278; }
+.recruiter-operations .company-records button { font-size:11px; min-height:30px; padding:5px 9px; }
+.recruiter-operations .company-hiring-projects { padding-top:14px; }
+.company-activity-line { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:5px 16px; }
+.company-activity-line strong { font-size:12px; font-weight:500; }
+.company-activity-line time { font-size:11px; color:#7c8c84; }
+.recruiter-operations .company-activity-entry details { margin:5px 0 0; }
+.recruiter-operations .company-empty-copy { font-size:12px; color:#74857c; margin:8px 0 16px; }
+.recruiter-operations .company-restricted { margin-top:16px; padding-top:10px; }
+.recruiter-operations .company-restricted>summary { font-size:11px; font-weight:400; padding:4px 0; }
+@media(max-width:700px) { .company-contact-row address { flex-direction:column; gap:5px; }.company-activity-line { flex-direction:column; gap:4px; }.company-workspace-grid.has-selection .company-mobile-back { margin-bottom:12px; } }
+.recruiter-operations .company-activity-author { margin:4px 0; font-size:11px; color:#73867b; }
+.recruiter-operations .company-tabs button { color:#617469; }
+.company-directory li>button small,.recruiter-operations .company-count,.company-profile-heading p,
+.company-activity-line time { color:#62746b; }
+.company-tag { color:#526b5d; }
+.recruiter-operations .company-records summary { color:#597163; }
+
+/* Company-centric client workspace, reusing the existing mandate workflows. */
+.company-workspace .company-workspace-grid { display:block; }
+.company-workspace .company-workspace-grid:not(.has-selection)>.company-detail { display:none; }
+.company-workspace .company-workspace-grid.has-selection>.company-directory { display:none; }
+.company-workspace .company-directory { border:0; background:transparent; padding:0; width:auto; }
+.company-workspace .company-client-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; padding:0; list-style:none; margin-top:18px; }
+.company-workspace .company-client-grid>li { margin:0; border:0; min-width:0; }
+.company-workspace .company-client-grid>li>button { display:flex; align-items:flex-start; gap:12px; width:100%; height:100%; border:1px solid #dce5df; border-radius:12px; background:white; padding:20px; text-align:left; }
+.company-client-initials { display:grid; place-items:center; width:40px; height:40px; flex:none; background:#e9f2ec; color:#173e35; border-radius:9px; font-weight:700; }
+.company-client-grid strong { font-size:15px; color:#16263d; }
+.company-client-grid small { display:block; color:#738079; font-size:11px; margin-top:5px; }
+.company-client-counts { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; margin:18px 0 0; }
+.company-client-counts dt { color:#6b7d78; font-size:10px; }
+.company-client-counts dd { margin:5px 0 0; font-size:18px; font-weight:600; color:#18243c; }
+.company-workspace .company-detail { width:100%; border:1px solid #dce5df; border-radius:12px; padding:22px; background:white; box-sizing:border-box; }
+.company-workspace .company-mobile-back { display:inline-flex; margin-bottom:16px; }
+.company-workspace .company-tabs { display:flex; gap:6px; overflow-x:auto; }
+.company-workspace .company-tabs button { flex:none; white-space:nowrap; font-size:12px; padding:9px 12px; }
+.company-workspace .company-tabs [aria-selected=true] { color:white; background:#151b43; border-radius:7px; }
+.company-context-controls { display:flex; align-items:end; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+.company-context-controls>label { display:grid; gap:6px; flex:1; min-width:180px; max-width:560px; }
+.company-recruitment h3 { font-size:16px; margin:16px 0 10px; }
+.company-recruitment p { font-size:12px; line-height:1.6; color:#62736c; }
+.company-client-card { border:1px solid #dce5df; border-radius:9px; padding:14px; margin:10px 0; }
+.company-client-card>div:first-child { display:flex; justify-content:space-between; gap:10px; }
+.company-client-card strong { color:#192a3e; font-size:13px; }
+.company-overdue { color:#9b352b; background:#fff0ec; }
+.company-table-scroll { overflow-x:auto; margin-top:14px; }
+.company-table-scroll table { width:100%; border-collapse:collapse; font-size:12px; }
+.company-table-scroll th,.company-table-scroll td { text-align:left; padding:10px; border-bottom:1px solid #e4ebe6; vertical-align:top; }
+.company-table-scroll small { display:block; margin-top:4px; color:#7b877e; }
+.company-retention-grid { display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.company-retention-grid>div { display:grid; gap:6px; padding:12px; border:1px solid #e3eae5; border-radius:8px; }
+.company-candidate-select { display:grid; gap:6px; max-width:560px; margin:14px 0; }
+.company-workspace :is(input,select,textarea) { max-width:100%; box-sizing:border-box; }
+.company-workspace :is(button,a,input,select,textarea,summary):focus-visible { outline:2px solid #233d70; outline-offset:2px; }
+.company-workspace .role-kanban { max-width:100%; }
+.company-workspace .role-pipeline-workspace { min-width:0; }
+.company-workspace details { padding:12px 0; border-top:1px solid #e5ebe7; margin-top:10px; }
+.company-workspace summary { font-size:12px; color:#35634e; cursor:pointer; font-weight:600; }
+@media(max-width:1100px) { .company-workspace .company-client-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) { .company-workspace .company-client-grid { grid-template-columns:1fr; }.company-workspace .company-detail { padding:14px; }.company-retention-grid { grid-template-columns:1fr; }.company-table-scroll table { min-width:650px; } }
+.company-workspace .company-active-filter { display:flex; align-items:center; gap:8px; margin:12px 0; font-size:12px; color:#60746c; }
+.company-workspace .company-active-filter input { width:15px; height:15px; min-height:0; flex:none; margin:0; }
+
+.recruiter-operations .company-workspace .company-active-filter { display:flex; flex-direction:row; justify-content:flex-start; align-items:center; gap:8px; width:fit-content; margin:12px 0; }
+
+.company-placement .recruiter-operation-form>fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 18px; }
+.company-placement .recruiter-operation-form>fieldset>button { justify-self:start; align-self:end; }
+.company-placement .recruiter-operation-form label { min-width:0; margin:0; }
+@media(max-width:700px) { .company-placement .recruiter-operation-form>fieldset { grid-template-columns:1fr; } }
+
+.recruiter-operations .company-recruitment a { color:#246b4d; font-size:12px; }
+
+/* Consistent, compact company workspace with a clear visual hierarchy. */
+.recruiter-operations .company-workspace { min-width:0; max-width:100%; color:#203347; }
+.recruiter-operations .company-workspace .company-page-heading { margin-bottom:18px; }
+.recruiter-operations .company-workspace .company-page-heading h1 { font-size:26px; color:#172740; margin:0 0 6px; }
+.recruiter-operations .company-workspace .company-page-heading p { font-size:12px; line-height:1.5; }
+.recruiter-operations .company-workspace .company-detail { padding:18px 20px; border-color:#e0e7e4; border-radius:12px; }
+.recruiter-operations .company-workspace .company-mobile-back { display:inline-flex; align-items:center; gap:5px; min-height:28px; padding:3px 0; margin:0 0 14px; border:0; background:transparent; color:#58716b; font-size:11px; }
+.recruiter-operations .company-workspace .company-profile-heading { align-items:center; padding:0 0 16px; gap:12px; }
+.company-profile-identity { display:flex; gap:12px; align-items:flex-start; min-width:0; }
+.company-profile-initials { display:grid; place-items:center; flex:0 0 44px; height:44px; background:#eaf2ed; color:#285c48; font-weight:600; font-size:15px; border-radius:10px; }
+.recruiter-operations .company-workspace .company-profile-heading h2 { margin:0 0 4px; font-size:21px; line-height:1.3; color:#182940; }
+.recruiter-operations .company-workspace .company-profile-heading p { margin:0 0 5px; font-size:11px; }
+.recruiter-operations .company-workspace .company-profile-heading a { color:#2e6b50; text-decoration:none; font-size:11px; }
+.recruiter-operations .company-workspace .company-profile-heading>button { min-height:30px; padding:5px 10px; border:1px solid #dce4e2; border-radius:7px; background:#fff; color:#314659; font-size:11px; }
+.recruiter-operations .company-workspace .company-tabs { display:flex; gap:5px; flex-wrap:wrap; padding:9px 0; margin:0 0 18px; border-block:1px solid #e7ece9; }
+.recruiter-operations .company-workspace .company-tabs button { min-height:32px; margin:0; padding:7px 11px; border:0; border-radius:7px; background:transparent; color:#66757d; font-size:12px; line-height:1.4; }
+.recruiter-operations .company-workspace .company-tabs button[aria-selected=true] { background:#171d43; color:#fff; box-shadow:none; }
+.recruiter-operations .company-workspace .company-tab-content h3 { font-size:13px; font-weight:600; color:#23394a; margin:0 0 9px; }
+.recruiter-operations .company-workspace .company-about { margin:0 0 18px; }
+.recruiter-operations .company-workspace .company-description { margin:0; line-height:1.65; font-size:12px; max-width:900px; }
+.company-mandate-list { display:grid; gap:8px; margin:0 0 16px; }
+.company-mandate-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; border:1px solid #e0e8e3; border-radius:9px; padding:12px 14px; background:#fff; }
+.company-mandate-main { min-width:0; }
+.company-mandate-title { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.company-mandate-title strong { color:#203349; font-size:12px; line-height:1.5; }
+.recruiter-operations .company-workspace .company-mandate-row p { font-size:11px; line-height:1.5; margin:4px 0 0; }
+.recruiter-operations .company-workspace .company-tag { font-size:10px; line-height:1.3; padding:3px 7px; background:#edf5ef; border:0; color:#416b51; }
+.recruiter-operations .company-workspace .company-open-mandate { display:inline-flex; gap:6px; align-items:center; justify-content:center; white-space:nowrap; min-height:30px; padding:5px 10px; border:1px solid #d8e6dd; border-radius:7px; background:#f6faf7; color:#28664b; font-size:11px; font-weight:500; text-decoration:none; box-sizing:border-box; }
+.recruiter-operations .company-workspace .company-tab-content>details { margin:0; padding:0; border-top:1px solid #e6ece8; }
+.recruiter-operations .company-workspace .company-tab-content>details>summary { padding:13px 0; line-height:20px; min-height:0; font-size:12px; font-weight:500; color:#3a5e50; }
+.recruiter-operations .company-workspace .company-tab-content>details[open] { padding-bottom:12px; }
+.recruiter-operations .company-workspace .company-recruitment a { color:#2e6b50; font-size:12px; text-underline-offset:3px; }
+@media(max-width:700px) {
+ .recruiter-operations .company-workspace .company-page-heading { flex-wrap:wrap; align-items:flex-start; gap:12px; }
+ .recruiter-operations .company-workspace .company-detail { padding:14px; }
+ .company-profile-initials { flex-basis:36px; height:36px; font-size:12px; }
+ .recruiter-operations .company-workspace .company-profile-heading h2 { font-size:18px; }
+ .recruiter-operations .company-workspace .company-tabs { gap:4px; }
+ .recruiter-operations .company-workspace .company-tabs button { padding:7px 9px; font-size:11px; }
+ .company-mandate-row { grid-template-columns:minmax(0,1fr); padding:11px 12px; gap:9px; }
+ .company-open-mandate { justify-self:start; }
+ .company-context-controls>label { min-width:0; max-width:100%; flex-basis:100%; }
+}
+
+/* Directory polish: aligned company identity and a quiet, compact metrics row. */
+.recruiter-operations .company-workspace .company-directory-controls { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin:0 0 12px; }
+.recruiter-operations .company-workspace .company-directory-controls>form { flex:1; max-width:620px; min-width:0; margin:0; padding:0; border:0; background:transparent; }
+.recruiter-operations .company-workspace .company-directory-controls>form>label { display:block; margin:0 0 6px; font-size:11px; font-weight:500; color:#52666f; }
+.recruiter-operations .company-workspace .company-search { height:38px; padding:3px 4px 3px 10px; background:#fff; border:1px solid #dce5e1; border-radius:8px; box-sizing:border-box; }
+.recruiter-operations .company-workspace .company-search>svg { color:#81908c; flex:none; }
+.recruiter-operations .company-workspace .company-search input { min-height:0; height:30px; margin:0; padding:5px 7px; background:transparent; border:0; border-radius:0; font-size:12px; box-shadow:none; }
+.recruiter-operations .company-workspace .company-search button { min-height:28px; margin:0; padding:5px 10px; background:#f5f8f6; border:1px solid #e0e8e2; border-radius:6px; color:#315448; font-size:11px; }
+.recruiter-operations .company-workspace .company-directory-controls>.company-active-filter { flex:none; margin:0 0 9px; gap:7px; font-size:11px; font-weight:400; color:#63766d; }
+.recruiter-operations .company-workspace .company-count { margin:0 0 12px; color:#75857f; font-size:11px; }
+.recruiter-operations .company-workspace .company-client-grid { gap:14px; margin:0; grid-auto-rows:1fr; }
+.recruiter-operations .company-workspace .company-client-grid>li>button { display:grid; grid-template-columns:36px minmax(0,1fr); grid-template-rows:auto auto; align-content:start; align-items:center; gap:0 10px; padding:16px; border:1px solid #dfe7e2; border-radius:10px; background:#fff; min-height:154px; transition:border-color .15s,box-shadow .15s; }
+.recruiter-operations .company-workspace .company-client-grid>li>button:hover { background:#fff; border-color:#a9c6b5; box-shadow:0 3px 12px #233e2d08; }
+.recruiter-operations .company-workspace .company-client-initials { width:36px; height:36px; border-radius:8px; font-size:12px; background:#edf4ef; }
+.company-client-heading { min-width:0; min-height:40px; }
+.recruiter-operations .company-workspace .company-client-heading strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; font-size:12px; line-height:1.4; font-weight:600; color:#1b2e42; }
+.recruiter-operations .company-workspace .company-client-heading small { display:block; margin-top:4px; font-size:10px; line-height:1.4; color:#7b8982; }
+.recruiter-operations .company-workspace .company-client-counts { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; padding-top:12px; margin:13px 0 0; border-top:1px solid #edf1ee; }
+.recruiter-operations .company-workspace .company-client-counts>div { min-width:0; padding:0 9px; border-left:1px solid #edf1ee; }
+.recruiter-operations .company-workspace .company-client-counts>div:first-child { border:0; padding-left:0; }
+.recruiter-operations .company-workspace .company-client-counts>div:last-child { padding-right:0; }
+.recruiter-operations .company-workspace .company-client-counts dt { font-size:10px; line-height:1.35; min-height:27px; color:#7a8982; white-space:normal; }
+.recruiter-operations .company-workspace .company-client-counts dd { margin:4px 0 0; font-size:17px; line-height:1.3; font-weight:600; color:#1c3041; }
+@media(max-width:900px) { .recruiter-operations .company-workspace .company-directory-controls { flex-wrap:wrap; gap:10px; }.recruiter-operations .company-workspace .company-directory-controls>form { max-width:none; flex-basis:100%; }.recruiter-operations .company-workspace .company-directory-controls>.company-active-filter { margin:0; } }
+@media(max-width:700px) { .recruiter-operations .company-workspace .company-client-grid { gap:10px; }.recruiter-operations .company-workspace .company-client-grid>li>button { padding:14px; min-height:145px; } }
+/* Final client workspace: shared records, four compact workflow views. */
+.company-final{max-width:1200px!important;width:100%;margin:0 auto!important;padding:28px 36px!important;box-sizing:border-box;font-size:13px;min-width:0}.company-final h1{font-size:24px!important;line-height:1.3}.company-final h2{font-size:20px!important}.company-final h3{font-size:16px!important;margin:0 0 14px}.company-final .company-page-heading{margin-bottom:24px;gap:20px}.company-final .company-page-heading p{font-size:13px}.company-final button{min-height:34px;font-size:12px;border-radius:8px}.company-final-search{display:flex;align-items:center;gap:8px;border:1px solid #dfe5e2;border-radius:8px;padding:0 8px;background:#fff;max-width:340px;min-width:0}.company-final-search input{width:170px;border:0!important;margin:0!important;box-shadow:none!important;background:transparent;font:inherit;padding:9px 0}.company-final-search button{border:0;background:transparent;padding:0 5px}.company-final .company-client-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px!important;grid-auto-rows:1fr}.company-final .company-client-grid>li>button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px!important;min-height:192px!important;border-radius:9px!important;box-shadow:none!important}.company-final .company-client-heading{min-height:0}.company-final .company-client-heading strong{font-size:14px!important}.company-final .company-client-heading small{font-size:12px!important;margin-top:5px}.company-final .company-client-initials{width:34px;height:34px;font-size:13px}.company-card-arrow{position:absolute;right:14px;top:16px;color:#82928c}.company-final .company-client-counts{width:100%;display:grid!important;grid-template-columns:1fr 1fr!important;margin:4px 0 0!important;padding-top:12px!important;gap:10px}.company-final .company-client-counts>div{border:0!important;padding:0!important}.company-final .company-client-counts dt{font-size:12px!important;min-height:0!important;margin-top:8px}.company-final .company-client-counts dd{font-size:17px!important}.company-final .company-detail{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}.company-final .company-profile-heading{margin-top:18px;padding-bottom:0}.company-final .company-profile-heading p{font-size:12px}.company-final .company-profile-initials{width:40px;height:40px;font-size:15px}.company-final .company-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:22px;margin:18px 0 22px;padding:0;border-bottom:1px solid #dfe5e2}.company-final .company-tabs button{flex:none;border:0!important;border-radius:0!important;background:transparent!important;color:#74847e!important;padding:8px 0!important;font-size:13px!important;min-height:36px;white-space:nowrap;box-shadow:none!important;border-bottom:2px solid transparent!important}.company-final .company-tabs button[aria-selected=true]{color:#2e634e!important;border-bottom-color:#2e634e!important;font-weight:600}.company-overview-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}.company-overview-counts>div,.company-overview-panel{border:1px solid #dfe5e2;background:#fff;border-radius:8px;padding:16px}.company-overview-counts dd{font-size:18px;font-weight:600;margin:0 0 6px}.company-overview-counts dt{font-size:12px;color:#708078}.company-overview-panel{margin:0 0 18px}.company-poc{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:10px 0}.company-poc small,.company-poc a{display:block;font-size:12px;margin-top:4px}.company-final .company-table-scroll{max-width:100%;overflow:auto;border:1px solid #e0e6e3;border-radius:8px;background:white}.company-final table{width:100%;border-collapse:collapse;min-width:540px;font-size:13px}.company-final td,.company-final th{padding:12px!important;text-align:left;border-bottom:1px solid #edf0ee;vertical-align:middle}.company-final th{font-size:11px;color:#748078;font-weight:500;background:#fff}.company-final td small{display:block;font-size:11px;color:#7b8881;margin-top:4px}.company-final table a{font-size:13px;color:#243749;text-decoration:none}.company-final td input[type=checkbox]{width:16px;height:16px;margin:0}.company-status{font-size:11px;color:#47715b}.company-text-button{border:0!important;background:transparent!important;min-height:28px!important;padding:0!important;text-align:left!important;color:#284d3c!important;font-size:13px!important}.company-status-filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.company-status-filters button{padding:5px 10px;border:1px solid #dfe5e2;background:white;box-shadow:none}.company-status-filters [aria-pressed=true]{background:#e9f1ec;color:#315e48}.company-selection-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#edf4ef;border:1px solid #dfe5e2;border-radius:8px;margin:12px 0}.company-context-controls{display:flex;gap:12px;align-items:end;margin:14px 0!important}.company-context-controls label{font-size:12px!important;flex:1;max-width:400px;margin:0!important}.company-final input,.company-final select,.company-final textarea{font-size:13px!important;box-sizing:border-box;min-width:0}.company-final .company-context-controls input,.company-final .company-context-controls select{height:36px!important;margin-top:6px;padding:7px 10px!important;border-radius:8px!important;width:100%}.company-secondary-copy{font-size:12px;color:#748078;line-height:1.5}.company-drawer-backdrop{justify-content:flex-end!important;padding:0!important;display:flex!important}.company-drawer-backdrop>.company-dialog{margin:0!important;width:min(480px,100vw)!important;max-height:100dvh!important;height:100dvh;border-radius:10px 0 0 10px!important}.company-drawer-facts{display:grid;gap:14px;margin:20px 0}.company-drawer-facts>div{display:flex;justify-content:space-between;gap:16px}.company-drawer-facts dt{color:#73837c}.company-drawer-facts dd{margin:0;text-align:right}.company-share-person{padding:12px;border:1px solid #dfe5e2;border-radius:8px;margin:14px 0}.company-share-summary{white-space:pre-line;font-size:13px;line-height:1.7}.company-inline-check{display:flex!important;align-items:center;gap:8px!important}.company-inline-check input{width:16px!important;height:16px!important;margin:0!important}.company-stage-edit{display:flex;align-items:end;gap:5px;margin:10px 0}.company-stage-edit label{flex:1;margin:0}.company-stage-edit button{padding:6px;min-width:30px}.company-compact-pipeline{min-width:0}.company-compact-pipeline .role-kanban{display:flex;overflow-x:auto;max-width:100%;gap:12px;padding-bottom:12px}.company-compact-pipeline .role-kanban-column{flex:0 0 210px;min-width:210px;background:#f0f4f1;border-radius:8px;min-height:380px;padding:10px}.company-compact-pipeline .role-kanban-column h3{font-size:13px!important}.company-compact-pipeline .role-pipeline-candidate{padding:10px!important;border-radius:8px!important;box-shadow:none!important}.company-compact-pipeline .role-candidate-open strong{font-size:12px}.company-compact-pipeline .role-candidate-open{padding:0!important;gap:8px}.company-compact-pipeline .role-card-recruiter,.company-compact-pipeline small{font-size:11px!important}.company-compact-pipeline .role-pipeline-controls:empty{display:none}.company-dialog{font-size:13px}.company-dialog input[type=checkbox]{width:16px!important;height:16px!important}.company-dialog h2{font-size:18px!important}.company-dialog .operation-form{padding:0!important}.company-dialog .operation-form h3{font-size:15px}.company-dialog .operation-form fieldset{gap:12px}.company-dialog .operation-form input,.company-dialog .operation-form select,.company-dialog .operation-form textarea{font-size:13px}.company-dialog .recruiter-resume-access p{font-size:11px}
+@media(max-width:1100px){.company-final .company-client-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.company-final{padding:24px 28px!important}}@media(max-width:650px){.company-final{padding:18px 16px!important}.company-final .company-client-grid{grid-template-columns:1fr}.company-final .company-page-heading{flex-wrap:wrap;gap:14px}.company-final-search{max-width:none;width:100%}.company-final-search input{flex:1;width:auto}.company-overview-counts{grid-template-columns:repeat(2,1fr)}.company-poc{align-items:start;flex-direction:column}.company-context-controls{flex-wrap:wrap}.company-context-controls label{flex-basis:100%;max-width:none}.company-drawer-backdrop>.company-dialog{width:100vw!important;border-radius:0!important}.company-final .company-tabs{gap:18px}.company-overview-panel{padding:12px}.company-final .company-client-grid>li>button{min-height:180px!important}}
+.recruiter-operations .company-final .company-tabs{gap:22px!important}.recruiter-operations .company-final .company-client-grid>li>button{display:flex!important;min-height:180px!important;gap:12px!important}.recruiter-operations .company-final .company-client-counts{margin-top:auto!important}.company-final .company-profile-heading{border-bottom:0!important}.company-final .company-mobile-back{margin-bottom:12px}.company-final .company-page-heading h1{margin:0}.company-final .company-recruitment>h3{margin-top:0}.company-final .company-tabs{scrollbar-width:thin}
+.company-compact-pipeline .role-card-menu{display:none}.company-compact-pipeline .role-candidate-open{border:0!important;background:transparent!important;min-height:0!important;line-height:1.45}.company-compact-pipeline .role-pipeline-candidate{min-height:70px}.company-compact-pipeline .role-kanban-column>header{min-height:38px;align-items:start}.company-compact-pipeline .role-kanban-column>header>span{font-size:11px}.company-compact-pipeline .role-kanban-candidates{display:grid;gap:10px;align-content:start}.company-final .company-context-controls{margin-bottom:18px!important}
+.company-final .company-dialog-backdrop{backdrop-filter:none!important;background:rgba(28,47,39,.18)!important}.company-drawer-backdrop .company-dialog-content>a{display:inline-flex;margin:12px 0}.company-drawer-backdrop .company-dialog-content>button{margin-right:8px}.company-final .company-count{font-size:12px}.company-final .company-tabs button:focus-visible{outline:2px solid #2e634e;outline-offset:-2px}.company-final .company-status-filters button:focus-visible{outline:2px solid #2e634e;outline-offset:2px}
+.recruiter-operations .company-final .company-client-grid>li>button{align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important}.recruiter-operations .company-final .company-client-heading{text-align:left!important;align-items:flex-start!important}.recruiter-operations .company-final .company-client-counts{text-align:left!important}
+.company-share-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.company-share-facts dt{font-size:11px;color:#75827b}.company-share-facts dd{font-size:13px;margin:4px 0 0}.recruiter-operations .company-final .company-inline-check{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;grid-column:1/-1;gap:8px!important;text-align:left!important}.company-inline-check input{flex:0 0 16px!important}.company-share-person details{margin:12px 0 0!important;padding:0!important}.company-share-person summary{font-size:11px}@media(max-width:480px){.company-share-facts{grid-template-columns:1fr 1fr}.company-share-person{padding:10px}}
+/* Compact company search: one clean field, without filled or underlined input text. */
+.app-shell .recruiter-page.recruiter-integrated .company-final-search {
+  height: 40px;
+  flex: 0 1 330px;
+  max-width: 330px;
+  gap: 8px;
+  padding: 4px 5px 4px 12px;
+  box-sizing: border-box;
+  border: 1px solid #dce4df;
+  background: #fff;
+}
+.app-shell .recruiter-page.recruiter-integrated .company-final-search input,
+.app-shell .recruiter-page.recruiter-integrated .company-final-search input:focus-visible {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 0 !important;
+  background: transparent !important;
+  color: #203444 !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  border-radius: 0;
+}
+.app-shell .recruiter-page.recruiter-integrated .company-final-search button {
+  flex: none;
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #171b48;
+  color: #fff;
+  font-size: 12px;
+}
+.app-shell .recruiter-page.recruiter-integrated .company-final-search:focus-within {
+  border-color: #8a9b96;
+  box-shadow: none !important;
+}
+@media(max-width:650px) {
+  .app-shell .recruiter-page.recruiter-integrated .company-final-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}

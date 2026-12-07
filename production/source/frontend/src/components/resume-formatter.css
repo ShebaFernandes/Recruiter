@@ -1,0 +1,96 @@
+/* Scoped to functional modals: existing page and card styling remains untouched. */
+.opportunities-page .opp-resume-guide:has(.resume-formatter)>section{width:min(780px,calc(100vw - 32px));max-width:780px;max-height:90dvh;overflow:auto;padding:0;border-radius:18px;box-sizing:border-box;font-family:var(--enter-font-ui,sans-serif)}
+.opportunities-page .opp-resume-guide:has(.resume-formatter) .opp-guide-close{z-index:2;top:16px;right:16px}
+.resume-formatter{font:13px/1.55 var(--enter-font-ui,sans-serif);color:#333d47;min-width:0;text-align:left}
+.opportunities-page .resume-formatter .rf-header{padding:24px 28px 18px;border:0;background:transparent;display:block}
+.resume-formatter .rf-kicker{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:1.4px;color:#747e88;font-weight:600;margin-bottom:9px}
+.opportunities-page .resume-formatter h2{font:600 22px/1.3 var(--enter-font-ui,sans-serif);margin:0 30px 7px 0}
+.opportunities-page .resume-formatter p{font-size:12px;line-height:1.6;margin:0;color:#707982}
+.resume-formatter .rf-steps{display:flex;gap:6px;margin:0 28px;padding:4px;background:#eeece7;border-radius:10px}
+.resume-formatter .rf-steps button{flex:1;display:flex;gap:7px;align-items:center;justify-content:center;border:0;background:transparent;border-radius:7px;padding:9px 6px;font:500 12px var(--enter-font-ui,sans-serif);color:#777e85;cursor:pointer}
+.resume-formatter .rf-steps button[aria-current]{background:white;color:#25333d;box-shadow:0 1px 4px #14212c0c}
+.resume-formatter .rf-steps button>span{display:grid;place-items:center;width:18px;height:18px;border:1px solid #c9cdd0;border-radius:50%;font-size:10px}
+.resume-formatter .rf-steps button[aria-current]>span{background:#26333c;color:white;border-color:#26333c}
+.resume-formatter .rf-steps button:disabled{cursor:default;opacity:.55}
+.resume-formatter .rf-content{padding:22px 28px;max-height:57dvh;overflow:auto}
+.resume-formatter .rf-source{display:flex;gap:8px;align-items:center;border:1px solid #e0e2e3;border-radius:9px;padding:10px 12px;background:white;margin-bottom:18px;font-size:12px}
+.resume-formatter .rf-source span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.resume-formatter .rf-source small{color:#858b91;font-size:10px;white-space:nowrap}
+.opportunities-page .opp-resume-guide .resume-formatter .rf-insights section{width:auto;max-width:none;padding:0;margin:0 0 18px;background:transparent;border:0;border-radius:0;overflow:visible;max-height:none}
+.resume-formatter h3{font:600 13px/1.4 var(--enter-font-ui,sans-serif);margin:0 0 9px;color:#303d47}
+.resume-formatter ul{margin:0;padding-left:18px}
+.opportunities-page .resume-formatter li{font-size:12px;line-height:1.65;margin:0 0 7px;padding-left:3px;color:#67717a}
+.opportunities-page .resume-formatter .rf-tip{background:#efeee9;border-radius:8px;padding:11px 13px;font-size:11px}
+.resume-formatter .rf-editor-heading{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:6px}
+.resume-formatter label{font-size:12px;font-weight:600;display:block}
+.resume-formatter .rf-editor-heading span{font-size:10px;white-space:nowrap;color:#8a9096}
+.opportunities-page .resume-formatter .rf-note{font-size:11px;margin:0 0 12px;color:#78818a}
+.resume-formatter textarea{width:100%;box-sizing:border-box;min-height:290px;resize:vertical;font:13px/1.75 var(--enter-font-ui,sans-serif);padding:16px;border:1px solid #d7dce1;border-radius:10px;background:white;color:#333d47;text-align:left}
+.resume-formatter textarea:focus{outline:2px solid #56697966;outline-offset:2px}
+.resume-formatter .rf-original{padding:12px 0 0;border:0}
+.resume-formatter summary{cursor:pointer;font-size:11px;font-weight:500;color:#727d87}
+.resume-formatter pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 var(--enter-font-ui,sans-serif);max-height:190px;overflow:auto;background:#f0efeb;border-radius:8px;padding:12px}
+.opportunities-page .resume-formatter .rf-footer{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:15px 28px;border-top:1px solid #e3e3df;background:#faf7f0}
+.opportunities-page .resume-formatter .rf-footer p{font-size:10px;display:flex;gap:6px;align-items:center;color:#858c91}
+.resume-formatter .rf-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex-shrink:0}
+.resume-formatter .rf-primary,.resume-formatter .rf-secondary{display:inline-flex;gap:7px;align-items:center;justify-content:center;border:1px solid #dedfdb;border-radius:8px;padding:10px 14px;margin:0;font:500 12px var(--enter-font-ui,sans-serif);text-decoration:none;cursor:pointer;background:transparent;color:#65717b;white-space:nowrap}
+.resume-formatter .rf-primary{background:#222;color:white;border-color:#222}
+.resume-formatter .rf-primary:disabled{opacity:.5;cursor:wait}
+.resume-formatter iframe{width:100%;height:390px;border:1px solid #dce0e5;border-radius:8px;background:white;box-sizing:border-box}
+.resume-formatter .rf-preview-link{display:block;text-align:center;font-size:11px;color:#667783;margin-top:10px}
+.opportunities-page .opp-resume-guide:has(.resume-formatter) .opp-text-action{margin:0 auto 14px;font-size:10px;color:#969b9d}
+.resume-formatter .rf-error{padding:12px 28px;color:#9a3e36!important}
+.resume-formatter>label{margin:12px 28px}
+.resume-formatter label>input:not([type=checkbox]),.resume-formatter label>select{display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #cbd2dc;border-radius:8px;font:inherit;background:white}
+.resume-formatter .rf-consent{display:flex;gap:8px;font-size:12px;font-weight:400;align-items:flex-start}
+@media(max-width:600px){
+ .opportunities-page .opp-resume-guide:has(.resume-formatter){padding:12px}
+ .opportunities-page .opp-resume-guide:has(.resume-formatter)>section{width:100%;max-width:100%;max-height:92dvh;border-radius:14px}
+ .opportunities-page .resume-formatter .rf-header{padding:20px 18px 15px}
+ .opportunities-page .resume-formatter h2{font-size:19px}
+ .resume-formatter .rf-steps{margin:0 18px}
+ .resume-formatter .rf-content{padding:18px;max-height:52dvh}
+ .opportunities-page .resume-formatter .rf-footer{padding:14px 18px;align-items:stretch;flex-direction:column;gap:10px}
+ .resume-formatter .rf-actions{justify-content:flex-end}
+ .resume-formatter textarea{min-height:245px;font-size:16px}
+ .resume-formatter iframe{height:340px}
+}
+.opportunities-page .opp-resume-guide:has(.talent-network-form)>section{max-width:520px;padding:26px}
+.talent-network-form>label{margin:12px 0}
+.talent-network-form>.rf-actions{margin-top:18px}
+.talent-network-form>.rf-actions button{border-radius:8px;padding:9px 13px;border:1px solid #dedfdb;background:#222;color:white;font:500 12px var(--enter-font-ui,sans-serif)}
+.opportunities-page .opp-resume-guide .resume-formatter h3{font:600 13px/1.4 var(--enter-font-ui,sans-serif);margin:0 0 9px}
+.resume-formatter .rf-section-editors{display:flex;flex-direction:column;gap:17px}
+.resume-formatter .rf-section-editor label{margin:0 0 7px;font-size:12px;font-weight:600;color:#35424c}
+.resume-formatter .rf-section-editor textarea{min-height:92px;padding:12px 14px;font-size:13px;line-height:1.7;white-space:pre-wrap}
+.resume-formatter .rf-editor-heading strong{font-size:13px;font-weight:600}
+@media(max-width:600px){.resume-formatter .rf-section-editor textarea{font-size:16px}}
+.resume-formatter .rf-document{background:#fff;border:1px solid #dce0e5;border-radius:4px;padding:28px 32px;min-height:340px;font-family:Arial,sans-serif;color:#263442;box-shadow:0 3px 12px #21313c06}
+.opportunities-page .opp-resume-guide .resume-formatter .rf-document h3{font:700 13px/1.4 Arial,sans-serif;margin:16px 0 7px}
+.resume-formatter .rf-document h4{font:700 20px/1.3 Arial,sans-serif;margin:0 0 10px}
+.opportunities-page .resume-formatter .rf-document p{font:12px/1.6 Arial,sans-serif;margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere;color:#263442}
+@media(max-width:600px){.resume-formatter .rf-document{padding:22px 16px}.resume-formatter .rf-document h4{font-size:18px}}
+.resume-formatter .rf-score{display:flex;gap:18px;align-items:center;padding:14px 0}
+.resume-formatter .rf-score>strong{font-size:29px;color:#26333c;white-space:nowrap}
+.resume-formatter .rf-score>strong small{font-size:12px;font-weight:400;color:#92999e}
+.resume-formatter .rf-insights{margin-top:18px}
+.resume-formatter .rf-ai-consent{display:flex;align-items:flex-start;gap:9px;margin:18px 0 0;font-size:11px;line-height:1.6;font-weight:400}
+.resume-formatter .rf-ai-consent input{margin:4px 0 0;flex-shrink:0}
+.resume-formatter .rf-review-progress{font-size:11px!important;margin:0 0 12px!important}
+.resume-formatter .rf-suggestion{border:1px solid #e1e3e4;border-radius:10px;background:#fff;padding:16px;margin-bottom:12px}
+.resume-formatter .rf-suggestion-title{display:flex;justify-content:space-between;gap:12px}
+.resume-formatter .rf-suggestion-title h3{text-transform:capitalize}
+.resume-formatter .rf-suggestion-title small{font-size:10px;color:#6c777e}
+.resume-formatter .rf-wording{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.resume-formatter .rf-wording>div{background:#f7f7f4;padding:12px;border-radius:7px;min-width:0}
+.resume-formatter .rf-wording small{font-size:10px;color:#90979c;display:block;margin-bottom:5px}
+.opportunities-page .resume-formatter .rf-wording p{color:#3f4a52;font-size:12px;overflow-wrap:anywhere}
+.resume-formatter .rf-wording textarea{font-size:13px;min-height:90px;padding:9px}
+.opportunities-page .resume-formatter .rf-explanation,.opportunities-page .resume-formatter .rf-unavailable{font-size:11px;margin:8px 0}
+.resume-formatter .rf-choice-actions{display:flex;gap:7px;margin-top:12px}
+.resume-formatter .rf-choice-actions button{border:1px solid #dcdfe0;background:white;border-radius:6px;padding:6px 12px;font:500 11px var(--enter-font-ui,sans-serif);color:#55616b;cursor:pointer}
+.resume-formatter .rf-choice-actions button[aria-pressed=true]{background:#26333c;color:white;border-color:#26333c}
+.resume-formatter .rf-choice-actions button:disabled{opacity:.4;cursor:default}
+.resume-formatter .rf-page-previews img{display:block;width:100%;height:auto;border:1px solid #dedfe0;margin:12px 0;background:white;box-sizing:border-box}
+.resume-formatter .rf-loading{padding:18px 28px;font-size:12px!important}
+@media(max-width:600px){.resume-formatter .rf-wording{grid-template-columns:1fr}.resume-formatter .rf-footer .rf-actions{flex-wrap:wrap}.resume-formatter .rf-primary{white-space:normal}.resume-formatter .rf-wording textarea{font-size:16px}}

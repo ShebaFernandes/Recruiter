@@ -1,0 +1,7 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>Read-only published opportunity references. Website listings are maintained in the release source, not duplicated in PostgreSQL. Application links retain their original references.</p>
+<table id="result_list"><thead><tr><th scope="col">Opportunity</th><th scope="col">Reference</th></tr></thead><tbody>
+{% for reference, title in rows %}<tr><td>{{ title }}</td><td>{{ reference }}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

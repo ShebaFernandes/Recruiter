@@ -1,0 +1,3 @@
+import type {Person,Role} from './MessageTools'
+export function personalize(value:string,p:Person,role?:Role){const values:Record<string,string>={name:p.name,candidate_name:p.name,first_name:p.first_name||p.name.split(' ')[0],role:role?.title||'',company:role?.company_name||p.company_name||''};return value.replace(/{{\s*(\w+)\s*}}/g,(match,key:string)=>values[key]||match)}
+export function phoneLink(phone:string,body:string){const international=phone.trim().startsWith('+')||phone.trim().startsWith('00');const cleaned=phone.replace(/[\s()+.-]/g,'').replace(/^00/,'');return international&&/^[1-9]\d{7,14}$/.test(cleaned)?`https://wa.me/${cleaned}?text=${encodeURIComponent(body)}`:null}

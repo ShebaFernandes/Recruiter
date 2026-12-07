@@ -1,0 +1,253 @@
+/* Christmas campaign styles are scoped; the existing landing page and forms keep their appearance. */
+.christmas-announcement { position:relative; isolation:isolate; display:flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:44px; padding:8px 40px; overflow:hidden; background:linear-gradient(105deg,#152437 0%,#14222f 42%,#172a2a 72%,#29382d 100%); }
+.christmas-announcement__end { position:absolute; top:0; bottom:0; z-index:-1; width:min(25vw,270px); pointer-events:none; background-image:url('/assets/christmas-20261201/pine-ends.webp'); background-size:auto 136px; background-repeat:no-repeat; }
+.christmas-announcement__end--left { left:0; background-position:left center; mask-image:linear-gradient(to right,#000 65%,transparent); }
+.christmas-announcement__end--right { right:0; background-position:right center; mask-image:linear-gradient(to left,#000 65%,transparent); }
+.christmas-announcement .christmas-announcement__message { display:block; position:relative; width:auto; max-width:100%; min-height:28px; padding:0; border:0; border-radius:0; background:transparent; color:#f4f0e6; text-align:center; text-wrap:balance; font:400 15px/1.45 'Newsreader Landing','Newsreader',Georgia,serif; letter-spacing:.005em; cursor:pointer; box-shadow:none; }
+.christmas-announcement__message:hover { color:#fffaf0; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+.christmas-announcement__message:focus-visible { outline:1px solid #f5e4ba; outline-offset:4px; }
+.christmas-loading { position:fixed; inset:0; z-index:1500; display:grid; place-items:center; color:#f6f1e9; background:#15243788; backdrop-filter:blur(10px); font:16px/1.5 var(--enter-font-ui); }
+.enquiry-backdrop.enquiry-backdrop--christmas { align-items:center; padding:24px; overflow:auto; background:#17223860; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+.enquiry-backdrop--christmas .enquiry-scene.enquiry-scene--stats { --enquiry-scene-top:0px; --enquiry-scene-bottom:0px; display:grid; grid-template-columns:45% 55%; width:min(1180px,100%); max-width:none; max-height:none; min-height:525px; margin:auto; padding:0; overflow:hidden; border:1px solid #ffffff70; border-radius:30px; background:#faf7f2; box-shadow:0 28px 80px #14203755; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats { box-sizing:border-box; display:flex; align-items:flex-end; justify-content:center; min-height:100%; padding:26px; background:#d5e1e9 url('/assets/christmas-20261201/winter-mountains.webp') center 54%/cover no-repeat; }
+.enquiry-backdrop--christmas .enquiry-stats .enquiry-stats__landscape,.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats::before { display:none; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; text-align:center; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div { display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:134px; padding:20px 10px; border:1px solid #ffffff33; border-radius:18px; background:#123149ed; backdrop-filter:blur(5px); }
+.enquiry-backdrop--christmas .enquiry-stats__items>div::before { display:block; position:static; width:29px; height:29px; margin-bottom:10px; border-radius:0; background:#f4f3ed; content:''; mask:center/contain no-repeat var(--holiday-stat-icon); }
+.enquiry-backdrop--christmas .enquiry-stats__items>div:nth-child(1) { --holiday-stat-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 5v7l5 3'/%3E%3C/svg%3E"); }
+.enquiry-backdrop--christmas .enquiry-stats__items>div:nth-child(2) { --holiday-stat-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3'%3E%3Ccircle cx='12' cy='7' r='3'/%3E%3Cpath d='M6 21v-4a6 6 0 0 1 12 0v4M6 5a3 3 0 0 0 0 6M18 5a3 3 0 0 1 0 6M3 21v-5a4 4 0 0 1 3-4M21 21v-5a4 4 0 0 0-3-4'/%3E%3C/svg%3E"); }
+.enquiry-backdrop--christmas .enquiry-stats__items>div:nth-child(3) { --holiday-stat-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M7 2v6M17 2v6M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2m2 0h2'/%3E%3C/svg%3E"); }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats strong,.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div:nth-child(2) strong { font:600 20px/1.2 var(--enter-font-ui); color:#fffaf2; letter-spacing:-.03em; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats span { display:block; margin-top:10px; color:#f1f1eb; font-size:12px; line-height:1.4; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer { box-sizing:border-box; width:100%; max-width:none; height:auto; max-height:none; padding:42px 36px 32px; overflow:visible; border-radius:0; background:#faf7f2; box-shadow:none; }
+.enquiry-backdrop--christmas .enquiry-drawer .enquiry-header { padding-right:15px; margin-bottom:22px; }
+.enquiry-backdrop--christmas .enquiry-header h2 { color:#123149; font:700 clamp(22px,2.3vw,30px)/1.2 var(--enter-font-ui); letter-spacing:-.04em; }
+.enquiry-backdrop--christmas .enquiry-header h2+p { margin-top:10px; color:#6a7889; font-size:14px; line-height:1.5; }
+.enquiry-backdrop--christmas .enquiry-drawer .enquiry-close { width:28px; height:28px; top:15px; right:15px; border:0; background:#e9e9e7; color:#123149; }
+.enquiry-backdrop--christmas .enquiry-form { gap:12px; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form input:not([type=file]) { min-height:39px; height:39px; padding:9px 12px; border:1px solid #d3d7dc; border-radius:14px; color:#123149; background:#faf7f2; font-size:13px; }
+.enquiry-backdrop--christmas .enquiry-timing { margin-top:4px; }
+.enquiry-backdrop--christmas .enquiry-timing legend { margin-bottom:10px; color:#264da1; font-size:14px; font-weight:600; }
+.enquiry-backdrop--christmas .enquiry-pills { gap:8px; }
+.enquiry-backdrop--christmas .enquiry-pills button { min-height:38px; height:auto; padding:8px 14px; border:1px solid #d3d7dc; border-radius:22px; background:#fffdfa; color:#123149; font-size:13px; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-pills button[aria-pressed=true] { color:white; background:#254da0; border-color:#254da0; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload { margin-top:4px; padding:4px 0; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label { min-height:34px; font-size:14px; color:#264da1; gap:7px; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label small { font-size:12px; color:#6a7889; }
+.enquiry-backdrop--christmas .enquiry-actions { margin-top:12px; gap:12px; align-items:center; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-submit { min-height:43px; padding:10px 28px; border:0; border-radius:28px; color:#fff; background:#2547a4; font-size:15px; font-weight:600; }
+.enquiry-backdrop--christmas .enquiry-actions small { color:#6a7889; font-size:11px; line-height:1.7; }
+@media(max-width:1050px) { .enquiry-backdrop--christmas .enquiry-scene.enquiry-scene--stats { grid-template-columns:43% 57%; } .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer { padding:40px 24px 28px; } .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats { padding:18px; } .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items { gap:7px; } .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div { padding:14px 6px; min-height:120px; } .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats strong,.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div:nth-child(2) strong { font-size:16px; } .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats span { font-size:11px; } }
+@media(max-width:700px) {
+ .christmas-announcement { padding:8px 30px; min-height:60px; }
+ .christmas-announcement .christmas-announcement__message { font-size:12.5px; line-height:1.35; }
+ .christmas-announcement__end { width:80px; background-size:auto 165px; }
+ .enquiry-backdrop.enquiry-backdrop--christmas { padding:12px; align-items:flex-start; }
+ .enquiry-backdrop--christmas .enquiry-scene.enquiry-scene--stats { display:flex; flex-direction:column; width:min(480px,100%); min-height:0; border-radius:22px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats { min-height:210px; padding:14px; background-position:center 57%; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div { padding:10px 5px; min-height:76px; border-radius:12px; }
+ .enquiry-backdrop--christmas .enquiry-stats__items>div::before { width:20px; height:20px; margin-bottom:5px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats strong,.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div:nth-child(2) strong { font-size:14px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats span { font-size:9px; margin-top:5px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer { padding:24px 20px 22px; }
+ .enquiry-backdrop--christmas .enquiry-header h2 { font-size:23px; }
+ .enquiry-backdrop--christmas .enquiry-header h2+p { font-size:12px; }
+ .enquiry-backdrop--christmas .enquiry-form { gap:10px 8px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form input:not([type=file]) { font-size:12px; padding:8px; border-radius:10px; }
+ .enquiry-backdrop--christmas .enquiry-timing legend { font-size:12px; }
+ .enquiry-backdrop--christmas .enquiry-pills button { font-size:12px; padding:7px 10px; }
+ .enquiry-backdrop--christmas .enquiry-drawer .enquiry-close { position:fixed; top:24px; right:24px; z-index:5; background:#faf7f2e6; }
+ .enquiry-backdrop--christmas .enquiry-actions { flex-wrap:wrap; }
+}
+@media(prefers-reduced-motion:reduce) { .enquiry-backdrop--christmas,.enquiry-backdrop--christmas .enquiry-scene,.enquiry-backdrop--christmas .enquiry-form>* { animation:none; } }
+/* Compact campaign card: keep the whole form comfortable without filling the screen. */
+@media(min-width:701px) {
+ .enquiry-backdrop--christmas .enquiry-scene.enquiry-scene--stats { width:min(820px,100%); min-height:400px; border-radius:22px; grid-template-columns:42% 58%; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer { padding:32px 24px 24px; }
+ .enquiry-backdrop--christmas .enquiry-drawer .enquiry-header { margin-bottom:16px; }
+ .enquiry-backdrop--christmas .enquiry-header h2 { font-size:22px; }
+ .enquiry-backdrop--christmas .enquiry-header h2+p { font-size:12px; margin-top:7px; }
+ .enquiry-backdrop--christmas .enquiry-form { gap:9px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form input:not([type=file]) { min-height:34px; height:34px; font-size:12px; padding:7px 9px; border-radius:10px; }
+ .enquiry-backdrop--christmas .enquiry-timing legend { font-size:12px; margin-bottom:8px; }
+ .enquiry-backdrop--christmas .enquiry-pills button { min-height:34px; padding:7px 10px; font-size:12px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label { font-size:12px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label small { font-size:10px; }
+ .enquiry-backdrop--christmas .enquiry-actions { gap:10px; margin-top:8px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-submit { min-height:37px; padding:8px 20px; font-size:13px; }
+ .enquiry-backdrop--christmas .enquiry-actions small { font-size:10px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats { padding:16px; background-position:center 55%; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items { gap:6px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div { padding:13px 5px; min-height:104px; border-radius:12px; }
+ .enquiry-backdrop--christmas .enquiry-stats__items>div::before { width:24px; height:24px; margin-bottom:8px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats strong,.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div:nth-child(2) strong { font-size:14px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats span { font-size:10px; line-height:1.35; margin-top:7px; }
+}
+.enquiry-backdrop--christmas .enquiry-scene.enquiry-scene--stats { border:0; }
+.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div { border:0; }
+@media(min-width:701px) {
+ .enquiry-backdrop--christmas .enquiry-scene.enquiry-scene--stats { width:min(700px,100%); min-height:360px; grid-template-columns:40% 60%; border-radius:18px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer { padding:26px 20px 20px; }
+ .enquiry-backdrop--christmas .enquiry-header h2 { font-size:20px; }
+ .enquiry-backdrop--christmas .enquiry-header h2+p { font-size:11px; }
+ .enquiry-backdrop--christmas .enquiry-drawer .enquiry-header { margin-bottom:13px; }
+ .enquiry-backdrop--christmas .enquiry-form { gap:8px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form input:not([type=file]) { min-height:32px; height:32px; padding:6px 8px; font-size:11px; }
+ .enquiry-backdrop--christmas .enquiry-pills button { min-height:32px; padding:6px 9px; font-size:11px; }
+ .enquiry-backdrop--christmas .enquiry-timing legend { font-size:11px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-submit { min-height:34px; font-size:12px; padding:7px 16px; }
+ .enquiry-backdrop--christmas .enquiry-actions small { font-size:9px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats { padding:12px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div { min-height:94px; padding:10px 4px; border-radius:10px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats strong,.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div:nth-child(2) strong { font-size:12px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats span { font-size:9px; }
+}
+/* Reference-sized, quiet form typography within the smaller Christmas card. */
+@media(min-width:701px) {
+ .enquiry-backdrop--christmas .enquiry-header h2 { font-size:18px; line-height:1.25; letter-spacing:-.025em; }
+ .enquiry-backdrop--christmas .enquiry-header h2+p { font-size:11px; line-height:1.45; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form input:not([type=file]) { font-size:10.5px; line-height:1.4; }
+ .enquiry-backdrop--christmas .enquiry-timing legend { font-size:11px; font-weight:500; }
+ .enquiry-backdrop--christmas .enquiry-pills button { font-size:11px; font-weight:500; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label { font-size:11px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-submit { font-size:11px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats strong,.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div:nth-child(2) strong { font-size:11.5px; font-weight:600; }
+}
+/* Match the compact type scale even when the shared drawer stylesheet loads later. */
+@media(min-width:701px) {
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header h2 { font-size:18px; line-height:1.25; letter-spacing:-.025em; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header h2+p { font-size:11px; line-height:1.45; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-timing legend { font-size:11px; font-weight:500; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-pills button { font-size:11px; font-weight:500; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-actions small { font-size:9px; line-height:1.6; }
+}
+/* A small, centred mobile card with a single scroll area on short screens. */
+@media(max-width:700px) {
+ .enquiry-backdrop.enquiry-backdrop--christmas { align-items:center; padding:12px; }
+ .enquiry-backdrop--christmas .enquiry-scene.enquiry-scene--stats { position:relative; width:min(360px,100%); max-height:calc(100dvh - 24px); overflow-x:hidden; overflow-y:auto; margin:auto; border-radius:18px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats { min-height:138px; flex-shrink:0; padding:10px; background-position:center 55%; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items { gap:6px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div { box-sizing:border-box; min-height:70px; padding:8px 4px; border-radius:9px; }
+ .enquiry-backdrop--christmas .enquiry-stats__items>div::before { width:17px; height:17px; margin-bottom:4px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats strong,.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div:nth-child(2) strong { font-size:11px; line-height:1.2; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats span { font-size:8px; line-height:1.3; margin-top:4px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer { position:static; flex-shrink:0; padding:18px 16px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-close { position:absolute; top:9px; right:9px; width:26px; height:26px; background:#faf7f2ee; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header { margin-bottom:12px; padding-right:0; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header h2 { font-size:18px; line-height:1.25; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header h2+p { margin-top:6px; font-size:11px; line-height:1.45; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form { gap:8px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form input:not([type=file]) { min-height:35px; height:35px; padding:7px 8px; font-size:11px; line-height:1.4; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-timing { margin-top:2px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-timing legend { font-size:10.5px; font-weight:500; margin-bottom:7px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-pills { display:flex; flex-wrap:nowrap; gap:6px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-pills button { flex-shrink:0; min-height:33px; padding:6px 10px; font-size:11px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-pills .enquiry-other-input { flex:1; width:0; min-width:0; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload { margin-top:0; padding:2px 0; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label { font-size:11px; min-height:28px; gap:5px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label small { font-size:9px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-actions { display:flex; flex-wrap:nowrap; gap:9px; margin-top:7px; align-items:center; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-submit { flex-shrink:0; min-height:35px; padding:8px 17px; font-size:11px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-actions small { font-size:8.5px; line-height:1.5; }
+}
+/* Keep the mobile announcement discreet without changing desktop typography. */
+@media(max-width:700px) {
+ .christmas-announcement .christmas-announcement__message { font-size:10px; line-height:1.4; }
+}
+/* Match the original hiring card's desktop composition and type scale. */
+@media(min-width:701px) {
+ .enquiry-backdrop--christmas .enquiry-scene.enquiry-scene--stats { width:min(1020px,100%); min-height:400px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border-radius:24px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer { display:flex; flex-direction:column; justify-content:center; padding:30px 38px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header { margin-bottom:18px; padding-right:0; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header h2 { font-size:22px; line-height:1.25; letter-spacing:-.025em; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header h2+p { margin-top:10px; font-size:12px; line-height:1.45; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form { gap:10px 12px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form input:not([type=file]) { height:30px; min-height:30px; padding:6px 10px; font-size:11px; line-height:1.4; border-radius:10px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-timing legend { font-size:11px; line-height:normal; font-weight:500; margin-bottom:8px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-pills button { min-height:28px; padding:6px 10px; font-size:11px; line-height:1.2; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label { font-size:11px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label small { font-size:9px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-actions { margin-top:8px; gap:9px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-submit { min-height:36px; padding:8px 26px; font-size:12px; line-height:1; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-actions small { font-size:10px; line-height:1.6; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats { padding:18px; background-position:center 65%; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr); gap:10px; text-align:left; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div { align-items:flex-start; justify-content:flex-start; min-height:122px; padding:22px 12px; border:0; border-radius:14px; background:#14384ac9; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div::before { display:none; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats strong { font:400 clamp(19px,2vw,26px)/1.2 'Newsreader Landing','Newsreader',Georgia,serif; letter-spacing:-.025em; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div:nth-child(2) strong { font:400 clamp(18px,1.85vw,25px)/1.2 'Newsreader Landing','Newsreader',Georgia,serif; letter-spacing:-.025em; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats span { margin-top:12px; font-size:11px; line-height:1.6; }
+}
+@media(min-width:701px) {
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats { background-image:url('/assets/christmas-20261201/winter-mountains-wide.webp'); background-position:center; }
+}
+/* Gentle festive motion stays on the decorative ends, never on the announcement text. */
+@media(prefers-reduced-motion:no-preference) {
+ .christmas-announcement__end--left { transform-origin:left center; animation:christmas-corner-sway 3.4s ease-in-out infinite; }
+ .christmas-announcement__end--right { transform-origin:right center; animation:christmas-corner-sway 3.4s ease-in-out -1.7s infinite reverse; }
+}
+@keyframes christmas-corner-sway {
+  0%,100% { transform:translate3d(0,0,0) rotate(-1deg); }
+  25% { transform:translate3d(1px,-1px,0) rotate(1.2deg); }
+  50% { transform:translate3d(0,0,0) rotate(-.6deg); }
+  75% { transform:translate3d(-1px,1px,0) rotate(.8deg); }
+}
+/* Small golden bells sit within the pine corners and swing from their red ribbon. */
+.christmas-announcement__end::after { content:''; position:absolute; top:4px; width:29px; height:33px; background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23fff0ae'/%3E%3Cstop offset='.45' stop-color='%23dba947'/%3E%3Cstop offset='.75' stop-color='%23f5d57b'/%3E%3Cstop offset='1' stop-color='%23926723'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 8C9-2 5 4 11 9l9 1C31-2 35 5 29 10l-9-1' fill='%23bd342d'/%3E%3Cpath d='m18 10-5 8m8-8 6 7' stroke='%23d34938' stroke-width='3'/%3E%3Cg fill='url(%23g)' stroke='%23bc8a33' stroke-width='.7'%3E%3Cpath d='M5 34c4-3 2-6 4-12 3-9 14-8 16 0 1 5-1 8 1 11-6 5-14 6-21 1Z'/%3E%3Cpath d='M20 32c3-3 1-6 3-11 3-7 12-6 13 1 1 5-1 8 2 10-5 4-12 4-18 0Z'/%3E%3C/g%3E%3Cpath d='M7 34c6 2 12 2 18-1M22 32c4 2 10 2 14 0' stroke='%23fff0b0' stroke-width='1.1' fill='none'/%3E%3Ccircle cx='16' cy='38' r='3' fill='%23d9aa50'/%3E%3Ccircle cx='29' cy='36' r='2.5' fill='%23d9aa50'/%3E%3C/svg%3E"); transform-origin:50% 12%; filter:drop-shadow(0 1px 2px #08182070); }
+.christmas-announcement__end--left::after { left:48px; }
+.christmas-announcement__end--right::after { right:48px; }
+@media(prefers-reduced-motion:no-preference) {
+ .christmas-announcement__end::after { animation:christmas-bell-swing 2.6s ease-in-out infinite; }
+ .christmas-announcement__end--right::after { animation-delay:-1.3s; }
+}
+@keyframes christmas-bell-swing { 0%,100% { transform:rotate(-9deg); } 50% { transform:rotate(9deg); } }
+@media(max-width:700px) {
+ .christmas-announcement__end::after { top:16px; width:20px; height:25px; }
+ .christmas-announcement__end--left::after { left:7px; }
+ .christmas-announcement__end--right::after { right:7px; }
+}
+/* A clearer pendulum swing with a soft rebound and warm light shimmer. */
+@media(prefers-reduced-motion:no-preference) {
+ .christmas-announcement__end--left,.christmas-announcement__end--right { animation-duration:4.6s; }
+ .christmas-announcement__end::after { animation:christmas-bell-ring 3.8s ease-in-out infinite; }
+ .christmas-announcement__end--right::after { animation-delay:-1.9s; }
+}
+@keyframes christmas-corner-sway {
+  0%,100% { transform:translate3d(0,0,0) rotate(-1.6deg); }
+  25% { transform:translate3d(2px,-1px,0) rotate(2deg); }
+  50% { transform:translate3d(0,1px,0) rotate(-1.2deg); }
+  75% { transform:translate3d(-2px,-1px,0) rotate(1.6deg); }
+}
+@keyframes christmas-bell-ring {
+  0%,100% { transform:translate3d(-1px,0,0) rotate(-18deg); filter:brightness(1) drop-shadow(0 1px 2px #08182070); }
+  25% { transform:translate3d(1px,1px,0) rotate(20deg); filter:brightness(1.16) drop-shadow(0 0 4px #edc66c80); }
+  50% { transform:translate3d(-1px,0,0) rotate(-14deg); filter:brightness(1.04) drop-shadow(0 1px 2px #08182070); }
+  75% { transform:translate3d(1px,1px,0) rotate(16deg); filter:brightness(1.13) drop-shadow(0 0 3px #edc66c70); }
+}
+/* Smaller phone popup, centred independently of the landing layout. */
+@media(max-width:700px) {
+ .enquiry-backdrop.enquiry-backdrop--christmas { display:grid; place-items:center; padding:16px; overflow:hidden; }
+ .enquiry-backdrop--christmas .enquiry-scene.enquiry-scene--stats { width:min(320px,calc(100vw - 32px)); min-width:0; max-width:100%; max-height:calc(100dvh - 32px); margin:0; border-radius:16px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats { min-height:108px; padding:8px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items { gap:5px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div { min-height:60px; padding:7px 3px; }
+ .enquiry-backdrop--christmas .enquiry-stats__items>div::before { width:14px; height:14px; margin-bottom:3px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats strong,.enquiry-backdrop--christmas .enquiry-scene .enquiry-stats__items>div:nth-child(2) strong { font-size:10px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-stats span { font-size:7.5px; margin-top:3px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer { padding:14px 12px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header { margin-bottom:9px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header h2 { font-size:16px; line-height:1.25; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-header h2+p { font-size:10px; line-height:1.4; margin-top:5px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form { gap:7px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-form input:not([type=file]) { min-height:32px; height:32px; font-size:10.5px; padding:6px 7px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-timing legend { font-size:10px; margin-bottom:6px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-pills button { min-height:30px; padding:5px 8px; font-size:10px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label { min-height:26px; font-size:10px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-upload label small { font-size:8px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-actions { margin-top:5px; gap:7px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-submit { min-height:32px; padding:7px 14px; font-size:10px; }
+ .enquiry-backdrop--christmas .enquiry-scene .enquiry-drawer .enquiry-actions small { font-size:8px; line-height:1.4; }
+}
+
+/* Remove only the added bell decorations; retain the pine artwork and lights. */
+.christmas-announcement__end::after { content:none!important; display:none!important; }

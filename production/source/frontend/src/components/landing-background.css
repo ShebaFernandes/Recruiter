@@ -1,0 +1,30 @@
+.landing-surface { isolation:isolate; background:#ecebf0; }
+.landing-background { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.landing-background__scene { position:absolute; inset:-3%; animation:landing-mountain-drift 28s ease-in-out infinite alternate; transform-origin:50% 60%; }
+.landing-background__scene img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; user-select:none; }
+.landing-background__mountains-middle { opacity:.85; }
+.landing-background__clouds-back { opacity:.5; animation:landing-cloud-drift 24s ease-in-out -8s infinite alternate; }
+.landing-background__mountains-foreground { opacity:.72; }
+.landing-background__clouds-front { opacity:.6; animation:landing-cloud-drift 18s ease-in-out -6s infinite alternate-reverse; }
+.landing-surface[data-motion-paused=true] :is(.landing-background__scene,.landing-background__clouds-back,.landing-background__clouds-front) { animation-play-state:paused; }
+@keyframes landing-cloud-drift {
+ from { transform:translate3d(-6%,1%,0) scale(1.16); }
+ to { transform:translate3d(6%,-1%,0) scale(1.16); }
+}
+@keyframes landing-mountain-drift {
+ from { transform:scale(1) translate3d(-.4%,.3%,0); }
+ to { transform:scale(1.045) translate3d(.4%,-.5%,0); }
+}
+@media (max-width:768px) {
+ /* Crop out excess sky on portrait screens while retaining the original plates
+    and their shared alignment, so the ridgelines sit closer to the copy. */
+ .landing-background__scene { inset:-45% -3% -3%; }
+ .landing-background__scene img { object-position:43% bottom; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .landing-background__scene,.landing-background__clouds-back,.landing-background__clouds-front { animation:none; transform:none; }
+ .landing-surface .landing-motion-toggle { display:none; }
+}
+
+.landing-motion-toggle{position:absolute;z-index:2;right:20px;bottom:16px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #66708550;border-radius:50%;background:#faf8f4cc;color:#303842;cursor:pointer}
+.landing-motion-toggle:focus-visible{outline:2px solid #3046c9;outline-offset:3px}

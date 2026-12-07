@@ -1,0 +1,37 @@
+PRODUCTION SOURCE: latest GitHub main, production/source/. Read production/README.md.
+The root tree below remains preserved development/reference work. Production builds use Make production-* targets and the canonical tree.
+
+ENTER local development
+
+Primary development branch: codex/candidate-website-release
+Primary checkout: /Users/enter/Desktop/recruiter
+Frontend preview: http://127.0.0.1:5174
+
+The latest website-design visuals are the visual baseline, as confirmed against
+http://127.0.0.1:15174 on 10 November 2026. The Google Login branch adds its
+candidate authentication and navigation implementation to that baseline.
+Older primary-branch artwork and enquiry variants remain in Git history.
+
+Start the frontend from this checkout's frontend directory with npm run dev.
+Its ignored .env.local uses the existing local API on port 18010 and the same
+candidate-only setting as the reference preview. It contains no production URL.
+Only one frontend process should own port 5174.
+
+Other branches and worktrees remain intact. They are reference copies; make new
+development changes in the primary checkout. No branches or worktrees were deleted.
+No remote push or production deployment was performed.
+
+Preservation:
+- d0443d3 checkpoints the primary checkout's original uncommitted source changes.
+- Private working-file archives and original patches are stored at:
+  /private/tmp/enter-consolidation-20261110
+- The website-design worktree's uncommitted safe-merge changes were reconciled.
+  Its untracked reports/artifacts were archived and left in that worktree.
+- macOS denied reads of the resume-fix worktree. It was left untouched; its
+  committed branch history is included through website-design. Its uncommitted
+  contents could not be independently inspected or archived.
+
+Backend changes are limited to consolidation and migration compatibility.
+Google OAuth and signup consent implementation files match the Google branch.
+Production service configuration is unchanged from the original primary branch.
+The layout parser remains disabled by default.
