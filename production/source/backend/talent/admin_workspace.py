@@ -299,11 +299,9 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
                     )
                 },
             ),
-            ("Related records", {"fields": ("resume_records", "application_records")}),
+            ("Related records", {"fields": ("application_records",)}),
         ]
         related = []
-        if permitted(request, models.Resume):
-            related.append("resume_records")
         if permitted(request, models.OpportunityApplication):
             related.append("application_records")
         groups = [

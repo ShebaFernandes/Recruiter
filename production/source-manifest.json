@@ -1,5 +1,5 @@
 {
-  "review_reference": "Candidate detail resume View and Download above identity; no list column",
+  "review_reference": "Remove duplicate Candidate resumes row; retain top actions",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52296f3dd4efeed89f0c6bdc41a7bb3bd689ea1641db0e8c67ec10e243b9ecf6",
@@ -128,7 +128,7 @@
     "backend/talent/search_understanding.py": "a1062b58f24b4dfd2e12b241efb5bccdbe6cac584e0dd4826d67b7e0e8d0a314",
     "backend/talent/intelligence_views.py": "da366a9ee2a4bb15c14519d749b8917ffff8ed2d8c15c17a528117830b942d44",
     "backend/talent/job_alert_readiness.py": "7616739bbfd9aa7bc42dd6f8243504fbf7f63c6416b6c57dda3e673a04817e51",
-    "backend/talent/admin_workspace.py": "2eeca10cc8dce66c07b51889a8bd45e5d0744087edcaed957b2ff2760d8b1cbc",
+    "backend/talent/admin_workspace.py": "a4b9e5a59d74ea9564b355c3ee4412b2ebe465acc03772ba37d0cd74d65eeb1d",
     "backend/talent/ownership_guard.py": "e961dd98b04c8f9de6d1112cd723331fb3655f215abd82bcb055ae2de7fcfa75",
     "backend/talent/engineering_prompt.py": "39c53ad038e53ca2a44cc4ae641cc75b969a29d95a5be44be6edaa3a8e117dc4",
     "backend/talent/role_alert_delivery.py": "c45c848aeb052d1babcbf4b9ba7aa1b02ef8bb16cfc85f2caa2d717bce615f08",
