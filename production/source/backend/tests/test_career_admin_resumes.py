@@ -1,0 +1,120 @@
+from io import BytesIO
+
+import pytest
+from django.contrib.admin.models import LogEntry
+from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import Client
+from django.urls import reverse
+from docx import Document
+from talent.models import CareerApplication
+
+pytestmark = pytest.mark.django_db
+
+
+@pytest.fixture
+def admin_client(settings, tmp_path):
+    settings.MEDIA_ROOT = tmp_path
+    settings.STORAGES = {
+        **settings.STORAGES,
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+    c = Client()
+    c.force_login(
+        User.objects.create_superuser("resume-admin", "admin@example.test", "synthetic-pass")
+    )
+    return c
+
+
+def application(filename="resume.pdf", content=b"%PDF-1.4 synthetic resume"):
+    obj = CareerApplication.objects.create(
+        name="Synthetic Applicant", email="person@example.test", original_filename=filename
+    )
+    obj.resume.save(filename, SimpleUploadedFile(filename, content))
+    return obj
+
+
+def test_pdf_links_list_detail_inline_download_and_audit(admin_client):
+    obj = application()
+    url = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
+    for page in [
+        reverse("admin:talent_careerapplication_changelist"),
+        reverse("admin:talent_careerapplication_change", args=[obj.pk]),
+    ]:
+        response = admin_client.get(page)
+        assert response.status_code == 200
+        assert b"View resume" in response.content and b"Download resume" in response.content
+    response = admin_client.get(url + "?preview=1")
+    assert response["Content-Type"] == "application/pdf"
+    assert response["Content-Disposition"].startswith("inline;")
+    assert "no-store" in response["Cache-Control"]
+    assert b"".join(response.streaming_content) == b"%PDF-1.4 synthetic resume"
+    response = admin_client.get(url)
+    assert response["Content-Disposition"].startswith("attachment;")
+    assert b"".join(response.streaming_content) == b"%PDF-1.4 synthetic resume"
+    assert LogEntry.objects.filter(object_id=str(obj.pk)).count() == 2
+
+
+def test_docx_escaped_private_preview_and_original_download(admin_client):
+    doc = Document()
+    doc.add_paragraph("Synthetic experience <script>alert(1)</script>")
+    data = BytesIO()
+    doc.save(data)
+    obj = application("resume.docx", data.getvalue())
+    url = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
+    response = admin_client.get(url + "?preview=1")
+    assert response.status_code == 200
+    assert b"&lt;script&gt;alert(1)&lt;/script&gt;" in response.content
+    assert b"<script>alert(1)</script>" not in response.content
+    assert "no-store" in response["Cache-Control"]
+    response = admin_client.get(url)
+    assert response["Content-Disposition"].startswith("attachment;")
+    assert b"".join(response.streaming_content) == data.getvalue()
+
+
+def test_unauthorized_preview_and_download_blocked(admin_client):
+    obj = application()
+    url = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
+    c = Client()
+    c.force_login(User.objects.create_user("ordinary-staff", is_staff=True))
+    for suffix in ["", "?preview=1"]:
+        assert Client().get(url + suffix).status_code == 302
+        assert c.get(url + suffix).status_code == 403
+    assert not LogEntry.objects.filter(object_id=str(obj.pk)).exists()
+
+
+def test_invalid_pdf_and_missing_file_fail_safely(admin_client):
+    obj = application(content=b"<html>not PDF</html>")
+    url = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
+    assert admin_client.get(url + "?preview=1").status_code == 404
+    obj.resume.storage.delete(obj.resume.name)
+    assert admin_client.get(url).status_code == 404
+    assert (
+        admin_client.get(reverse("admin:talent_careerapplication_resume", args=[99999])).status_code
+        == 404
+    )
+
+
+def test_authorized_staff_and_view_only_permissions(admin_client):
+    from django.contrib.auth.models import Permission
+
+    obj = application()
+    url = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
+    staff = User.objects.create_user("resume-reviewer", is_staff=True)
+    staff.user_permissions.add(Permission.objects.get(codename="view_careerapplication"))
+    client = Client()
+    client.force_login(staff)
+    listing = reverse("admin:talent_careerapplication_changelist")
+    assert b"View resume" not in client.get(listing).content
+    assert client.get(url).status_code == 403
+    staff.user_permissions.add(Permission.objects.get(codename="download_career_resume"))
+    assert b"View resume" in client.get(listing).content
+    assert client.get(url + "?preview=1").status_code == 200
+    assert client.get(url).status_code == 200
+
+
+def test_malformed_docx_preview_fails_safely(admin_client):
+    obj = application("resume.docx", b"not a document")
+    url = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
+    assert admin_client.get(url + "?preview=1").status_code == 404
+    assert admin_client.get(url).status_code == 200

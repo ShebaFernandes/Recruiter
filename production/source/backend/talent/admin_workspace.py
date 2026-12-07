@@ -805,18 +805,28 @@ class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
             else "Not collected on this legacy submission"
         ))
 
+    def get_list_display(self, request):
+        columns = super().get_list_display(request)
+        if request.user.has_perm("talent.download_career_resume"):
+            return (*columns, "download_resume")
+        return columns
+
     @admin.display(description="Resume")
     def download_resume(self, obj):
+        if not obj.resume.name:
+            return "No resume uploaded"
         url = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
-        if obj.original_filename.lower().endswith(".pdf"):
-            return format_html(
-                '<a class="button" href="{}?preview=1" target="_blank" '
-                'rel="noopener">View resume</a> '
-                '<a class="button" href="{}">Download</a>', url, url,
-            )
-        return format_html('<a class="button" href="{}">Download</a>', url)
+        return format_html(
+            '<a class="button" href="{}?preview=1" target="_blank" '
+            'rel="noopener">View resume</a> '
+            '<a class="button" href="{}">Download resume</a>', url, url,
+        )
 
     def resume_download(self, request, object_id):
+        from pathlib import Path
+
+        from .career_resume_preview import docx_paragraphs
+
         if not self.has_view_permission(request) or not request.user.has_perm(
             "talent.download_career_resume"
         ):
@@ -824,10 +834,32 @@ class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
         obj = self.get_object(request, object_id)
         if not obj or not obj.resume:
             raise Http404
-        return attachment_response(
-            request, obj, obj.resume, obj.original_filename,
-            preview=request.GET.get("preview") == "1",
-        )
+        preview = request.GET.get("preview") == "1"
+        filename = obj.original_filename or Path(obj.resume.name).name
+        if preview and Path(filename).suffix.lower() == ".docx":
+            try:
+                handle = obj.resume.open("rb")
+            except FileNotFoundError:
+                raise Http404("Attachment unavailable") from None
+            except Exception:
+                return HttpResponse("Attachment temporarily unavailable.", status=503)
+            try:
+                paragraphs = docx_paragraphs(handle)
+            finally:
+                handle.close()
+            record_access(request, obj)
+            response = TemplateResponse(
+                request, "admin/talent/careerapplication/resume_preview.html", {
+                    **self.admin_site.each_context(request), "title": "Resume preview",
+                    "opts": self.model._meta, "original": obj, "paragraphs": paragraphs,
+                    "download_url": reverse("admin:talent_careerapplication_resume", args=[obj.pk]),
+                },
+            )
+            response["Cache-Control"] = "private, no-store"
+            response["X-Content-Type-Options"] = "nosniff"
+            response["Referrer-Policy"] = "no-referrer"
+            return response
+        return attachment_response(request, obj, obj.resume, filename, preview=preview)
 
 
 def submitted_value_table(value):
