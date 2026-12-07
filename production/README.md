@@ -11,7 +11,7 @@ cd production/source/frontend && npm ci && cd ../../..
 DATABASE_URL=postgresql://enter:enter@127.0.0.1:5433/enter_release_test make production-verify
 ```
 
-The default backend suite here is the 208-test production suite; the complete older development test collection remains in the root development tree and Git history. The frontend suite contains all 670 tests without exclusions. Tests use synthetic providers/email and a disposable local PostgreSQL database.
+The default backend suite here is the 212-test production suite; the complete older development test collection remains in the root development tree and Git history. The frontend suite contains all 670 tests without exclusions. Tests use synthetic providers/email and a disposable local PostgreSQL database.
 
 Build from the repository root with `frontend/Dockerfile` and `backend/Dockerfile.production`. Both use this source tree and fail its manifest check. The runtime image IDs are pinned to the deployed release, preserving its dependency, proxy, security and legal configuration. Build on the approved builder where those images are already present. Changing a runtime/dependency base requires separate review and matching acceptance checks. Never copy a saved index.html or reuse an older frozen package as the production source.
 
@@ -22,3 +22,5 @@ No command here activates a release. Before an explicitly approved activation, a
 The original merged source archive and rollback evidence are retained under `/var/lib/enter-merged-opportunities-20261207-r5/`. The latest admin resume release evidence is under `/var/lib/enter-career-resumes-20261207-r2/`; the current-source pointer is `/var/lib/enter-merged-opportunities-current.json`. The checked-in baseline has only hashes and public job data. SSH keys, secrets, resumes, private backups, built assets and node_modules must never be committed.
 
 Career applications keeps **View resume** and **Download resume** inside each application detail page, with no separate Resume list column. PDFs open privately in the browser; DOCX files have an escaped text preview and an original-file download. Existing `view_careerapplication` and `download_career_resume` permissions still apply. Preview/download responses are private and are audited without storing resume contents in logs.
+
+All candidates shows resume View and Download actions at the top of individual profiles, above Identity and contact, with no additional list column. Existing resume authorization, scan, processing, active-account, deletion and recovery checks remain enforced. Latest candidate-profile release evidence: `/var/lib/enter-candidate-top-resumes-20261207-r1/`.

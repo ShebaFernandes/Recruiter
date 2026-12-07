@@ -323,6 +323,19 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
                     },
                 )
             )
+        if (
+            obj and permitted(request, models.Resume)
+            and request.user.has_perm("talent.download_candidate_resume")
+        ):
+            resume_admin = self.admin_site._registry[models.Resume]
+            available = []
+            for resume in obj.resumes.order_by("-uploaded_at", "-pk"):
+                try:
+                    available.append(resume_admin.authorized_resume(request, str(resume.pk)))
+                except (Http404, PermissionDenied):
+                    continue
+            obj._admin_available_resumes = available
+            groups.insert(0, ("Resume", {"fields": ("resume_actions",)}))
         return groups
 
     def get_readonly_fields(self, request, obj=None):
@@ -398,6 +411,20 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     def get_fields(self, request, obj=None):
         return [f for _, opts in self.get_fieldsets(request, obj) for f in opts["fields"]]
+
+    @admin.display(description="View and download")
+    def resume_actions(self, obj):
+        return format_html_join(
+            "",
+            '<div style="margin-bottom:8px">Resume #{} — '
+            '<a class="button" href="{}?preview=1" target="_blank" rel="noopener">'
+            'View resume</a> <a class="button" href="{}">Download resume</a></div>',
+            [
+                (resume.pk, reverse("admin:talent_resume_private", args=[resume.pk]),
+                 reverse("admin:talent_resume_private", args=[resume.pk]))
+                for resume in getattr(obj, "_admin_available_resumes", [])
+            ],
+        ) or "No resume is currently available for viewing."
 
     @admin.display(description="Candidate resumes")
     def resume_records(self, obj):
@@ -534,13 +561,11 @@ class CandidateResumeAdmin(CompactListAdminMixin, ImmutableAdmin):
     def private_download(self, obj):
         # Display of this field is permission-gated below, including for metadata-only staff.
         url = reverse("admin:talent_resume_private", args=[obj.pk])
-        if obj.original_name.lower().endswith(".pdf"):
-            return format_html(
-                '<a class="button" href="{}?preview=1" target="_blank" '
-                'rel="noopener">View resume</a> '
-                '<a class="button" href="{}">Download</a>', url, url,
-            )
-        return format_html('<a class="button" href="{}">Download</a>', url)
+        return format_html(
+            '<a class="button" href="{}?preview=1" target="_blank" '
+            'rel="noopener">View resume</a> '
+            '<a class="button" href="{}">Download resume</a>', url, url,
+        )
 
     def get_fields(self, request, obj=None):
         return [
@@ -587,6 +612,34 @@ class CandidateResumeAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     def download(self, request, object_id):
         obj = self.authorized_resume(request, object_id)
+        if request.GET.get("preview") == "1" and obj.original_name.lower().endswith(".docx"):
+            from .career_resume_preview import docx_paragraphs
+
+            try:
+                handle = obj.file.open("rb")
+            except FileNotFoundError:
+                raise Http404("Attachment unavailable") from None
+            except Exception:
+                return HttpResponse("Attachment temporarily unavailable.", status=503)
+            try:
+                paragraphs = docx_paragraphs(handle)
+            finally:
+                handle.close()
+            record_access(request, obj)
+            response = TemplateResponse(
+                request, "admin/enter/candidate_resume_preview.html", {
+                    **self.admin_site.each_context(request), "title": "Resume preview",
+                    "opts": self.model._meta, "paragraphs": paragraphs,
+                    "profile_url": reverse(
+                        "admin:talent_candidateprofile_change", args=[obj.candidate_id]
+                    ),
+                    "download_url": reverse("admin:talent_resume_private", args=[obj.pk]),
+                },
+            )
+            response["Cache-Control"] = "private, no-store"
+            response["X-Content-Type-Options"] = "nosniff"
+            response["Referrer-Policy"] = "no-referrer"
+            return response
         return attachment_response(
             request, obj, obj.file, obj.original_name,
             preview=request.GET.get("preview") == "1",

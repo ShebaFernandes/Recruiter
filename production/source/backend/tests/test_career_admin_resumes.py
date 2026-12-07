@@ -120,3 +120,84 @@ def test_malformed_docx_preview_fails_safely(admin_client):
     url = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
     assert admin_client.get(url + "?preview=1").status_code == 404
     assert admin_client.get(url).status_code == 200
+
+
+def candidate_resume(filename="resume.pdf", content=b"%PDF-1.4 synthetic resume"):
+    from talent.models import CandidateProfile, Resume
+
+    profile = CandidateProfile.objects.create(
+        user=User.objects.create_user("synthetic-candidate"), full_name="Synthetic Candidate"
+    )
+    resume = Resume.objects.create(
+        candidate=profile, original_name=filename,
+        processing_status="completed", scan_status="clean",
+    )
+    resume.file.save(filename, SimpleUploadedFile(filename, content))
+    return profile, resume
+
+
+def test_candidate_resume_actions_at_top_and_no_list_column(admin_client):
+    profile, resume = candidate_resume()
+    detail = reverse("admin:talent_candidateprofile_change", args=[profile.pk])
+    response = admin_client.get(detail)
+    assert response.status_code == 200
+    assert response.content.index(b"View resume") < response.content.index(b"Identity and contact")
+    assert b"Download resume" in response.content
+    listing = admin_client.get(reverse("admin:talent_candidateprofile_changelist"))
+    assert b"View resume" not in listing.content and b"Download resume" not in listing.content
+    url = reverse("admin:talent_resume_private", args=[resume.pk])
+    for suffix, disposition in [("?preview=1", "inline;"), ("", "attachment;")]:
+        response = admin_client.get(url + suffix)
+        assert response.status_code == 200
+        assert response["Content-Disposition"].startswith(disposition)
+        assert b"".join(response.streaming_content) == b"%PDF-1.4 synthetic resume"
+
+
+def test_candidate_docx_preview_and_original_download(admin_client):
+    doc = Document()
+    doc.add_paragraph("Synthetic <script>unsafe()</script>")
+    data = BytesIO()
+    doc.save(data)
+    _, resume = candidate_resume("resume.docx", data.getvalue())
+    url = reverse("admin:talent_resume_private", args=[resume.pk])
+    response = admin_client.get(url + "?preview=1")
+    assert response.status_code == 200
+    assert b"&lt;script&gt;unsafe()&lt;/script&gt;" in response.content
+    assert "no-store" in response["Cache-Control"]
+    response = admin_client.get(url)
+    assert b"".join(response.streaming_content) == data.getvalue()
+
+
+def test_candidate_metadata_only_staff_has_no_resume_actions(admin_client):
+    from django.contrib.auth.models import Permission
+
+    profile, resume = candidate_resume()
+    staff = User.objects.create_user("candidate-metadata-reviewer", is_staff=True)
+    staff.user_permissions.add(Permission.objects.get(codename="view_candidateprofile"))
+    client = Client()
+    client.force_login(staff)
+    detail = reverse("admin:talent_candidateprofile_change", args=[profile.pk])
+    response = client.get(detail)
+    assert response.status_code == 200 and b"View resume" not in response.content
+    assert client.get(reverse("admin:talent_resume_private", args=[resume.pk])).status_code == 403
+    staff.user_permissions.add(
+        Permission.objects.get(codename="view_resume"),
+        Permission.objects.get(codename="download_candidate_resume"),
+    )
+    assert b"View resume" in client.get(detail).content
+
+
+def test_candidate_unsafe_or_inactive_resume_stays_unavailable(admin_client):
+    profile, resume = candidate_resume()
+    detail = reverse("admin:talent_candidateprofile_change", args=[profile.pk])
+    url = reverse("admin:talent_resume_private", args=[resume.pk])
+    resume.scan_status = "infected"
+    resume.save(update_fields=["scan_status"])
+    assert b"View resume" not in admin_client.get(detail).content
+    assert admin_client.get(url).status_code == 404
+    resume.scan_status = "clean"
+    resume.save(update_fields=["scan_status"])
+    profile.user.is_active = False
+    profile.user.save(update_fields=["is_active"])
+    assert b"View resume" not in admin_client.get(detail).content
+    assert admin_client.get(url + "?preview=1").status_code == 404
