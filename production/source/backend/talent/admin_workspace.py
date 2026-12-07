@@ -805,12 +805,6 @@ class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
             else "Not collected on this legacy submission"
         ))
 
-    def get_list_display(self, request):
-        columns = super().get_list_display(request)
-        if request.user.has_perm("talent.download_career_resume"):
-            return (*columns, "download_resume")
-        return columns
-
     @admin.display(description="Resume")
     def download_resume(self, obj):
         if not obj.resume.name:

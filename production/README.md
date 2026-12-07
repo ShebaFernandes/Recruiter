@@ -11,7 +11,7 @@ cd production/source/frontend && npm ci && cd ../../..
 DATABASE_URL=postgresql://enter:enter@127.0.0.1:5433/enter_release_test make production-verify
 ```
 
-The default backend suite here is the 202-test production suite; the complete older development test collection remains in the root development tree and Git history. The frontend suite contains all 670 tests without exclusions. Tests use synthetic providers/email and a disposable local PostgreSQL database.
+The default backend suite here is the 208-test production suite; the complete older development test collection remains in the root development tree and Git history. The frontend suite contains all 670 tests without exclusions. Tests use synthetic providers/email and a disposable local PostgreSQL database.
 
 Build from the repository root with `frontend/Dockerfile` and `backend/Dockerfile.production`. Both use this source tree and fail its manifest check. The runtime image IDs are pinned to the deployed release, preserving its dependency, proxy, security and legal configuration. Build on the approved builder where those images are already present. Changing a runtime/dependency base requires separate review and matching acceptance checks. Never copy a saved index.html or reuse an older frozen package as the production source.
 
@@ -19,4 +19,4 @@ No command here activates a release. Before an explicitly approved activation, a
 
 `live-baseline.json` pins the current images, all public files, backend source, job catalog, Compose hash and backup verifier. A drift mismatch means stop and reconcile, not overwrite or silently reset the baseline. After a verified deployment, record its new baseline and source commit in this directory as part of the next source update. The backup database limit is now 100 MiB; the 50 MiB archive cap and 1280 MiB available-memory check remain in force.
 
-The deployed source archive and rollback evidence are retained on the production host under `/var/lib/enter-merged-opportunities-20261207-r5/`; the current-source pointer is `/var/lib/enter-merged-opportunities-current.json`. The checked-in baseline has only hashes and public job data. SSH keys, secrets, resumes, private backups, built assets and node_modules must never be committed.
+The original merged source archive and rollback evidence are retained under `/var/lib/enter-merged-opportunities-20261207-r5/`. The latest admin resume release evidence is under `/var/lib/enter-career-resumes-20261207-r2/`; the current-source pointer is `/var/lib/enter-merged-opportunities-current.json`. The checked-in baseline has only hashes and public job data. SSH keys, secrets, resumes, private backups, built assets and node_modules must never be committed.

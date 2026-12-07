@@ -34,16 +34,16 @@ def application(filename="resume.pdf", content=b"%PDF-1.4 synthetic resume"):
     return obj
 
 
-def test_pdf_links_list_detail_inline_download_and_audit(admin_client):
+def test_pdf_detail_links_inline_download_and_audit(admin_client):
     obj = application()
     url = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
-    for page in [
-        reverse("admin:talent_careerapplication_changelist"),
-        reverse("admin:talent_careerapplication_change", args=[obj.pk]),
-    ]:
-        response = admin_client.get(page)
-        assert response.status_code == 200
-        assert b"View resume" in response.content and b"Download resume" in response.content
+    listing = admin_client.get(reverse("admin:talent_careerapplication_changelist"))
+    assert listing.status_code == 200
+    assert b"View resume" not in listing.content
+    assert b"Download resume" not in listing.content
+    response = admin_client.get(reverse("admin:talent_careerapplication_change", args=[obj.pk]))
+    assert response.status_code == 200
+    assert b"View resume" in response.content and b"Download resume" in response.content
     response = admin_client.get(url + "?preview=1")
     assert response["Content-Type"] == "application/pdf"
     assert response["Content-Disposition"].startswith("inline;")
@@ -108,7 +108,9 @@ def test_authorized_staff_and_view_only_permissions(admin_client):
     assert b"View resume" not in client.get(listing).content
     assert client.get(url).status_code == 403
     staff.user_permissions.add(Permission.objects.get(codename="download_career_resume"))
-    assert b"View resume" in client.get(listing).content
+    assert b"View resume" not in client.get(listing).content
+    detail = reverse("admin:talent_careerapplication_change", args=[obj.pk])
+    assert b"View resume" in client.get(detail).content
     assert client.get(url + "?preview=1").status_code == 200
     assert client.get(url).status_code == 200
 
