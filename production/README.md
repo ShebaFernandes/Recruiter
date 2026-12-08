@@ -34,3 +34,5 @@ The Talent Network desktop confirmation card is narrower, with tighter card spac
 Candidate profiles show the saved answer to “What is the most meaningful thing you've built? (optional)” in an expanded Candidate's answer section near the top. Existing private-career-answer permissions still apply; blank answers are labelled Not provided (optional), and no duplicate/list column is added. Release evidence: `/var/lib/enter-admin-meaningful-work-20261208-r1/`.
 
 Candidate resume actions show the latest authorized available resume by default, including its filename. Older authorized versions are retained in a closed Older resumes disclosure with their View and Download links. No resumes are deleted and existing access/scan checks remain enforced. Release evidence: `/var/lib/enter-admin-resume-history-20261208-r2/`.
+
+The admin resume section uses compact file rows with upload dates, aligned View/Download actions and responsive layout in light and dark themes. Latest resume remains visible and history starts collapsed. UI refinement evidence: `/var/lib/enter-admin-resume-clean-20261208-r2/`.

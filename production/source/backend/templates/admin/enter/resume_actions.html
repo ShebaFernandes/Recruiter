@@ -1,0 +1,16 @@
+<div class="enter-resume-list">
+  <div class="enter-resume-current">
+    <span class="enter-resume-label">Latest available resume</span>
+    {% include "admin/enter/resume_row.html" with resume=latest_resume %}
+  </div>
+  {% if older_resumes %}
+  <details class="enter-resume-history">
+    <summary>Older resumes <span class="enter-resume-count">{{ older_resumes|length }}</span></summary>
+    <div class="enter-resume-versions">
+      {% for resume in older_resumes %}
+        {% include "admin/enter/resume_row.html" %}
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+</div>

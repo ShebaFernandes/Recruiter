@@ -1,0 +1,13 @@
+<div class="enter-resume-row">
+  <div class="enter-resume-file">
+    <svg class="enter-resume-icon" width="18" height="22" viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M14 2H4a1 1 0 0 0-1 1v22a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9l-7-7Z M14 2v7h7 M7 15h10 M7 20h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="enter-resume-description">
+      <div class="enter-resume-filename">{{ resume.original_name }}</div>
+      <div class="enter-resume-meta">Uploaded {{ resume.uploaded_at|date:"j M Y, H:i" }} &middot; Resume #{{ resume.pk }}</div>
+    </div>
+  </div>
+  <div class="enter-resume-buttons">
+    <a class="enter-resume-action enter-resume-view" href="{% url 'admin:talent_resume_private' resume.pk %}?preview=1" target="_blank" rel="noopener">View resume</a>
+    <a class="enter-resume-action enter-resume-download" href="{% url 'admin:talent_resume_private' resume.pk %}">Download resume</a>
+  </div>
+</div>

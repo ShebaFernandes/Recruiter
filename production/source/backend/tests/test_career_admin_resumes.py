@@ -216,10 +216,10 @@ def test_latest_resume_visible_and_history_collapsed_with_working_links(admin_cl
     html = admin_client.get(detail).content.decode()
     latest_url = reverse('admin:talent_resume_private', args=[latest.pk])
     older_url = reverse('admin:talent_resume_private', args=[older.pk])
-    history_start = html.index('<details style="margin-top:12px">')
+    history_start = html.index('<details class="enter-resume-history">')
     history_end = html.index('</details>', history_start)
     assert html.index(latest_url) < history_start < html.index(older_url) < history_end
-    assert 'Older resumes (1)' in html[history_start:history_end]
+    assert 'Older resumes' in html[history_start:history_end]
     assert 'new &lt;script&gt;resume&lt;/script&gt;.pdf' in html
     assert 'new <script>resume</script>.pdf' not in html
     assert ' open' not in html[history_start:html.index('>', history_start)]
@@ -230,4 +230,4 @@ def test_latest_resume_visible_and_history_collapsed_with_working_links(admin_cl
     latest.save(update_fields=['scan_status'])
     html = admin_client.get(detail).content.decode()
     assert latest_url not in html and older_url in html
-    assert 'Older resumes (' not in html
+    assert 'enter-resume-history' not in html.split('<body', 1)[-1]

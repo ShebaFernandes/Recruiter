@@ -8,6 +8,7 @@ from django.contrib.admin.models import CHANGE, LogEntry
 from django.core.exceptions import PermissionDenied
 from django.db.models import Exists, OuterRef, Prefetch, Subquery
 from django.http import FileResponse, Http404, HttpResponse
+from django.template.loader import render_to_string
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
 from django.utils import timezone
@@ -426,24 +427,10 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         if not resumes:
             return "No resume is currently available for viewing."
 
-        def links(resume):
-            url = reverse("admin:talent_resume_private", args=[resume.pk])
-            return format_html(
-                '<div style="margin:8px 0">Resume #{} — {}<br>'
-                '<a class="button" href="{}?preview=1" target="_blank" rel="noopener">'
-                'View resume</a> <a class="button" href="{}">Download resume</a></div>',
-                resume.pk, resume.original_name, url, url,
-            )
-
-        latest = format_html('<div><strong>Latest available resume</strong>{}</div>', links(resumes[0]))
-        if len(resumes) == 1:
-            return latest
-        return format_html(
-            '{}<details style="margin-top:12px">'
-            '<summary style="cursor:pointer">Older resumes ({})</summary>{}</details>',
-            latest, len(resumes) - 1,
-            format_html_join("", "{}", [(links(resume),) for resume in resumes[1:]]),
-        )
+        return render_to_string("admin/enter/resume_actions.html", {
+            "latest_resume": resumes[0],
+            "older_resumes": resumes[1:],
+        })
 
     @admin.display(description="Candidate resumes")
     def resume_records(self, obj):
