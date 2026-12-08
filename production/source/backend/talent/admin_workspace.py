@@ -184,11 +184,11 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
             return catalog_title(obj.latest_applied_opportunity)
         return "—"
 
-    @admin.display(description="Current compensation (₹ LPA)", ordering="current_salary_lpa")
+    @admin.display(description="Current CTC", ordering="current_salary_lpa")
     def current_ctc_display(self, obj):
         return display_lpa(obj.current_salary_lpa)
 
-    @admin.display(description="Expected compensation (₹ LPA)", ordering="expected_salary_lpa")
+    @admin.display(description="Expected CTC", ordering="expected_salary_lpa")
     def expected_ctc_display(self, obj):
         return display_lpa(obj.expected_salary_lpa)
 
