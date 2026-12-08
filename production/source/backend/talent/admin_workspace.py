@@ -158,6 +158,12 @@ class CandidateApplicationPathFilter(admin.SimpleListFilter):
 
 
 class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
+    @admin.display(description="What is the most meaningful thing you've built? (optional)")
+    def meaningful_work_answer(self, obj):
+        if not obj.meaningful_work.strip():
+            return "Not provided (optional)."
+        return format_html('<div style="white-space:pre-wrap">{}</div>', obj.meaningful_work)
+
     @admin.display(description="Application path")
     def application_path(self, obj):
         paths = []
@@ -312,11 +318,15 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
             if title != "Related records" or related
         ]
         if request.user.has_perm("talent.view_private_career_preferences"):
+            groups.insert(1, (
+                "Candidate's answer",
+                {"fields": ("meaningful_work_answer",)},
+            ))
             groups.append(
                 (
                     "Restricted owner-private career answers",
                     {
-                        "fields": ("career_preferences", "meaningful_work"),
+                        "fields": ("career_preferences",),
                         "classes": ("collapse",),
                     },
                 )
