@@ -28,3 +28,5 @@ All candidates shows resume View and Download actions at the top of individual p
 The Talent Network confirmation form omits the role input, keeps phone and work preferences together, and submits an explicit network-path flag without changing saved career preferences. Latest release evidence: `/var/lib/enter-talent-network-form-20261208-r2/`.
 
 Before browser acceptance, wait for backend readiness and confirm the public Google sign-in configuration is enabled.
+
+The Talent Network desktop confirmation card is narrower, with tighter card spacing and a compact resume summary. Mobile controls remain unchanged. Release evidence: `/var/lib/enter-talent-network-compact-20261208-r2/`. Production verification used isolated synthetic PDF and DOCX uploads through HTTPS, the real scanner and processing worker, and checksum-matched downloads; test accounts/files were removed. File-picker and drag-and-drop frontend tests pass.

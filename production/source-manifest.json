@@ -1,5 +1,5 @@
 {
-  "review_reference": "Reviewed role-free talent-network form with preserved network path and paired phone/work controls",
+  "review_reference": "Smaller desktop Talent Network confirmation card; retain readable controls and existing mobile layout",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52296f3dd4efeed89f0c6bdc41a7bb3bd689ea1641db0e8c67ec10e243b9ecf6",
@@ -494,7 +494,7 @@
     "frontend/src/components/careerTimelineLayout.test.ts": "d2ff42e19a7e5448ce3baf3c03434bbb83cce76990bbecd64af19ec450367d8b",
     "frontend/src/components/DeferredHiringEnquiryDrawer.tsx": "d8cf89b7302484b034d37b5abb991412752a09249c520964af4007c40311b9c6",
     "frontend/src/components/LandingProductPreview.tsx": "d236a3c66218093e6d1c147fe1947369d5ea70b20216a01cc6995be369321b44",
-    "frontend/src/components/opportunity-application.css": "d0bfe0eb946d16a0f03e8d79e84bd2532040a19897d9c3d1dfc601fe6a438998",
+    "frontend/src/components/opportunity-application.css": "6a612cc4bb0b341f8dff8e1cb89510fed31b26e9bbaa2b841ebc9bc868851edc",
     "frontend/src/components/opportunityEligibility.test.ts": "22f997d34761aa6e9e41354b3db3fe4a65169824189b15625abf7c0cda3a08a3",
     "frontend/src/components/CandidatePresentation.tsx": "88fa1d37f0aeb373f5308fcc8c0d7b48f65074132108b972e4c7fc26e0bea52e",
     "frontend/src/components/candidate-platform.css": "8113e0b4cd24e2d9d90a36fb8763f8da37858cc6416e9fb54b6840250a8f325c",
