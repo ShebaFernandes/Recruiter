@@ -42,3 +42,54 @@ def test_saved_answer_visible_only_to_authorized_staff(settings, allowed):
         assert 'meaningful_work_answer' not in html
     candidate.refresh_from_db()
     assert candidate.meaningful_work == 'Built a platform.\n<script>private answer</script>'
+
+
+def test_candidate_form_values_are_clear_and_zero_values_are_preserved(settings):
+    from decimal import Decimal
+
+    settings.STORAGES = {
+        **settings.STORAGES,
+        'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+    }
+    candidate = CandidateProfile.objects.create(
+        user=User.objects.create_user('form-candidate', email='login@example.test'),
+        full_name='Form Candidate', email='submitted@example.test', phone='9876543210',
+        total_experience=0, experience_provenance='candidate_claim',
+        current_salary_lpa=Decimal('0'), expected_salary_lpa=Decimal('12.5'),
+        notice_period_days=0, work_preferences=['Remote', 'Hybrid'],
+        skills=['Python', 'SQL'], education=['B.Tech'],
+        career_preferences={
+            'preferred_locations': ['Bengaluru', 'Mumbai'],
+            'availability': 'Actively looking', 'desired_role': '<script>Private role</script>',
+            'share_search_preferences': False,
+        },
+    )
+    client = Client()
+    client.force_login(User.objects.create_superuser('form-admin', password='synthetic-pass'))
+    response = client.get(reverse('admin:talent_candidateprofile_change', args=[candidate.pk]))
+    assert response.status_code == 200
+    html = response.content.decode()
+    for value in ['submitted@example.test', '0 years', '0 LPA', '12.5 LPA',
+                  'Immediately available', 'Remote, Hybrid', 'Python, SQL',
+                  'Bengaluru, Mumbai', 'Location preference', 'Actively looking']:
+        assert value in html
+    assert '&lt;script&gt;Private role&lt;/script&gt;' in html
+    assert '<script>Private role</script>' not in html
+    groups = list(response.context['adminform'])
+    system = next(group for group in groups if group.name == 'System and consent records')
+    assert 'collapse' in system.classes
+    fields = {
+        name for _, opts in response.context['adminform'].fieldsets for name in opts['fields']
+    }
+    assert 'headline' not in fields and 'summary' not in fields
+    assert 'meaningful_work_answer' not in fields and 'career_preferences' not in fields
+    assert 'preferences_display' in fields
+    staff = User.objects.create_user('limited-form-admin', is_staff=True)
+    staff.user_permissions.add(Permission.objects.get(codename='view_candidateprofile'))
+    client.force_login(staff)
+    limited = client.get(reverse('admin:talent_candidateprofile_change', args=[candidate.pk]))
+    assert limited.status_code == 200
+    assert b'Private role' not in limited.content and b'Bengaluru, Mumbai' not in limited.content
+    candidate.refresh_from_db()
+    assert candidate.email == 'submitted@example.test'
+    assert candidate.career_preferences['preferred_locations'] == ['Bengaluru', 'Mumbai']

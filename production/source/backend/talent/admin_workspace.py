@@ -110,11 +110,12 @@ class GoogleLinkedFilter(admin.SimpleListFilter):
 
 class JourneyInline(admin.TabularInline):
     model = models.WorkExperience
-    fields = ("company", "role", "start_date", "end_date", "is_current", "confidence_status")
+    fields = ("company", "role", "start_date", "end_date", "is_current")
+    verbose_name_plural = "Work history"
     readonly_fields = fields
     extra = 0
     can_delete = False
-    show_change_link = True
+    show_change_link = False
 
     def has_add_permission(self, request, obj=None):
         return False
@@ -176,7 +177,9 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     @admin.display(description="Job the candidate is looking for")
     def network_job(self, obj):
-        return obj.talent_network_role or "—"
+        if obj.talent_network_role.strip() in ("", "Not specified"):
+            return "—"
+        return obj.talent_network_role
 
     @admin.display(description="Jobs applied for")
     def applied_jobs(self, obj):
@@ -199,17 +202,10 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
     def expected_ctc_display(self, obj):
         return display_lpa(obj.expected_salary_lpa)
 
+    change_form_template = "admin/enter/candidate_change_form.html"
     list_display = (
-        "id",
-        "full_name",
-        "login_email",
-        "current_ctc_display",
-        "expected_ctc_display",
-        "profile_status",
-        "visibility",
-        "account_active",
-        "submitted_at",
-        "profile_updated_at",
+        "full_name", "contact_email", "location", "experience_display",
+        "current_ctc_display", "expected_ctc_display", "profile_status", "submitted_at",
     )
     def get_list_display(self, request):
         columns = list(super().get_list_display(request))
@@ -218,10 +214,10 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
             "network": "network_job",
         }.get(request.GET.get("application_path"))
         if job_column:
-            columns.insert(columns.index("login_email") + 1, job_column)
+            columns.insert(columns.index("contact_email") + 1, job_column)
         return tuple(columns)
 
-    list_display_links = ("id", "full_name")
+    list_display_links = ("full_name",)
     list_filter = (
         "profile_status",
         "visibility",
@@ -236,102 +232,118 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
     ordering = ("-profile_updated_at",)
     inlines = (JourneyInline,)
 
+    @staticmethod
+    def filled(value):
+        return value not in (None, "", [], {}) and not (isinstance(value, str) and not value.strip())
+
+    @staticmethod
+    def readable(value):
+        if isinstance(value, bool):
+            return "Yes" if value else "No"
+        if isinstance(value, list):
+            return ", ".join(str(item) for item in value)
+        return str(value)
+
+    @admin.display(description="Email", ordering="email")
+    def contact_email(self, obj):
+        return obj.email or "Not provided"
+
+    @admin.display(description="Total experience", ordering="total_experience")
+    def experience_display(self, obj):
+        years = obj.known_total_experience
+        if years is None:
+            return "Not provided"
+        value = format(years, "f")
+        return f"{value.rstrip('0').rstrip('.') if '.' in value else value} years"
+
+    @admin.display(description="Notice period", ordering="notice_period_days")
+    def notice_display(self, obj):
+        if obj.notice_period_days is None:
+            return "Not provided"
+        if obj.notice_period_days == 0:
+            return "Immediately available"
+        return f"{obj.notice_period_days} days"
+
+    @admin.display(description="Work preferences")
+    def work_preferences_display(self, obj):
+        return self.readable(obj.work_preferences) if obj.work_preferences else "Not provided"
+
+    @admin.display(description="Skills")
+    def skills_display(self, obj):
+        return self.readable(obj.skills)
+
+    @admin.display(description="Education")
+    def education_display(self, obj):
+        return format_html_join("", "<div>{}</div>", [(item,) for item in obj.education])
+
+    @admin.display(description="Candidate preferences")
+    def preferences_display(self, obj):
+        labels = {
+            "preferred_locations": "Location preference", "desired_role": "Desired role",
+            "availability": "Availability", "strongest_skills": "Strongest skills",
+            "motivators": "What motivates them", "custom_motivators": "Other motivations",
+            "contact_preferences": "Preferred contact methods", "portfolio_url": "Portfolio",
+        }
+        rows = [
+            (labels.get(key, key.replace("_", " ").capitalize()), self.readable(value))
+            for key, value in getattr(obj, "_admin_visible_preferences", {}).items()
+            if key != "share_search_preferences" and self.filled(value)
+        ]
+        return format_html(
+            '<dl class="enter-candidate-preferences">{}</dl>',
+            format_html_join("", "<div><dt>{}</dt><dd>{}</dd></div>", rows),
+        )
+
+    def get_inline_instances(self, request, obj=None):
+        if not obj or not obj.work_experiences.exists():
+            return []
+        return super().get_inline_instances(request, obj)
+
     def get_fieldsets(self, request, obj=None):
+        private_answers = request.user.has_perm("talent.view_private_career_preferences")
+        preferences = (
+            (obj.career_preferences if private_answers else
+             CandidateProfileSerializer().get_search_preferences(obj)) if obj else {}
+        )
+        if obj:
+            obj._admin_visible_preferences = preferences
         groups = [
-            (
-                "Identity and contact",
-                {
-                    "fields": (
-                        "id",
-                        "full_name",
-                        "login_email",
-                        "email",
-                        "phone",
-                        "registered_at",
-                        "account_active",
-                        "email_verified_at",
-                        "google_status",
-                    )
-                },
-            ),
-            (
-                "Profile and Career Journey",
-                {
-                    "fields": (
-                        "application_path",
-                        "network_job",
-                        "latest_opportunity",
-                        "headline",
-                        "current_company",
-                        "location",
-                        "total_experience",
-                        "experience_provenance",
-                        "skills",
-                        "summary",
-                        "education",
-                        "company_type",
-                        "industry",
-                        "linkedin_url",
-                        "github_url",
-                    )
-                },
-            ),
-            (
-                "Preferences and compensation",
-                {
-                    "fields": (
-                        "notice_period_days",
-                        "current_ctc_display",
-                        "expected_ctc_display",
-                        "employment_type",
-                        "work_preferences",
-                        "build_lead_preference",
-                        "shared_preferences",
-                    )
-                },
-            ),
-            (
-                "Submission, consent and visibility",
-                {
-                    "fields": (
-                        "completion",
-                        "profile_status",
-                        "submitted_at",
-                        "submission_consent_at",
-                        "submission_consent_version",
-                        "visibility",
-                        "registration_country_code",
-                        "legal_summary",
-                        "profile_updated_at",
-                    )
-                },
-            ),
-            ("Related records", {"fields": ("application_records",)}),
+            ("Identity and contact", {"fields": ("full_name", "contact_email", "phone")}),
         ]
-        related = []
-        if permitted(request, models.OpportunityApplication):
-            related.append("application_records")
-        groups = [
-            (title, {**options, "fields": tuple(related)})
-            if title == "Related records"
-            else (title, options)
-            for title, options in groups
-            if title != "Related records" or related
+        if private_answers and obj and self.filled(obj.meaningful_work):
+            groups.append(("Candidate's answer", {"fields": ("meaningful_work_answer",)}))
+        profile_fields = ["experience_display"]
+        for field in ("headline", "current_company", "location", "summary", "skills",
+                      "education", "company_type", "industry", "linkedin_url", "github_url"):
+            if obj and self.filled(getattr(obj, field)):
+                display_field = {"skills": "skills_display", "education": "education_display"}
+                profile_fields.append(display_field.get(field, field))
+        groups.append(("Profile and Career Journey", {"fields": tuple(profile_fields)}))
+        preference_fields = [
+            "current_ctc_display", "expected_ctc_display", "notice_display",
+            "work_preferences_display",
         ]
-        if request.user.has_perm("talent.view_private_career_preferences"):
-            groups.insert(1, (
-                "Candidate's answer",
-                {"fields": ("meaningful_work_answer",)},
-            ))
-            groups.append(
-                (
-                    "Restricted owner-private career answers",
-                    {
-                        "fields": ("career_preferences",),
-                        "classes": ("collapse",),
-                    },
-                )
-            )
+        if any(self.filled(v) for k, v in preferences.items() if k != "share_search_preferences"):
+            preference_fields.append("preferences_display")
+        if obj and obj.build_lead_preference is not None:
+            preference_fields.append("build_lead_preference")
+        groups.append(("Preferences and compensation", {"fields": tuple(preference_fields)}))
+        application_fields = ["profile_status"]
+        if obj and obj.submitted_at:
+            application_fields.append("submitted_at")
+        if obj and obj.talent_network_role.strip() not in ("", "Not specified"):
+            application_fields.append("network_job")
+        if (obj and permitted(request, models.OpportunityApplication)
+                and obj.opportunityapplication_set.exists()):
+            application_fields.append("application_records")
+        groups.append(("Applications", {"fields": tuple(application_fields)}))
+        groups.append(("System and consent records", {
+            "fields": ("id", "login_email", "registered_at", "account_active", "email_verified_at",
+                       "google_status", "experience_provenance", "visibility", "employment_type",
+                       "submission_consent_at", "submission_consent_version", "registration_country_code",
+                       "legal_summary", "profile_updated_at"),
+            "classes": ("collapse",),
+        }))
         if (
             obj and permitted(request, models.Resume)
             and request.user.has_perm("talent.download_candidate_resume")
@@ -372,6 +384,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
                 "id", "full_name", "user", "user__email", "user__is_active",
                 "profile_status", "visibility", "submitted_at", "profile_updated_at",
                 "current_salary_lpa", "expected_salary_lpa", "talent_network_role",
+                "email", "location", "total_experience", "experience_provenance",
             )
         return queryset.prefetch_related("user__external_identities")
 

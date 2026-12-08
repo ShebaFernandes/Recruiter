@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-08T13:31:13.957402+00:00",
+  "checked_at_utc": "2026-12-08T13:39:53.545538+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -8,8 +8,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:admin-resume-clean-20261208-r2",
-      "image_id": "sha256:510f93add8cc810085a1efc8470718d3ed1ca7f0507ec0ba126028ff0dc1dfb9"
+      "image_reference": "enter-backend:admin-profile-clean-20261208-r1",
+      "image_id": "sha256:17c3f5f64ae9d2bb0568ffd90747ca321ce4f277518801deb38f14cce28f2ecb"
     }
   ],
   "all_frontend_public_hashes": {
@@ -666,7 +666,7 @@
     "talent/search_understanding.py": "a1062b58f24b4dfd2e12b241efb5bccdbe6cac584e0dd4826d67b7e0e8d0a314",
     "talent/intelligence_views.py": "da366a9ee2a4bb15c14519d749b8917ffff8ed2d8c15c17a528117830b942d44",
     "talent/job_alert_readiness.py": "7616739bbfd9aa7bc42dd6f8243504fbf7f63c6416b6c57dda3e673a04817e51",
-    "talent/admin_workspace.py": "9c1285fac3c5d07042a16bd3584d6af42883c5fdac82bbf6e82ec4d85e2456f5",
+    "talent/admin_workspace.py": "f78fef2bccfaf42ea33d9dbe250041e4ec5ba0881fcb435e3aa74053203d6720",
     "talent/ownership_guard.py": "e961dd98b04c8f9de6d1112cd723331fb3655f215abd82bcb055ae2de7fcfa75",
     "talent/engineering_prompt.py": "39c53ad038e53ca2a44cc4ae641cc75b969a29d95a5be44be6edaa3a8e117dc4",
     "talent/role_alert_delivery.py": "c45c848aeb052d1babcbf4b9ba7aa1b02ef8bb16cfc85f2caa2d717bce615f08",
@@ -843,7 +843,8 @@
     "templates/admin/talent/careerapplication/resume_preview.html": "ebd070bf43a11ca9735177533b5363b184ae5a3c2a3e94b29e10d9449c77510d",
     "templates/admin/enter/candidate_resume_preview.html": "ce8fd657c9001e3b1ba523e7a50beb7559891863fa764dc7f20213388671bd37",
     "templates/admin/enter/resume_row.html": "87549b7f422d97afe700bd691f55ab6effc4c023f691dd67000d186ce9685b1a",
-    "templates/admin/enter/resume_actions.html": "532766eee1dab18c38b074e5aa859ca97466dca68678ac4eb6867ef5956fe663"
+    "templates/admin/enter/resume_actions.html": "532766eee1dab18c38b074e5aa859ca97466dca68678ac4eb6867ef5956fe663",
+    "templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22"
   },
   "public_catalog": [
     {
@@ -2701,7 +2702,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "c04301f1c528b713c80223de01b51e11e49576a9549eddfd0d4820f8b747cae4",
+  "compose_sha256": "138b0b21076e7d3e5ea0eb33bb32e052900ab39efb593971ed3a78cfe8781bdf",
   "backup_verifier_sha256": "8de2c5ff16ad058e20ba054760899d121f8ed586fcae359951bf66d6acefc85c",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,

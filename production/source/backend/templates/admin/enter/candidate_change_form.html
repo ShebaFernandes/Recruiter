@@ -1,0 +1,28 @@
+{% extends "admin/enter/change_form.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+body.model-candidateprofile #content { max-width:1280px; }
+body.model-candidateprofile #content h1 { font-size:20px; margin-bottom:6px; }
+body.model-candidateprofile #content>h2 { display:none; }
+body.model-candidateprofile .enter-review-fieldset { margin-bottom:12px; border-radius:7px; overflow:hidden; border:1px solid var(--hairline-color); }
+body.model-candidateprofile .enter-review-fieldset h2 { padding:9px 12px; font-size:12px; font-weight:600; }
+body.model-candidateprofile .enter-review-table>thead { display:none; }
+body.model-candidateprofile .enter-review-table>tbody>tr>th,
+body.model-candidateprofile .enter-review-table>tbody>tr>td { padding:8px 12px; font-size:12px; line-height:1.5; vertical-align:top; }
+body.model-candidateprofile .enter-review-table>tbody>tr>th { width:25%; font-weight:500; }
+body.model-candidateprofile .enter-review-table .readonly { margin:0; padding:0; }
+body.model-candidateprofile .enter-review-table:has(.enter-resume-list)>tbody>tr>th { display:none; }
+body.model-candidateprofile .enter-review-table:has(.enter-resume-list)>tbody>tr>td { width:100%; }
+body.model-candidateprofile .enter-review-table label { font-size:12px; }
+body.model-candidateprofile .enter-candidate-preferences { margin:0; white-space:normal; }
+body.model-candidateprofile .enter-candidate-preferences>div { display:grid; grid-template-columns:minmax(110px,28%) 1fr; gap:12px; padding:5px 0; }
+body.model-candidateprofile .enter-candidate-preferences dt { color:var(--body-quiet-color); font-weight:500; }
+body.model-candidateprofile .enter-candidate-preferences dd { margin:0; overflow-wrap:anywhere; }
+body.model-candidateprofile .inline-group th,body.model-candidateprofile .inline-group td { font-size:11px; padding:8px; }
+body.model-candidateprofile .inline-group .tabular td.original,body.model-candidateprofile .inline-group .tabular thead th:first-child { display:none; }
+@media(max-width:767px) {
+ body.model-candidateprofile .enter-review-table>tbody>tr>th { width:32%; }
+ body.model-candidateprofile .enter-candidate-preferences>div { grid-template-columns:1fr; gap:2px; }
+}
+</style>
+{% endblock %}
