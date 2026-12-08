@@ -25,4 +25,6 @@ Career applications keeps **View resume** and **Download resume** inside each ap
 
 All candidates shows resume View and Download actions at the top of individual profiles, above Identity and contact, with no additional list column. Existing resume authorization, scan, processing, active-account, deletion and recovery checks remain enforced. Latest candidate-profile release evidence: `/var/lib/enter-admin-ctc-labels-20261208-r1/`. The duplicate Candidate resumes row is omitted from Related records.
 
-The Talent Network confirmation form omits the role input, keeps phone and work preferences together, and submits an explicit network-path flag without changing saved career preferences. Latest release evidence: `/var/lib/enter-talent-network-form-20261208-r1/`.
+The Talent Network confirmation form omits the role input, keeps phone and work preferences together, and submits an explicit network-path flag without changing saved career preferences. Latest release evidence: `/var/lib/enter-talent-network-form-20261208-r2/`.
+
+Before browser acceptance, wait for backend readiness and confirm the public Google sign-in configuration is enabled.
