@@ -147,7 +147,7 @@ export const api = {
   uploadCandidatePhoto: (file: File) => { const body = new FormData(); body.append('file', file); return request<Candidate>('/candidate/photo/', { method: 'POST', body }) },
   candidatePhoto: () => request<Blob>('/candidate/photo/', { cache: 'no-store' }, true),
   removeCandidatePhoto: () => request<Candidate>('/candidate/photo/', { method: 'DELETE' }),
-  submitCandidate: (consent: boolean, submissionVersion?: string, desiredRole?: string) => request<Candidate>('/candidate/profile/submit/', { method: 'POST', body: JSON.stringify({ consent, submission_accepted: consent, submission_version: submissionVersion, ...(desiredRole !== undefined ? { desired_role: desiredRole } : {}) }) }),
+  submitCandidate: (consent: boolean, submissionVersion?: string, desiredRole?: string, talentNetwork = false) => request<Candidate>('/candidate/profile/submit/', { method: 'POST', body: JSON.stringify({ consent, submission_accepted: consent, submission_version: submissionVersion, ...(desiredRole !== undefined ? { desired_role: desiredRole } : {}), ...(talentNetwork ? { talent_network: true } : {}) }) }),
   uploadResume: (file: File, aiConsent?: { version: string }) => { const body = new FormData(); body.append('file', file); body.append('resume_ai_accepted', String(Boolean(aiConsent))); if (aiConsent) body.append('resume_ai_version', aiConsent.version); return request<Candidate>('/candidate/resumes/', { method: 'POST', body }) },
   retryResume: (id: number) => request<Candidate>(`/candidate/resumes/${id}/retry/`, { method: 'POST' }),
   searches: () => request<Search[]>('/searches/'),

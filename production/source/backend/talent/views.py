@@ -559,6 +559,12 @@ def submit_candidate_profile(request):
             interests.validated_data["career_preferences"]["desired_role"]
         )
         profile.save(update_fields=["talent_network_role", "profile_updated_at"])
+    if request.data.get("talent_network") is True and not profile.talent_network_role:
+        # Record the explicit network path without inventing or replacing career preferences.
+        profile.talent_network_role = (
+            (profile.career_preferences.get("desired_role") or "").strip() or "Not specified"
+        )
+        profile.save(update_fields=["talent_network_role", "profile_updated_at"])
     if profile.profile_status != CandidateProfile.ProfileStatus.SUBMITTED or not current_consent:
         now = timezone.now()
         profile.profile_status = CandidateProfile.ProfileStatus.SUBMITTED

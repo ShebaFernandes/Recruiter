@@ -1183,8 +1183,8 @@ body:has(.opportunity-application-page) { overflow: hidden; }
  .opportunity-application-page.is-profile .application-reference-fields>label:has(input[name=current]) { grid-column:1; grid-row:5; }
  .opportunity-application-page.is-profile .application-reference-fields>label:has(input[name=expected]) { grid-column:2; grid-row:5; }
  .opportunity-application-page.is-profile .application-select-field:has(select[name=location]) { grid-column:1/-1; grid-row:6; }
- .opportunity-application-page.is-profile .application-reference-fields:has(input[name=desired_role])>label,
- .opportunity-application-page.is-profile .application-reference-fields:has(input[name=desired_role])>.application-select-field { grid-row:auto; }
+ .opportunity-application-page.is-profile .application-reference-fields.application-network-fields>label,
+ .opportunity-application-page.is-profile .application-reference-fields.application-network-fields>.application-select-field { grid-row:auto; }
  .opportunity-application-page.is-profile .application-consent { font-size:11px; margin:14px 0 8px; }
  .opportunity-application-page.is-profile .application-submit { min-height:44px; margin-top:10px; padding:10px; font-size:14px; }
  .opportunity-application-page.is-profile .application-steps { padding-bottom:10px; gap:12px; font-size:10px; }
@@ -1222,4 +1222,12 @@ body:has(.opportunity-application-page) { overflow: hidden; }
  .opportunity-application-page.is-profile .application-consent>span { line-height:1.5; }
  .opportunity-application-page.is-profile .application-submit { min-height:40px; font-size:13px; padding:9px; }
  .opportunity-application-page.is-profile .application-meaningful-card textarea { height:48px; min-height:48px; padding:7px 8px; font-size:12px; line-height:1.4; }
+}
+
+/* Keep talent-network phone and work setup together without a role input. */
+.application-reference-fields>.application-network-phone,
+.application-reference-fields>.application-network-work { grid-column:span 3; }
+@media(max-width:760px){
+ .opportunity-application-page.is-profile .application-network-fields>.application-network-phone,
+ .opportunity-application-page.is-profile .application-network-fields>.application-network-work { grid-column:span 1; grid-row:auto; }
 }

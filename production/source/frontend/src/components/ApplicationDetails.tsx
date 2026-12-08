@@ -40,7 +40,9 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
         current_salary_lpa:String(data.get('current')), expected_salary_lpa:String(data.get('expected')),
         meaningful_work:meaningfulWork,
       })
-      const saved = await api.submitCandidate(true,legal?.submission.version,talentNetwork ? String(data.get('desired_role')).trim() : undefined)
+      const saved = talentNetwork
+        ? await api.submitCandidate(true,legal?.submission.version,undefined,true)
+        : await api.submitCandidate(true,legal?.submission.version,undefined)
       try { sessionStorage.removeItem(draftKey) } catch { /* Tab storage can be unavailable. */ }
       submit(saved)
     } catch(cause) { setError(cause instanceof Error ? cause.message : 'Could not save your details.') }
@@ -56,12 +58,11 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
       <section className="application-details-card">
         <h1>Confirm your details</h1><p>We’ve read your resume and pre-filled some details. Please review and update if needed.</p>
         <form id="candidate-application-details" onSubmit={save}><CompactFormValidation/><fieldset disabled={busy||saving}>
-          <div className="application-fields application-reference-fields">
-            {talentNetwork && <label className="application-wide">What role are you looking for? *<input name="desired_role" required maxLength={1000} defaultValue={profile.career_preferences?.desired_role || ''} placeholder="e.g. Backend Engineer or Product Designer" /></label>}
+          <div className={`application-fields application-reference-fields${talentNetwork ? ' application-network-fields' : ''}`}>
             <label>Full name *<input name="name" defaultValue={profile.full_name} required autoComplete="name" /></label>
             <label>Email *<input name="email" type="email" defaultValue={profile.email} required autoComplete="email" /></label>
-            <label className="application-wide">Phone number *<div className="application-phone-input"><span aria-hidden="true">+91</span><input name="phone" type="tel" inputMode="numeric" pattern="[0-9]{10}" minLength={10} maxLength={10} title="Enter exactly 10 digits" onInput={event => {event.currentTarget.value=event.currentTarget.value.replace(/[^0-9]/g,'').slice(0,10)}} defaultValue={(profile.phone || '').replace(/[^0-9]/g,'').replace(/^91(?=\d{10}$)/,'')} required autoComplete="tel-national" /></div></label>
-            {talentNetwork && <fieldset className="application-work-preferences application-wide"><legend>Work preferences *</legend><select required name="work_setup" aria-label="Work setup" defaultValue={['On-site','Remote','Hybrid'].includes(profile.work_preferences?.[0]) ? profile.work_preferences[0] : ''}><option value="" disabled hidden></option>{['On-site','Remote','Hybrid'].map(value=><option key={value}>{value}</option>)}</select></fieldset>}
+            <label className={talentNetwork ? 'application-network-phone' : 'application-wide'}>Phone number *<div className="application-phone-input"><span aria-hidden="true">+91</span><input name="phone" type="tel" inputMode="numeric" pattern="[0-9]{10}" minLength={10} maxLength={10} title="Enter exactly 10 digits" onInput={event => {event.currentTarget.value=event.currentTarget.value.replace(/[^0-9]/g,'').slice(0,10)}} defaultValue={(profile.phone || '').replace(/[^0-9]/g,'').replace(/^91(?=\d{10}$)/,'')} required autoComplete="tel-national" /></div></label>
+            {talentNetwork && <fieldset className="application-work-preferences application-network-work"><legend>Work preferences *</legend><select required name="work_setup" aria-label="Work setup" defaultValue={['On-site','Remote','Hybrid'].includes(profile.work_preferences?.[0]) ? profile.work_preferences[0] : ''}><option value="" disabled hidden></option>{['On-site','Remote','Hybrid'].map(value=><option key={value}>{value}</option>)}</select></fieldset>}
             <label className="application-third">Total experience (years) *<input name="experience" type="number" inputMode="decimal" min="0" max="70" step="0.1" defaultValue={experience} required onBlur={event => {if(event.currentTarget.value)event.currentTarget.value=cleanNumber(event.currentTarget.value)}}/></label>
             <label className="application-third">Current CTC (₹ LPA) *{moneyInput('current',profile.current_salary_lpa)}</label>
             <label className="application-third">Expected CTC (₹ LPA) *{moneyInput('expected',profile.expected_salary_lpa)}</label>
