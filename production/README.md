@@ -38,3 +38,5 @@ Candidate resume actions show the latest authorized available resume by default,
 The admin resume section uses compact file rows with upload dates, aligned View/Download actions and responsive layout in light and dark themes. Latest resume remains visible and history starts collapsed. UI refinement evidence: `/var/lib/enter-admin-resume-clean-20261208-r2/`.
 
 Candidate admin profiles prioritize submitted contact details, experience, compensation, work preferences, filled optional details and permission-scoped career answers. Lists use the candidate-entered email; blank optional rows and raw JSON are omitted from the main profile. System/consent records remain in a collapsed section. Required zero values are retained. Resume history and permission checks are preserved. Release evidence: `/var/lib/enter-admin-profile-clean-20261208-r1/`.
+
+Candidate profiles omit the Work history section; stored work-experience records are retained. Release evidence: `/var/lib/enter-admin-no-work-history-20261208-r1/`.

@@ -230,7 +230,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
     search_fields = ("=id", "=user__id", "full_name", "email", "user__email", "phone", "headline")
     list_select_related = ("user",)
     ordering = ("-profile_updated_at",)
-    inlines = (JourneyInline,)
+    inlines = ()
 
     @staticmethod
     def filled(value):
