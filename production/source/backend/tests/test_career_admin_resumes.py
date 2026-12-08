@@ -201,3 +201,33 @@ def test_candidate_unsafe_or_inactive_resume_stays_unavailable(admin_client):
     profile.user.save(update_fields=["is_active"])
     assert b"View resume" not in admin_client.get(detail).content
     assert admin_client.get(url + "?preview=1").status_code == 404
+
+
+def test_latest_resume_visible_and_history_collapsed_with_working_links(admin_client):
+    from talent.models import Resume
+
+    profile, older = candidate_resume()
+    latest = Resume.objects.create(
+        candidate=profile, original_name='new <script>resume</script>.pdf', version=2,
+        processing_status='completed', scan_status='clean',
+    )
+    latest.file.save('latest.pdf', SimpleUploadedFile('latest.pdf', b'%PDF-1.4 new synthetic'))
+    detail = reverse('admin:talent_candidateprofile_change', args=[profile.pk])
+    html = admin_client.get(detail).content.decode()
+    latest_url = reverse('admin:talent_resume_private', args=[latest.pk])
+    older_url = reverse('admin:talent_resume_private', args=[older.pk])
+    history_start = html.index('<details style="margin-top:12px">')
+    history_end = html.index('</details>', history_start)
+    assert html.index(latest_url) < history_start < html.index(older_url) < history_end
+    assert 'Older resumes (1)' in html[history_start:history_end]
+    assert 'new &lt;script&gt;resume&lt;/script&gt;.pdf' in html
+    assert 'new <script>resume</script>.pdf' not in html
+    assert ' open' not in html[history_start:html.index('>', history_start)]
+    for url in (latest_url, older_url):
+        assert admin_client.get(url).status_code == 200
+        assert admin_client.get(url + '?preview=1').status_code == 200
+    latest.scan_status = 'infected'
+    latest.save(update_fields=['scan_status'])
+    html = admin_client.get(detail).content.decode()
+    assert latest_url not in html and older_url in html
+    assert 'Older resumes (' not in html

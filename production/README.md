@@ -11,7 +11,7 @@ cd production/source/frontend && npm ci && cd ../../..
 DATABASE_URL=postgresql://enter:enter@127.0.0.1:5433/enter_release_test make production-verify
 ```
 
-The default backend suite here is the 217-test production suite; the complete older development test collection remains in the root development tree and Git history. The frontend suite contains all 670 tests without exclusions. Tests use synthetic providers/email and a disposable local PostgreSQL database.
+The default backend suite here is the 218-test production suite; the complete older development test collection remains in the root development tree and Git history. The frontend suite contains all 670 tests without exclusions. Tests use synthetic providers/email and a disposable local PostgreSQL database.
 
 Build from the repository root with `frontend/Dockerfile` and `backend/Dockerfile.production`. Both use this source tree and fail its manifest check. The runtime image IDs are pinned to the deployed release, preserving its dependency, proxy, security and legal configuration. Build on the approved builder where those images are already present. Changing a runtime/dependency base requires separate review and matching acceptance checks. Never copy a saved index.html or reuse an older frozen package as the production source.
 
@@ -32,3 +32,5 @@ Before browser acceptance, wait for backend readiness and confirm the public Goo
 The Talent Network desktop confirmation card is narrower, with tighter card spacing and a compact resume summary. Mobile controls remain unchanged. Release evidence: `/var/lib/enter-talent-network-compact-20261208-r2/`. Production verification used isolated synthetic PDF and DOCX uploads through HTTPS, the real scanner and processing worker, and checksum-matched downloads; test accounts/files were removed. File-picker and drag-and-drop frontend tests pass.
 
 Candidate profiles show the saved answer to “What is the most meaningful thing you've built? (optional)” in an expanded Candidate's answer section near the top. Existing private-career-answer permissions still apply; blank answers are labelled Not provided (optional), and no duplicate/list column is added. Release evidence: `/var/lib/enter-admin-meaningful-work-20261208-r1/`.
+
+Candidate resume actions show the latest authorized available resume by default, including its filename. Older authorized versions are retained in a closed Older resumes disclosure with their View and Download links. No resumes are deleted and existing access/scan checks remain enforced. Release evidence: `/var/lib/enter-admin-resume-history-20261208-r2/`.

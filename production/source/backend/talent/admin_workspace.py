@@ -422,17 +422,28 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     @admin.display(description="View and download")
     def resume_actions(self, obj):
-        return format_html_join(
-            "",
-            '<div style="margin-bottom:8px">Resume #{} — '
-            '<a class="button" href="{}?preview=1" target="_blank" rel="noopener">'
-            'View resume</a> <a class="button" href="{}">Download resume</a></div>',
-            [
-                (resume.pk, reverse("admin:talent_resume_private", args=[resume.pk]),
-                 reverse("admin:talent_resume_private", args=[resume.pk]))
-                for resume in getattr(obj, "_admin_available_resumes", [])
-            ],
-        ) or "No resume is currently available for viewing."
+        resumes = getattr(obj, "_admin_available_resumes", [])
+        if not resumes:
+            return "No resume is currently available for viewing."
+
+        def links(resume):
+            url = reverse("admin:talent_resume_private", args=[resume.pk])
+            return format_html(
+                '<div style="margin:8px 0">Resume #{} — {}<br>'
+                '<a class="button" href="{}?preview=1" target="_blank" rel="noopener">'
+                'View resume</a> <a class="button" href="{}">Download resume</a></div>',
+                resume.pk, resume.original_name, url, url,
+            )
+
+        latest = format_html('<div><strong>Latest available resume</strong>{}</div>', links(resumes[0]))
+        if len(resumes) == 1:
+            return latest
+        return format_html(
+            '{}<details style="margin-top:12px">'
+            '<summary style="cursor:pointer">Older resumes ({})</summary>{}</details>',
+            latest, len(resumes) - 1,
+            format_html_join("", "{}", [(links(resume),) for resume in resumes[1:]]),
+        )
 
     @admin.display(description="Candidate resumes")
     def resume_records(self, obj):
