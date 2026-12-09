@@ -42,3 +42,9 @@ Candidate admin profiles prioritize submitted contact details, experience, compe
 Candidate profiles omit the Work history section; stored work-experience records are retained. Release evidence: `/var/lib/enter-admin-no-work-history-20261208-r1/`.
 
 Candidate list filters: Skills (comma-separated, all required), inclusive minimum/maximum total experience, and Clear. Whole-word matching distinguishes Java from JavaScript. Existing list search, status, ordering and pagination are retained. Deployed with passing drift and backup/restore checks; evidence: `/var/lib/enter-admin-candidate-filters-20261209-r1/`.
+
+## Application locations — 9 December 2026
+
+The application and Talent Network confirmation forms require at least one candidate-selected location, support multiple selections and Other city entry. The admin candidate list and detail page show only `career_preferences.preferred_locations` as Location, without a resume-location fallback or duplicate preference row. Blank legacy selections display Not provided; resume extraction data is retained without being displayed as the application location. Server-side profile submission and job application validation enforce a saved selection. All 48 jobs and newer candidate/admin features are preserved.
+
+Release `enter-application-locations-20261209-r1` passed 671 frontend tests, 227 backend tests, lint, the production build, asset checks, repeated live drift checks and off-host backup/isolated restore verification.
