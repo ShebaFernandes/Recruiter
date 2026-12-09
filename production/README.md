@@ -132,3 +132,15 @@ backup/readback/isolated restore, locked pre-activation drift and post-activatio
 drift passed. Live read-only verification matched all 1485 candidates (200 draft,
 1285 submitted), both application paths and every saved location display.
 Evidence/rollback: `/var/lib/enter-admin-columns-20261209-r1/`.
+
+## Automatic analytics popup — 2026-12-09
+
+Release `enter-no-analytics-popup-20261209-r1` changes only the initial open state
+of AnalyticsConsent to false. The preferences control remains available; saved
+consent, Allow/Decline actions, analytics tracking and dashboard are unchanged.
+Validation: 678 existing frontend tests plus 3 consent regression cases, lint,
+build and asset checks passed. Locked drift, fresh encrypted backup/readback/
+isolated restore and post-deployment drift passed. Live visual verification
+confirmed the popup was absent and the existing granted choice still showed On.
+Backend, workers, candidate data and all 48 stable jobs were preserved.
+Evidence/rollback: `/var/lib/enter-no-analytics-popup-20261209-r1/`.
