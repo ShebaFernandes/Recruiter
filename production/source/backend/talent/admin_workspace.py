@@ -30,6 +30,7 @@ from .admin import (
 from .admin import (
     OpportunityApplicationAdmin as OriginalApplicationAdmin,
 )
+from .admin_resume_columns import ordered_skills, resume_column_values
 from .candidate_admin_filters import FILTER_KEYS, CandidateChangeList, CandidateFilterForm
 from .contact_fields import display_lpa
 from .opportunity_views import OPPORTUNITY_IDS
@@ -265,7 +266,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
     def latest_opportunity(self, obj):
         if obj.latest_applied_opportunity:
             return catalog_title(obj.latest_applied_opportunity)
-        return "—"
+        return "No application yet"
 
     @admin.display(description="Current CTC", ordering="current_salary_lpa")
     def current_ctc_display(self, obj):
@@ -277,11 +278,11 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     change_form_template = "admin/enter/candidate_change_form.html"
     list_display = (
-        "resume_name", "profile_links", "current_company", "designation_display",
+        "resume_name", "profile_links", "company_display", "designation_display",
         "application_locations", "experience_display", "current_ctc_display",
         "expected_ctc_display", "notice_display",
         "skills_display", "education_display",
-        "profile_status", "submitted_at", "latest_opportunity", "preferences_display",
+        "profile_status", "submitted_at", "latest_opportunity",
     )
     def get_list_display(self, request):
         columns = list(super().get_list_display(request))
@@ -350,9 +351,20 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
              for url, label, icon in links],
         )) if links else "—"
 
+    @staticmethod
+    def resume_value(obj, field):
+        if not hasattr(obj, '_admin_resume_columns'):
+            resumes = getattr(obj, 'admin_column_resumes', [])
+            obj._admin_resume_columns = resume_column_values(obj, resumes[0] if resumes else None)
+        return getattr(obj, field) or obj._admin_resume_columns.get(field)
+
+    @admin.display(description="Current company", ordering="current_company")
+    def company_display(self, obj):
+        return self.resume_value(obj, 'current_company') or "Not provided"
+
     @admin.display(description="Current designation", ordering="headline")
     def designation_display(self, obj):
-        return obj.headline or "—"
+        return self.resume_value(obj, 'headline') or "Not provided"
 
     @admin.display(description="Email", ordering="email")
     def contact_email(self, obj):
@@ -388,11 +400,13 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     @admin.display(description="Skills")
     def skills_display(self, obj):
-        return self.readable(obj.skills)
+        strongest = getattr(obj, '_admin_visible_preferences', {}).get('strongest_skills', [])
+        return self.readable(ordered_skills(obj.skills, strongest)) or "Not provided"
 
     @admin.display(description="Education")
     def education_display(self, obj):
-        return format_html_join("", "<div>{}</div>", [(item,) for item in obj.education])
+        values = self.resume_value(obj, "education") or []
+        return format_html_join("", "<div>{}</div>", [(item,) for item in values]) or "Not provided"
 
     @admin.display(description="Candidate preferences")
     def preferences_display(self, obj):
@@ -493,6 +507,13 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         )
         if self.is_list_request(request):
             queryset = CandidateFilterForm(request.GET).filter_queryset(queryset)
+            queryset = queryset.prefetch_related(Prefetch(
+                'resumes',
+                queryset=models.Resume.objects.only(
+                    'id', 'candidate_id', 'processing_status', 'scan_status', 'extracted_data',
+                ).order_by('-uploaded_at', '-pk')[:1],
+                to_attr='admin_column_resumes',
+            ))
             if request.GET.get("application_path") == "opportunity":
                 queryset = queryset.prefetch_related(Prefetch(
                     "opportunityapplication_set",
