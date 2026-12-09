@@ -15,3 +15,5 @@
 <span>Administration</span></a></div>
 {% endblock %}
 {% block nav-global %}{% endblock %}
+
+{% block userlinks %}{% if user.is_superuser %}<a href="{% url 'website-analytics' %}">Website Analytics</a> / {% endif %}{{ block.super }}{% endblock %}

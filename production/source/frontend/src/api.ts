@@ -1,3 +1,4 @@
+import { trackSuccess } from './analytics'
 import type { Candidate, CareerRolePatch, DocumentPreview, Notification, Project, ProjectDetail, Resume, Search, SearchResult, User } from './types'
 import type { LegalDocuments } from './legalReview'
 
@@ -101,7 +102,16 @@ async function request<T>(path: string, options: RequestInit = {}, binary = fals
   }
   if (response.status === 204) return undefined as T
   if (binary) return response.blob() as Promise<T>
-  return response.json() as Promise<T>
+  const result = await response.json()
+  if (method === 'POST') {
+    if (path === '/hiring/enquiries/') trackSuccess('hiring_enquiry')
+    if (path === '/candidate/resumes/') trackSuccess('resume_submission')
+    if (path === '/opportunities/applications/' && response.status === 201) trackSuccess('job_application')
+    if (path === '/auth/signup/' && typeof options.body === 'string' && JSON.parse(options.body).role === 'candidate') trackSuccess('candidate_registration')
+    if (path === '/candidate/profile/submit/' && typeof options.body === 'string' && JSON.parse(options.body).talent_network === true) trackSuccess('talent_network_submission')
+  }
+  if (method === 'PUT' && path === '/candidate/role-watch/' && typeof options.body === 'string' && JSON.parse(options.body).enabled === true) trackSuccess('matching_job_alert_subscription')
+  return result as T
 }
 
 export const api = {
