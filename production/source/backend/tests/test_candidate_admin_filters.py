@@ -153,3 +153,37 @@ def test_status_filter_combines_with_skills_and_clear_preserves_search(admin_sea
         status_field = response.context['candidate_sidebar_filters']['profile_status__exact']
         assert status_field.value() == status
     assert not client.get(url, {'profile_status__exact': 'invalid'}).context['cl'].queryset.exists()
+
+
+@pytest.mark.parametrize("path", ["", "opportunity", "network"])
+def test_candidate_columns_are_scoped_to_application_path(admin_search, path):
+    client, url = admin_search
+    response = client.get(url, {"application_path": path} if path else {})
+    assert response.status_code == 200
+    columns = response.context["cl"].list_display
+    for removed in ("industry", "company_type", "employment_type", "network_job",
+                    "summary", "build_lead_preference"):
+        assert removed not in columns
+    assert ("work_preferences_display" in columns) == (path == "network")
+    assert ("applied_jobs" in columns) == (path == "opportunity")
+    assert "application_locations" in columns
+    assert "profile_links" in columns
+
+
+def test_candidate_location_shows_saved_selection_without_resume_fallback(admin_search):
+    selected = candidate(
+        "Selected Locations", 4, ["Java"], location="Resume city",
+        career_preferences={"preferred_locations": ["Bengaluru", "Mumbai", "Pune"]},
+    )
+    legacy = candidate("No Selected Location", 4, ["Java"], location="Resume city")
+    client, url = admin_search
+    response = client.get(url)
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "Bengaluru, Mumbai, Pune" in html
+    assert "Resume city" not in html
+    assert "Not provided" in html
+    selected.refresh_from_db()
+    legacy.refresh_from_db()
+    assert selected.career_preferences["preferred_locations"] == ["Bengaluru", "Mumbai", "Pune"]
+    assert legacy.location == "Resume city"

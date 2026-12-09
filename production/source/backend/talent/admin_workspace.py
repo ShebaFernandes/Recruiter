@@ -279,20 +279,17 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
     list_display = (
         "resume_name", "profile_links", "current_company", "designation_display",
         "application_locations", "experience_display", "current_ctc_display",
-        "expected_ctc_display", "notice_display", "work_preferences_display",
+        "expected_ctc_display", "notice_display",
         "skills_display", "education_display",
-        "profile_status", "submitted_at", "latest_opportunity", "network_job",
-        "summary", "industry", "company_type", "build_lead_preference",
-        "employment_type", "preferences_display",
+        "profile_status", "submitted_at", "latest_opportunity", "preferences_display",
     )
     def get_list_display(self, request):
         columns = list(super().get_list_display(request))
-        job_column = {
-            "opportunity": "applied_jobs",
-            "network": "network_job",
-        }.get(request.GET.get("application_path"))
-        if job_column:
-            columns.insert(columns.index("profile_links") + 1, job_column)
+        application_path = request.GET.get("application_path")
+        if application_path == "opportunity":
+            columns.insert(columns.index("profile_links") + 1, "applied_jobs")
+        elif application_path == "network":
+            columns.insert(columns.index("notice_display") + 1, "work_preferences_display")
         if request.user.has_perm("talent.view_private_career_preferences"):
             columns.append("meaningful_work_answer")
         return tuple(columns)
