@@ -1,5 +1,5 @@
 {
-  "review_reference": "ENTER-GA4-production-with-current-main-20261209",
+  "review_reference": "compact-candidate-filters-review-20261209",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "ec6f7278993a30998c1bd45b35942baca88abe10fbbd2027e5292ddd3f75938d",
@@ -95,7 +95,7 @@
     "backend/tests/test_job_email_alerts.py": "433ff1b975fb88987b7f9b30ea852682c50ad236121428660ceb2e10109368c1",
     "backend/tests/test_career_admin_resumes.py": "e313a6e58b938eb7940817a136adef21717d0848a02e7793644f0054167c14c5",
     "backend/tests/test_candidate_discovery.py": "9e69e33ca09febea9347f058c8936f833cdf72f58a0e385603c30830ac6ed321",
-    "backend/tests/test_candidate_admin_filters.py": "cc5e745818cfd0691128a5619511413deb643b8ba67990de1570541a5fff1d65",
+    "backend/tests/test_candidate_admin_filters.py": "2a91df64815722201f4568fd8f3fb5dd81ff6108bca047f5759f134ecc5fb3a7",
     "backend/tests/test_opportunity_admin_display.py": "4b40e34388d615231a86f63231ce1b5ce6bb0720c6235ccd34b499cd5c575920",
     "backend/tests/test_google_signup.py": "babcbdda85535f1c23d26f33907808a95818fdd1dd9840bbba101024d89cb0a2",
     "backend/tests/test_resume_sharing.py": "7496c25c010f8e3229f724cfb93f41ab36f315df954c36b78743f116482fb956",
@@ -182,7 +182,7 @@
     "backend/talent/ai_providers.py": "f2fd82c4204cf7c379ce43b1af71bcc523323f2b773ebebfc4427806db2ea76b",
     "backend/talent/intelligence_catalog.py": "dd91cab6c6f2f2e516c4778f5b4cc8e577a717c5c5a62e9287fcb953ce0025d4",
     "backend/talent/urls.py": "aa534ce47e639bce3d5e9936234edd5ccc3daf2b188ef10a7bff38573d3f8f7e",
-    "backend/talent/candidate_admin_filters.py": "b9043aee148c4547c3c56866d829ff102b684cd0ad11e5e3180a0e4dd0098b33",
+    "backend/talent/candidate_admin_filters.py": "3732491d09e7afca02b250266ddadec86615f68c4586c76c19e6002d0c51ea03",
     "backend/talent/employment_editing.py": "6fe9f33f518a6f088d1df7c95abd142d3417a8949b81aa3f0c7ef611dc81e387",
     "backend/talent/google_signup.py": "f1a0cc7f4a0b18e4a4bd6289ad03174e935b3d57d6acaedd6c999f8a67756e6e",
     "backend/talent/evidence_dates.py": "30a9da0f95b49b8dec65419c17d8eb613b9efe7a4c9c3827d54ace078142d733",
@@ -318,7 +318,7 @@
     "backend/templates/admin/base_site.html": "ac1c48c3dfd4139102ed90969c09fe3ee7412867ed79968f7aa2774aa08c0ebc",
     "backend/templates/admin/enter/candidate_resume_preview.html": "ce8fd657c9001e3b1ba523e7a50beb7559891863fa764dc7f20213388671bd37",
     "backend/templates/admin/enter/candidate_resumes.html": "eaed0ca8159bf3df14f2c57ece89c31106772a7cac9fe6b6d3e01ac52f3345ad",
-    "backend/templates/admin/enter/candidate_change_list.html": "75142c1fdd30b8cef99bab269992b025a27e3076ce312496356fb64bdb1522b5",
+    "backend/templates/admin/enter/candidate_change_list.html": "ca5e9bf0cc2aae49238dafd7f09d6cf74e299cf88db5e253abf210c7cd64f00c",
     "backend/templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22",
     "backend/templates/admin/enter/resume_row.html": "87549b7f422d97afe700bd691f55ab6effc4c023f691dd67000d186ce9685b1a",
     "backend/templates/admin/enter/resume_actions.html": "532766eee1dab18c38b074e5aa859ca97466dca68678ac4eb6867ef5956fe663",

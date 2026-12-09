@@ -98,7 +98,8 @@ def test_business_filters_combined_and_candidate_selected_location(admin_search)
     assert ('skill_terms', 'Java') not in response.context['candidate_sidebar_preserved']
     assert b'sidebar_skill_terms' in response.content
     assert b'aria-label="Skills and experience filters"' not in response.content
-    assert response.content.split(b'class="enter-business-filters"', 1)[1].split(b'</form>', 1)[0].count(b'name="skill_terms"') == 1
+    drawer = response.content.split(b'class="enter-business-filters"', 1)[1].split(b'</form>', 1)[0]
+    assert drawer.count(b'name="skill_terms"') == 1
     assert b'By visibility' not in response.content
     assert b'sidebar_college' in response.content
     assert list(client.get(url, {**params, 'ctc_kind': 'current'}).context['cl'].queryset) == []
@@ -125,3 +126,30 @@ def test_roles_match_job_applications_without_duplicate_candidates(admin_search)
     client, url = admin_search
     response = client.get(url, {'role_term': title})
     assert list(response.context['cl'].queryset) == [match]
+
+
+def test_status_filter_combines_with_skills_and_clear_preserves_search(admin_search):
+    submitted = candidate('Java Submitted', 4, ['Java'])
+    draft = candidate('Java Draft', 4, ['Java'])
+    draft.profile_status = 'draft'
+    draft.save(update_fields=['profile_status'])
+    client, url = admin_search
+    base = {'skill_terms': 'Java', 'min_years': 3, 'max_years': 6, 'q': 'Java'}
+    for status, matches in [('draft', [draft]), ('submitted', [submitted]),
+                            ('', [submitted, draft])]:
+        response = client.get(url, {**base, 'profile_status__exact': status})
+        assert response.status_code == 200
+        assert set(response.context['cl'].queryset) == set(matches)
+        form = response.content.split(b'class="enter-business-filters"', 1)[1].split(
+            b'</form>', 1)[0]
+        assert form.count(b'name="profile_status__exact"') == 1
+        assert b'>Draft</option>' in form
+        assert b'>Submitted</option>' in form
+        if status:
+            page_query = response.context['cl'].get_query_string({'p': 1})
+            assert f'profile_status__exact={status}' in page_query
+        assert 'profile_status__exact' not in response.context['candidate_filter_clear']
+        assert 'q=Java' in response.context['candidate_filter_clear']
+        status_field = response.context['candidate_sidebar_filters']['profile_status__exact']
+        assert status_field.value() == status
+    assert not client.get(url, {'profile_status__exact': 'invalid'}).context['cl'].queryset.exists()

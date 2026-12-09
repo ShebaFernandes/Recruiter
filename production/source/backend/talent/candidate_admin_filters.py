@@ -6,10 +6,14 @@ from django.contrib.admin.views.main import ChangeList
 from django.db.models import Q
 
 FILTER_KEYS = ("skill_terms", "min_years", "max_years", "college", "notice", "location_term",
-               "role_term", "ctc_kind", "min_ctc", "max_ctc")
+               "role_term", "ctc_kind", "min_ctc", "max_ctc", "profile_status__exact")
 
 
 class CandidateFilterForm(forms.Form):
+    profile_status__exact = forms.ChoiceField(
+        required=False, label="Profile status",
+        choices=(("", "All candidates"), ("draft", "Draft"), ("submitted", "Submitted")),
+    )
     skill_terms = forms.CharField(
         required=False, max_length=200, label="Skills",
         widget=forms.TextInput(attrs={"placeholder": "Java or React Native, iOS"}),
@@ -59,6 +63,8 @@ class CandidateFilterForm(forms.Form):
         if not self.is_valid():
             return queryset.none()
         data = self.cleaned_data
+        if data["profile_status__exact"]:
+            queryset = queryset.filter(profile_status=data["profile_status__exact"])
         for skill in data["skill_terms"].split(","):
             if skill.strip():
                 # Escape user input; whole words exclude JavaScript when searching Java.
