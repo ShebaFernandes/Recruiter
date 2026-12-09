@@ -50,3 +50,5 @@ The application and Talent Network confirmation forms require at least one candi
 Release `enter-application-locations-20261209-r1` passed 671 frontend tests, 227 backend tests, lint, the production build, asset checks, repeated live drift checks and off-host backup/isolated restore verification.
 
 Follow-up release `enter-application-locations-compact-20261209-r2` uses a compact two-column floating location menu with application typography and green checkboxes. The menu is rendered outside card clipping, stays anchored on scroll/resize, and flips above when needed; opening it does not move the form. All 671 frontend tests, lint, build and live checks passed; backend and data are unchanged.
+
+Follow-up release `enter-application-location-inline-20261209-r3` keeps custom city entry inside the floating location menu, without a separate Other field or comma help text. Required multi-location validation remains. All 671 frontend tests, lint, build, live UI, drift and backup/restore checks passed; all 48 jobs and newer changes are preserved.
