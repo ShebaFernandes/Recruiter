@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-09T07:05:55.895502+00:00",
+  "checked_at_utc": "2026-12-09T07:09:43.794816+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
-      "image_reference": "enter-frontend:location-no-scroll-20261209-r1",
-      "image_id": "sha256:6d3d7c004f4cbc7349c0d5a653bea832242d8fe7f43d1367920bfb815e9d4e8d"
+      "image_reference": "enter-frontend:location-scroll-final-20261209-r1",
+      "image_id": "sha256:56f4174274d2aa00560ccae500055591edd5284a1ca325c04f8bae47a2855d99"
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
@@ -13,7 +13,7 @@
     }
   ],
   "all_frontend_public_hashes": {
-    "index.html": "749e3685c7d8d47da11c9eb0fc7606b5a5409414558f0e4d09dc16aa5bfc7347",
+    "index.html": "7398a6738fb1263d9436aa5c1491e4f87f9df345d147104cb58d799888bde41a",
     "enter-wordmark.svg": "90ecc460ed335919b94201bbe71d5cc9e689eac405d095988a6dfbfb16047627",
     "enter-icon.png": "30db816f0f67043d42a055d587bb714df9e4636d455f96a11dc462ac3a8035ec",
     "enter-logo.jpeg": "a3bfd19363a7bd3fa9965a699f24c2795646dd11353ec00bb4ab2a7633540012",
@@ -2913,7 +2913,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "61adbefae4d32581a0863f5ae7d9587b1167660a10816190586354886a6a8d5d",
+  "compose_sha256": "46a513f61eb9b8d1dcc643214e40c16ad62c178725bc33c4b80477f33d179c75",
   "backup_verifier_sha256": "8de2c5ff16ad058e20ba054760899d121f8ed586fcae359951bf66d6acefc85c",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
