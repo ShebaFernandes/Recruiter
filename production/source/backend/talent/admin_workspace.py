@@ -2,6 +2,7 @@
 
 import json
 from types import MethodType
+from urllib.parse import urlencode
 
 from django.contrib import admin
 from django.contrib.admin.models import CHANGE, LogEntry
@@ -28,6 +29,7 @@ from .admin import (
 from .admin import (
     OpportunityApplicationAdmin as OriginalApplicationAdmin,
 )
+from .candidate_admin_filters import FILTER_KEYS, CandidateChangeList, CandidateFilterForm
 from .contact_fields import display_lpa
 from .opportunity_views import OPPORTUNITY_IDS
 from .serializers import CandidateProfileSerializer
@@ -160,6 +162,23 @@ class CandidateApplicationPathFilter(admin.SimpleListFilter):
 
 
 class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
+    change_list_template = "admin/enter/candidate_change_list.html"
+
+    def get_changelist(self, request, **kwargs):
+        return CandidateChangeList
+
+    def changelist_view(self, request, extra_context=None):
+        form = CandidateFilterForm(request.GET)
+        form.is_valid()
+        preserved = [(key, value) for key, values in request.GET.lists()
+                     if key not in (*FILTER_KEYS, "p", "e") for value in values]
+        context = {
+            **(extra_context or {}), "candidate_filters": form,
+            "candidate_filter_preserved": preserved,
+            "candidate_filter_clear": "?" + urlencode(preserved),
+        }
+        return super().changelist_view(request, extra_context=context)
+
     @admin.display(description="What is the most meaningful thing you've built? (optional)")
     def meaningful_work_answer(self, obj):
         if not obj.meaningful_work.strip():
@@ -372,6 +391,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
             ),
         )
         if self.is_list_request(request):
+            queryset = CandidateFilterForm(request.GET).filter_queryset(queryset)
             if request.GET.get("application_path") == "opportunity":
                 queryset = queryset.prefetch_related(Prefetch(
                     "opportunityapplication_set",

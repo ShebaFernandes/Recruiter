@@ -11,7 +11,7 @@ cd production/source/frontend && npm ci && cd ../../..
 DATABASE_URL=postgresql://enter:enter@127.0.0.1:5433/enter_release_test make production-verify
 ```
 
-The default backend suite here is the 219-test production suite; the complete older development test collection remains in the root development tree and Git history. The frontend suite contains all 670 tests without exclusions. Tests use synthetic providers/email and a disposable local PostgreSQL database.
+The default backend suite here is the 225-test production suite; the complete older development test collection remains in the root development tree and Git history. The frontend suite contains all 670 tests without exclusions. Tests use synthetic providers/email and a disposable local PostgreSQL database.
 
 Build from the repository root with `frontend/Dockerfile` and `backend/Dockerfile.production`. Both use this source tree and fail its manifest check. The runtime image IDs are pinned to the deployed release, preserving its dependency, proxy, security and legal configuration. Build on the approved builder where those images are already present. Changing a runtime/dependency base requires separate review and matching acceptance checks. Never copy a saved index.html or reuse an older frozen package as the production source.
 
@@ -40,3 +40,5 @@ The admin resume section uses compact file rows with upload dates, aligned View/
 Candidate admin profiles prioritize submitted contact details, experience, compensation, work preferences, filled optional details and permission-scoped career answers. Lists use the candidate-entered email; blank optional rows and raw JSON are omitted from the main profile. System/consent records remain in a collapsed section. Required zero values are retained. Resume history and permission checks are preserved. Release evidence: `/var/lib/enter-admin-profile-clean-20261208-r1/`.
 
 Candidate profiles omit the Work history section; stored work-experience records are retained. Release evidence: `/var/lib/enter-admin-no-work-history-20261208-r1/`.
+
+Prepared candidate list filters: Skills (comma-separated, all required), inclusive minimum/maximum total experience, and Clear. Whole-word matching distinguishes Java from JavaScript. Existing list search, status, ordering and pagination are retained. Deployment is pending a successful live drift check.

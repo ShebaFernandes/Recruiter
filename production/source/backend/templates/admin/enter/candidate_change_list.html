@@ -1,0 +1,28 @@
+{% extends "admin/change_list.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+.enter-candidate-filters{padding:12px 16px;border-bottom:1px solid var(--hairline-color);background:var(--darkened-bg);font-size:12px}
+.enter-candidate-filter-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.enter-candidate-filters label{display:block;font-size:12px;margin-bottom:5px}
+.enter-candidate-filters input{box-sizing:border-box;height:34px;font-size:13px;border-radius:6px}
+.enter-candidate-filters input[type=number]{width:130px}
+.enter-candidate-skills{flex:1;min-width:220px;max-width:420px}
+.enter-candidate-skills input{width:100%}
+.enter-candidate-filters button{border:0;border-radius:6px;background:var(--button-bg);color:var(--button-fg);padding:9px 16px;cursor:pointer}
+.enter-candidate-filters p{font-size:12px;margin:8px 0 0;color:var(--body-quiet-color)}
+.enter-candidate-filters .errorlist{color:var(--error-fg)}
+</style>
+{% endblock %}
+{% block search %}{{ block.super }}
+<form method="get" class="enter-candidate-filters" aria-label="Skills and experience filters">
+{% for name,value in candidate_filter_preserved %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+{{ candidate_filters.non_field_errors }}
+<div class="enter-candidate-filter-row">
+<div class="enter-candidate-skills">{{ candidate_filters.skill_terms.label_tag }}{{ candidate_filters.skill_terms }}{{ candidate_filters.skill_terms.errors }}</div>
+<div>{{ candidate_filters.min_years.label_tag }}{{ candidate_filters.min_years }}{{ candidate_filters.min_years.errors }}</div>
+<div>{{ candidate_filters.max_years.label_tag }}{{ candidate_filters.max_years }}{{ candidate_filters.max_years.errors }}</div>
+<button type="submit">Apply filters</button><a href="{{ candidate_filter_clear }}">Clear</a>
+</div>
+<p>Separate skills with commas to require all: <strong>React Native, iOS</strong>. Experience is total years, inclusive. Java does not match JavaScript.</p>
+</form>
+{% endblock %}
