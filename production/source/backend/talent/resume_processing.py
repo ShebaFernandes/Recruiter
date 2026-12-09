@@ -355,6 +355,11 @@ def _apply_extracted_resume(resume, extracted):
             }
         )
         return
+    # Validate rules, AI and cached proposals at the shared persistence boundary.
+    # Candidate-owned fields remain protected by the merge below.
+    from .resume_field_quality import validate_resume_columns
+
+    validate_resume_columns(extracted)
     previous = next(
         (
             item

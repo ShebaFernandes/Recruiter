@@ -24,14 +24,19 @@ back=json.loads(subprocess.check_output(['docker','exec','-i',b,'python','-c',co
 catalog=json.loads(subprocess.check_output(['docker','exec',b,'cat','/app/backend/talent/data/public_opportunities.json']))
 config=open('/opt/enter/Recruiter/compose.mumbai-test.json','rb').read()
 backup_hash=hashlib.sha256(open('/var/lib/enter-mumbai-production-prep/ops/backup_safe.py','rb').read()).hexdigest()
-print(json.dumps({'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'images':images,'frontend_hashes':front,'backend_hashes':back,'catalog':catalog,'backup_verifier_sha256':backup_hash,'compose_sha256':hashlib.sha256(config).hexdigest()}))
+worker=None
+if p.get('resume_worker'):
+ w=p['resume_worker'];info=json.loads(subprocess.check_output(['docker','inspect',w['name']]))[0]
+ hashes=json.loads(subprocess.check_output(['docker','exec','-i',w['name'],'python','-c',code],input=json.dumps(list(w['hashes'])).encode()))
+ worker={'image_id':info['Image'],'hashes':hashes}
+print(json.dumps({'resume_worker':worker,'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'images':images,'frontend_hashes':front,'backend_hashes':back,'catalog':catalog,'backup_verifier_sha256':backup_hash,'compose_sha256':hashlib.sha256(config).hexdigest()}))
 '''
 command = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
            '-o', 'StrictHostKeyChecking=yes',
            '-o', 'UserKnownHostsFile=/Users/enter/.ssh/known_hosts',
            '-i', str(Path.home()/'.ssh/enter-staging-key.pem'), 'ubuntu@15.252.193.91',
            'sudo python3 -c ' + shlex.quote(remote)]
-result = subprocess.run(command, input=json.dumps({'backend_files': list(expected['backend_hashes'])}),
+result = subprocess.run(command, input=json.dumps({'backend_files': list(expected['backend_hashes']), 'resume_worker': expected.get('resume_worker')}),
                         text=True, capture_output=True, check=True, timeout=120)
 observed = json.loads(result.stdout)
 checks = {
@@ -40,6 +45,11 @@ checks = {
     'all_backend_files': observed['backend_hashes'] == expected['backend_hashes'],
     'all_catalog_records': observed['catalog'] == expected['public_catalog'],
 }
+if expected.get('resume_worker'):
+    checks['resume_worker_image_and_source'] = observed['resume_worker'] == {
+        'image_id': expected['resume_worker']['image_id'],
+        'hashes': expected['resume_worker']['hashes'],
+    }
 if 'compose_sha256' in expected:
     checks['compose_configuration'] = observed['compose_sha256'] == expected['compose_sha256']
 checks['backup_verifier'] = observed['backup_verifier_sha256'] == expected['backup_verifier_sha256']
