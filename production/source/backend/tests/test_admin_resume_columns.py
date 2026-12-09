@@ -142,3 +142,109 @@ def test_explicit_current_header_recovers_fields_but_not_ambiguous_or_past_rows(
         is None
     )
     assert explicit_current_role("EXPERIENCE\nEngineer – Developer July 2025 – Present") is None
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Example Ltd\nSoftware Engineer\nJanuary 2023 – Present",
+        "Software Engineer\nExample Ltd\nJanuary 2023 – Present",
+        "Example Ltd\nSoftware Engineer | January 2023 – Present",
+        "January 2023 – Present\nExample Ltd\nSoftware Engineer",
+    ],
+)
+def test_multiline_current_employment(body):
+    result = resume_column_values(profile(), sample({"raw_text": "EMPLOYMENT\n" + body}))
+    assert result["current_company"] == "Example Ltd"
+    assert result["headline"] == "Software Engineer"
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "PROJECTS\nExample Ltd\nSoftware Engineer\n2023 – Present",
+        "EXPERIENCE\nExample Ltd\nSoftware Engineer\n2020 – 2022",
+        "EXPERIENCE\nRemote\nSoftware Engineer\n2023 – Present",
+        "EXPERIENCE\nBengaluru\nSoftware Engineer\n2023 – Present",
+        "EXPERIENCE\nExample Ltd\nSoftware Engineer\n2023 – Present\n"
+        "Other Ltd\nData Engineer\n2024 – Present",
+    ],
+)
+def test_ambiguous_past_or_nonemployment_is_not_guessed(body):
+    result = resume_column_values(profile(), sample({"raw_text": body}))
+    assert "current_company" not in result and "headline" not in result
+
+
+@pytest.mark.parametrize(
+    "heading",
+    [
+        "ACADEMIC QUALIFICATIONS",
+        "Educational Qualifications:",
+        "Academic Details",
+        "Educational Background",
+        "Education details",
+    ],
+)
+def test_academic_heading_variants_and_section_boundaries(heading):
+    text = (
+        heading + "\nBachelor of Science\nExample University\n2018 – 2022\n"
+        "LEADERSHIP AND MENTORING\nMentored engineers at Another University\n"
+        "CORE COMPETENCIES & TOOLS\nPython, Java"
+    )
+    result = resume_column_values(profile(), sample({"raw_text": text}))
+    assert result["education"] == ["Bachelor of Science · Example University · 2018 – 2022"]
+
+
+def test_saved_answers_and_conflicting_job_pair_stay_untouched():
+    candidate = profile()
+    candidate.current_company = "Candidate employer"
+    candidate.education = ["Candidate education"]
+    data = {
+        "raw_text": "EXPERIENCE\nExample Ltd\nSoftware Engineer\n2023 – Present\n"
+        "ACADEMIC DETAILS\nBachelor of Science\nExample University"
+    }
+    assert resume_column_values(candidate, sample(data)) == {}
+    candidate.current_company = ""
+    data["_candidate_edited_fields"] = ["headline", "current_company"]
+    assert resume_column_values(candidate, sample(data)) == {}
+
+
+@pytest.mark.parametrize("extension", ["pdf", "docx"])
+def test_uploaded_document_text_automatically_populates_admin_fields(extension):
+    from io import BytesIO
+
+    from talent.services import extract_text
+
+    lines = [
+        "WORK EXPERIENCE",
+        "Example Ltd",
+        "Software Engineer",
+        "January 2023 - Present",
+        "ACADEMIC QUALIFICATIONS",
+        "Bachelor of Science",
+        "Example University",
+        "2018 - 2022",
+        "SKILLS",
+        "Python",
+    ]
+    content = BytesIO()
+    if extension == "pdf":
+        from reportlab.pdfgen.canvas import Canvas
+
+        canvas = Canvas(content)
+        for index, line in enumerate(lines):
+            canvas.drawString(40, 800 - index * 20, line)
+        canvas.save()
+    else:
+        from docx import Document
+
+        document = Document()
+        for line in lines:
+            document.add_paragraph(line)
+        document.save(content)
+    content.seek(0)
+    text = extract_text(content, "synthetic." + extension)
+    result = resume_column_values(profile(), sample({"raw_text": text}))
+    assert result["current_company"] == "Example Ltd"
+    assert result["headline"] == "Software Engineer"
+    assert "Example University" in " ".join(result["education"])

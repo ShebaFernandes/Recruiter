@@ -3,8 +3,9 @@
 import re
 from copy import deepcopy
 
+from .admin_resume_sections import education_values, multiline_current_role
 from .employment_reconciliation import trusted_rows
-from .resume_field_quality import ACADEMIC, validate_resume_columns
+from .resume_field_quality import validate_resume_columns
 
 
 def explicit_current_role(text):
@@ -37,7 +38,7 @@ def explicit_current_role(text):
         ]
         if len(options) == 1 and options[0] not in found:
             found.append(options[0])
-    return found[0] if len(found) == 1 else None
+    return found[0] if len(found) == 1 else (multiline_current_role(text) if not found else None)
 
 
 def resume_column_values(profile, resume):
@@ -80,23 +81,15 @@ def resume_column_values(profile, resume):
         if isinstance(education, list) and education:
             proposals["education"] = deepcopy(education)
         elif isinstance(data.get("raw_text"), str):
-            from .services import _education_rows
-
-            text = data["raw_text"]
-            # Combined academic headings are common in otherwise ordinary resumes.
-            lines = [
-                re.sub(
-                    r"(?i)^\s*(?:education|academic qualifications?)(?:\s*[,/&]\s*|\s+and\s+)"
-                    r"(?:certifications?|training|awards|qualifications?)"
-                    r"(?:\s*[,/&]\s*(?:certifications?|training|awards))*\s*:?\s*$",
-                    "Education",
-                    line,
-                )
-                for line in text.splitlines()
-            ]
-            proposals["education"] = [
-                row for row in _education_rows("\n".join(lines), lines) if ACADEMIC.search(row)
-            ]
+            proposals["education"] = education_values(data["raw_text"])
+    # Never attach a title from a different employer to a saved candidate answer.
+    for field in ("current_company", "headline"):
+        saved = getattr(profile, field)
+        proposed = proposals.get(field)
+        if saved and proposed and saved.strip().casefold() != proposed.strip().casefold():
+            proposals.pop("current_company", None)
+            proposals.pop("headline", None)
+            break
     validate_resume_columns(proposals)
     return {
         field: value

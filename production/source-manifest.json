@@ -1,5 +1,5 @@
 {
-  "review_reference": "admin-resume-columns",
+  "review_reference": "automatic-resume-admin-columns",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "ec6f7278993a30998c1bd45b35942baca88abe10fbbd2027e5292ddd3f75938d",
@@ -89,7 +89,7 @@
     "backend/tests/conftest.py": "1d5868874ca8323675800c36ac0322f769677e31cde59ac257a0b0cf6189274b",
     "backend/tests/test_google_oauth.py": "991e988abf401e6139412212a01b288e44350cd57148ddc277e4c5b85180ae43",
     "backend/tests/test_website_analytics.py": "72410feb61081a53aee141ef0688ed41de5728c6f67ef3295df39a8352205632",
-    "backend/tests/test_admin_resume_columns.py": "cf0389f9c95e920b5a34aa763ba29b81599c8467d0e52fa086a5c0651fa6b997",
+    "backend/tests/test_admin_resume_columns.py": "665806a258f7ce0a0afa83d2f920b1da5438bc3685d9af27075cb9fe0ed9eea9",
     "backend/tests/test_opportunity_applications.py": "312f267a5b852a151fa5cbd68f5ba62712f331fa4f56a95df902078e3b176814",
     "backend/tests/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
     "backend/tests/legal_helpers.py": "e62ef7394320d1fbb9173e5e709ddb4de148ac0b56fec04373804071153d6f65",
@@ -159,7 +159,7 @@
     "backend/talent/prompt_intents.py": "9c0fc2210bd9309ffedb692d0803a5012377adbd777dbfa3e22a414d7da6b67b",
     "backend/talent/account_recovery.py": "77a409cbc6b5ceeba10bd605c133bae2c39487f176f954723c92ec38b7821425",
     "backend/talent/admin.py": "fba6be8735edecd3cc3e34b512d81ef7ed782abf88f8ae4e98f52324c53bfca6",
-    "backend/talent/admin_resume_columns.py": "ad6c86f1fe4fc4c2ad19bd7a7da7e5092fcb16e9633a7ef8c22276fb4f604f9f",
+    "backend/talent/admin_resume_columns.py": "03846619d2fecd77516a504c152410fd55a4eda7c384265bf87597e4a3d8ee93",
     "backend/talent/capability_guard.py": "6c3b4a27b2635ffe9d1e176ca0e351a6e887024eca2355c2c2dffd6c86acc05a",
     "backend/talent/employment_reconciliation.py": "49e4bfdf0691ce391a6ac1e7b294fb944254b8791af87c239b012295c6b62c72",
     "backend/talent/admin_access.py": "1ad953e7d27dfc636cec52fe6c3225c0b9c7003104cc44edbfbc9c46918c2010",
@@ -167,6 +167,7 @@
     "backend/talent/resume_field_quality.py": "a988a5be26fc8cc694523b645bfd1f58cae7a0d72ca245ea72cc8ad757ee6ec6",
     "backend/talent/website_analytics.py": "a35b7869bda90d0f55fb674646e61af6be24083bbd0c212f356f68aabc5788ae",
     "backend/talent/authentication.py": "ab2a30d9063f1cc7d4356c309a8fa485de70afd701ef3ba85cdd8832158c9aee",
+    "backend/talent/admin_resume_sections.py": "30df0af28f9cbb3ded616860efba2abebf253ebfc574e8f851d4db6149a7e8fb",
     "backend/talent/role_relevance.py": "d89550e3e9365d22a81be06a3ba3a77d823fa814a07503f0251abe9687448bd3",
     "backend/talent/local_model_runner.py": "ace38c58067b7ea8b643547a59156b2c0b90316382850ea768c4b8580daf7a8a",
     "backend/talent/permissions.py": "438add9d8002a3f7cb3d7af4e90882d45cbbc835449def504e0181250378ae5d",
