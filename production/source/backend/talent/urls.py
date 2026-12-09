@@ -10,11 +10,13 @@ from . import (
     legal_views,
     opportunity_views,
     recruiter_interactions,
+    resume_sharing,
     support_views,
     views,
 )
 
 urlpatterns = [
+    path("shared-resumes/<str:token>/", resume_sharing.shared_resume, name="shared-resume"),
     path(
         "intelligence/candidates/<int:candidate_id>/interactions/",
         recruiter_interactions.interactions,
@@ -101,6 +103,7 @@ urlpatterns = [
 
 # Approved candidate-only additions after the live 0063 schema.
 from . import candidate_discovery, job_alert_unsubscribe
+
 urlpatterns += [
     path("candidate/recommendations/", candidate_discovery.recommendations),
     path("candidate/resume-feedback/", candidate_discovery.resume_feedback),

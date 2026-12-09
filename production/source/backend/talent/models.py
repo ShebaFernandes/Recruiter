@@ -874,3 +874,17 @@ from .intelligence_models import (  # noqa: E402, F401
 # Candidate-only delivery tables; no recruiter or resume-builder models.
 from .discovery_models import CandidateJobEmail, CandidateRoleAlert, CandidateRoleWatch  # noqa: E402,F401
 from .submission_receipts import CandidateSubmissionReceipt  # noqa: E402,F401
+
+
+class ResumeShareGrant(models.Model):
+    # Missing/deleted source resumes are always denied, including on older workers.
+    resume_id = models.PositiveBigIntegerField(db_index=True)
+    token_hash = models.CharField(max_length=64, unique=True)
+    file_name = models.CharField(max_length=1024)
+    file_sha256 = models.CharField(max_length=64, blank=True)
+    pdf_preview = models.FileField(upload_to="resume-share-previews/%Y/%m/", blank=True)
+    source = models.CharField(max_length=255)
+    issued_by_id = models.PositiveBigIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    last_accessed_at = models.DateTimeField(null=True, blank=True)
