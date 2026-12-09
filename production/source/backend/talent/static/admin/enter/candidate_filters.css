@@ -54,3 +54,31 @@ body:has([data-candidate-drawer]) #enter-filter-btn{display:none!important}
  body.enter-candidate-drawer-open #changelist{min-width:0;width:100%}
  body.enter-candidate-drawer-open #changelist .results{max-width:100%;overflow-x:auto}
 }
+
+/* Keep candidate search and filters in a single compact toolbar. */
+.enter-search-filters{display:flex;align-items:center;gap:12px;margin:0 0 10px;min-width:0}
+#changelist .enter-search-filters #toolbar{flex:1;min-width:0;margin:0;padding:0;border:0;background:none}
+.enter-search-filters .enter-filter-toolbar{flex:none;margin:0}
+.enter-search-filters #changelist-search>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.enter-search-filters #searchbar{width:clamp(140px,24vw,360px);max-width:100%;box-sizing:border-box}
+.enter-search-filters #toolbar input{font-size:12px;min-height:30px}
+@media(max-width:767px){.enter-search-filters{gap:8px;align-items:flex-start}.enter-search-filters #searchbar{width:140px}.enter-search-filters #toolbar .small{flex-basis:100%}}
+
+#changelist .paginator[hidden]{display:none!important}
+
+.enter-search-filters{position:relative;justify-content:center;min-height:34px}
+#changelist .enter-search-filters #toolbar{flex:0 1 auto;max-width:calc(100% - 190px)}
+.enter-search-filters .enter-filter-toolbar{position:absolute;right:0;top:0}
+.enter-search-filters #changelist-search>div{justify-content:center}
+.enter-search-filters #changelist-search label[for=searchbar]{display:none}
+.enter-search-pill{display:flex;align-items:center;width:300px;max-width:100%;height:32px;box-sizing:border-box;border:1px solid var(--hairline-color);border-radius:999px;background:var(--body-bg);overflow:hidden}
+.enter-search-filters #toolbar .enter-search-pill #searchbar{flex:1;width:0;min-width:0;max-width:none;border:0;background:transparent;margin:0;padding:6px 12px;height:30px;box-shadow:none;outline:none;font-size:12px}
+.enter-search-pill:focus-within{border-color:var(--link-fg)}
+.enter-search-submit{display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:26px;margin-right:3px;padding:0;border:0;border-radius:50%;background:var(--darkened-bg);color:var(--body-fg);cursor:pointer}
+.enter-search-submit:focus-visible{outline:1px solid var(--link-fg);outline-offset:-2px}
+@media(max-width:767px){#changelist .enter-search-filters #toolbar{max-width:calc(100% - 85px);margin-right:auto}.enter-search-pill{width:260px}.enter-search-filters #toolbar .small{text-align:center}}
+
+/* The sheet narrows for the panel; the search toolbar keeps its original width. */
+@media(min-width:1100px){
+ body.enter-candidate-drawer-open .enter-search-filters{width:calc(100% + 320px)}
+}

@@ -1,5 +1,5 @@
 {
-  "review_reference": "filter-alignment-20261209-r1",
+  "review_reference": "stationary-filter-button-20261209",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "ec6f7278993a30998c1bd45b35942baca88abe10fbbd2027e5292ddd3f75938d",
@@ -277,8 +277,8 @@
     "backend/talent/static/admin/enter/apple-touch-icon.png": "181bd7f9c7026dde1ee61c6d309686b445cea7a7b5c31740b1965b4e0fa57a38",
     "backend/talent/static/admin/enter/favicon-16.png": "7f8ec7d1e963f84770f5250fccb399934779c0c78bdec42dd38e22f5c6fb9a1f",
     "backend/talent/static/admin/enter/linkedin_links.js": "31598e883e0cdb3426ab64cd6a7b5985329a25325607e1a3efbebe98d606d8d1",
-    "backend/talent/static/admin/enter/candidate_filters.css": "27d19d6985d3f71e2e4fc67d467a1009f355e3d04dd94d52310683e7d6e85b2b",
-    "backend/talent/static/admin/enter/candidate_filters.js": "30df62e75a303cde09e7f650839305b81687a7e15177fdf48baf5fc1fbfc0908",
+    "backend/talent/static/admin/enter/candidate_filters.css": "ed313a28d772c6ebf4ba7594e14eae86c4b9120874b2140eb378781ec3b84ef0",
+    "backend/talent/static/admin/enter/candidate_filters.js": "730a0612ca006c56dbf85e01c1edc799ba8d65911760b546a64a7ddf06f9f0f7",
     "backend/talent/static/admin/enter/enter-wordmark.svg": "90ecc460ed335919b94201bbe71d5cc9e689eac405d095988a6dfbfb16047627",
     "backend/talent/static/admin/enter/filter_toggle.js": "0d719573f723ee42b4c06c9dabb1cc0a3728a45b700654e15c2a0c432d26811c",
     "backend/talent/static/admin/enter/brand.css": "376569f82dfc2be9e87fac4bd221ec9b638ee45eb438de243ea0d271c8000c24",
@@ -325,7 +325,7 @@
     "backend/templates/admin/base_site.html": "ac1c48c3dfd4139102ed90969c09fe3ee7412867ed79968f7aa2774aa08c0ebc",
     "backend/templates/admin/enter/candidate_resume_preview.html": "ce8fd657c9001e3b1ba523e7a50beb7559891863fa764dc7f20213388671bd37",
     "backend/templates/admin/enter/candidate_resumes.html": "eaed0ca8159bf3df14f2c57ece89c31106772a7cac9fe6b6d3e01ac52f3345ad",
-    "backend/templates/admin/enter/candidate_change_list.html": "2163da01790401ac56935ee09cb4401f17cfb258b38a7f3618c173714939dd26",
+    "backend/templates/admin/enter/candidate_change_list.html": "909a523d8bca10d2b5d5ded93c0a1f50a8b04e4957e070643ed9f1429da7bbd1",
     "backend/templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22",
     "backend/templates/admin/enter/resume_row.html": "87549b7f422d97afe700bd691f55ab6effc4c023f691dd67000d186ce9685b1a",
     "backend/templates/admin/enter/resume_actions.html": "532766eee1dab18c38b074e5aa859ca97466dca68678ac4eb6867ef5956fe663",

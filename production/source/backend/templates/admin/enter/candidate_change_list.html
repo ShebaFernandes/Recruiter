@@ -36,8 +36,9 @@
 <script defer src="{% static 'admin/enter/candidate_filters.js' %}?v=compact-4"></script>
 {% endblock %}
 
-{% block search %}{{ block.super }}
-<div class="enter-filter-toolbar"><span>{{ cl.result_count }} candidate{{ cl.result_count|pluralize }}</span><button type="button" id="enter-candidate-filter-btn" aria-controls="changelist-filter" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 .8 1.6L14 14v6l-4-2v-4L3.2 5.6A1 1 0 0 1 4 4Z"/></svg>Filters{% if candidate_applied_chips %} <span class="enter-filter-count">{{ candidate_applied_chips|length }}</span>{% endif %}</button></div>
+{% block search %}
+<div class="enter-search-filters">{{ block.super }}
+<div class="enter-filter-toolbar"><button type="button" id="enter-candidate-filter-btn" aria-controls="changelist-filter" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 .8 1.6L14 14v6l-4-2v-4L3.2 5.6A1 1 0 0 1 4 4Z"/></svg>Filters{% if candidate_applied_chips %} <span class="enter-filter-count">{{ candidate_applied_chips|length }}</span>{% endif %}</button></div></div>
 {% if candidate_applied_chips %}<div class="enter-applied-filters" aria-label="Applied filters">{% for chip in candidate_applied_chips %}<a class="enter-filter-chip" href="{{ chip.url }}" aria-label="Remove {{ chip.label }}">{{ chip.label }} <span aria-hidden="true">×</span></a>{% endfor %}<a href="{{ candidate_filter_clear }}">Clear all</a></div>{% endif %}
 {% endblock %}
 
