@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-09T06:51:41.475340+00:00",
+  "checked_at_utc": "2026-12-09T06:56:02.544878+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
-      "image_reference": "enter-frontend:submission-consent-20261209-r1",
-      "image_id": "sha256:8c5273546d553bc311d73109e8f6929c54d82742cf1a195c8656892ffc7481b2"
+      "image_reference": "enter-frontend:location-picker-20261209-r1",
+      "image_id": "sha256:67ff69c46196074c47f28bb4b06a5ca322d05fcb6365d61446e55cda1e1788ad"
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
@@ -13,7 +13,7 @@
     }
   ],
   "all_frontend_public_hashes": {
-    "index.html": "c2416ed1e82e7385e17f08b9daf8c71403c1eed7dc8d41ce38f2d9f8af87371c",
+    "index.html": "25bc0a93ac5a308c16dac0c24992e0b61af834d958d15a922c1413cb92c7a0c3",
     "enter-wordmark.svg": "90ecc460ed335919b94201bbe71d5cc9e689eac405d095988a6dfbfb16047627",
     "enter-icon.png": "30db816f0f67043d42a055d587bb714df9e4636d455f96a11dc462ac3a8035ec",
     "enter-logo.jpeg": "a3bfd19363a7bd3fa9965a699f24c2795646dd11353ec00bb4ab2a7633540012",
@@ -765,7 +765,28 @@
     "assets/RoleJDViewer-DzFT2gy4.js": "b89d680b2f4348db8ac57841a2083b0c04ea3095ae6d36412cad210d8ca8d30c",
     "assets/download-DHwF9KjY.js": "b94eb9f32adfeca53a9c0fb95fdea7c97ef4def78d56c551f72a81b0a3c6bc5c",
     "assets/file-text-B8a1me44.js": "75812e0b24436a47dfa8bd940f2dbb018079a873ca2dac12d59b84761f65d70a",
-    "assets/ResumeAccess-C6hLKo16.js": "de7c3126b6d882176b931f80b5b50fbb6a9fe009d77f21186cb8bc9ffb70df38"
+    "assets/ResumeAccess-C6hLKo16.js": "de7c3126b6d882176b931f80b5b50fbb6a9fe009d77f21186cb8bc9ffb70df38",
+    "assets/platform-styles-DXsYpWNQ.js": "c1137c85ab24da6fbdaf6c13d2821539adb9348396a643b34d6d563b47e1824a",
+    "assets/CareerJourney-C47c7kbg.js": "24bdab351756219cfbf03692dad497ce528471e085f5ffbbbe046ba4033c28f0",
+    "assets/resources-RwSX2QZV.js": "a233b065b122fc6cdb3c8c040a30b1c879ce452495c2299a697f48d687534d76",
+    "assets/download-D_nsGsoI.js": "a2213b2ec579fececc5b0643182d2dc71d1ccb8ffb313fa2f38ddffa99943542",
+    "assets/RoleJDViewer-BAtoro-r.js": "8910f5025741aa33a092279e97a18dd54dbe11aa73272128a44c05ee16b5bd89",
+    "assets/Opportunities-BUi26l56.css": "86c9ebaf743a5150ccf2a00b944738f586257a2f42cb87278bfb449d07301317",
+    "assets/HiringEnquiryDrawer-h4uQWtS0.js": "6c3f3c6bea14a430c3287f9918c6cc640c1129312ed9cc8011313997457e7e66",
+    "assets/PlatformScreens-ChGq5yL1.js": "b312db34122c7adb524bb49234fde1a60d3fa9ed5d720b54346bd2ad31853cef",
+    "assets/index-CHYDzukB.js": "da1b222cf920c3ea4e9fd314946a78e7f5d400c953d57a7b739e2bc374972d43",
+    "assets/OpportunityApplication-VgHJ7mnX.js": "78fa12a197c89403644d08e427950ca8abf4a8e4860194913d039b54c8606317",
+    "assets/file-text-C_W3BW6a.js": "dd3c8552d51d8a6f4fa6f1a8e39c229bc264e9e5dc85d18ab3cf755610c08b8a",
+    "assets/ResumeAccess-Ce5u2n-9.js": "e24cb0f692546ab89dc70411ce811a0f12ef1772cb4523327713d24ed2180fef",
+    "assets/LegalReview-C9gZJIP8.js": "087058a77b2c3ddb8139ee479b899a770c78e70ba5438b911a4372ae3cc043b6",
+    "assets/RecruiterSearch-DnHEPtH8.js": "34e92e42a6679a3d939d8fb21cc6748fd0eb199124d160c0658fb8c972b3f789",
+    "assets/Opportunities-zW5wwnY3.js": "8c0685bc16267ebc9e2b660c6d8169df5984d345ea644e6f34c5c44d0a79767c",
+    "assets/GoogleLogin-CX4vHcRa.js": "e54e2a7f9cfe24ccb8f7737318e1c7ff1b6a13b429c821dee820c678594293dd",
+    "assets/CandidateExperience-DdcZcnZ0.js": "d552bc8f8b87857bec81d676bd4435795324960a4ad575dbbe7950e77ff5bedb",
+    "assets/SiteFooter-CuZmeO2n.js": "f2d8493a057a7b211e864057761a20ee86c91e0c592355f7d4ec0ef85b7bac1c",
+    "assets/CandidatePresentation-DIQQCqPf.js": "d2afdd74e8f2aab104f89baed57c2daec9bc827882005c93275d607ded242628",
+    "assets/arrow-up-right-bQt2gT0V.js": "134bdb0f04e59c59753c1859fd0db5e5b81f3da96cea88f7568b0d218f033ad9",
+    "assets/Careers-Cv6u-De1.js": "320617aa7a6829d9bb6049ea700eaee18b8b882c0dc67f8d1ad0141f1424dbf8"
   },
   "backend_hashes": {
     "Dockerfile": "92fced02bbd044dbd6a704d04b602db93a831c45da2d9447d35249c21e4cc6b3",
@@ -2851,7 +2872,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "fcabf0ea9ca3de94d55992127474d1525280b77c4b3ced6b44dd0e81e8023b6f",
+  "compose_sha256": "f15655277e782c0a7a558a31dcefb20d23892b33be7248ba90a2b93f072c9ddb",
   "backup_verifier_sha256": "8de2c5ff16ad058e20ba054760899d121f8ed586fcae359951bf66d6acefc85c",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
