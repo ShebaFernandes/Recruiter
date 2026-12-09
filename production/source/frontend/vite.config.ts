@@ -1,7 +1,13 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  // Canonical production builds must retain the approved consent and candidate-only flow.
+  define: command === 'build' ? {
+    'import.meta.env.VITE_API_URL': JSON.stringify('/api/v1'),
+    'import.meta.env.VITE_LEGAL_CONTENT_APPROVED': JSON.stringify('true'),
+    'import.meta.env.VITE_CANDIDATE_ONLY': JSON.stringify('true'),
+  } : {},
   plugins: [react(), {
     name: 'canonical-local-host',
     configureServer(server) {
@@ -24,4 +30,4 @@ export default defineConfig({
     proxy: { '/api/v1': 'http://127.0.0.1:8010' },
   },
   test: { environment: 'jsdom', include: ['src/**/*.test.{ts,tsx}'] },
-})
+}))

@@ -1,5 +1,5 @@
 {
-  "review_reference": "location-dropdown-below-20261209",
+  "review_reference": "restore-production-consent-build-20261209",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52296f3dd4efeed89f0c6bdc41a7bb3bd689ea1641db0e8c67ec10e243b9ecf6",
@@ -16,7 +16,7 @@
     "frontend/playwright.config.ts": "e237d6b54a10c2511fe340d991d1e7198138e81da5016af6e1e847f7f17fb7cf",
     "frontend/eslint.config.js": "63c0bbd46bbcf876332b1e649c8b7fa54423801a6ff5542788095f4920b155de",
     "frontend/nginx.conf": "5f391f6136fc8098c954646e750ca78c3bc6604a9a9b5ffc30a8ca9b13b53a09",
-    "frontend/vite.config.ts": "cbcac2f75148681cc46de2eb77cb398f71e6a8780f373c405eff3bded6c27fb8",
+    "frontend/vite.config.ts": "ba68866a9790dae07807bd6523410420a0db8e5b656fb18b2ea79ab74696e8c3",
     "deploy/RESUME_AI_CONSENT_PUBLICATION.txt": "c9bbf730166a2d55a91d9a219c469f3d512c3c040adf36886f709daa767498b4",
     "deploy/PRIVACY_POLICY_PUBLICATION.txt": "142bf059cb5750bfb8a6b934a7c4c20ad311fe788f9175a53a1e5e7fb3b84a81",
     "deploy/TERMS_PUBLICATION.txt": "eb3cb17a5f7439381de8079010d1f20b3ec51689b4d9bbc6cce59ede61a0b041",
