@@ -209,11 +209,19 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         form = CandidateFilterForm(request.GET)
         form.is_valid()
         preserved = [(key, value) for key, values in request.GET.lists()
-                     if key not in (*FILTER_KEYS, "p", "e") for value in values]
+                     if key not in ("skill_terms", "min_years", "max_years", "p", "e")
+                     for value in values]
         context = {
             **(extra_context or {}), "candidate_filters": form,
             "candidate_filter_preserved": preserved,
-            "candidate_filter_clear": "?" + urlencode(preserved),
+            "candidate_filter_clear": "?" + urlencode([
+                (k, v) for k, v in preserved if k not in FILTER_KEYS
+            ]),
+            "candidate_sidebar_preserved": [
+                (k, v) for k, values in request.GET.lists() for v in values
+                if k not in (*FILTER_KEYS[1:], "p", "e")
+            ],
+            "candidate_sidebar_filters": CandidateFilterForm(request.GET, auto_id="sidebar_%s"),
         }
         response = super().changelist_view(request, extra_context=context)
         if getattr(response, "context_data", None) and "cl" in response.context_data:

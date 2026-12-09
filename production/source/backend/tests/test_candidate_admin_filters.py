@@ -79,3 +79,46 @@ def test_pagination_preserves_filters_and_permissions(admin_search):
     assert "skill_terms=Java" in response.context["cl"].get_query_string({"p": 0})
     client.force_login(User.objects.create_user("no-view", is_staff=True))
     assert client.get(url, {"skill_terms": "Java"}).status_code == 403
+
+
+def test_business_filters_combined_and_candidate_selected_location(admin_search):
+    match = candidate('Combined Match', 4, ['Java'], education=['B.Tech, Example University'],
+        notice_period_days=15, career_preferences={'preferred_locations': ['Bengaluru', 'Mumbai']},
+        headline='Backend Engineer', current_salary_lpa=20, expected_salary_lpa=30)
+    candidate('Resume Location Only', 4, ['Java'], education=['Example University'],
+        location='Bengaluru', notice_period_days=15, headline='Backend Engineer',
+        current_salary_lpa=20, expected_salary_lpa=30)
+    client, url = admin_search
+    params = {'college': 'Example University', 'notice': '15', 'location_term': 'bengaluru',
+              'role_term': 'backend', 'min_years': 3, 'max_years': 6,
+              'ctc_kind': 'expected', 'min_ctc': 30, 'max_ctc': 30, 'skill_terms': 'Java'}
+    response = client.get(url, params)
+    assert list(response.context['cl'].queryset) == [match]
+    assert ('college', 'Example University') in response.context['candidate_filter_preserved']
+    assert ('skill_terms', 'Java') in response.context['candidate_sidebar_preserved']
+    assert b'By visibility' not in response.content
+    assert b'sidebar_college' in response.content
+    assert list(client.get(url, {**params, 'ctc_kind': 'current'}).context['cl'].queryset) == []
+
+
+def test_notice_immediate_missing_and_ctc_zero(admin_search):
+    match = candidate('Immediate Zero', 0, [], experience_provenance='candidate_claim',
+                      notice_period_days=0, current_salary_lpa=0)
+    candidate('Unknown Notice', 3, [], current_salary_lpa=0)
+    client, url = admin_search
+    response = client.get(url, {'notice': '0', 'min_ctc': 0, 'max_ctc': 0})
+    assert list(response.context['cl'].queryset) == [match]
+    assert not client.get(url, {'min_ctc': 30, 'max_ctc': 10}).context['cl'].queryset.exists()
+    assert not client.get(url, {'notice': 'bad'}).context['cl'].queryset.exists()
+
+
+def test_roles_match_job_applications_without_duplicate_candidates(admin_search):
+    from talent.models import OpportunityApplication
+    from talent.opportunity_catalog import OPPORTUNITY_TITLES
+
+    role_id, title = next(iter(OPPORTUNITY_TITLES.items()))
+    match = candidate('Applied Role', 5, [])
+    OpportunityApplication.objects.create(candidate=match, opportunity_id=role_id)
+    client, url = admin_search
+    response = client.get(url, {'role_term': title})
+    assert list(response.context['cl'].queryset) == [match]

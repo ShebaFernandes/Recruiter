@@ -30,6 +30,18 @@
 .enter-resume-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 .enter-resume-dialog h2{margin:0 45px 18px 0;font-size:16px;background:none;color:var(--body-fg)}
 .enter-resume-close{position:absolute;right:16px;top:14px;background:transparent;color:var(--body-fg);border:1px solid var(--hairline-color);border-radius:6px;padding:5px 9px;cursor:pointer}
+#changelist #changelist-filter{box-sizing:border-box;width:min(330px,94vw);padding:22px 18px;background:var(--body-bg)}
+#changelist #changelist-filter h2{background:none;color:var(--body-fg);font-size:15px;padding:0;margin:0 35px 20px 0;letter-spacing:0;text-transform:none}
+.enter-business-filters{display:grid;gap:15px;font-size:12px}
+.enter-business-filters label,.enter-business-filters legend{display:block;font-size:11px;font-weight:600;margin-bottom:6px;padding:0;color:var(--body-fg)}
+.enter-business-filters fieldset{padding:0;border:0;margin:0;min-width:0}
+.enter-business-filters input,.enter-business-filters select{box-sizing:border-box;width:100%;min-width:0;height:33px;font-size:12px;border:1px solid var(--hairline-color);border-radius:6px;background:var(--body-bg);color:var(--body-fg);padding:6px 8px}
+.enter-filter-range{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.enter-filter-range label{font-weight:400;color:var(--body-quiet-color)}
+.enter-filter-actions{display:flex;gap:15px;align-items:center;padding-top:5px}
+.enter-filter-actions button{border:0;border-radius:6px;background:var(--button-bg);color:var(--button-fg);padding:9px 14px;cursor:pointer}
+.enter-filter-close{position:absolute;top:15px;right:15px;background:transparent;border:0;color:var(--body-fg);font-size:20px;cursor:pointer}
+.enter-business-filters .errorlist{color:var(--error-fg);font-size:11px;margin:4px 0}
 </style>
 {% endblock %}
 {% block search %}{{ block.super }}
@@ -82,4 +94,23 @@
  });
 })();
 </script>
+{% endblock %}
+
+{% block filters %}
+<nav id="changelist-filter" aria-labelledby="changelist-filter-header">
+<button type="button" class="enter-filter-close" aria-label="Close filters" onclick="document.body.classList.remove('enter-filter-open')">×</button>
+<h2 id="changelist-filter-header">Candidate filters</h2>
+<form method="get" class="enter-business-filters">
+{% for name,value in candidate_sidebar_preserved %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+{% with f=candidate_sidebar_filters %}
+{{ candidate_filters.non_field_errors }}
+<div>{{ f.college.label_tag }}{{ f.college }}{{ f.college.errors }}</div>
+<div>{{ f.notice.label_tag }}{{ f.notice }}{{ f.notice.errors }}</div>
+<div>{{ f.location_term.label_tag }}{{ f.location_term }}{{ f.location_term.errors }}</div>
+<div>{{ f.role_term.label_tag }}{{ f.role_term }}{{ f.role_term.errors }}</div>
+<fieldset><legend>Experience (years)</legend><div class="enter-filter-range"><div>{{ f.min_years.label_tag }}{{ f.min_years }}{{ f.min_years.errors }}</div><div>{{ f.max_years.label_tag }}{{ f.max_years }}{{ f.max_years.errors }}</div></div></fieldset>
+<fieldset><legend>CTC (₹ LPA)</legend>{{ f.ctc_kind }}<div class="enter-filter-range"><div>{{ f.min_ctc.label_tag }}{{ f.min_ctc }}{{ f.min_ctc.errors }}</div><div>{{ f.max_ctc.label_tag }}{{ f.max_ctc }}{{ f.max_ctc.errors }}</div></div></fieldset>
+{% endwith %}
+<div class="enter-filter-actions"><button type="submit">Apply filters</button><a href="{{ candidate_filter_clear }}">Clear</a></div>
+</form></nav>
 {% endblock %}

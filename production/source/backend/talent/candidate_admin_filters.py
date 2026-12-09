@@ -5,7 +5,8 @@ from django import forms
 from django.contrib.admin.views.main import ChangeList
 from django.db.models import Q
 
-FILTER_KEYS = ("skill_terms", "min_years", "max_years")
+FILTER_KEYS = ("skill_terms", "min_years", "max_years", "college", "notice", "location_term",
+               "role_term", "ctc_kind", "min_ctc", "max_ctc")
 
 
 class CandidateFilterForm(forms.Form):
@@ -22,11 +23,36 @@ class CandidateFilterForm(forms.Form):
         label="Max. experience", widget=forms.NumberInput(attrs={"step": "0.1"}),
     )
 
+    college = forms.CharField(required=False, max_length=150, label="College",
+                              widget=forms.TextInput(
+                                  attrs={"placeholder": "College or university"}))
+    notice = forms.ChoiceField(required=False, label="Notice period", choices=(
+        ("", "Any notice period"), ("0", "Immediate"), ("15", "Up to 15 days"),
+        ("30", "Up to 30 days"), ("60", "Up to 60 days"), ("90", "Up to 90 days"),
+        ("90plus", "Over 90 days"),
+    ))
+    location_term = forms.CharField(required=False, max_length=150, label="Location",
+        widget=forms.TextInput(attrs={"placeholder": "e.g. Bengaluru"}))
+    role_term = forms.CharField(required=False, max_length=150, label="Roles",
+        widget=forms.TextInput(attrs={"placeholder": "e.g. Backend Engineer"}))
+    ctc_kind = forms.ChoiceField(required=False, label="CTC type", choices=(
+        ("current", "Current CTC"), ("expected", "Expected CTC"),
+    ))
+    min_ctc = forms.DecimalField(required=False, min_value=0, max_value=10000,
+        decimal_places=2, label="Minimum",
+        widget=forms.NumberInput(attrs={"step": "0.01", "placeholder": "Min"}))
+    max_ctc = forms.DecimalField(required=False, min_value=0, max_value=10000,
+        decimal_places=2, label="Maximum",
+        widget=forms.NumberInput(attrs={"step": "0.01", "placeholder": "Max"}))
+
     def clean(self):
         data = super().clean()
         low, high = data.get("min_years"), data.get("max_years")
         if low is not None and high is not None and low > high:
             raise forms.ValidationError("Minimum experience must not exceed maximum experience.")
+        low, high = data.get("min_ctc"), data.get("max_ctc")
+        if low is not None and high is not None and low > high:
+            raise forms.ValidationError("Minimum CTC must not exceed maximum CTC.")
         return data
 
     def filter_queryset(self, queryset):
@@ -48,6 +74,34 @@ class CandidateFilterForm(forms.Form):
             queryset = queryset.filter(total_experience__gte=data["min_years"])
         if data["max_years"] is not None:
             queryset = queryset.filter(total_experience__lte=data["max_years"])
+        if data["college"]:
+            queryset = queryset.filter(education__icontains=data["college"])
+        if data["location_term"]:
+            queryset = queryset.filter(
+                career_preferences__preferred_locations__icontains=data["location_term"]
+            )
+        if data["notice"] == "90plus":
+            queryset = queryset.filter(notice_period_days__gt=90)
+        elif data["notice"]:
+            queryset = queryset.filter(notice_period_days__lte=int(data["notice"]))
+        if data["role_term"]:
+            from .models import OpportunityApplication
+            from .opportunity_catalog import OPPORTUNITY_TITLES
+
+            term = data["role_term"]
+            references = [key for key, title in OPPORTUNITY_TITLES.items()
+                          if term.casefold() in title.casefold()]
+            applicants = OpportunityApplication.objects.filter(
+                opportunity_id__in=references
+            ).values("candidate_id")
+            queryset = queryset.filter(Q(headline__icontains=term)
+                | Q(talent_network_role__icontains=term) | Q(pk__in=applicants))
+        ctc_field = ("expected_salary_lpa" if data["ctc_kind"] == "expected"
+                     else "current_salary_lpa")
+        if data["min_ctc"] is not None:
+            queryset = queryset.filter(**{ctc_field + "__gte": data["min_ctc"]})
+        if data["max_ctc"] is not None:
+            queryset = queryset.filter(**{ctc_field + "__lte": data["max_ctc"]})
         return queryset
 
 
