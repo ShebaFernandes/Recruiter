@@ -167,7 +167,7 @@ it('requires a candidate selection and supports multiple locations plus Other',a
  fireEvent.click(screen.getByRole('checkbox',{name:'Bengaluru'}))
  fireEvent.click(screen.getByRole('checkbox',{name:'Other'}))
  expect(form.checkValidity()).toBe(false)
- expect(form.contains(screen.getByRole('textbox',{name:/Other locations/}))).toBe(false)
+ expect(form.contains(screen.getByRole('textbox',{name:/Other locations/}))).toBe(true)
  expect(screen.queryByText('Separate locations with commas.')).toBeNull()
  fireEvent.change(screen.getByRole('textbox',{name:/Other locations/}),{target:{value:'  Pune, Hyderabad, pune  '}})
  expect(form.checkValidity()).toBe(true)
