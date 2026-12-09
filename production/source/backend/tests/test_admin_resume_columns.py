@@ -248,3 +248,141 @@ def test_uploaded_document_text_automatically_populates_admin_fields(extension):
     assert result["current_company"] == "Example Ltd"
     assert result["headline"] == "Software Engineer"
     assert "Example University" in " ".join(result["education"])
+
+
+def test_spaced_headings_and_two_column_current_job():
+    text = ('Work   Experience   (6   years)\n'
+            '• Examplebrand                 Bengaluru\n'
+            '  SDE-2                     Apr   2025   -   Present◦Designed services\n'
+            'Certifications   &   Education\n'
+            '• B.Tech, Computer Science    Example Institute, 2017 - 2021')
+    result = resume_column_values(profile(), sample({'raw_text': text}))
+    assert result['current_company'] == 'Examplebrand'
+    assert result['headline'] == 'SDE-2'
+    assert 'B.Tech' in result['education'][0]
+
+
+def test_upload_supplement_preserves_candidate_and_existing_proposals():
+    from talent.resume_missing_fields import supplement_upload
+
+    p = profile()
+    data = {'raw_text': 'ACADEMIC DETAILS\nBachelor of Science\nExample University'}
+    r = sample(data)
+    supplement_upload(p, r, data)
+    assert data['education'] == ['Bachelor of Science · Example University']
+    p.education = ['Candidate degree']
+    data = {'raw_text': data['raw_text']}
+    supplement_upload(p, r, data)
+    assert 'education' not in data
+
+
+@pytest.mark.django_db
+def test_backfill_dry_run_and_missing_only_apply(capsys):
+    from django.core.management import call_command
+
+    p = CandidateProfile.objects.create(user=User.objects.create_user('backfill-test'),
+                                        profile_status='submitted', headline='Candidate title')
+    Resume.objects.create(candidate=p, scan_status='clean', processing_status='completed',
+                          extracted_data={'raw_text': 'EDUCATION\nB.Tech\nExample University'})
+    call_command('recover_missing_resume_fields')
+    p.refresh_from_db()
+    assert p.education == []
+    call_command('recover_missing_resume_fields', apply=True)
+    p.refresh_from_db()
+    assert p.education == ['B.Tech · Example University']
+    assert p.headline == 'Candidate title'
+    call_command('recover_missing_resume_fields', apply=True)
+    assert "'education': 1" not in capsys.readouterr().out.split('APPLIED ')[-1]
+
+
+@pytest.mark.django_db
+def test_new_upload_persists_recovered_fields_and_preserves_saved_answers():
+    from copy import deepcopy
+
+    from talent.resume_processing import _apply_extracted_resume
+
+    p = CandidateProfile.objects.create(user=User.objects.create_user('new-upload-recovery'),
+                                       full_name='Synthetic Person')
+    data = {'full_name': 'Synthetic Person', 'work_experiences': [],
+            'raw_text': 'Synthetic Person\nWORK EXPERIENCE\nExample Ltd\nSoftware Engineer\n'
+                        '2023 - Present\nACADEMIC DETAILS\nB.Tech\nExample University'}
+    r = Resume.objects.create(candidate=p, scan_status='clean', processing_status='processing',
+                              extracted_data=deepcopy(data))
+    _apply_extracted_resume(r, data)
+    p.refresh_from_db()
+    assert p.current_company == 'Example Ltd' and p.headline == 'Software Engineer'
+    assert p.education == ['B.Tech · Example University']
+    p.current_company = 'Candidate Employer'
+    p.headline = 'Candidate Title'
+    p.education = ['Candidate Degree']
+    p.save()
+    r.extracted_data['_candidate_edited_fields'] = ['education', 'headline', 'current_company']
+    r.save()
+    _apply_extracted_resume(r, deepcopy(data))
+    p.refresh_from_db()
+    assert (p.current_company, p.headline, p.education) == (
+        'Candidate Employer', 'Candidate Title', ['Candidate Degree'])
+
+
+@pytest.mark.parametrize('heading', ['PROJECTS', 'EDUCATION'])
+def test_two_column_header_outside_employment_is_not_used(heading):
+    text = heading + '\n• Examplebrand        Bengaluru\nSDE-2        Apr 2025 - Present'
+    assert 'current_company' not in resume_column_values(profile(), sample({'raw_text': text}))
+
+
+@pytest.mark.django_db
+def test_backfill_respects_older_candidate_edits_and_draft_profiles():
+    from django.core.management import call_command
+
+    for status in ('draft', 'submitted'):
+        p = CandidateProfile.objects.create(user=User.objects.create_user('protected-' + status),
+                                            profile_status=status)
+        Resume.objects.create(candidate=p, version=1, extracted_data={
+            '_candidate_edited_fields': ['education']})
+        Resume.objects.create(candidate=p, version=2, scan_status='clean',
+                              processing_status='completed', extracted_data={
+                                  'raw_text': 'EDUCATION\nB.Tech\nExample University'})
+    call_command('recover_missing_resume_fields', apply=True)
+    assert not any(CandidateProfile.objects.values_list('education', flat=True))
+
+
+@pytest.mark.parametrize('heading', ['Education & Credentials', 'EDUCATION & CERTIFICATES',
+                                     'Education and Training', 'Education & Achievements'])
+def test_more_academic_headings(heading):
+    result = resume_column_values(profile(), sample({'raw_text':
+        heading + '\nB.Tech\nExample University\nDeclaration\nI confirm this document'}))
+    assert result['education'] == ['B.Tech · Example University']
+
+
+def test_inline_and_column_education_do_not_mix_job_descriptions():
+    from talent.admin_resume_sections import education_values
+
+    assert education_values('EDUCATION (B.Tech | Example Institute | 2018-2022)') == [
+        'B.Tech | Example Institute | 2018-2022']
+    text = ('EXPERIENCE            EDUCATION\n'
+            'Built applications            Bachelor of Science\n'
+            'Designed workflows            Example University\n'
+            'TECHNICAL SKILLS            LANGUAGES\n'
+            'Python            English')
+    assert education_values(text) == ['Bachelor of Science · Example University']
+
+
+@pytest.mark.parametrize('body', [
+    'Software Engineer | Examplebrand | Surat, India | Jun 2023 – Present',
+    'Examplebrand | Pune, India | Jul 2022 – Present\nSenior Software Engineer',
+    'Senior Software Engineer\nExamplebrand | May 2025 - Present',
+    'Examplebrand - Software Engineer II | Sep 2023 - Present',
+])
+def test_delimited_employment_headers(body):
+    result = resume_column_values(profile(), sample({'raw_text': 'EXPERIENCE\n' + body}))
+    assert result['current_company'] == 'Examplebrand'
+    assert 'Software Engineer' in result['headline']
+
+
+def test_competing_jobs_and_remote_label_are_not_recovered():
+    for text in [
+        'Software Engineer | Remote | Pune | 2023 - Present',
+        'Software Engineer | Examplebrand | Pune | 2023 - Present\n'
+        'Software Engineer | Otherbrand | Mumbai | 2024 - Present',
+    ]:
+        assert not resume_column_values(profile(), sample({'raw_text': 'EXPERIENCE\n' + text}))

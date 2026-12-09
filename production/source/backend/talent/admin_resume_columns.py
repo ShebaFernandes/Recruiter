@@ -3,7 +3,12 @@
 import re
 from copy import deepcopy
 
-from .admin_resume_sections import education_values, multiline_current_role
+from .admin_resume_sections import (
+    delimited_current_role,
+    education_values,
+    layout_current_role,
+    multiline_current_role,
+)
 from .employment_reconciliation import trusted_rows
 from .resume_field_quality import validate_resume_columns
 
@@ -38,7 +43,10 @@ def explicit_current_role(text):
         ]
         if len(options) == 1 and options[0] not in found:
             found.append(options[0])
-    return found[0] if len(found) == 1 else (multiline_current_role(text) if not found else None)
+    if len(found) == 1:
+        return found[0]
+    return (multiline_current_role(text) or layout_current_role(text)
+            or delimited_current_role(text)) if not found else None
 
 
 def resume_column_values(profile, resume):

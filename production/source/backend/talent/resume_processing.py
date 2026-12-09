@@ -360,6 +360,9 @@ def _apply_extracted_resume(resume, extracted):
     from .resume_field_quality import validate_resume_columns
 
     validate_resume_columns(extracted)
+    from .resume_missing_fields import supplement_upload
+
+    supplement_upload(profile, resume, extracted)
     previous = next(
         (
             item
