@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react'
+import {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {createPortal} from 'react-dom'
 import {ChevronDown} from 'lucide-react'
 
@@ -13,28 +13,30 @@ export default function ApplicationLocations({initial,onChange}:{initial:string[
  const [hasOther,setHasOther]=useState(initialValues.some(value=>!cities.includes(value)))
  const [open,setOpen]=useState(false)
  const root=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),menu=useRef<HTMLDivElement>(null)
- function openMenu(){setOpen(true)}
+ const [position,setPosition]=useState({left:0,top:0,width:240,maxHeight:178})
+ const placeMenu=useCallback(()=>{
+  const rect=trigger.current?.getBoundingClientRect();if(!rect)return
+  const card=root.current?.closest('.application-details-card')?.getBoundingClientRect()
+  const bottomBound=Math.min(window.innerHeight-8,(card?.bottom??window.innerHeight)-12)
+  const leftBound=Math.max(12,(card?.left??0)+12)
+  const rightBound=Math.min(window.innerWidth-12,(card?.right??window.innerWidth)-12)
+  const width=Math.min(rect.width,rightBound-leftBound)
+  const top=rect.bottom+4
+  const maxHeight=Math.max(0,bottomBound-top)
+  setPosition({left:Math.max(leftBound,Math.min(rect.left,rightBound-width)),top,width,maxHeight})
+ },[])
+ useLayoutEffect(()=>{if(open)placeMenu()},[open,hasOther,placeMenu])
+ function openMenu(){placeMenu();setOpen(true)}
  const custom=hasOther?other.split(',').map(normalize).filter(Boolean):[]
  const values=unique([...selected,...custom])
  const valid=values.length>0&&(!hasOther||custom.length>0)&&custom.every(value=>value.length<=240)&&values.length<=100
  useEffect(()=>{
   if(!open)return
-  const previousOverflow=document.body.style.overflow
-  document.body.style.overflow='hidden'
-  menu.current?.querySelector<HTMLInputElement>('input')?.focus()
-  const keydown=(event:KeyboardEvent)=>{
-   if(event.key==='Escape'){event.preventDefault();setOpen(false);trigger.current?.focus()}
-   if(event.key==='Tab'){
-    const controls=menu.current?.querySelectorAll<HTMLElement>('input,button')
-    if(!controls?.length)return
-    const first=controls[0],last=controls[controls.length-1]
-    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
-    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
-   }
-  }
-  document.addEventListener('keydown',keydown)
-  return()=>{document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',keydown)}
- },[open])
+  const close=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node)&&!menu.current?.contains(event.target as Node))setOpen(false)}
+  document.addEventListener('pointerdown',close)
+  window.addEventListener('resize',placeMenu);window.addEventListener('scroll',placeMenu,true)
+  return()=>{document.removeEventListener('pointerdown',close);window.removeEventListener('resize',placeMenu);window.removeEventListener('scroll',placeMenu,true)}
+ },[open,placeMenu])
  function change(next:string[],enabled:boolean,text:string){
   const customValues=enabled?text.split(',').map(normalize).filter(Boolean):[]
   const all=unique([...next,...customValues])
@@ -44,13 +46,13 @@ export default function ApplicationLocations({initial,onChange}:{initial:string[
   <label id="application-locations-label">Location *</label>
   <input className="application-select-native" aria-hidden="true" tabIndex={-1} required value={valid?'selected':''} onChange={()=>{}} onInvalid={()=>{openMenu();trigger.current?.focus()}}/>
   <button ref={trigger} type="button" className="application-select-trigger" aria-labelledby="application-locations-label" aria-expanded={open} aria-controls="application-location-choices" onClick={()=>{if(open)setOpen(false);else openMenu()}}><span>{values.length?values.join(', '):'Choose locations'}</span><ChevronDown size={12}/></button>
-  {open&&createPortal(<div className="application-location-overlay" onClick={event=>{if(event.target===event.currentTarget){setOpen(false);trigger.current?.focus()}}}><div ref={menu} id="application-location-choices" className="application-location-choices" role="dialog" aria-modal="true" aria-label="Choose locations">
-   <strong className="application-location-title">Choose locations</strong><small>Select all that apply</small>
+  {open&&createPortal(<div ref={menu} style={position} id="application-location-choices" className="application-location-choices" role="group" aria-label="Choose locations">
+   <small>Select all that apply</small>
    {cities.map(city=><label key={city}><input type="checkbox" checked={selected.includes(city)} onChange={event=>{const next=event.target.checked?[...selected,city]:selected.filter(item=>item!==city);setSelected(next);change(next,hasOther,other)}}/>{city}</label>)}
    <label><input type="checkbox" checked={hasOther} onChange={event=>{setHasOther(event.target.checked);change(selected,event.target.checked,other)}}/>Other</label>
    {hasOther&&<input className="application-other-inline" aria-label="Other locations" type="text" maxLength={1000} value={other} placeholder="Type a city, e.g. Pune" autoComplete="off" onChange={event=>{setOther(event.target.value);change(selected,true,event.target.value)}}/>}
    <button type="button" className="application-locations-done" onClick={()=>{setOpen(false);trigger.current?.focus()}}>Done</button>
-  </div></div>,document.body)}
+  </div>,document.body)}
 
  </div>
 }
