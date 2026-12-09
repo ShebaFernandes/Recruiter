@@ -86,3 +86,11 @@ Release `enter-engineering-subcategories-20261209-r1` changes only opportunity s
 Release `enter-combined-subcategory-20261209-r1` combines Frontend and Mobile into one Frontend/Mobile button with OR matching across the existing two classifications. All other controls remain unchanged. Validation: 26 opportunity tests, TypeScript/production build and local browser results include both frontend and mobile listings.
 
 Release `enter-admin-skills-drawer-20261209-r2` moves Skills into the existing Candidate filters drawer and removes the duplicate skills/experience toolbar above the table. Search, skill matching, ranges, existing filters and candidate data are unchanged. Focused regression: 9 passed, including combined skills/experience/business filters and no duplicate field in the drawer.
+
+## Resume column quality — 9 December 2026
+
+Release `enter-resume-column-quality-20261209-r1` validates rules, AI and cached extraction at the shared profile-persistence boundary. It rejects contact/project links in Skills and Education, obvious work prose mixed into Education, and work-mode or department placeholders in Current company. Rejected proposals remain in private resume metadata for review; raw evidence and candidate-entered fields are preserved. Unknown values are not inferred. This reduces known extraction failures; arbitrary resume layouts can still require review.
+
+The backend and the durable resume worker both received the minimal patch, using their respective existing image bases. The production drift baseline now includes the resume worker image and source hashes. Backup/readback/isolated restore passed before activation. Validation: 252 canonical backend tests and 20 upload/worker regression tests. All 48 jobs and frontend files remain unchanged. The earlier data cleanup is durable database history and is not replayed by deployments.
+
+Post-deployment synthetic PDF and DOCX uploads through public HTTPS both passed scanning, processing, column-quality assertions, original-file download checksum checks and invalid-file rejection. Both synthetic accounts and all four test files were removed; existing candidate data was not modified by these checks.
