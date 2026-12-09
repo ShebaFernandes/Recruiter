@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react'
+import {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {createPortal} from 'react-dom'
 import {ChevronDown} from 'lucide-react'
 
@@ -13,12 +13,23 @@ export default function ApplicationLocations({initial,onChange}:{initial:string[
  const [hasOther,setHasOther]=useState(initialValues.some(value=>!cities.includes(value)))
  const [open,setOpen]=useState(false)
  const root=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),menu=useRef<HTMLDivElement>(null)
- const [position,setPosition]=useState({left:0,top:0,width:240})
- function placeMenu(){
+ const [position,setPosition]=useState({left:0,top:0,width:240,maxHeight:178})
+ const placeMenu=useCallback(()=>{
   const rect=trigger.current?.getBoundingClientRect();if(!rect)return
-  const width=Math.min(rect.width,window.innerWidth-24),height=178
-  setPosition({left:Math.max(12,Math.min(rect.left,window.innerWidth-width-12)),top:rect.bottom+height+8>window.innerHeight?Math.max(8,rect.top-height-4):rect.bottom+4,width})
- }
+  const card=root.current?.closest('.application-details-card')?.getBoundingClientRect()
+  const topBound=Math.max(8,(card?.top??0)+12)
+  const bottomBound=Math.min(window.innerHeight-8,(card?.bottom??window.innerHeight)-12)
+  const leftBound=Math.max(12,(card?.left??0)+12)
+  const rightBound=Math.min(window.innerWidth-12,(card?.right??window.innerWidth)-12)
+  const width=Math.min(rect.width,rightBound-leftBound)
+  const height=(menu.current?menu.current.scrollHeight+2:0)||(hasOther?178:144)
+  const below=bottomBound-rect.bottom-4,above=rect.top-topBound-4
+  const opensAbove=below<height&&above>below
+  const maxHeight=Math.max(40,opensAbove?above:below)
+  const visibleHeight=Math.min(height,maxHeight)
+  setPosition({left:Math.max(leftBound,Math.min(rect.left,rightBound-width)),top:opensAbove?rect.top-visibleHeight-4:rect.bottom+4,width,maxHeight})
+ },[hasOther])
+ useLayoutEffect(()=>{if(open)placeMenu()},[open,hasOther,placeMenu])
  function openMenu(){placeMenu();setOpen(true)}
  const custom=hasOther?other.split(',').map(normalize).filter(Boolean):[]
  const values=unique([...selected,...custom])
@@ -29,7 +40,7 @@ export default function ApplicationLocations({initial,onChange}:{initial:string[
   document.addEventListener('pointerdown',close)
   window.addEventListener('resize',placeMenu);window.addEventListener('scroll',placeMenu,true)
   return()=>{document.removeEventListener('pointerdown',close);window.removeEventListener('resize',placeMenu);window.removeEventListener('scroll',placeMenu,true)}
- },[open])
+ },[open,placeMenu])
  function change(next:string[],enabled:boolean,text:string){
   const customValues=enabled?text.split(',').map(normalize).filter(Boolean):[]
   const all=unique([...next,...customValues])
