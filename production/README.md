@@ -144,3 +144,13 @@ isolated restore and post-deployment drift passed. Live visual verification
 confirmed the popup was absent and the existing granted choice still showed On.
 Backend, workers, candidate data and all 48 stable jobs were preserved.
 Evidence/rollback: `/var/lib/enter-no-analytics-popup-20261209-r1/`.
+
+## Floating analytics control — 2026-12-09
+
+Release `enter-no-analytics-control-20261209-r1` removes AnalyticsConsent's rendered
+UI only. Its page-view lifecycle remains active; analytics.ts, stored consent
+choices, Analytics dashboard, backend and candidate data are unchanged.
+Six focused analytics/consent tests, lint, build and asset checks passed.
+Locked pre-activation drift, fresh encrypted backup/readback/isolated restore,
+post-deployment drift and live UI verification passed. All 48 jobs and workers
+are preserved. Evidence: `/var/lib/enter-no-analytics-control-20261209-r1/`.
