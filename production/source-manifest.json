@@ -1,5 +1,5 @@
 {
-  "review_reference": "engineering-only-subcategories",
+  "review_reference": "combined-frontend-mobile",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52296f3dd4efeed89f0c6bdc41a7bb3bd689ea1641db0e8c67ec10e243b9ecf6",
@@ -559,7 +559,7 @@
     "frontend/src/components/ApplicationDetails.test.tsx": "cc2bf1daa7d805f194efaea93e369c49f0edce11a83c6a2745d73ece4ccc20ec",
     "frontend/src/components/ProfileOverview.test.tsx": "0f9f0f25a9d07bcd40c6c065ecca66cfe5bc6b9ac4e9528b3142c299386ad5fa",
     "frontend/src/components/portalLighting.ts": "854f31dfa38f64ce21807dd591763f147d83a163710e14b25d9684917d005ac5",
-    "frontend/src/components/Opportunities.test.tsx": "28aae2a96daf32dea8caeab938f7f9bc75c9fbf10a56b772fe98dfea67c0b1e2",
+    "frontend/src/components/Opportunities.test.tsx": "f6e5b572dcd7e574892ef09a71aa69440a207f4d2aa07da5e1c25597f92873f5",
     "frontend/src/components/auth.css": "7a08aae0e66f9746e3478409f306d94d4711f0f29102d5de8a296e504704d424",
     "frontend/src/components/WhenTeamsChange.test.tsx": "c04abbd6a49f1b7fc9ea20064ac2b0765df27bdfc58e4131e0ad68706c6c1624",
     "frontend/src/components/candidateMilestoneDate.ts": "8904d96a6163704812bc599f5ca00629bb5d02aec440f9037ae2433a90a9be70",
@@ -640,7 +640,7 @@
     "frontend/src/components/JDUploadFeedback.test.tsx": "0e69bb672827914e078ca0f26d2d69ff39e857631f1fe752e53c85dd7724aa8e",
     "frontend/src/components/EnterBrandText.tsx": "71965a45c227d264d4aeb48c867ff734e278403c3c179e9186dc7c69960e6e90",
     "frontend/src/components/AuthSignup.test.tsx": "42b63a8a33cd90744ae49d317d4011356e06cef9c76e2bf59d4977aed0dc1948",
-    "frontend/src/components/Opportunities.tsx": "a0d88715900175ee2b99744223a97f154832429fe571d16d94ec1a5537fd1171",
+    "frontend/src/components/Opportunities.tsx": "3350618ff354e0924c313ce7e5799f7ac2dc209cc334cbcc54affb3ed666904e",
     "frontend/src/components/candidate-confirmation.css": "68e47d05b73a3ff8fb0d1a38a2c4a511780fc0d99ddeb3a4d10612b9e759e41d",
     "frontend/src/components/compensationDisplay.test.ts": "edaa8c300582c3bd92043bca5aff21f502dd3355ff604b387241813266b7c6a3",
     "frontend/src/components/hiring-enquiry-drawer.css": "8d0213627dbae772dfd34f531e35b3680a68c458991e8b4ca9324cad4b37aa3c",
