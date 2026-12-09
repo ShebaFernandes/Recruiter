@@ -154,3 +154,22 @@ Six focused analytics/consent tests, lint, build and asset checks passed.
 Locked pre-activation drift, fresh encrypted backup/readback/isolated restore,
 post-deployment drift and live UI verification passed. All 48 jobs and workers
 are preserved. Evidence: `/var/lib/enter-no-analytics-control-20261209-r1/`.
+
+
+## Candidate resume columns — 2026-12-09
+
+Release `enter-admin-resume-columns-20261209-r1` removes Candidate preferences
+from candidate lists, places saved strongest skills first without discarding other
+skills, and supplies conservative education/current employer/designation display
+fallbacks from the latest clean completed resume. Candidate-edited, pending,
+rejected, ambiguous and identity-blocked proposals are excluded. Saved profile
+values are not overwritten. Job applied for remains based on actual applications;
+missing applications display No application yet. No candidate records were written.
+
+Validation: 277 backend tests, final focused regression and lint, source contract,
+locked drift, encrypted off-host backup/readback/isolated restore and live admin
+verification passed. Live verification found all 1488 candidates (198 draft,
+1290 submitted), with supported display recovery for 37 education, 6 employer
+and 6 designation values. Unknown values remain Not provided. All 48 stable jobs,
+public assets, analytics and other service images were preserved. Evidence and
+rollback: `/var/lib/enter-admin-resume-columns-20261209-r1/`.
