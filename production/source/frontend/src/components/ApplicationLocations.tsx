@@ -16,7 +16,7 @@ export default function ApplicationLocations({initial,onChange}:{initial:string[
  const [position,setPosition]=useState({left:0,top:0,width:240})
  function placeMenu(){
   const rect=trigger.current?.getBoundingClientRect();if(!rect)return
-  const width=Math.min(rect.width,window.innerWidth-24),height=134
+  const width=Math.min(rect.width,window.innerWidth-24),height=178
   setPosition({left:Math.max(12,Math.min(rect.left,window.innerWidth-width-12)),top:rect.bottom+height+8>window.innerHeight?Math.max(8,rect.top-height-4):rect.bottom+4,width})
  }
  function openMenu(){placeMenu();setOpen(true)}
@@ -43,8 +43,9 @@ export default function ApplicationLocations({initial,onChange}:{initial:string[
    <small>Select all that apply</small>
    {cities.map(city=><label key={city}><input type="checkbox" checked={selected.includes(city)} onChange={event=>{const next=event.target.checked?[...selected,city]:selected.filter(item=>item!==city);setSelected(next);change(next,hasOther,other)}}/>{city}</label>)}
    <label><input type="checkbox" checked={hasOther} onChange={event=>{setHasOther(event.target.checked);change(selected,event.target.checked,other)}}/>Other</label>
+   {hasOther&&<input className="application-other-inline" aria-label="Other locations" type="text" maxLength={1000} value={other} placeholder="Type a city, e.g. Pune" autoComplete="off" onChange={event=>{setOther(event.target.value);change(selected,true,event.target.value)}}/>}
    <button type="button" className="application-locations-done" onClick={()=>{setOpen(false);trigger.current?.focus()}}>Done</button>
   </div>,document.body)}
-  {hasOther&&<label className="application-other-location">Other locations *<input type="text" required maxLength={1000} value={other} placeholder="e.g. Pune, Hyderabad" autoComplete="off" onChange={event=>{setOther(event.target.value);change(selected,true,event.target.value)}}/><small>Separate locations with commas.</small></label>}
+
  </div>
 }
