@@ -41,4 +41,4 @@ Candidate admin profiles prioritize submitted contact details, experience, compe
 
 Candidate profiles omit the Work history section; stored work-experience records are retained. Release evidence: `/var/lib/enter-admin-no-work-history-20261208-r1/`.
 
-Prepared candidate list filters: Skills (comma-separated, all required), inclusive minimum/maximum total experience, and Clear. Whole-word matching distinguishes Java from JavaScript. Existing list search, status, ordering and pagination are retained. Deployment is pending a successful live drift check.
+Candidate list filters: Skills (comma-separated, all required), inclusive minimum/maximum total experience, and Clear. Whole-word matching distinguishes Java from JavaScript. Existing list search, status, ordering and pagination are retained. Deployed with passing drift and backup/restore checks; evidence: `/var/lib/enter-admin-candidate-filters-20261209-r1/`.
