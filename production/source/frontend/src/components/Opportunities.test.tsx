@@ -180,7 +180,7 @@ it('shows Engineering specialties and filters roles without losing direct job li
   render(<Opportunities loggedIn={false} onLogin={vi.fn()} />)
   fireEvent.click(within(screen.getByRole('group', {name: 'Browse job categories'})).getByRole('button', {name: 'Engineering'}))
   const specialties = screen.getByRole('group', {name: 'Engineering specialties'})
-  expect(within(specialties).getByRole('button', {name: 'QA/SDET'})).toBeVisible()
+  expect(within(specialties).getByRole('button', {name: 'SDET/QA'})).toBeVisible()
   expect(within(specialties).getByRole('button', {name: 'Data'})).toBeVisible()
   fireEvent.click(within(specialties).getByRole('button', {name: 'Backend'}))
   expect(screen.getByRole('button', {name: 'Backend', pressed: true})).toBeVisible()
@@ -338,4 +338,19 @@ it('keeps the email card compact even when the API returns notification history'
  expect(within(card).queryByRole('link')).not.toBeInTheDocument()
  expect(card.querySelector('.opp-job-alerts')).toBeNull()
  expect(card.textContent).not.toContain('queued')
+})
+
+
+it('keeps short Engineering labels and hides all other track subcategories', () => {
+  render(<Opportunities loggedIn={false} onLogin={vi.fn()} />)
+  const categories = screen.getByRole('group', {name: 'Browse job categories'})
+  fireEvent.click(within(categories).getByRole('button', {name: 'Engineering'}))
+  expect(within(screen.getByRole('group', {name: 'Engineering specialties'})).getAllByRole('button').map(button => button.textContent)).toEqual(['Backend', 'Frontend', 'Full Stack', 'Mobile', 'DevOps/SRE', 'SDET/QA', 'Deployment/Solution', 'Security', 'Data'])
+  fireEvent.click(screen.getByRole('button', {name: 'Mobile'}))
+  expect(screen.getByRole('button', {name: 'Mobile', pressed: true})).toBeVisible()
+  for (const name of ['AI & ML', 'Product & Design', 'Business & GTM', 'Founding & 0→1', 'Leadership']) {
+    fireEvent.click(within(categories).getByRole('button', {name}))
+    expect(document.querySelector('.opp-specialties')).toBeNull()
+    expect(document.querySelectorAll('.opp-role-list article').length).toBeGreaterThan(0)
+  }
 })
