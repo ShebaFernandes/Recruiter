@@ -102,3 +102,18 @@ Release `enter-ga4-20261209-r1` activates consent-gated GA4 tracking with the ve
 The release was reconciled with the concurrent resume-column-quality release and preserves its worker image/source baseline. Validation: 678 frontend tests, 259 backend tests, lint, TypeScript, production frontend build, built-asset checks, 48-job contract, non-root candidate-image live reports, repeated drift gates, fresh encrypted off-host backup/readback/isolated restore and production live report checks. An initial activation verification command missed DJANGO_SETTINGS_MODULE and automatically rolled back; the corrected verification then passed on the final activation. Existing workers, scanner, database and edge identities/start times were unchanged by the final activation.
 
 Evidence and rollback configuration are under `/var/lib/enter-ga4-20261209-r1/`; the current-source pointer and reviewed live baseline record the deployed source revision. Only the backend/frontend image references, two Analytics backend environment values and its read-only external-account configuration mount were changed. The frontend proxy routing is unchanged apart from the narrow Analytics CSP additions. See `production/analytics/README.md` for count definitions and remaining historical-coverage limits.
+
+## Compact candidate filters — 2026-12-09
+
+Release `enter-compact-candidate-filters-20261209-r1` adds All candidates / Draft /
+Submitted to the compact candidate filter drawer. Existing skills, college, notice,
+location, roles, experience and CTC filters remain available. Only the filter module
+and changelist template were overlaid on the live GA4 backend; the frontend,
+resume worker, Analytics configuration and all 48 stable jobs were preserved.
+
+Validation: 260 backend tests, affected-file lint, production source/restoration
+checks, local and live visual verification, fresh encrypted backup/readback/isolated
+restore, final locked pre-activation drift and post-activation drift passed.
+Read-only live status filtering matched database counts: 1485 all, 200 Draft,
+1285 Submitted at verification time. Evidence and rollback configuration:
+`/var/lib/enter-compact-candidate-filters-20261209-r1/`.
