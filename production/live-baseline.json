@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-09T11:56:36.690662+00:00",
+  "checked_at_utc": "2026-12-09T12:26:39.500632+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -8,8 +8,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:resume-backfill-20261209-r1",
-      "image_id": "sha256:b55d9d90f15815f11b09860deb6c2a55da63fe31edc98f566fccb045081d6322"
+      "image_reference": "enter-backend:filter-drawer-20261209-r3",
+      "image_id": "sha256:50f33bcf4725651f7ee2e36c63c9b0370756f159b4422da5628692161c10e1f4"
     }
   ],
   "all_frontend_public_hashes": {
@@ -652,13 +652,13 @@
     "talent/account_security.py": "a6be323172aafb5f6f296c106add528ebcf3ff2e1d3bc02131bb9fe62af3d221",
     "talent/admin.py": "fba6be8735edecd3cc3e34b512d81ef7ed782abf88f8ae4e98f52324c53bfca6",
     "talent/admin_access.py": "1ad953e7d27dfc636cec52fe6c3225c0b9c7003104cc44edbfbc9c46918c2010",
-    "talent/admin_workspace.py": "79eeb9c3ae3de7a8a1ca82932f7467e27d25a87b890c9ff647aa77b598aae39b",
+    "talent/admin_workspace.py": "4c2d9f90824372313612da0cecb294f2c34496d9b54f0afe9c3a57b295ceb3cc",
     "talent/ai_providers.py": "f2fd82c4204cf7c379ce43b1af71bcc523323f2b773ebebfc4427806db2ea76b",
     "talent/apps.py": "499057a687944caeb1dceaea12df4e325b202db9ec07cc48fce6fc65b91bf005",
     "talent/assertion_eligibility.py": "b67aa9747a164733464748787efb82024d4fb4409e148f23ca4a8748dcef9693",
     "talent/authentication.py": "ab2a30d9063f1cc7d4356c309a8fa485de70afd701ef3ba85cdd8832158c9aee",
     "talent/backend_evidence_guard.py": "30018bf3b57944c59cac3fcfdbf09e96f8e409744db4ca3d439ebb786f492ea7",
-    "talent/candidate_admin_filters.py": "3732491d09e7afca02b250266ddadec86615f68c4586c76c19e6002d0c51ea03",
+    "talent/candidate_admin_filters.py": "9b90b6fc6bac80dd55eb4b82c5472412428e38d4f2178a9e80f9678fff203a41",
     "talent/candidate_discovery.py": "21a9bd3d9188e146c72ea9a1cc62cf62d2c53895d964c3b8d19df36f32ff5619",
     "talent/candidate_experience.py": "fa4a4c9eb327910bfed027ef11ec729122f617a47565f04a43807606a181bb36",
     "talent/candidate_intelligence.py": "2ed150b974d1b107884a5184a9928264b27582194930d6f8445f046f4cfb5185",
@@ -842,7 +842,7 @@
     "talent/static/admin/enter/enter-wordmark.svg": "90ecc460ed335919b94201bbe71d5cc9e689eac405d095988a6dfbfb16047627",
     "talent/static/admin/enter/favicon-16.png": "7f8ec7d1e963f84770f5250fccb399934779c0c78bdec42dd38e22f5c6fb9a1f",
     "talent/static/admin/enter/favicon-32.png": "63d78bbc46956e35292fa9ea73177c8ed7e650ac881683214a036f10abb2e4bf",
-    "talent/static/admin/enter/filter_toggle.js": "c54f263638334fe9e77ba763991508ae1054de601b2cda0cf332fe303b6bc356",
+    "talent/static/admin/enter/filter_toggle.js": "0d719573f723ee42b4c06c9dabb1cc0a3728a45b700654e15c2a0c432d26811c",
     "talent/static/admin/enter/linkedin_links.js": "31598e883e0cdb3426ab64cd6a7b5985329a25325607e1a3efbebe98d606d8d1",
     "talent/static/admin/enter/website_analytics.css": "5253fd223e9748fe8ae139fcb6154fc7993380d20dd12de86e1ac207078cb238",
     "talent/static/admin/enter/website_analytics.js": "c123d8830c7415b0a0cff69d94818820e6b2477cf915a2fb381177fa7b895afd",
@@ -860,7 +860,7 @@
     "talent/worker_runtime.py": "6edb930b9c1afc12dfeef20e3bf66caed38c001cc174c7c8ed8c4b1f5793c8ec",
     "templates/admin/base_site.html": "ac1c48c3dfd4139102ed90969c09fe3ee7412867ed79968f7aa2774aa08c0ebc",
     "templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22",
-    "templates/admin/enter/candidate_change_list.html": "ca5e9bf0cc2aae49238dafd7f09d6cf74e299cf88db5e253abf210c7cd64f00c",
+    "templates/admin/enter/candidate_change_list.html": "2163da01790401ac56935ee09cb4401f17cfb258b38a7f3618c173714939dd26",
     "templates/admin/enter/candidate_resume_preview.html": "ce8fd657c9001e3b1ba523e7a50beb7559891863fa764dc7f20213388671bd37",
     "templates/admin/enter/candidate_resumes.html": "eaed0ca8159bf3df14f2c57ece89c31106772a7cac9fe6b6d3e01ac52f3345ad",
     "templates/admin/enter/candidate_resumes_panel.html": "55235ab90b67ba6b26a95646b913fcdbca49be11d3a19b20eacd0db690c291fe",
@@ -895,7 +895,12 @@
     "talent/admin_resume_columns.py": "79a8173ef49849f12fe1b4b91f7c8e5a8a345e6a33125be63867a5f98b8e615f",
     "talent/admin_resume_sections.py": "80011e7e12eadc1f1ca17aa947dcec2a698c736ca9d03929556b13424816dfd6",
     "talent/resume_missing_fields.py": "03d11ab58e6e5b4c3f658bcf9ad0a04098aac5b9845ea1d71c1940a54f345af4",
-    "talent/management/commands/recover_missing_resume_fields.py": "1ef906f12ffe08abc5fad19cc8dee86e7750e37e13d2c6d0119686b03d41fa79"
+    "talent/management/commands/recover_missing_resume_fields.py": "1ef906f12ffe08abc5fad19cc8dee86e7750e37e13d2c6d0119686b03d41fa79",
+    "talent/static/admin/enter/candidate_filters.js": "a0b70c17ea5b70702a50d6d703b6150d89676668dd85e252a65e4ccb74569dda",
+    "talent/static/admin/enter/candidate_filters.css": "326c84a7dd187dc991bd266fa311a381650b9e4a6dee2cbad599d0c4455ce5a0",
+    "staticfiles/admin/enter/candidate_filters.js": "a0b70c17ea5b70702a50d6d703b6150d89676668dd85e252a65e4ccb74569dda",
+    "staticfiles/admin/enter/filter_toggle.js": "0d719573f723ee42b4c06c9dabb1cc0a3728a45b700654e15c2a0c432d26811c",
+    "staticfiles/admin/enter/candidate_filters.css": "326c84a7dd187dc991bd266fa311a381650b9e4a6dee2cbad599d0c4455ce5a0"
   },
   "public_catalog": [
     {
@@ -2753,7 +2758,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "8de741719221aea2c648da5493a1c50b8fc9556274fb1c9d33fa4f3197b3cca3",
+  "compose_sha256": "758f1c1e84e860df2cc737bad485b9f32c431adeb552d1fd410c7d9804101400",
   "backup_verifier_sha256": "8de2c5ff16ad058e20ba054760899d121f8ed586fcae359951bf66d6acefc85c",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,

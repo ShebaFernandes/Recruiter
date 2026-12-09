@@ -173,3 +173,9 @@ verification passed. Live verification found all 1488 candidates (198 draft,
 and 6 designation values. Unknown values remain Not provided. All 48 stable jobs,
 public assets, analytics and other service images were preserved. Evidence and
 rollback: `/var/lib/enter-admin-resume-columns-20261209-r1/`.
+
+## Candidate filter panel — 9 December 2026
+
+Release `enter-filter-drawer-20261209-r3` changes only candidate filtering presentation: compact right-side panel beside the desktop spreadsheet, mobile drawer, Draft/Submitted status, skill chips, applied-filter removal/counts, visible College / University and validated ranges. Current CTC is the default; existing expected-CTC URLs remain supported. Candidate records, existing matching semantics, analytics, public frontend and all 48 job IDs are preserved.
+
+Validation: 313 backend tests, local light/dark/mobile workflow, production-mode static manifest and candidate page rendering, fresh encrypted backup/readback/isolated restore and repeated drift checks. Deployment evidence and rollback configuration: `/var/lib/enter-filter-drawer-20261209-r3/`. The first activation was rolled back after a missing static manifest entry was detected; the final build runs collectstatic and verifies manifest URLs and page rendering before activation. Every future release introducing Admin static files must do the same production-mode asset checks.
