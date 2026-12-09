@@ -31,7 +31,9 @@ from .admin import (
     OpportunityApplicationAdmin as OriginalApplicationAdmin,
 )
 from .admin_resume_columns import ordered_skills, resume_column_values
-from .candidate_admin_filters import FILTER_KEYS, CandidateChangeList, CandidateFilterForm
+from .candidate_admin_filters import (
+    FILTER_KEYS, CandidateChangeList, CandidateFilterForm, applied_filter_chips,
+)
 from .contact_fields import display_lpa
 from .opportunity_views import OPPORTUNITY_IDS
 from .serializers import CandidateProfileSerializer
@@ -222,6 +224,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
                 (k, v) for k, values in request.GET.lists() for v in values
                 if k not in (*FILTER_KEYS, "p", "e")
             ],
+            "candidate_applied_chips": applied_filter_chips(request.GET),
             "candidate_sidebar_filters": CandidateFilterForm(request.GET, auto_id="sidebar_%s"),
         }
         response = super().changelist_view(request, extra_context=context)

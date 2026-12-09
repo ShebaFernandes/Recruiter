@@ -187,3 +187,37 @@ def test_candidate_location_shows_saved_selection_without_resume_fallback(admin_
     legacy.refresh_from_db()
     assert selected.career_preferences["preferred_locations"] == ["Bengaluru", "Mumbai", "Pune"]
     assert legacy.location == "Resume city"
+
+
+def test_removable_chips_preserve_context_and_results(admin_search):
+    from urllib.parse import parse_qs, urlsplit
+
+    both = candidate('Both', 4, ['React Native', 'iOS'])
+    native = candidate('Native', 4, ['React Native'])
+    client, url = admin_search
+    params = {'skill_terms': 'React Native, iOS', 'min_years': '3', 'max_years': '6',
+              'o': '0', 'profile_status__exact': 'submitted'}
+    response = client.get(url, params)
+    assert response.context['cl'].result_count == 1
+    chips = response.context['candidate_applied_chips']
+    assert len(chips) == 4
+    ios = next(x for x in chips if x['label'] == 'iOS')
+    query = parse_qs(urlsplit(ios['url']).query)
+    assert query['o'] == ['0'] and query['skill_terms'] == ['React Native']
+    updated = client.get(url + ios['url'])
+    assert set(updated.context['cl'].queryset) == {both, native}
+    assert updated.context['cl'].result_count == 2
+
+
+def test_chip_zero_values_escaping_and_pagination_reset(admin_search):
+    from django.http import QueryDict
+    from talent.candidate_admin_filters import applied_filter_chips
+
+    chips = applied_filter_chips(QueryDict(
+        'skill_terms=%3Cscript%3E&notice=0&min_ctc=0&ctc_kind=expected&p=2&q=Java'))
+    assert len(chips) == 3
+    assert all('p=' not in c['url'] and 'q=Java' in c['url'] for c in chips)
+    client, url = admin_search
+    response = client.get(url, {'skill_terms': '<script>'})
+    assert b'&lt;script&gt;' in response.content
+    assert b'>Filters' in response.content

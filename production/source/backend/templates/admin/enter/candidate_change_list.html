@@ -1,4 +1,5 @@
 {% extends "admin/change_list.html" %}
+{% load static %}
 {% block extrastyle %}{{ block.super }}
 {% include "admin/enter/resume_styles.html" %}
 <style>
@@ -30,27 +31,15 @@
 .enter-resume-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 .enter-resume-dialog h2{margin:0 45px 18px 0;font-size:16px;background:none;color:var(--body-fg)}
 .enter-resume-close{position:absolute;right:16px;top:14px;background:transparent;color:var(--body-fg);border:1px solid var(--hairline-color);border-radius:6px;padding:5px 9px;cursor:pointer}
-#changelist #changelist-filter{box-sizing:border-box;width:min(310px,94vw);padding:18px 16px;background:var(--body-bg);overflow-y:auto;overflow-x:hidden}
-#changelist #changelist-filter h2{background:none;color:var(--body-fg);font-size:14px;font-weight:600;padding:0 0 12px;margin:0 28px 12px 0;letter-spacing:0;text-transform:none;border-bottom:1px solid var(--hairline-color)}
-.enter-business-filters{display:grid;gap:11px;font-size:12px}
-.enter-business-filters label,.enter-business-filters legend{display:block;font-size:11px;font-weight:600;margin-bottom:4px;padding:0;color:var(--body-fg)}
-.enter-business-filters label::after{content:none}
-.enter-business-filters fieldset{padding:0;border:0;margin:0;min-width:0}
-.enter-business-filters input,.enter-business-filters select{box-sizing:border-box;width:100%;min-width:0;height:30px;font:inherit;border:1px solid var(--hairline-color);border-radius:5px;background:var(--body-bg);color:var(--body-fg);padding:5px 7px}
-.enter-business-filters input:focus,.enter-business-filters select:focus{outline:2px solid var(--link-fg);outline-offset:1px}
-.enter-business-filters small{display:block;font-size:10px;line-height:1.4;color:var(--body-quiet-color);margin-top:4px}
-.enter-filter-range,.enter-filter-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.enter-filter-range{margin-top:5px}
-.enter-filter-range label{font-size:10px;font-weight:400;color:var(--body-quiet-color)}
-.enter-filter-actions{display:flex;gap:16px;align-items:center;padding-top:10px;margin-top:2px;border-top:1px solid var(--hairline-color)}
-.enter-filter-actions button{border:0;border-radius:5px;background:var(--button-bg);color:var(--button-fg);padding:7px 12px;font:inherit;font-weight:600;cursor:pointer}
-.enter-filter-actions a{font-size:11px}
-.enter-filter-close{position:absolute;top:10px;right:12px;width:28px;height:28px;display:grid;place-items:center;background:transparent;border:0;border-radius:5px;color:var(--body-quiet-color);font-size:20px;cursor:pointer}
-.enter-filter-close:hover{background:var(--darkened-bg);color:var(--body-fg)}
-.enter-business-filters .errorlist{color:var(--error-fg);font-size:11px;margin:4px 0}
 </style>
+<link rel="stylesheet" href="{% static 'admin/enter/candidate_filters.css' %}?v=compact-4">
+<script defer src="{% static 'admin/enter/candidate_filters.js' %}?v=compact-4"></script>
 {% endblock %}
 
+{% block search %}{{ block.super }}
+<div class="enter-filter-toolbar"><span>{{ cl.result_count }} candidate{{ cl.result_count|pluralize }}</span><button type="button" id="enter-candidate-filter-btn" aria-controls="changelist-filter" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 .8 1.6L14 14v6l-4-2v-4L3.2 5.6A1 1 0 0 1 4 4Z"/></svg>Filters{% if candidate_applied_chips %} <span class="enter-filter-count">{{ candidate_applied_chips|length }}</span>{% endif %}</button></div>
+{% if candidate_applied_chips %}<div class="enter-applied-filters" aria-label="Applied filters">{% for chip in candidate_applied_chips %}<a class="enter-filter-chip" href="{{ chip.url }}" aria-label="Remove {{ chip.label }}">{{ chip.label }} <span aria-hidden="true">×</span></a>{% endfor %}<a href="{{ candidate_filter_clear }}">Clear all</a></div>{% endif %}
+{% endblock %}
 
 {% block footer %}{{ block.super }}
 <dialog class="enter-resume-dialog" aria-labelledby="candidate-resume-title">
@@ -91,22 +80,29 @@
 {% endblock %}
 
 {% block filters %}
-<nav id="changelist-filter" aria-labelledby="changelist-filter-header">
-<button type="button" class="enter-filter-close" aria-label="Close filters" onclick="document.body.classList.remove('enter-filter-open')">×</button>
-<h2 id="changelist-filter-header">Candidate filters</h2>
+<nav id="changelist-filter" data-candidate-drawer="true" aria-labelledby="changelist-filter-header" role="dialog" aria-modal="true">
+<header class="enter-filter-header"><h2 id="changelist-filter-header">Candidate filters</h2><button type="button" class="enter-filter-close" aria-label="Close filters">×</button></header>
 <form method="get" class="enter-business-filters">
 {% for name,value in candidate_sidebar_preserved %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+<div class="enter-filter-content">
 {% with f=candidate_sidebar_filters %}
-{{ candidate_filters.non_field_errors }}
-<div>{{ f.profile_status__exact.label_tag }}{{ f.profile_status__exact }}{{ f.profile_status__exact.errors }}</div>
-<div>{{ f.skill_terms.label_tag }}{{ f.skill_terms }}{{ f.skill_terms.errors }}<small>Use commas to match all skills. Java excludes JavaScript.</small></div>
-<div>{{ f.college.label_tag }}{{ f.college }}{{ f.college.errors }}</div>
-<div class="enter-filter-pair"><div>{{ f.notice.label_tag }}{{ f.notice }}{{ f.notice.errors }}</div>
-<div>{{ f.location_term.label_tag }}{{ f.location_term }}{{ f.location_term.errors }}</div></div>
-<div>{{ f.role_term.label_tag }}{{ f.role_term }}{{ f.role_term.errors }}</div>
-<fieldset><legend>Experience (years)</legend><div class="enter-filter-range"><div>{{ f.min_years.label_tag }}{{ f.min_years }}{{ f.min_years.errors }}</div><div>{{ f.max_years.label_tag }}{{ f.max_years }}{{ f.max_years.errors }}</div></div></fieldset>
-<fieldset><legend>CTC (₹ LPA)</legend><label class="visually-hidden" for="{{ f.ctc_kind.id_for_label }}">CTC type</label>{{ f.ctc_kind }}<div class="enter-filter-range"><div>{{ f.min_ctc.label_tag }}{{ f.min_ctc }}{{ f.min_ctc.errors }}</div><div>{{ f.max_ctc.label_tag }}{{ f.max_ctc }}{{ f.max_ctc.errors }}</div></div></fieldset>
+<div role="alert">{{ candidate_filters.non_field_errors }}</div>
+<section><h3>Profile &amp; Skills</h3>
+<div>{{ f.profile_status__exact.label_tag }}<span class="enter-filter-select">{{ f.profile_status__exact }}</span>{{ f.profile_status__exact.errors }}</div>
+<div><label for="{{ f.role_term.id_for_label }}">Role / designation</label>{{ f.role_term }}{{ f.role_term.errors }}</div>
+<div>{{ f.skill_terms.label_tag }}{{ f.skill_terms }}{{ f.skill_terms.errors }}<small id="enter-skill-help">Match all skills. Java excludes JavaScript.</small></div>
+</section>
+<section><h3>Experience &amp; Availability</h3>
+<fieldset><legend>Experience (years)</legend><div class="enter-filter-pair enter-filter-range"><div>{{ f.min_years.label_tag }}{{ f.min_years }}{{ f.min_years.errors }}</div><div>{{ f.max_years.label_tag }}{{ f.max_years }}{{ f.max_years.errors }}</div></div></fieldset>
+<div class="enter-filter-pair"><div>{{ f.location_term.label_tag }}{{ f.location_term }}{{ f.location_term.errors }}</div><div>{{ f.notice.label_tag }}<span class="enter-filter-select">{{ f.notice }}</span>{{ f.notice.errors }}</div></div>
+</section>
+<section><h3>Compensation</h3>
+<input type="hidden" name="ctc_kind" value="{% if f.ctc_kind.value == 'expected' %}expected{% else %}current{% endif %}">
+<fieldset><legend>Salary range (₹ LPA)</legend><div class="enter-filter-pair enter-filter-range"><div>{{ f.min_ctc.label_tag }}{{ f.min_ctc }}{{ f.min_ctc.errors }}</div><div>{{ f.max_ctc.label_tag }}{{ f.max_ctc }}{{ f.max_ctc.errors }}</div></div></fieldset>
+</section>
+<section class="enter-filter-college"><h3><label for="{{ f.college.id_for_label }}">College / University</label></h3><div>{{ f.college }}{{ f.college.errors }}</div></section>
 {% endwith %}
-<div class="enter-filter-actions"><button type="submit">Apply filters</button><a href="{{ candidate_filter_clear }}">Clear</a></div>
+</div>
+<footer class="enter-filter-actions"><a href="{{ candidate_filter_clear }}">Clear all</a><button type="submit">Apply filters</button></footer>
 </form></nav>
 {% endblock %}

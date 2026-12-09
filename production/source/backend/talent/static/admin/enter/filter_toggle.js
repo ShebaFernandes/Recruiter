@@ -2,7 +2,7 @@
   'use strict';
   document.addEventListener('DOMContentLoaded', function () {
     var filter = document.getElementById('changelist-filter');
-    if (!filter) return;
+    if (!filter || filter.dataset.candidateDrawer) return;
 
     // Inject overlay element
     var overlay = document.createElement('div');

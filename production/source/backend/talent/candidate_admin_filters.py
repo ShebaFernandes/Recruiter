@@ -117,3 +117,39 @@ class CandidateChangeList(ChangeList):
         for key in FILTER_KEYS:
             result.pop(key, None)
         return result
+
+
+def applied_filter_chips(query):
+    """Build removal links without dropping search, ordering or application-path context."""
+    chips = []
+
+    def add(label, keys, remaining_skill=None):
+        updated = query.copy()
+        for key in (*keys, 'p', 'e'):
+            updated.pop(key, None)
+        if remaining_skill:
+            updated['skill_terms'] = ', '.join(remaining_skill)
+        chips.append({'label': label, 'url': '?' + updated.urlencode()})
+
+    skills = list(dict.fromkeys(x.strip() for x in query.get('skill_terms', '').split(',')
+                               if x.strip()))
+    for index, skill in enumerate(skills):
+        add(skill, ['skill_terms'], skills[:index] + skills[index + 1:])
+    for key, label in [('profile_status__exact', 'Status'), ('role_term', 'Role'),
+                       ('location_term', 'Location'), ('notice', 'Notice'), ('college', 'College')]:
+        value = query.get(key, '')
+        if value:
+            if key in ('notice', 'profile_status__exact'):
+                value = dict(CandidateFilterForm.base_fields[key].choices).get(value, value)
+            add(f'{label}: {value}', [key])
+    for low, high, label, unit in [('min_years', 'max_years', 'Experience', 'years'),
+                                  ('min_ctc', 'max_ctc',
+                                   'Expected CTC' if query.get('ctc_kind') == 'expected'
+                                   else 'Current CTC', '₹ LPA')]:
+        lower, upper = query.get(low, ''), query.get(high, '')
+        if lower or upper:
+            interval = f'{lower}–{upper}' if lower and upper else (
+                f'{lower}+' if lower else f'≤ {upper}')
+            add(f'{label}: {interval} {unit}', [low, high] + (
+                ['ctc_kind'] if low == 'min_ctc' else []))
+    return chips
