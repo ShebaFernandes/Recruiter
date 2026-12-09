@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import AnalyticsConsent from './AnalyticsConsent'
 
 vi.mock('../analytics', () => ({
@@ -15,8 +15,8 @@ it.each([null, 'granted', 'denied'])('does not open automatically or alter conse
   render(<AnalyticsConsent />)
   expect(screen.queryByText(/Allow optional analytics/)).toBeNull()
   expect(localStorage.getItem('enter.analytics.v1')).toBe(choice)
-  fireEvent.click(screen.getByRole('button', { name: /Analytics preferences/ }))
-  expect(screen.getByRole('button', { name: 'Allow analytics' })).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Decline' })).toBeTruthy()
+  expect(screen.queryByRole('button', { name: /Analytics preferences/ })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Allow analytics' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Decline' })).toBeNull()
   expect(localStorage.getItem('enter.analytics.v1')).toBe(choice)
 })
