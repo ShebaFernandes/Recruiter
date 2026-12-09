@@ -1,16 +1,33 @@
 {% extends "admin/base_site.html" %}{% load static %}
 {% block content_title %}{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'admin/enter/website_analytics.css' %}?v=32d38100fe">
+<link rel="stylesheet" href="{% static 'admin/enter/website_analytics.css' %}?v=5253fd223e">
 <div id="website-analytics">
-<header class="wa-heading"><div><span class="wa-eyebrow">ENTER INSIGHTS</span><h1>Website analytics</h1><p>Understand your audience and candidate activity.</p></div><span class="wa-access">Superuser access</span></header>
-<form id="analytics-filters"><label>Period<select name="period"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="custom">Custom dates</option></select></label><label class="wa-custom" hidden>From<input type="date" name="start"></label><label class="wa-custom" hidden>To<input type="date" name="end"></label><button type="submit">Update view <span aria-hidden="true">↗</span></button><span class="wa-timezone">All dates in India time</span></form>
-<div class="wa-status-row"><p id="analytics-status" role="status" aria-live="polite">Loading analytics…</p><span id="analytics-updated"></span></div>
-<section aria-labelledby="wa-traffic-title"><div class="wa-section-heading"><h2 id="wa-traffic-title">Audience overview</h2><span>Google Analytics · consenting visitors</span></div><div id="analytics-cards" class="wa-metrics" aria-busy="true"></div></section>
-<section class="wa-trend-panel"><div class="wa-section-heading"><h2>Traffic over time</h2><span>Daily sessions</span></div><svg id="analytics-trend" viewBox="0 0 800 160" role="img" aria-label="Daily sessions" hidden></svg><div id="analytics-trend-empty" class="wa-empty"><span class="wa-empty-icon" aria-hidden="true">⌁</span><strong>Preparing your traffic report</strong><p>Your daily sessions will appear here.</p></div></section>
-<section aria-labelledby="wa-business-title"><div class="wa-section-heading"><h2 id="wa-business-title">Candidate activity</h2><span>ENTER database · retained records</span></div><div id="analytics-business" class="wa-metrics wa-business"></div></section>
-<section class="wa-conversions-section"><div class="wa-section-heading"><h2>Conversion ratios</h2><span>Database totals ÷ consented GA sessions</span></div><div id="analytics-conversions" class="wa-metrics"></div><p class="wa-footnote">These compare different populations and are directional ratios, not visitor conversion probabilities.</p></section>
-<div id="analytics-tables"></div>
-<details class="wa-definitions"><summary>How these numbers are calculated</summary><div><p><strong>Traffic:</strong> Google Analytics covers visitors who consent to analytics. Average engagement is engagement seconds divided by active users. Real time covers the last 30 minutes, independently of the selected dates.</p><p><strong>Candidate activity:</strong> Counts come from your ENTER database. Registrations use account creation dates; uploads count resume records; applications count successful records. Talent Network counts retained profiles with a Talent Network role by their latest submission date. Deleted records and previous resubmissions cannot be reconstructed.</p><p><strong>Conversion ratios:</strong> Job applications or registrations divided by GA sessions. They can exceed 100% because database totals include people who did not consent to Google Analytics.</p></div></details>
-</div><script src="{% static 'admin/enter/website_analytics.js' %}?v=52ef47c731" defer></script>
+  <header class="wa-header">
+    <div><h1>Website analytics</h1><p>enter.careers <span aria-hidden="true">·</span> Overview</p></div>
+    <div class="wa-controls">
+      <span id="analytics-active" class="wa-active" aria-live="polite">— active <small>last 30 min</small></span>
+      <form id="analytics-filters">
+        <label class="wa-sr-only" for="wa-period">Date range</label>
+        <select name="period" id="wa-period"><option value="1">Today</option><option value="yesterday">Yesterday</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="custom">Custom dates</option></select>
+        <label class="wa-custom" hidden>From<input type="date" name="start"></label><label class="wa-custom" hidden>To<input type="date" name="end"></label>
+      </form>
+    </div>
+  </header>
+  <div class="wa-status"><p id="analytics-status" role="status" aria-live="polite">Loading report…</p><span id="analytics-updated"></span></div>
+  <section class="wa-overview" aria-label="Traffic overview">
+    <div id="analytics-cards" class="wa-metrics" aria-busy="true"></div>
+    <div class="wa-chart-head"><h2 id="analytics-chart-title">Visitors over time</h2><span>Daily · IST</span></div>
+    <p id="analytics-comparison-note" class="wa-caption"></p>
+    <div class="wa-chart-wrap">
+      <svg id="analytics-trend" viewBox="0 0 800 210" role="img" aria-label="Daily visitors" hidden></svg>
+      <div id="analytics-tooltip" role="status" class="wa-tooltip" hidden></div>
+      <div id="analytics-trend-empty" class="wa-empty"><strong>Loading traffic…</strong><p></p></div>
+    </div>
+    <div class="wa-chart-footer"><span id="analytics-engagement">Avg. engagement —</span><span title="Only visitors who agreed to analytics are included">Consented traffic</span></div>
+  </section>
+  <section class="wa-business-section" aria-labelledby="wa-business-title"><div class="wa-section-heading"><h2 id="wa-business-title">Business activity</h2><span>ENTER database</span></div><div id="analytics-business" class="wa-business"></div></section>
+  <div id="analytics-tables" class="wa-breakdowns"></div>
+</div>
+<script src="{% static 'admin/enter/website_analytics.js' %}?v=dashboard-v4" defer></script>
 {% endblock %}

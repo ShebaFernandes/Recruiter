@@ -2,6 +2,7 @@
 
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, time, timedelta
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -34,6 +35,8 @@ def dates(query):
             date.fromisoformat(query.get("start", "")),
             date.fromisoformat(query.get("end", "")),
         )
+    elif period == "yesterday":
+        start = end = today - timedelta(days=1)
     elif period in {"1", "7", "30", "90"}:
         end = today
         start = end - timedelta(days=int(period) - 1)
@@ -93,7 +96,7 @@ def google_report(method, body):
 
 
 def traffic(start, end):
-    key = f"enter-ga-v1:{start}:{end}"
+    key = f"enter-ga-v2:{start}:{end}"
     previous = cache.get(key)
     if previous and timezone.now().timestamp() - previous["timestamp"] < 300:
         return {**previous, "state": "cached"}
@@ -113,12 +116,16 @@ def traffic(start, end):
                     "activeUsers",
                 ],
             ),
-            "trend": (["date"], ["sessions", "screenPageViews"]),
+            "trend": (["date"], ["totalUsers", "newUsers", "sessions", "screenPageViews"]),
             "sources": (["sessionSource"], ["sessions"]),
             "pages": (["pagePath"], ["screenPageViews"]),
             "countries": (["country"], ["activeUsers"]),
             "devices": (["deviceCategory"], ["activeUsers"]),
         }
+        specs["previous"] = specs["summary"]
+        start_date, end_date = date.fromisoformat(str(start)), date.fromisoformat(str(end))
+        previous_end = start_date - timedelta(days=1)
+        previous_start = previous_end - (end_date - start_date)
         requests = []
         for name, (dimensions, metrics) in specs.items():
             body = {
@@ -127,15 +134,24 @@ def traffic(start, end):
                 "metrics": [{"name": m} for m in metrics],
                 "limit": 366 if name == "trend" else 20,
             }
+            if name == "previous":
+                body["dateRanges"] = [
+                    {"startDate": str(previous_start), "endDate": str(previous_end)}
+                ]
             if name == "trend":
                 body["orderBys"] = [{"dimension": {"dimensionName": "date"}}]
             elif dimensions:
                 body["orderBys"] = [{"metric": {"metricName": metrics[0]}, "desc": True}]
             requests.append(body)
         results = []
-        for offset in range(0, len(requests), 5):
-            response = google_report("batchRunReports", {"requests": requests[offset : offset + 5]})
-            results.extend(response["reports"])
+        batches = [requests[offset : offset + 5] for offset in range(0, len(requests), 5)]
+        # Independent Google batches can run together; map preserves report order.
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            responses = executor.map(
+                lambda batch: google_report("batchRunReports", {"requests": batch}), batches
+            )
+            for response in responses:
+                results.extend(response["reports"])
         reports = dict(zip(specs, results, strict=True))
         value = {"reports": reports, "timestamp": timezone.now().timestamp(), "state": "live"}
         cache.set(key, value, 86400)
@@ -179,13 +195,25 @@ def data(request):
         return JsonResponse(
             {"error": "Choose valid dates, up to 366 days, ending today or earlier."}, status=400
         )
+    # Only network reporting runs in threads; database counts stay on this request.
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        traffic_future = executor.submit(traffic, start, end)
+        realtime_future = executor.submit(realtime_report)
+        business = business_counts(start, end)
+        traffic_result = traffic_future.result()
+        realtime_result = realtime_future.result()
     payload = {
         "start": str(start),
         "end": str(end),
         "timezone": str(TZ),
-        "business": business_counts(start, end),
-        "traffic": traffic(start, end),
+        "business": business,
     }
+    payload["traffic"] = traffic_result
+    payload["realtime"] = realtime_result
+    return JsonResponse(payload)
+
+
+def realtime_report():
     # Realtime is cached independently from historical date ranges.
     realtime = cache.get("enter-ga-realtime")
     if realtime is None and os.environ.get("ENTER_ANALYTICS_ENABLED") == "true":
@@ -194,5 +222,4 @@ def data(request):
             cache.set("enter-ga-realtime", realtime, 60)
         except Exception:
             realtime = None
-    payload["realtime"] = realtime
-    return JsonResponse(payload)
+    return realtime
