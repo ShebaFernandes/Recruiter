@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-09T11:20:32.400663+00:00",
+  "checked_at_utc": "2026-12-09T11:36:57.331742+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -8,8 +8,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:admin-resume-columns-20261209-r1",
-      "image_id": "sha256:fe5d2084d8fb2d22a63d7b1b0eaca79cfe9cc72eeffb5d08b4be5b1ce3696a1d"
+      "image_reference": "enter-backend:automatic-resume-20261209-r1",
+      "image_id": "sha256:dc94293a7a8fed0b6f20f7ddbd5236e76fe4c558b4f724c0cdfddfb0ca553dae"
     }
   ],
   "all_frontend_public_hashes": {
@@ -891,8 +891,9 @@
     "tests/test_resume_sharing.py": "7496c25c010f8e3229f724cfb93f41ab36f315df954c36b78743f116482fb956",
     "tests/test_talent_network_form.py": "73fc7c36ca9c01423a61be825761ca92a97a7493f2bd95b7716d2c8b2519ff41",
     "tests/test_website_analytics.py": "72410feb61081a53aee141ef0688ed41de5728c6f67ef3295df39a8352205632",
-    "tests/test_admin_resume_columns.py": "cf0389f9c95e920b5a34aa763ba29b81599c8467d0e52fa086a5c0651fa6b997",
-    "talent/admin_resume_columns.py": "ad6c86f1fe4fc4c2ad19bd7a7da7e5092fcb16e9633a7ef8c22276fb4f604f9f"
+    "tests/test_admin_resume_columns.py": "665806a258f7ce0a0afa83d2f920b1da5438bc3685d9af27075cb9fe0ed9eea9",
+    "talent/admin_resume_columns.py": "03846619d2fecd77516a504c152410fd55a4eda7c384265bf87597e4a3d8ee93",
+    "talent/admin_resume_sections.py": "30df0af28f9cbb3ded616860efba2abebf253ebfc574e8f851d4db6149a7e8fb"
   },
   "public_catalog": [
     {
@@ -2750,7 +2751,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "53fecb15db1138808004c4e54eb616f0dfb8b5fd41952efb677d817459a7e345",
+  "compose_sha256": "636fc9ff7e3a1351f514b029557ddb9f0c07cba35da697fa14c5447359c758ec",
   "backup_verifier_sha256": "8de2c5ff16ad058e20ba054760899d121f8ed586fcae359951bf66d6acefc85c",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,

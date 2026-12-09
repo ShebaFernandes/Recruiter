@@ -1,4 +1,4 @@
-# Automatic resume column recovery — local preparation
+# Automatic resume column recovery — deployed 9 December 2026
 
 This change extends only the read-only admin fallback for missing education,
 current company and current designation. It uses stored text from the latest
@@ -20,4 +20,10 @@ legacy values. Scanned resumes still depend on the existing extraction pipeline.
 Validation: full backend suite 293 passed; final focused conservative-employer
 regressions passed; PDF/DOCX extraction fixtures, candidate preservation, section
 boundaries and local browser display verified. All 48 job IDs preserved.
-Production was not changed. Prepared from main 9ec5f4c on an isolated branch.
+Deployed as enter-automatic-resume-20261209-r1 after explicit approval. Locked drift,
+encrypted backup/readback/isolated restore and post-deployment drift passed.
+All 1488 candidates remained visible (198 draft, 1290 submitted). Read-only checks
+verified 35 education and 12 employer/title display recoveries, with candidate-filled
+answers unchanged. Stricter education boundaries intentionally exclude ambiguous
+prose previously accepted. Public assets, all 48 jobs and other services were unchanged.
+Evidence and rollback: /var/lib/enter-automatic-resume-20261209-r1/.
