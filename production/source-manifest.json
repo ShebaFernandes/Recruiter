@@ -1,5 +1,5 @@
 {
-  "review_reference": "admin-column-cleanup",
+  "review_reference": "remove-automatic-analytics-popup",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "ec6f7278993a30998c1bd45b35942baca88abe10fbbd2027e5292ddd3f75938d",
@@ -536,6 +536,7 @@
     "frontend/src/components/EmploymentHistoryStatus.test.tsx": "c9a21a04201e70941059ba6318491c47f7f128a8c383f2d42f195503053ca865",
     "frontend/src/components/candidate-experience.css": "9829b0802dafa22b0876bc8a90426889b79e32f2a43feff6a17ba2cc011f35d3",
     "frontend/src/components/mobile-layout.css": "773051fcea54b5d6d01483cf124cad8b6a6af8f9fd477cb8fc7e3cce93a3f8b2",
+    "frontend/src/components/AnalyticsConsent.test.tsx": "0488f41a8ce931ff0714ff5349c15f4d0d60ef3ef69ca6a526026c2264b00b34",
     "frontend/src/components/useJDValidation.ts": "db39eec551bbf695655036e25020d3e256949b2e905c24c6ffb0e0103520a606",
     "frontend/src/components/ResumeAccess.tsx": "cbeb5041f591bd4ffe49966b53f52f88dcddb5af470ddc3b0d2f31d9879fab95",
     "frontend/src/components/recruiter-reference-results.css": "cc441d8706c7f05125e6a47d92b6da7df88ead156d406411985b09e51e7e4aa3",
@@ -589,7 +590,7 @@
     "frontend/src/components/PreferredLocations.test.tsx": "40dfbd3aaf98c1d200d183d64a3b740548d167fb1ed33806c80a7b833cd067a0",
     "frontend/src/components/CompactFormValidation.tsx": "731819304675c9ca016e51938083ddf9a1bd6e87fe2f2a852771451e01f174fc",
     "frontend/src/components/RecruiterRecents.test.tsx": "8044b075608e773e1b8ae86238b16b6182a52107320d43b3c187aa998d1dcf8b",
-    "frontend/src/components/AnalyticsConsent.tsx": "0b2d0095b1c986cbc7f0a2deff2e841b59939fddf90f0bccf5ff278338211e24",
+    "frontend/src/components/AnalyticsConsent.tsx": "4cc2cf09385b99e6cc28a5724a225d8ce61d10edbc3b91f999f8336d9ab0b0c3",
     "frontend/src/components/CareerRoleEditor.tsx": "b5c62c494a99d5192c670f0373d2b692ccb5ee7201c3069f38f5fe860b4a03d9",
     "frontend/src/components/opportunityEligibility.ts": "1236fcc4c1dbc78b71cfb34a92ab56a3a8520b4c3916591a63d18d5cc5fc1e5e",
     "frontend/src/components/opportunityFilters.test.ts": "1971abc57ef1dcdb116cc5e8b9e9e61e66cbc4febda7b3d9f9e6297070547526",
