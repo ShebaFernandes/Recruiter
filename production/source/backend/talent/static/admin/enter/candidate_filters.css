@@ -1,20 +1,20 @@
-#changelist #changelist-filter[data-candidate-drawer]{position:fixed;inset:var(--enter-filter-top,100px) 12px auto auto;height:auto;max-height:calc(100vh - var(--enter-filter-top,100px) - 12px);max-height:calc(100dvh - var(--enter-filter-top,100px) - 12px);margin:0;z-index:200;width:min(340px,100vw);padding:0;overflow:hidden;background:var(--body-bg);color:var(--body-fg);box-sizing:border-box}
+#changelist #changelist-filter[data-candidate-drawer]{position:fixed;inset:var(--enter-filter-top,100px) 12px auto auto;height:auto;max-height:calc(100vh - var(--enter-filter-top,100px) - 12px);max-height:calc(100dvh - var(--enter-filter-top,100px) - 12px);margin:0;z-index:200;width:min(300px,100vw);padding:0;overflow:hidden;background:var(--body-bg);color:var(--body-fg);box-sizing:border-box}
 body.enter-filter-open #changelist-filter[data-candidate-drawer]{display:flex;flex-direction:column}
-.enter-filter-header{position:relative;padding:10px 14px;border-bottom:1px solid var(--hairline-color);flex-shrink:0}
+.enter-filter-header{position:relative;padding:9px 12px;border-bottom:1px solid var(--hairline-color);flex-shrink:0}
 #changelist-filter[data-candidate-drawer] h2{font-size:14px;font-weight:600;background:none;color:var(--body-fg);padding:0;margin:0;text-transform:none;letter-spacing:0}
-.enter-filter-close{position:absolute;right:12px;top:10px;width:32px;height:32px;background:none;border:0;color:var(--body-quiet-color);font-size:22px;cursor:pointer}
+.enter-filter-close{position:absolute;right:8px;top:5px;width:28px;height:28px;background:none;border:0;color:var(--body-quiet-color);font-size:18px;cursor:pointer}
 .enter-business-filters{display:flex;flex-direction:column;min-height:0;flex:0 1 auto;font-size:12px;margin:0}
-.enter-filter-content{padding:0 14px;overflow-y:auto;overscroll-behavior:contain;flex:0 1 auto;min-height:0}
-.enter-filter-content section{display:grid;gap:7px;padding:9px 0;border-bottom:1px solid var(--hairline-color)}
-#changelist-filter .enter-filter-content h3{padding:0;margin:0;color:var(--link-fg);font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.enter-filter-content{padding:0 12px;overflow-y:auto;overscroll-behavior:contain;flex:0 1 auto;min-height:0}
+.enter-filter-content section{display:grid;gap:6px;padding:8px 0;border-bottom:1px solid var(--hairline-color)}
+#changelist-filter .enter-filter-content h3{padding:0;margin:0;color:var(--link-fg);font-size:11px;letter-spacing:.01em;text-transform:none;font-weight:600}
 .enter-business-filters label,.enter-business-filters legend{display:block;margin:0 0 4px;padding:0;font-size:11px;font-weight:500;color:var(--body-fg)}
 .enter-business-filters label::after{content:none}
 .enter-business-filters fieldset{border:0;padding:0;margin:0;min-width:0}
 .enter-business-filters input:not([type=radio]):not([type=hidden]),.enter-business-filters select{box-sizing:border-box;width:100%;min-width:0;height:28px;padding:4px 7px;font:inherit;background:var(--body-bg);color:var(--body-fg);border:1px solid var(--hairline-color);border-radius:6px}
 .enter-filter-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.enter-business-filters small{display:block;margin-top:6px;font-size:10px;color:var(--body-quiet-color);line-height:1.4}
+.enter-business-filters small{display:block;margin-top:4px;font-size:10px;color:var(--body-quiet-color);line-height:1.4}
 .enter-business-filters .errorlist{color:var(--error-fg);font-size:11px;padding:0!important;margin:6px 0!important}
-.enter-filter-actions{flex-shrink:0;display:grid;grid-template-columns:1fr 1.5fr;gap:10px;padding:9px 14px;border-top:1px solid var(--hairline-color);background:var(--body-bg)}
+.enter-filter-actions{flex-shrink:0;display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:8px 12px;border-top:1px solid var(--hairline-color);background:var(--body-bg)}
 .enter-filter-actions button,.enter-filter-actions a{box-sizing:border-box;text-align:center;border:1px solid var(--hairline-color);border-radius:6px;padding:7px 10px;font:inherit;cursor:pointer;background:var(--body-bg);color:var(--body-fg);text-decoration:none}
 .enter-filter-actions button{background:var(--button-bg);color:var(--button-fg);border-color:var(--button-bg);font-weight:600}
 .enter-filter-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;color:var(--body-quiet-color);font-size:12px}
@@ -22,7 +22,7 @@ body.enter-filter-open #changelist-filter[data-candidate-drawer]{display:flex;fl
 .enter-filter-count{padding:2px 5px;border-radius:5px;background:var(--button-bg);color:var(--button-fg);font-size:10px}
 .enter-applied-filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 0 12px;font-size:11px}
 .enter-filter-chip,.enter-skill-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 7px;border-radius:5px;border:1px solid var(--hairline-color);background:var(--darkened-bg);color:var(--body-fg);font-size:11px}
-.enter-skill-editor{display:flex;flex-wrap:wrap;gap:5px;padding:5px;border:1px solid var(--hairline-color);border-radius:6px;min-height:30px;box-sizing:border-box}
+.enter-skill-editor{display:flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid var(--hairline-color);border-radius:6px;min-height:30px;box-sizing:border-box}
 .enter-skill-editor button{border:0;background:transparent;color:inherit;padding:0 2px;cursor:pointer;font:inherit}
 .enter-business-filters .enter-skill-editor input{flex:1;min-width:90px!important;width:90px!important;border:0!important;height:21px!important;padding:3px!important}
 .enter-filter-chip:focus-visible,.enter-business-filters :focus-visible,#enter-candidate-filter-btn:focus-visible{outline:2px solid var(--link-fg);outline-offset:2px}
@@ -35,10 +35,10 @@ body:has([data-candidate-drawer]) #enter-filter-btn{display:none!important}
 
 .enter-filter-range label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-#changelist #changelist-filter[data-candidate-drawer]{border:1px solid var(--hairline-color);border-radius:8px;width:min(340px,calc(100vw - 24px))}
+#changelist #changelist-filter[data-candidate-drawer]{border:1px solid var(--hairline-color);border-radius:6px;width:min(300px,calc(100vw - 24px))}
 
 .enter-filter-select{display:block;position:relative;min-width:0}
-.enter-business-filters .enter-filter-select select{appearance:none;-webkit-appearance:none;background-image:none;padding-right:27px}
+.enter-business-filters .enter-filter-select select{appearance:none;-webkit-appearance:none;background-image:none;padding-right:23px;font-size:11px}
 .enter-filter-select::after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--body-quiet-color);border-bottom:1.5px solid var(--body-quiet-color);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 #changelist-filter .enter-filter-college h3 label{font:inherit;color:inherit;letter-spacing:inherit;margin:0}
 .enter-filter-content section.enter-filter-college{border-bottom:0;padding-bottom:12px}
@@ -50,7 +50,7 @@ body:has([data-candidate-drawer]) #enter-filter-btn{display:none!important}
 @media(min-width:1100px){
  body.enter-candidate-drawer-open{overflow:auto}
  body.enter-candidate-drawer-open #enter-filter-overlay{display:none!important}
- body.enter-candidate-drawer-open #content{margin-right:364px}
+ body.enter-candidate-drawer-open #content{margin-right:320px}
  body.enter-candidate-drawer-open #changelist{min-width:0;width:100%}
  body.enter-candidate-drawer-open #changelist .results{max-width:100%;overflow-x:auto}
 }

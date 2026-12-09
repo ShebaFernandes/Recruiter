@@ -1,5 +1,5 @@
 {
-  "review_reference": "candidate-filter-drawer-20261209-r1",
+  "review_reference": "slimmer-candidate-filters-20261209-r1",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "ec6f7278993a30998c1bd45b35942baca88abe10fbbd2027e5292ddd3f75938d",
@@ -277,7 +277,7 @@
     "backend/talent/static/admin/enter/apple-touch-icon.png": "181bd7f9c7026dde1ee61c6d309686b445cea7a7b5c31740b1965b4e0fa57a38",
     "backend/talent/static/admin/enter/favicon-16.png": "7f8ec7d1e963f84770f5250fccb399934779c0c78bdec42dd38e22f5c6fb9a1f",
     "backend/talent/static/admin/enter/linkedin_links.js": "31598e883e0cdb3426ab64cd6a7b5985329a25325607e1a3efbebe98d606d8d1",
-    "backend/talent/static/admin/enter/candidate_filters.css": "326c84a7dd187dc991bd266fa311a381650b9e4a6dee2cbad599d0c4455ce5a0",
+    "backend/talent/static/admin/enter/candidate_filters.css": "27d19d6985d3f71e2e4fc67d467a1009f355e3d04dd94d52310683e7d6e85b2b",
     "backend/talent/static/admin/enter/candidate_filters.js": "a0b70c17ea5b70702a50d6d703b6150d89676668dd85e252a65e4ccb74569dda",
     "backend/talent/static/admin/enter/enter-wordmark.svg": "90ecc460ed335919b94201bbe71d5cc9e689eac405d095988a6dfbfb16047627",
     "backend/talent/static/admin/enter/filter_toggle.js": "0d719573f723ee42b4c06c9dabb1cc0a3728a45b700654e15c2a0c432d26811c",
