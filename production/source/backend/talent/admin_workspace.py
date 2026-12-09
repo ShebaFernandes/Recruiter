@@ -14,6 +14,7 @@ from django.template.response import TemplateResponse
 from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.html import format_html, format_html_join
+from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_GET
 
 from . import models
@@ -164,6 +165,43 @@ class CandidateApplicationPathFilter(admin.SimpleListFilter):
 class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
     change_list_template = "admin/enter/candidate_change_list.html"
 
+    def get_urls(self):
+        return [path("<int:object_id>/resumes/",
+                     self.admin_site.admin_view(require_GET(self.resumes_view)),
+                     name="talent_candidateprofile_resumes")] + super().get_urls()
+
+    @admin.display(description="Full name", ordering="full_name")
+    def resume_name(self, obj):
+        return format_html('<a class="enter-candidate-resumes" href="{}">{}</a>',
+                           reverse("admin:talent_candidateprofile_resumes", args=[obj.pk]),
+                           obj.full_name or "Unnamed candidate")
+
+    def resumes_view(self, request, object_id):
+        obj = self.get_object(request, str(object_id))
+        if obj is None:
+            raise Http404
+        if not self.has_view_permission(request, obj):
+            raise PermissionDenied
+        if not (permitted(request, models.Resume)
+                and request.user.has_perm("talent.download_candidate_resume")):
+            raise PermissionDenied
+        resume_admin = self.admin_site._registry[models.Resume]
+        available = []
+        for resume in obj.resumes.order_by("-uploaded_at", "-pk"):
+            try:
+                available.append(resume_admin.authorized_resume(request, str(resume.pk)))
+            except (Http404, PermissionDenied):
+                continue
+        context = {**self.admin_site.each_context(request), "candidate": obj,
+                   "title": "Candidate resumes",
+                   "latest_resume": available[0] if available else None,
+                   "older_resumes": available[1:], "opts": self.opts}
+        template = ("admin/enter/candidate_resumes_panel.html" if request.GET.get("panel") == "1"
+                    else "admin/enter/candidate_resumes.html")
+        response = TemplateResponse(request, template, context)
+        response["Cache-Control"] = "private, no-store"
+        return response
+
     def get_changelist(self, request, **kwargs):
         return CandidateChangeList
 
@@ -177,7 +215,15 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
             "candidate_filter_preserved": preserved,
             "candidate_filter_clear": "?" + urlencode(preserved),
         }
-        return super().changelist_view(request, extra_context=context)
+        response = super().changelist_view(request, extra_context=context)
+        if getattr(response, "context_data", None) and "cl" in response.context_data:
+            for obj in response.context_data["cl"].result_list:
+                obj._admin_visible_preferences = (
+                    obj.career_preferences
+                    if request.user.has_perm("talent.view_private_career_preferences")
+                    else CandidateProfileSerializer().get_search_preferences(obj)
+                )
+        return response
 
     @admin.display(description="What is the most meaningful thing you've built? (optional)")
     def meaningful_work_answer(self, obj):
@@ -223,8 +269,13 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     change_form_template = "admin/enter/candidate_change_form.html"
     list_display = (
-        "full_name", "contact_email", "application_locations", "experience_display",
-        "current_ctc_display", "expected_ctc_display", "profile_status", "submitted_at",
+        "resume_name", "profile_links", "current_company", "designation_display",
+        "application_locations", "experience_display", "current_ctc_display",
+        "expected_ctc_display", "notice_display", "work_preferences_display",
+        "skills_display", "education_display",
+        "profile_status", "submitted_at", "latest_opportunity", "network_job",
+        "summary", "industry", "company_type", "build_lead_preference",
+        "employment_type", "preferences_display",
     )
     def get_list_display(self, request):
         columns = list(super().get_list_display(request))
@@ -233,10 +284,12 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
             "network": "network_job",
         }.get(request.GET.get("application_path"))
         if job_column:
-            columns.insert(columns.index("contact_email") + 1, job_column)
+            columns.insert(columns.index("profile_links") + 1, job_column)
+        if request.user.has_perm("talent.view_private_career_preferences"):
+            columns.append("meaningful_work_answer")
         return tuple(columns)
 
-    list_display_links = ("full_name",)
+    list_display_links = None
     list_filter = (
         "profile_status",
         "visibility",
@@ -253,7 +306,8 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     @staticmethod
     def filled(value):
-        return value not in (None, "", [], {}) and not (isinstance(value, str) and not value.strip())
+        return (value not in (None, "", [], {})
+                and not (isinstance(value, str) and not value.strip()))
 
     @staticmethod
     def readable(value):
@@ -262,6 +316,38 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         if isinstance(value, list):
             return ", ".join(str(item) for item in value)
         return str(value)
+
+    @admin.display(description="Profiles")
+    def profile_links(self, obj):
+        icons = {
+            "email": ('<svg viewBox="0 0 24 24" aria-hidden="true">'
+                      '<rect x="3" y="5" width="18" height="14" rx="2"/>'
+                      '<path d="m3 6 9 7 9-7"/></svg>'),
+            "phone": ('<svg viewBox="0 0 24 24" aria-hidden="true">'
+                      '<path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1'
+                      'v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z"/></svg>'),
+            "linkedin": '<span class="enter-linkedin-mark" aria-hidden="true">in</span>',
+            "github": '<span aria-hidden="true">GH</span>',
+        }
+        links = []
+        if obj.email:
+            links.append(("mailto:" + obj.email, "Email: " + obj.email, "email"))
+        if obj.phone:
+            links.append(("tel:" + obj.phone, "Phone: " + obj.phone, "phone"))
+        for field, label, icon in (("linkedin_url", "LinkedIn", "linkedin"),
+                                   ("github_url", "GitHub", "github")):
+            value = getattr(obj, field)
+            if value and value.lower().startswith(("https://", "http://")):
+                links.append((value, label + ": " + value, icon))
+        return format_html('<div class="enter-profile-links">{}</div>', format_html_join(
+            "", '<a href="{}" title="{}" aria-label="{}" target="_blank" rel="noopener">{}</a>',
+            [(url, label, label, mark_safe(icons[icon]))
+             for url, label, icon in links],
+        )) if links else "—"
+
+    @admin.display(description="Current designation", ordering="headline")
+    def designation_display(self, obj):
+        return obj.headline or "—"
 
     @admin.display(description="Email", ordering="email")
     def contact_email(self, obj):
@@ -368,7 +454,8 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         groups.append(("System and consent records", {
             "fields": ("id", "login_email", "registered_at", "account_active", "email_verified_at",
                        "google_status", "experience_provenance", "visibility", "employment_type",
-                       "submission_consent_at", "submission_consent_version", "registration_country_code",
+                       "submission_consent_at", "submission_consent_version",
+                       "registration_country_code",
                        "legal_summary", "profile_updated_at"),
             "classes": ("collapse",),
         }))
@@ -414,6 +501,10 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
                 "profile_status", "visibility", "submitted_at", "profile_updated_at",
                 "current_salary_lpa", "expected_salary_lpa", "talent_network_role",
                 "email", "career_preferences", "total_experience", "experience_provenance",
+                "phone", "current_company", "headline", "notice_period_days",
+                "work_preferences", "skills", "education", "linkedin_url", "github_url",
+                "summary", "industry", "company_type", "build_lead_preference",
+                "meaningful_work", "employment_type",
             )
         return queryset.prefetch_related("user__external_identities")
 

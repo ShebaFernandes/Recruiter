@@ -231,3 +231,68 @@ def test_latest_resume_visible_and_history_collapsed_with_working_links(admin_cl
     html = admin_client.get(detail).content.decode()
     assert latest_url not in html and older_url in html
     assert 'enter-resume-history' not in html.split('<body', 1)[-1]
+
+
+def test_spreadsheet_name_opens_resume_only_panel_and_preserves_downloads(admin_client):
+    profile, resume = candidate_resume()
+    profile.current_company = 'Example Company'
+    profile.headline = 'Senior Engineer'
+    profile.meaningful_work = 'Private candidate answer'
+    profile.save()
+    listing = admin_client.get(reverse('admin:talent_candidateprofile_changelist'))
+    panel_url = reverse('admin:talent_candidateprofile_resumes', args=[profile.pk])
+    assert panel_url.encode() in listing.content
+    assert b'Example Company' in listing.content
+    assert b'Senior Engineer' in listing.content
+    assert b'Private candidate answer' in listing.content
+    for suffix in ['', '?panel=1']:
+        response = admin_client.get(panel_url + suffix)
+        assert response.status_code == 200
+        assert b'View resume' in response.content and b'Download resume' in response.content
+        assert b'Example Company' not in response.content
+        assert b'Private candidate answer' not in response.content
+        assert 'no-store' in response['Cache-Control']
+    assert admin_client.post(panel_url).status_code == 405
+    resume.scan_status = 'infected'
+    resume.save(update_fields=['scan_status'])
+    assert b'View resume' not in admin_client.get(panel_url + '?panel=1').content
+
+
+def test_spreadsheet_resume_permissions_and_private_answers(admin_client):
+    from django.contrib.auth.models import Permission
+
+    profile, _ = candidate_resume()
+    profile.meaningful_work = 'Secret answer not shared'
+    profile.career_preferences = {'motivators': ['Private motivation']}
+    profile.save()
+    url = reverse('admin:talent_candidateprofile_resumes', args=[profile.pk])
+    staff = User.objects.create_user('spreadsheet-viewer', is_staff=True)
+    staff.user_permissions.add(Permission.objects.get(codename='view_candidateprofile'))
+    client = Client()
+    client.force_login(staff)
+    listing = client.get(reverse('admin:talent_candidateprofile_changelist'))
+    assert b'Secret answer not shared' not in listing.content
+    assert b'Private motivation' not in listing.content
+    assert client.get(url).status_code == 403
+    assert Client().get(url).status_code == 302
+    staff.user_permissions.add(Permission.objects.get(codename='view_resume'),
+                               Permission.objects.get(codename='download_candidate_resume'))
+    assert client.get(url).status_code == 200
+    missing = reverse('admin:talent_candidateprofile_resumes', args=[999999])
+    assert client.get(missing).status_code == 404
+
+
+def test_profile_icons_keep_candidate_contacts_and_escape_values(admin_client):
+    profile, _ = candidate_resume()
+    profile.email = 'candidate@example.test'
+    profile.phone = '+919876543210'
+    profile.linkedin_url = 'https://www.linkedin.com/in/example'
+    profile.github_url = 'javascript:alert(1)'
+    profile.save()
+    response = admin_client.get(reverse('admin:talent_candidateprofile_changelist'))
+    assert b'mailto:candidate@example.test' in response.content
+    assert b'tel:+919876543210' in response.content
+    assert b'https://www.linkedin.com/in/example' in response.content
+    assert b'javascript:alert(1)' not in response.content
+    assert b'enter-profile-links' in response.content
+    assert b'column-contact_email' not in response.content

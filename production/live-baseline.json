@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-09T07:09:43.794816+00:00",
+  "checked_at_utc": "2026-12-09T07:47:00.577332+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -8,8 +8,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:shared-resumes-20261209-r1",
-      "image_id": "sha256:88a2183d1e2815b911f95383455771254f591ea7b9b2fda9b7284ee20bc31bf2"
+      "image_reference": "enter-backend:admin-candidate-sheet-20261209-r2",
+      "image_id": "sha256:5f0ab3c2fe01d5f2e24d742a7c8e01ae3be724be67dc61a1bc42adfb7ce1790b"
     }
   ],
   "all_frontend_public_hashes": {
@@ -873,7 +873,7 @@
     "talent/search_understanding.py": "a1062b58f24b4dfd2e12b241efb5bccdbe6cac584e0dd4826d67b7e0e8d0a314",
     "talent/intelligence_views.py": "da366a9ee2a4bb15c14519d749b8917ffff8ed2d8c15c17a528117830b942d44",
     "talent/job_alert_readiness.py": "7616739bbfd9aa7bc42dd6f8243504fbf7f63c6416b6c57dda3e673a04817e51",
-    "talent/admin_workspace.py": "84621b348ecc1c707f38324ca7cfa85b70a7143599e22c8bf014e63247cf32c0",
+    "talent/admin_workspace.py": "a6f284d2eceb8190033f12d0f90c0a34e943b4c52ff016b9689150538be23f89",
     "talent/ownership_guard.py": "e961dd98b04c8f9de6d1112cd723331fb3655f215abd82bcb055ae2de7fcfa75",
     "talent/engineering_prompt.py": "39c53ad038e53ca2a44cc4ae641cc75b969a29d95a5be44be6edaa3a8e117dc4",
     "talent/role_alert_delivery.py": "c45c848aeb052d1babcbf4b9ba7aa1b02ef8bb16cfc85f2caa2d717bce615f08",
@@ -1044,7 +1044,7 @@
     "talent/management/commands/reconcile_restored_deletions.py": "a38d8d93451bfd1e6fa8837da3720ad00c4d79d042d9a9ddf236e011376cb4c6",
     "templates/admin/nav_sidebar.html": "d9bbd53dd871c04510e842b3fbe105542e05ea8e9b76cd6c08452973d212486f",
     "templates/admin/base_site.html": "6800448e19641242bfb78a1c0dde98806e9b5a9560234e60ca92f4a6e38b5623",
-    "templates/admin/enter/change_form.html": "ee19b8f6ac0b753fef4a1842ae47473f818936754779e960f140a7586b8daf82",
+    "templates/admin/enter/change_form.html": "47db5f0a3daac01a37784b3175aa3d91ec8151317da952ef46d9431df8ec5670",
     "templates/admin/enter/review_fieldset.html": "82e15d05e6d31fd901de4b4eed3d8ee308a78b539d4c63a5a561290d99cafdd1",
     "talent/career_resume_preview.py": "3878bd583e4802452e66f7645fa320d963bf43d3626cd6d704ed388b86e6d836",
     "templates/admin/talent/careerapplication/resume_preview.html": "ebd070bf43a11ca9735177533b5363b184ae5a3c2a3e94b29e10d9449c77510d",
@@ -1053,9 +1053,12 @@
     "templates/admin/enter/resume_actions.html": "532766eee1dab18c38b074e5aa859ca97466dca68678ac4eb6867ef5956fe663",
     "templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22",
     "talent/candidate_admin_filters.py": "809bfceb29da261b55f9f389e5725344324a90d8ea2e7f5ae527272dc9aeca37",
-    "templates/admin/enter/candidate_change_list.html": "012b000f18cf8bece08437a41d160ec15c3a6a659417f85855d7c39016a822f1",
+    "templates/admin/enter/candidate_change_list.html": "6f9a5e0d42f58ba9e651742f78f861281e24a7edb08b605f01e00cdc942918cc",
     "talent/resume_sharing.py": "95187f7396a29df5faa99e06fcb4c5f2f4306768c17a2eaf903c22ffb11b9ad3",
-    "talent/migrations/0066_resume_share_grants.py": "25d79ee014536d8beb3adc7192b902ccee9b48b10544ee6c6d02089209862f3f"
+    "talent/migrations/0066_resume_share_grants.py": "25d79ee014536d8beb3adc7192b902ccee9b48b10544ee6c6d02089209862f3f",
+    "templates/admin/enter/candidate_resumes.html": "eaed0ca8159bf3df14f2c57ece89c31106772a7cac9fe6b6d3e01ac52f3345ad",
+    "templates/admin/enter/candidate_resumes_panel.html": "55235ab90b67ba6b26a95646b913fcdbca49be11d3a19b20eacd0db690c291fe",
+    "templates/admin/enter/resume_styles.html": "94f882286c8a519463fb877d6cf02a38f0f40bf24ede3efb369990553745e176"
   },
   "public_catalog": [
     {
@@ -2913,7 +2916,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "46a513f61eb9b8d1dcc643214e40c16ad62c178725bc33c4b80477f33d179c75",
+  "compose_sha256": "1ec60dd759590f2617c67fdef9d500e2b59a983830af5bef8cd493104a2db1fd",
   "backup_verifier_sha256": "8de2c5ff16ad058e20ba054760899d121f8ed586fcae359951bf66d6acefc85c",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,

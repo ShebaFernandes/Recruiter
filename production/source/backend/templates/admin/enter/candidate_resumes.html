@@ -1,0 +1,3 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}{{ block.super }}{% include "admin/enter/resume_styles.html" %}{% endblock %}
+{% block content %}<p><a href="{% url 'admin:talent_candidateprofile_changelist' %}">Back to all candidates</a></p>{% include "admin/enter/candidate_resumes_panel.html" %}{% endblock %}
