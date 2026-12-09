@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-09T07:47:00.577332+00:00",
+  "checked_at_utc": "2026-12-09T07:50:27.234710+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -8,8 +8,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:admin-candidate-sheet-20261209-r2",
-      "image_id": "sha256:5f0ab3c2fe01d5f2e24d742a7c8e01ae3be724be67dc61a1bc42adfb7ce1790b"
+      "image_reference": "enter-backend:admin-sleek-20261209-r1",
+      "image_id": "sha256:44bfda275a1a222148fe37d027734e304b0ab3393d2bc8a99c80d351b500d5ed"
     }
   ],
   "all_frontend_public_hashes": {
@@ -1053,7 +1053,7 @@
     "templates/admin/enter/resume_actions.html": "532766eee1dab18c38b074e5aa859ca97466dca68678ac4eb6867ef5956fe663",
     "templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22",
     "talent/candidate_admin_filters.py": "809bfceb29da261b55f9f389e5725344324a90d8ea2e7f5ae527272dc9aeca37",
-    "templates/admin/enter/candidate_change_list.html": "6f9a5e0d42f58ba9e651742f78f861281e24a7edb08b605f01e00cdc942918cc",
+    "templates/admin/enter/candidate_change_list.html": "c633b303b6d041881dc49c78b8fde7328a3d887a4d2a1be3d42e6b83dff099c0",
     "talent/resume_sharing.py": "95187f7396a29df5faa99e06fcb4c5f2f4306768c17a2eaf903c22ffb11b9ad3",
     "talent/migrations/0066_resume_share_grants.py": "25d79ee014536d8beb3adc7192b902ccee9b48b10544ee6c6d02089209862f3f",
     "templates/admin/enter/candidate_resumes.html": "eaed0ca8159bf3df14f2c57ece89c31106772a7cac9fe6b6d3e01ac52f3345ad",
@@ -2916,7 +2916,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "1ec60dd759590f2617c67fdef9d500e2b59a983830af5bef8cd493104a2db1fd",
+  "compose_sha256": "505a39684deaeadb8a25ba6d878b0aae9b0e5649aecf5c088c10ea925aac4754",
   "backup_verifier_sha256": "8de2c5ff16ad058e20ba054760899d121f8ed586fcae359951bf66d6acefc85c",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,

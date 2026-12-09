@@ -1,5 +1,5 @@
 {
-  "review_reference": "admin-candidate-sheet-profiles",
+  "review_reference": "sleek-admin-candidate-table",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52296f3dd4efeed89f0c6bdc41a7bb3bd689ea1641db0e8c67ec10e243b9ecf6",
@@ -311,7 +311,7 @@
     "backend/templates/admin/base_site.html": "6800448e19641242bfb78a1c0dde98806e9b5a9560234e60ca92f4a6e38b5623",
     "backend/templates/admin/enter/candidate_resume_preview.html": "ce8fd657c9001e3b1ba523e7a50beb7559891863fa764dc7f20213388671bd37",
     "backend/templates/admin/enter/candidate_resumes.html": "eaed0ca8159bf3df14f2c57ece89c31106772a7cac9fe6b6d3e01ac52f3345ad",
-    "backend/templates/admin/enter/candidate_change_list.html": "6f9a5e0d42f58ba9e651742f78f861281e24a7edb08b605f01e00cdc942918cc",
+    "backend/templates/admin/enter/candidate_change_list.html": "c633b303b6d041881dc49c78b8fde7328a3d887a4d2a1be3d42e6b83dff099c0",
     "backend/templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22",
     "backend/templates/admin/enter/resume_row.html": "87549b7f422d97afe700bd691f55ab6effc4c023f691dd67000d186ce9685b1a",
     "backend/templates/admin/enter/resume_actions.html": "532766eee1dab18c38b074e5aa859ca97466dca68678ac4eb6867ef5956fe663",
