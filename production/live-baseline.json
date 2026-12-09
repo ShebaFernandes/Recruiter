@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-09T12:38:40.802731+00:00",
+  "checked_at_utc": "2026-12-09T12:45:04.781961+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -8,8 +8,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:slim-filter-20261209-r1",
-      "image_id": "sha256:79cf2e53ca8b630c819e5761e378418bfad05a8d20725d6a9699fb24b97772a1"
+      "image_reference": "enter-backend:align-filter-20261209-r1",
+      "image_id": "sha256:9c96da4078fe556ff7686a9716e395356e6098f28345e8490c8c062571c04213"
     }
   ],
   "all_frontend_public_hashes": {
@@ -896,9 +896,9 @@
     "talent/admin_resume_sections.py": "80011e7e12eadc1f1ca17aa947dcec2a698c736ca9d03929556b13424816dfd6",
     "talent/resume_missing_fields.py": "03d11ab58e6e5b4c3f658bcf9ad0a04098aac5b9845ea1d71c1940a54f345af4",
     "talent/management/commands/recover_missing_resume_fields.py": "1ef906f12ffe08abc5fad19cc8dee86e7750e37e13d2c6d0119686b03d41fa79",
-    "talent/static/admin/enter/candidate_filters.js": "a0b70c17ea5b70702a50d6d703b6150d89676668dd85e252a65e4ccb74569dda",
+    "talent/static/admin/enter/candidate_filters.js": "30df62e75a303cde09e7f650839305b81687a7e15177fdf48baf5fc1fbfc0908",
     "talent/static/admin/enter/candidate_filters.css": "27d19d6985d3f71e2e4fc67d467a1009f355e3d04dd94d52310683e7d6e85b2b",
-    "staticfiles/admin/enter/candidate_filters.js": "a0b70c17ea5b70702a50d6d703b6150d89676668dd85e252a65e4ccb74569dda",
+    "staticfiles/admin/enter/candidate_filters.js": "30df62e75a303cde09e7f650839305b81687a7e15177fdf48baf5fc1fbfc0908",
     "staticfiles/admin/enter/filter_toggle.js": "0d719573f723ee42b4c06c9dabb1cc0a3728a45b700654e15c2a0c432d26811c",
     "staticfiles/admin/enter/candidate_filters.css": "27d19d6985d3f71e2e4fc67d467a1009f355e3d04dd94d52310683e7d6e85b2b"
   },
@@ -2758,7 +2758,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "8d2b553068c55ce6cda0dc04b76aaf84b54fbaf8d2dd65b4dd986166a39c392f",
+  "compose_sha256": "cc6d9bf66fe0b4c68b4aa4ab5f228bd058cf8abb47790bcb986bd595ceb2ace5",
   "backup_verifier_sha256": "8de2c5ff16ad058e20ba054760899d121f8ed586fcae359951bf66d6acefc85c",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
