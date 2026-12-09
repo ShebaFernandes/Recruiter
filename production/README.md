@@ -117,3 +117,18 @@ restore, final locked pre-activation drift and post-activation drift passed.
 Read-only live status filtering matched database counts: 1485 all, 200 Draft,
 1285 Submitted at verification time. Evidence and rollback configuration:
 `/var/lib/enter-compact-candidate-filters-20261209-r1/`.
+
+## Candidate admin columns — 2026-12-09
+
+Release `enter-admin-columns-20261209-r1` removes Industry, Company type,
+Employment type, Job the candidate is looking for, Summary and Build lead
+preference from candidate spreadsheet lists. Work preferences appears only under
+Opportunities not listed. Candidate-selected application locations remain the
+Location source; missing selections are not replaced with resume guesses.
+Only `talent/admin_workspace.py` changed in the runtime image. No data migrations
+or candidate writes were performed. Frontend, Analytics, all 48 jobs and workers
+were preserved. Validation: 264 backend tests, lint, source checks, fresh encrypted
+backup/readback/isolated restore, locked pre-activation drift and post-activation
+drift passed. Live read-only verification matched all 1485 candidates (200 draft,
+1285 submitted), both application paths and every saved location display.
+Evidence/rollback: `/var/lib/enter-admin-columns-20261209-r1/`.
