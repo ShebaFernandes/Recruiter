@@ -19,7 +19,7 @@ COMPOSE = Path('/opt/enter/Recruiter/compose.mumbai-test.json')
 POINTER = Path('/var/lib/enter-merged-opportunities-current.json')
 FRONT = 'enter-mumbai-test-frontend-candidate-release-1'
 BACK = 'enter-mumbai-test-backend-candidate-release-1'
-REVISION = 'fb07e1a34a34820ed279f52a411fea507abbb7c5'
+REVISION = '41c7cc12ee2dfa18d106af8996b9d10a85d7cdba'
 os.umask(0o077)
 
 
@@ -44,7 +44,7 @@ remote = next(ast.literal_eval(node.value) for node in module.body
 
 def observe(keys):
     return json.loads(output([sys.executable, '-c', remote],
-                            input=json.dumps({'backend_files': keys})))
+                            input=json.dumps({'backend_files': keys, 'resume_worker': expected.get('resume_worker')})))
 
 
 def drift():
@@ -57,6 +57,11 @@ def drift():
         'compose': observed['compose_sha256'] == expected['compose_sha256'],
         'backup_verifier': observed['backup_verifier_sha256'] == expected['backup_verifier_sha256'],
     }
+    if expected.get('resume_worker'):
+        checks['resume_worker'] = observed['resume_worker'] == {
+            'image_id': expected['resume_worker']['image_id'],
+            'hashes': expected['resume_worker']['hashes'],
+        }
     assert all(checks.values()), 'STOP: drift ' + json.dumps(checks)
     print('DRIFT_PASS', flush=True)
 
@@ -145,7 +150,7 @@ if __name__ == '__main__':
         ready()
         # Read all report groups through the final production settings and identity.
         check="import django;django.setup();from talent.website_analytics import traffic,google_report; r=traffic('2026-12-01','2026-12-09');assert r['state'] in ['live','cached'],r['state'];assert len(r['reports'])==6;assert google_report('runRealtimeReport',{'metrics':[{'name':'activeUsers'}]})['kind']=='analyticsData#runRealtimeReport';print('PRODUCTION_ANALYTICS_REPORTS_PASS')"
-        run(['docker','exec',BACK,'python','-c',check],timeout=120)
+        run(['docker','exec','-e','DJANGO_SETTINGS_MODULE=config.settings',BACK,'python','-c',check],timeout=120)
         after=identities()
         assert all(after[k]==v for k,v in before.items() if k not in ['/'+FRONT,'/'+BACK])
         manifest=json.loads((SOURCE/'production/source-manifest.json').read_text())['source_files']
@@ -160,13 +165,15 @@ if __name__ == '__main__':
             'backend_hashes':observed['backend_hashes'],'public_catalog':observed['catalog'],
             'compose_sha256':observed['compose_sha256'],
             'backup_verifier_sha256':observed['backup_verifier_sha256'],
-            'analytics_keyless_verified':True,'source_revision':REVISION})
+            'analytics_keyless_verified':True,'source_revision':REVISION,
+            'only_intended_configuration_images_changed':False,
+            'analytics_environment_and_readonly_mount_added':True})
         assert baseline['public_catalog']==expected['public_catalog']
         (RELEASE/'current-baseline.json').write_text(json.dumps(baseline,indent=2)+'\n')
         pointer=json.loads((RELEASE/'source-pointer.previous.json').read_text())
         shutil.copyfile('/tmp/enter-ga4-release.tar.gz',RELEASE/'canonical-source.tar.gz')
         pointer.update({'release':RELEASE.name,'images':{
-            'front':observed['images']['/'+FRONT],'back':observed['images']['/'+BACK]},
+            **pointer.get('images',{}),'front':observed['images']['/'+FRONT],'back':observed['images']['/'+BACK]},
             'source_archive':str(RELEASE/'canonical-source.tar.gz'),
             'source_sha256':digest(RELEASE/'canonical-source.tar.gz'),
             'current_baseline':str(RELEASE/'current-baseline.json'),
