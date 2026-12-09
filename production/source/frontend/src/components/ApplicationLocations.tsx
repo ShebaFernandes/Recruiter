@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState} from 'react'
+import {createPortal} from 'react-dom'
 import {ChevronDown} from 'lucide-react'
 
 const cities = ['Bengaluru', 'Delhi/NCR', 'Mumbai']
@@ -11,15 +12,23 @@ export default function ApplicationLocations({initial,onChange}:{initial:string[
  const [other,setOther]=useState(initialValues.filter(value=>!cities.includes(value)).join(', '))
  const [hasOther,setHasOther]=useState(initialValues.some(value=>!cities.includes(value)))
  const [open,setOpen]=useState(false)
- const root=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null)
+ const root=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),menu=useRef<HTMLDivElement>(null)
+ const [position,setPosition]=useState({left:0,top:0,width:240})
+ function placeMenu(){
+  const rect=trigger.current?.getBoundingClientRect();if(!rect)return
+  const width=Math.min(rect.width,window.innerWidth-24),height=134
+  setPosition({left:Math.max(12,Math.min(rect.left,window.innerWidth-width-12)),top:rect.bottom+height+8>window.innerHeight?Math.max(8,rect.top-height-4):rect.bottom+4,width})
+ }
+ function openMenu(){placeMenu();setOpen(true)}
  const custom=hasOther?other.split(',').map(normalize).filter(Boolean):[]
  const values=unique([...selected,...custom])
  const valid=values.length>0&&(!hasOther||custom.length>0)&&custom.every(value=>value.length<=240)&&values.length<=100
  useEffect(()=>{
   if(!open)return
-  const close=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node))setOpen(false)}
+  const close=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node)&&!menu.current?.contains(event.target as Node))setOpen(false)}
   document.addEventListener('pointerdown',close)
-  return()=>document.removeEventListener('pointerdown',close)
+  window.addEventListener('resize',placeMenu);window.addEventListener('scroll',placeMenu,true)
+  return()=>{document.removeEventListener('pointerdown',close);window.removeEventListener('resize',placeMenu);window.removeEventListener('scroll',placeMenu,true)}
  },[open])
  function change(next:string[],enabled:boolean,text:string){
   const customValues=enabled?text.split(',').map(normalize).filter(Boolean):[]
@@ -28,14 +37,14 @@ export default function ApplicationLocations({initial,onChange}:{initial:string[
  }
  return <div ref={root} className="application-select application-select-field application-locations" onKeyDown={event=>{if(event.key==='Escape'){setOpen(false);trigger.current?.focus()}}}>
   <label id="application-locations-label">Location *</label>
-  <input className="application-select-native" aria-hidden="true" tabIndex={-1} required value={valid?'selected':''} onChange={()=>{}} onInvalid={()=>{setOpen(true);trigger.current?.focus()}}/>
-  <button ref={trigger} type="button" className="application-select-trigger" aria-labelledby="application-locations-label" aria-expanded={open} aria-controls="application-location-choices" onClick={()=>setOpen(!open)}><span>{values.length?values.join(', '):'Choose locations'}</span><ChevronDown size={12}/></button>
-  {open&&<div id="application-location-choices" className="application-location-choices" role="group" aria-label="Choose locations">
+  <input className="application-select-native" aria-hidden="true" tabIndex={-1} required value={valid?'selected':''} onChange={()=>{}} onInvalid={()=>{openMenu();trigger.current?.focus()}}/>
+  <button ref={trigger} type="button" className="application-select-trigger" aria-labelledby="application-locations-label" aria-expanded={open} aria-controls="application-location-choices" onClick={()=>{if(open)setOpen(false);else openMenu()}}><span>{values.length?values.join(', '):'Choose locations'}</span><ChevronDown size={12}/></button>
+  {open&&createPortal(<div ref={menu} style={position} id="application-location-choices" className="application-location-choices" role="group" aria-label="Choose locations">
    <small>Select all that apply</small>
    {cities.map(city=><label key={city}><input type="checkbox" checked={selected.includes(city)} onChange={event=>{const next=event.target.checked?[...selected,city]:selected.filter(item=>item!==city);setSelected(next);change(next,hasOther,other)}}/>{city}</label>)}
    <label><input type="checkbox" checked={hasOther} onChange={event=>{setHasOther(event.target.checked);change(selected,event.target.checked,other)}}/>Other</label>
    <button type="button" className="application-locations-done" onClick={()=>{setOpen(false);trigger.current?.focus()}}>Done</button>
-  </div>}
+  </div>,document.body)}
   {hasOther&&<label className="application-other-location">Other locations *<input type="text" required maxLength={1000} value={other} placeholder="e.g. Pune, Hyderabad" autoComplete="off" onChange={event=>{setOther(event.target.value);change(selected,true,event.target.value)}}/><small>Separate locations with commas.</small></label>}
  </div>
 }
