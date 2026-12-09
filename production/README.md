@@ -58,3 +58,5 @@ Release `enter-application-location-contained-20261209-r4` bounds the location m
 ## Explicit spreadsheet resume sharing — 9 December 2026
 
 Release `enter-shared-resumes-20261209-r1` adds individual 256-bit bearer grants for the explicitly approved spreadsheet resumes. `/api/v1/shared-resumes/<token>/` streams an inline PDF; `?download=1` downloads the original. Only token hashes are stored; grants can be revoked with `revoked_at`. Source replacement, deletion, disabled accounts, unsafe scan/processing state, identity issues and recovery quarantine deny access. Existing admin authentication is unchanged. The seven DOCX sources have separately generated PDF previews. No tokens or resume files belong in Git. Migration 0066 is additive and must remain during rollback. Backend regression suite: 234 passed.
+
+Release `enter-remove-recruiter-nav-20261209-r1` removes For Recruiters from the public desktop and mobile landing navigation. Recruiter routes and existing authentication remain intact. Frontend tests, lint and production build passed.
