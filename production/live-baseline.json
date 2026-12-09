@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-09T06:49:16.785988+00:00",
+  "checked_at_utc": "2026-12-09T06:51:41.475340+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
-      "image_reference": "enter-frontend:location-below-20261209-r1",
-      "image_id": "sha256:72572b87eda78f76eab4bd73e79825da6605d53a173f5c137598957e795d5f23"
+      "image_reference": "enter-frontend:submission-consent-20261209-r1",
+      "image_id": "sha256:8c5273546d553bc311d73109e8f6929c54d82742cf1a195c8656892ffc7481b2"
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
@@ -13,7 +13,7 @@
     }
   ],
   "all_frontend_public_hashes": {
-    "index.html": "c9a862d55c728186eb53f6b7a06bdd39ac6dfd833df6d992a1e8f4f610c26f19",
+    "index.html": "c2416ed1e82e7385e17f08b9daf8c71403c1eed7dc8d41ce38f2d9f8af87371c",
     "enter-wordmark.svg": "90ecc460ed335919b94201bbe71d5cc9e689eac405d095988a6dfbfb16047627",
     "enter-icon.png": "30db816f0f67043d42a055d587bb714df9e4636d455f96a11dc462ac3a8035ec",
     "enter-logo.jpeg": "a3bfd19363a7bd3fa9965a699f24c2795646dd11353ec00bb4ab2a7633540012",
@@ -745,7 +745,27 @@
     "assets/PlatformScreens-CsEh5o2G.js": "04bfb5cd770cc9a41dedf529d275bef66e02aa96d64d43e305ad0018efb74c78",
     "assets/CandidatePresentation-D-QbM9iM.js": "ba6c91b55e717ea39571c19d7e6eb81547af1a30316793180ff1ec94e78a9204",
     "assets/Opportunities-B7AR_sst.js": "0f359372d9d73cdb22ab33b34293bc5b716f96e402788fd150bca47b33231719",
-    "assets/RecruiterSearch-DcVkZsSC.js": "5cd774edf5acd0229384a7248ea33901e86d8040f63f5ec271897580292e97dc"
+    "assets/RecruiterSearch-DcVkZsSC.js": "5cd774edf5acd0229384a7248ea33901e86d8040f63f5ec271897580292e97dc",
+    "assets/CandidateExperience-BGbozz7S.js": "965f2fbb31f71fe5e76559e33f448efb4e0b5096e45c3a2deb9b2c88cfbc17d3",
+    "assets/Opportunities-BJwEEuQI.js": "edc4535ddf2bb9015cf213e476f246e5e40bd659fda9e2daaccff57afce80a30",
+    "assets/GoogleLogin-CeszAhVU.js": "6bb97cea2694adf7887d42bef40da9b29093a428c2194870769b6598755f0cd7",
+    "assets/PlatformScreens-CG8Criha.js": "649216fd0f20488f3323079f4a7a57fba6f3d4a37a0e56d028872375130b0d23",
+    "assets/CandidatePresentation-T7G3DfR5.js": "a46530237b120d57a87d400d4e23919e790cf191a97c2bdde73164232731510f",
+    "assets/LegalReview-D2IZhlnH.js": "7b32311ca8fcbe55152a0b9479592d0b80c3fc3f4e8f8cc950b5c8348a184c37",
+    "assets/OpportunityApplication-CNgFFWD0.js": "1624d3806d2fdaa0ab599a0df023e71e0233e8a8c60aadf7a6dd20e5d84b690a",
+    "assets/Careers-B1pbCHff.js": "00bf6989edd09cf03a9d7ccdcce12142547ea44c2a187ba25f7571a7e02255a0",
+    "assets/platform-styles-CzOygXZ7.js": "4af6677c14c1e57287f2f3ffb12feacf06cc8f5da742dfbf49f49364458188d0",
+    "assets/resources-X1VaSIxq.js": "94b96da09a29dd87fe542c87884793c8be2dec4084d54f80d5a804bf1b5c4676",
+    "assets/arrow-up-right-ButIJNBo.js": "0f5d22d967be23c6ba1532f76c495048799f883a8fbb0f61e1ce3741347ffc39",
+    "assets/HiringEnquiryDrawer-Bp_XDzsc.js": "6d07747edfccaab8c5a69a339717c1e1ecb63de43d6592df793baabeb1f9f322",
+    "assets/CareerJourney-BgnP4EbN.js": "60ed85c20a3cfe988bd13e8923339e06a48df380481e3dd8051b6697e22edec5",
+    "assets/SiteFooter-BPjDffEV.js": "52bc322d27f248d50aee0fc4434dbd8ae6af3b875af78cf1c0b146c6524d058b",
+    "assets/index-CTwqHWDl.js": "f68191bde3fffc22c7034ca8d50842f287ec61082d61109f90a300d2678105c9",
+    "assets/RecruiterSearch-TO0WrPLw.js": "09b131f08c08ffdfd0df7a3872530f84acbe840e563ce170e6691c0e71c648fb",
+    "assets/RoleJDViewer-DzFT2gy4.js": "b89d680b2f4348db8ac57841a2083b0c04ea3095ae6d36412cad210d8ca8d30c",
+    "assets/download-DHwF9KjY.js": "b94eb9f32adfeca53a9c0fb95fdea7c97ef4def78d56c551f72a81b0a3c6bc5c",
+    "assets/file-text-B8a1me44.js": "75812e0b24436a47dfa8bd940f2dbb018079a873ca2dac12d59b84761f65d70a",
+    "assets/ResumeAccess-C6hLKo16.js": "de7c3126b6d882176b931f80b5b50fbb6a9fe009d77f21186cb8bc9ffb70df38"
   },
   "backend_hashes": {
     "Dockerfile": "92fced02bbd044dbd6a704d04b602db93a831c45da2d9447d35249c21e4cc6b3",
@@ -2831,7 +2851,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "5b52f6eee1421b6fdc32ffd77f414e44468ce00873f33a15a41731ad2e0e3e40",
+  "compose_sha256": "fcabf0ea9ca3de94d55992127474d1525280b77c4b3ced6b44dd0e81e8023b6f",
   "backup_verifier_sha256": "8de2c5ff16ad058e20ba054760899d121f8ed586fcae359951bf66d6acefc85c",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
