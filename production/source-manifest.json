@@ -1,5 +1,5 @@
 {
-  "review_reference": "shared-resume-links-20261209",
+  "review_reference": "remove-recruiter-nav-20261209",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52296f3dd4efeed89f0c6bdc41a7bb3bd689ea1641db0e8c67ec10e243b9ecf6",
@@ -344,7 +344,7 @@
     "frontend/src/careerHistory.ts": "4c95bcb7c16cc43cde4576f0a073053fc7961cc65677a0cb9351c85cba6780f0",
     "frontend/src/design-tokens.test.ts": "dc3d540344a9c07811b284b8c03398366e3da2bd964aab5737ec22e30af8044d",
     "frontend/src/styles.css": "0f775b07c3d98a58af0dc8664abc6c4f6135129e9a8269ac531dd91ef6b9ee11",
-    "frontend/src/App.test.tsx": "08b1e11e82934320cd9b0e6f0fe8bbede796d51f81e33c27bfab7fd9c0d1dcaa",
+    "frontend/src/App.test.tsx": "c38468b78beb6800da8f5e426b06bbbf0813d68063fc0cf5ab29afa7018bafac",
     "frontend/src/EvidenceSearch.test.tsx": "d79001b3f9d48f17c9f5196d848bcef91412b62153cb1eab048de1a3bbf4952a",
     "frontend/src/opportunityRoutes.chart.test.ts": "46a2cee1c26194cccf3bdadbb3a5e02aa4d225773b21ac1e2fa50b45f9c75e7d",
     "frontend/src/engineering-summary.css": "1ab8e89c9988bad33ab5beff39986a485e4d6eef39f000de994e10a3e9547d8f",
@@ -629,7 +629,7 @@
     "frontend/src/components/HiringEnquiryDrawer.tsx": "fec66dbd05820c98e57e8b7bb2b0ce456de6fcfb90d9484818cb0465e02c7142",
     "frontend/src/components/TalentPrinciples.tsx": "dc048c6c0e1bd0b22f9d6ad9a721bd2d60d75daa2810bd4d88a9dd63c5dbf0d9",
     "frontend/src/components/testimonials-carousel.css": "00587e877401155d6663993e19ac49160b6dcbbbe6ed9fc095029616f6e91f81",
-    "frontend/src/components/Landing.tsx": "49d7863149ce2fd81f21b9e68cb671a4ca3846466857f1646cf8b886c2e94661",
+    "frontend/src/components/Landing.tsx": "a66fb9ebd25e7aa3ed46d3b9369187f8992176708d8e91062865d4dcef8c5f17",
     "frontend/src/components/compensationDisplay.ts": "d3771cd9b07a0efe1735669a5c941334b61dec7a98c744fe8ba3346dabfd5c6b",
     "frontend/src/components/ResumeAIConsent.test.tsx": "0543b0d0ab1de40bbd5e750e7ad243fecc659c78e7f7bfef6c568a108c0af996",
     "frontend/src/components/google-login.css": "ba8325c2af8d618d8fddf5364348cbe9efd167b20439975d444b8c9e2d926a44",

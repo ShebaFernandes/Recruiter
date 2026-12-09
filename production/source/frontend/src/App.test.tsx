@@ -28,7 +28,6 @@ describe('Enter Talent landing', () => {
       : item.textContent)).toEqual([
       'For Companies',
       'For Candidates',
-      'For Recruiters',
     ])
     for (const name of ['For Companies']) {
       expect(screen.getAllByRole('button', { name })).toHaveLength(4)
@@ -80,11 +79,11 @@ describe('Enter Talent landing', () => {
     expect(screen.queryByLabelText('Password')).not.toBeInTheDocument()
   })
 
-  it('links recruiter access from the public landing page', async () => {
+  it('omits recruiter access from the public landing page', async () => {
     render(<App />)
     await screen.findByTestId('for-companies')
     expect(screen.queryByTestId('for-recruiters')).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'For Recruiters' })).toHaveAttribute('href', '/recruiter')
+    expect(screen.queryByRole('link', { name: 'For Recruiters' })).not.toBeInTheDocument()
   })
 
   it('offers connected company and candidate entry points', async () => {
@@ -154,10 +153,10 @@ it('shows recruiter sign-in at recruiter URLs even with a candidate session', as
 })
 
 
-it('includes recruiter access in mobile navigation', async () => {
+it('omits recruiter access in mobile navigation', async () => {
   render(<App />)
   const mobile = await screen.findByRole('navigation', {name:'Mobile navigation',hidden:true})
-  expect(within(mobile).getByRole('button', {name:'For Recruiters', hidden:true})).toBeInTheDocument()
+  expect(within(mobile).queryByRole('button', {name:'For Recruiters', hidden:true})).not.toBeInTheDocument()
   expect(within(mobile).getByRole('button', {name:'For Companies', hidden:true})).toBeInTheDocument()
   expect(within(mobile).getByText('For Candidates')).toBeInTheDocument()
 })

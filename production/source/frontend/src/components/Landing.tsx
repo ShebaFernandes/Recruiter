@@ -77,14 +77,12 @@ export default function Landing({ choose }: {
       <nav aria-label="Main navigation">
         <button className="ce-audience-link" data-testid="for-companies" onClick={() => navigateToHiringSection('hire')}>For Companies</button>
         <CandidateOpportunitiesMenu />
-        {import.meta.env.VITE_CANDIDATE_ONLY !== 'true' && <a className="ce-audience-link" href="/recruiter">For Recruiters</a>}
       </nav>
       <details className="ce-mobile-nav" onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() } }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false }}>
         <summary aria-label="Main menu"><span className="ce-menu-lines" aria-hidden="true"><span /><span /></span></summary>
         <nav className="ce-mobile-nav__items" aria-label="Mobile navigation" onClick={event => { const target = event.target as HTMLElement; if (target.closest('button,a')) event.currentTarget.closest('details')!.open = false }}>
           <button onClick={() => navigateToHiringSection('hire')}>For Companies</button>
           <CandidateOpportunitiesMenu mobile />
-          {import.meta.env.VITE_CANDIDATE_ONLY !== 'true' && <button onClick={() => choose('recruiter', 'login')}>For Recruiters</button>}
         </nav>
       </details>
     </header>
