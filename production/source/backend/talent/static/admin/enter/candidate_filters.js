@@ -2,7 +2,15 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const drawer=document.querySelector('[data-candidate-drawer]'),button=document.getElementById('enter-candidate-filter-btn');
  if(!drawer||!button)return;
- const positionDrawer=()=>{const header=document.querySelector('.breadcrumbs')||document.getElementById('header');const bottom=header?header.getBoundingClientRect().bottom:0;drawer.style.setProperty('--enter-filter-top',Math.min(Math.max(bottom+12,12),Math.max(12,window.innerHeight-320))+'px');};
+ const positionDrawer=()=>{
+  const header=document.querySelector('.breadcrumbs')||document.getElementById('header');
+  const table=document.querySelector('#changelist .results');
+  const toolbar=document.querySelector('.enter-filter-toolbar');
+  const top=window.matchMedia('(min-width:1100px)').matches
+   ? (table?table.getBoundingClientRect().top:toolbar?toolbar.getBoundingClientRect().bottom+8:12)
+   : (header?header.getBoundingClientRect().bottom+12:12);
+  drawer.style.setProperty('--enter-filter-top',Math.min(Math.max(top,12),Math.max(12,window.innerHeight-240))+'px');
+ };
  positionDrawer();window.addEventListener('resize',positionDrawer);window.addEventListener('scroll',positionDrawer,{passive:true});
 
  drawer.querySelector('[name=min_years]').placeholder='Min. years';
@@ -13,7 +21,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const desktop=window.matchMedia('(min-width: 1100px)');
  function syncMode(){inert.forEach(([el,value])=>el.inert=value);inert=[];drawer.setAttribute('aria-modal',String(!desktop.matches));if(!desktop.matches&&document.body.classList.contains('enter-candidate-drawer-open')){let current=drawer;while(current.parentElement&&current.parentElement!==document.documentElement){for(const sibling of current.parentElement.children){if(sibling!==current&&sibling!==overlay){inert.push([sibling,sibling.inert]);sibling.inert=true;}}current=current.parentElement;}}}
  desktop.addEventListener('change',syncMode);
- function open(){document.body.classList.add('enter-filter-open','enter-candidate-drawer-open');button.setAttribute('aria-expanded','true');syncMode();drawer.querySelector('.enter-filter-close').focus();}
+ function open(){document.body.classList.add('enter-filter-open','enter-candidate-drawer-open');button.setAttribute('aria-expanded','true');syncMode();positionDrawer();requestAnimationFrame(positionDrawer);drawer.querySelector('.enter-filter-close').focus();}
  button.addEventListener('click',()=>document.body.classList.contains('enter-candidate-drawer-open')?close():open());overlay.addEventListener('click',close);drawer.querySelector('.enter-filter-close').addEventListener('click',close);
  drawer.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close();}if(event.key==='Tab'&&!desktop.matches){const nodes=[...drawer.querySelectorAll('a[href],button,input:not([type=hidden]),select,summary')].filter(el=>!el.disabled&&el.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
  const source=form.elements.skill_terms;let skills=[];

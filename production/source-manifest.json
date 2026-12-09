@@ -1,5 +1,5 @@
 {
-  "review_reference": "slimmer-candidate-filters-20261209-r1",
+  "review_reference": "filter-alignment-20261209-r1",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "ec6f7278993a30998c1bd45b35942baca88abe10fbbd2027e5292ddd3f75938d",
@@ -278,7 +278,7 @@
     "backend/talent/static/admin/enter/favicon-16.png": "7f8ec7d1e963f84770f5250fccb399934779c0c78bdec42dd38e22f5c6fb9a1f",
     "backend/talent/static/admin/enter/linkedin_links.js": "31598e883e0cdb3426ab64cd6a7b5985329a25325607e1a3efbebe98d606d8d1",
     "backend/talent/static/admin/enter/candidate_filters.css": "27d19d6985d3f71e2e4fc67d467a1009f355e3d04dd94d52310683e7d6e85b2b",
-    "backend/talent/static/admin/enter/candidate_filters.js": "a0b70c17ea5b70702a50d6d703b6150d89676668dd85e252a65e4ccb74569dda",
+    "backend/talent/static/admin/enter/candidate_filters.js": "30df62e75a303cde09e7f650839305b81687a7e15177fdf48baf5fc1fbfc0908",
     "backend/talent/static/admin/enter/enter-wordmark.svg": "90ecc460ed335919b94201bbe71d5cc9e689eac405d095988a6dfbfb16047627",
     "backend/talent/static/admin/enter/filter_toggle.js": "0d719573f723ee42b4c06c9dabb1cc0a3728a45b700654e15c2a0c432d26811c",
     "backend/talent/static/admin/enter/brand.css": "376569f82dfc2be9e87fac4bd221ec9b638ee45eb438de243ea0d271c8000c24",
