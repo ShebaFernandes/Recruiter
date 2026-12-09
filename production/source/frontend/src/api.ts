@@ -45,6 +45,23 @@ async function ensureCsrfToken() {
   return csrfToken
 }
 
+// Mobile file providers can invalidate a selected file while the CSRF request is
+// pending. Read it before starting any network request, then upload owned bytes.
+async function prepareResumeUpload(file: File): Promise<File> {
+  if (!/\.(pdf|docx)$/i.test(file.name) || file.size > 5 * 1024 * 1024) {
+    throw new ApiError('Choose a PDF or DOCX, up to 5 MB.', 0, 'invalid_file')
+  }
+  const bytes = await new Promise<ArrayBuffer>((resolve, reject) => {
+    const reader = new FileReader()
+    const failed = () => reject(new ApiError('We could not read this CV from your device. Save it to your device, then choose the file again.', 0, 'file_unreadable'))
+    reader.onload = () => reader.result instanceof ArrayBuffer ? resolve(reader.result) : failed()
+    reader.onerror = failed
+    reader.onabort = failed
+    reader.readAsArrayBuffer(file)
+  })
+  return new File([bytes], file.name, { type: file.type, lastModified: file.lastModified })
+}
+
 function validationMessage(value: unknown): string {
   if (typeof value === 'string') return value
   if (Array.isArray(value)) return value.map(validationMessage).filter(Boolean).join(' ')
@@ -148,7 +165,7 @@ export const api = {
   candidatePhoto: () => request<Blob>('/candidate/photo/', { cache: 'no-store' }, true),
   removeCandidatePhoto: () => request<Candidate>('/candidate/photo/', { method: 'DELETE' }),
   submitCandidate: (consent: boolean, submissionVersion?: string, desiredRole?: string, talentNetwork = false) => request<Candidate>('/candidate/profile/submit/', { method: 'POST', body: JSON.stringify({ consent, submission_accepted: consent, submission_version: submissionVersion, ...(desiredRole !== undefined ? { desired_role: desiredRole } : {}), ...(talentNetwork ? { talent_network: true } : {}) }) }),
-  uploadResume: (file: File, aiConsent?: { version: string }) => { const body = new FormData(); body.append('file', file); body.append('resume_ai_accepted', String(Boolean(aiConsent))); if (aiConsent) body.append('resume_ai_version', aiConsent.version); return request<Candidate>('/candidate/resumes/', { method: 'POST', body }) },
+  uploadResume: async (file: File, aiConsent?: { version: string }) => { const prepared = await prepareResumeUpload(file); const body = new FormData(); body.append('file', prepared); body.append('resume_ai_accepted', String(Boolean(aiConsent))); if (aiConsent) body.append('resume_ai_version', aiConsent.version); return request<Candidate>('/candidate/resumes/', { method: 'POST', body }) },
   retryResume: (id: number) => request<Candidate>(`/candidate/resumes/${id}/retry/`, { method: 'POST' }),
   searches: () => request<Search[]>('/searches/'),
   createSearch: (query: string, project?: number, engineering?: import('./EvidenceSearch').EngineeringSaved, sourceRole?: number) => request<Search>('/searches/', { method: 'POST', body: JSON.stringify({ query, project, engineering, ...(sourceRole?{source_role:sourceRole}:{}) }) }),

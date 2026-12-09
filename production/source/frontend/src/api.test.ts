@@ -123,3 +123,41 @@ it('preserves server Retry-After delay for safe rate-limit handling',async()=>{
  vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response(JSON.stringify({detail:'Wait'}),{status:429,headers:{'Retry-After':'12'}})))
  await expect(api.me()).rejects.toMatchObject({status:429,retryAfterMs:12000})
 })
+
+
+describe('mobile resume file handling', () => {
+  it('reads selected bytes before networking and uploads an independent file', async () => {
+    const selected = new File(['synthetic CV bytes'], 'candidate.pdf', { type: 'application/pdf' })
+    const fetch = vi.fn().mockImplementation(async (url: string) => new Response(JSON.stringify(url.includes('/csrf/') ? { csrfToken: 'test' } : { id: 1 })))
+    vi.stubGlobal('fetch', fetch)
+    const pending = api.uploadResume(selected)
+    expect(fetch).not.toHaveBeenCalled()
+    await pending
+    const call = fetch.mock.calls.find(([url]) => url.includes('/candidate/resumes/'))!
+    const sent = (call[1].body as FormData).get('file') as File
+    expect(sent).not.toBe(selected)
+    expect(sent.name).toBe(selected.name)
+    expect(sent.size).toBe(selected.size)
+    expect(sent.type).toBe(selected.type)
+    const contents = await new Promise(resolve => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsText(sent) })
+    expect(contents).toBe('synthetic CV bytes')
+    expect(fetch.mock.calls.filter(([url]) => url.includes('/candidate/resumes/'))).toHaveLength(1)
+  })
+
+  it('gives file-provider recovery guidance without sending an unreadable file', async () => {
+    const fetch = vi.fn()
+    vi.stubGlobal('fetch', fetch)
+    const read = vi.spyOn(FileReader.prototype, 'readAsArrayBuffer').mockImplementation(function (this: FileReader) { this.dispatchEvent(new Event('error')) })
+    try {
+      await expect(api.uploadResume(new File(['x'], 'candidate.pdf'))).rejects.toMatchObject({ code: 'file_unreadable', message: expect.stringContaining('Save it to your device') })
+      expect(fetch).not.toHaveBeenCalled()
+    } finally { read.mockRestore() }
+  })
+
+  it('rejects an oversized file before reading or networking', async () => {
+    const fetch = vi.fn()
+    vi.stubGlobal('fetch', fetch)
+    await expect(api.uploadResume(new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'large.pdf'))).rejects.toMatchObject({ code: 'invalid_file' })
+    expect(fetch).not.toHaveBeenCalled()
+  })
+})

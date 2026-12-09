@@ -113,7 +113,7 @@ export default function OpportunityApplication({ role, onBack, embedded = false,
           <div className={`opp-cv-dropzone${dragging ? ' is-dragging' : ''}`} onDragOver={event => { event.preventDefault(); if (!busy) setDragging(true) }} onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false) }} onDrop={event => { event.preventDefault(); setDragging(false); if (!busy) void upload(event.dataTransfer.files[0]) }} aria-busy={busy}>
             <UploadCloud aria-hidden="true" />
             <p>{busy ? 'Uploading your CV…' : profile.latest_resume && !freshResume ? 'Drop your updated CV here' : 'Drop your CV here'}</p>
-            <label className="opp-cv-upload"><span>{busy ? 'Uploading…' : profile.latest_resume && !freshResume ? 'Choose updated CV' : 'Choose your CV'}</span><input aria-label={profile.latest_resume ? 'Upload updated CV' : 'Upload your CV'} type="file" accept=".pdf,.docx" disabled={busy} onChange={event => { void upload(event.target.files?.[0]); event.target.value = '' }} /></label>
+            <label className="opp-cv-upload"><span>{busy ? 'Uploading…' : profile.latest_resume && !freshResume ? 'Choose updated CV' : 'Choose your CV'}</span><input aria-label={profile.latest_resume ? 'Upload updated CV' : 'Upload your CV'} type="file" accept=".pdf,.docx" disabled={busy} onChange={event => { const input = event.currentTarget; void upload(input.files?.[0]).finally(() => { input.value = '' }) }} /></label>
             <small>PDF or DOCX · Max 5 MB</small>
           </div>
           <p className="opp-cv-privacy"><LockKeyhole size={16} aria-hidden="true" />Private upload · Review your profile before submitting</p>
