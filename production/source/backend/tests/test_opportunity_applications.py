@@ -18,7 +18,8 @@ def test_candidate_application_persists_and_prevents_duplicates(client):
     user = User.objects.create_user(username="opportunity-candidate")
     profile = CandidateProfile.objects.create(user=user, phone="9876543210",
         email_verified_at=timezone.now(),
-        profile_status=CandidateProfile.ProfileStatus.SUBMITTED)
+        profile_status=CandidateProfile.ProfileStatus.SUBMITTED,
+        career_preferences={"preferred_locations": ["Bengaluru"]})
     Resume.objects.create(
         candidate=profile, file='test-only.docx', original_name='test.docx',
         processing_status='completed', scan_status='clean',

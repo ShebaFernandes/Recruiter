@@ -40,6 +40,11 @@ def apply(request):
         return Response(
             {"phone": ["Add a valid phone number to your profile before applying."]}, status=400
         )
+    locations = (profile.career_preferences or {}).get("preferred_locations", [])
+    if not isinstance(locations, list) or not locations or any(
+        not isinstance(value, str) or not value.strip() for value in locations
+    ):
+        return Response({"detail": "Select at least one location before applying."}, status=400)
     latest = profile.resumes.first()
     if not latest or latest.processing_status != 'completed' or latest.scan_status != 'clean':
         return Response({'detail': 'Upload and process your resume before applying.'}, status=400)

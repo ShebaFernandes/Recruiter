@@ -223,7 +223,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     change_form_template = "admin/enter/candidate_change_form.html"
     list_display = (
-        "full_name", "contact_email", "location", "experience_display",
+        "full_name", "contact_email", "application_locations", "experience_display",
         "current_ctc_display", "expected_ctc_display", "profile_status", "submitted_at",
     )
     def get_list_display(self, request):
@@ -267,6 +267,14 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
     def contact_email(self, obj):
         return obj.email or "Not provided"
 
+    @admin.display(description="Location")
+    def application_locations(self, obj):
+        values = (obj.career_preferences or {}).get("preferred_locations", [])
+        if not isinstance(values, list):
+            return "Not provided"
+        return ", ".join(value.strip() for value in values
+                         if isinstance(value, str) and value.strip()) or "Not provided"
+
     @admin.display(description="Total experience", ordering="total_experience")
     def experience_display(self, obj):
         years = obj.known_total_experience
@@ -306,7 +314,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         rows = [
             (labels.get(key, key.replace("_", " ").capitalize()), self.readable(value))
             for key, value in getattr(obj, "_admin_visible_preferences", {}).items()
-            if key != "share_search_preferences" and self.filled(value)
+            if key not in {"share_search_preferences", "preferred_locations"} and self.filled(value)
         ]
         return format_html(
             '<dl class="enter-candidate-preferences">{}</dl>',
@@ -331,8 +339,8 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         ]
         if private_answers and obj and self.filled(obj.meaningful_work):
             groups.append(("Candidate's answer", {"fields": ("meaningful_work_answer",)}))
-        profile_fields = ["experience_display"]
-        for field in ("headline", "current_company", "location", "summary", "skills",
+        profile_fields = ["experience_display", "application_locations"]
+        for field in ("headline", "current_company", "summary", "skills",
                       "education", "company_type", "industry", "linkedin_url", "github_url"):
             if obj and self.filled(getattr(obj, field)):
                 display_field = {"skills": "skills_display", "education": "education_display"}
@@ -342,7 +350,8 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
             "current_ctc_display", "expected_ctc_display", "notice_display",
             "work_preferences_display",
         ]
-        if any(self.filled(v) for k, v in preferences.items() if k != "share_search_preferences"):
+        if any(self.filled(v) for k, v in preferences.items()
+               if k not in {"share_search_preferences", "preferred_locations"}):
             preference_fields.append("preferences_display")
         if obj and obj.build_lead_preference is not None:
             preference_fields.append("build_lead_preference")
@@ -404,7 +413,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
                 "id", "full_name", "user", "user__email", "user__is_active",
                 "profile_status", "visibility", "submitted_at", "profile_updated_at",
                 "current_salary_lpa", "expected_salary_lpa", "talent_network_role",
-                "email", "location", "total_experience", "experience_provenance",
+                "email", "career_preferences", "total_experience", "experience_provenance",
             )
         return queryset.prefetch_related("user__external_identities")
 

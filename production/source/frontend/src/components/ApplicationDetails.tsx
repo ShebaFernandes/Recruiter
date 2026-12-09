@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from 'react'
 import type { Candidate } from '../types'
 import { api } from '../api'
-import { FileUp, Check, BriefcaseBusiness, Building2, MapPin } from 'lucide-react'
+import { FileUp, Check, BriefcaseBusiness, Building2 } from 'lucide-react'
 import ApplicationSelect from './ApplicationSelect'
+import ApplicationLocations from './ApplicationLocations'
 import CompactFormValidation from './CompactFormValidation'
 import { legalPublished, useLegalDocuments } from '../legalReview'
 
 const cleanNumber = (value: string | null | undefined) => value == null || value === '' ? '' : String(Number(value))
-const cityName = (value: string) => value.trim().replace(/\b(?:bangalore|bangaluru|bengaluru)\b/gi, 'Bengaluru')
 
 export default function ApplicationDetails({ profile, busy, submit, replace, talentNetwork = false }: { networkMember?:boolean; talentNetwork?: boolean; profile: Candidate; busy: boolean; submit: (p: Candidate) => void; replace: () => void }) {
   const legal = useLegalDocuments()
@@ -20,23 +20,24 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
     catch { return profile.meaningful_work || '' }
   })
   const experience = cleanNumber(profile.total_experience)
-  const preferences = profile.career_preferences?.preferred_locations || []
-  const rawLocation = cityName(preferences[0] || profile.location || '').split(',')[0].trim()
-  const normalizedLocation = /^(delhi(?:\/ncr)?|new delhi|gurugram|gurgaon|noida|ncr)$/i.test(rawLocation) ? 'Delhi/NCR' : rawLocation
-  const locations = [{value:'Bengaluru',label:'Bengaluru'},{value:'Delhi/NCR',label:'Delhi/NCR'},{value:'Mumbai',label:'Mumbai'}]
-  const location = locations.some(city=>city.value===normalizedLocation) ? normalizedLocation : ''
+  const [selectedLocations, setSelectedLocations] = useState<string[]>(
+    () => profile.career_preferences?.preferred_locations || [],
+  )
+  const [locationsValid, setLocationsValid] = useState(selectedLocations.length > 0)
 
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();setSaving(true);setError('')
     const data = new FormData(event.currentTarget)
-    const selectedLocation = cityName(String(data.get('location') || ''))
+    if (!locationsValid || !selectedLocations.length) {
+      setError('Select at least one location and complete any Other location.');setSaving(false);return
+    }
     try {
       await api.updateCandidate({
         full_name:String(data.get('name')), email:String(data.get('email')), phone:String(data.get('phone')),
         total_experience:String(data.get('experience')), notice_period_days:Number(data.get('notice')),
         ...(talentNetwork ? {work_preferences:[String(data.get('work_setup'))].filter(Boolean)} : {}),
-        ...(selectedLocation ? {career_preferences:{availability:profile.career_preferences?.availability || (profile.visibility === 'not_looking' ? 'Not looking right now' : 'Actively looking'),preferred_locations:[selectedLocation,...preferences.slice(1).map(cityName).filter(city => city !== selectedLocation)]}} : {}),
+        career_preferences:{availability:profile.career_preferences?.availability || (profile.visibility === 'not_looking' ? 'Not looking right now' : 'Actively looking'),preferred_locations:selectedLocations},
         current_salary_lpa:String(data.get('current')), expected_salary_lpa:String(data.get('expected')),
         meaningful_work:meaningfulWork,
       })
@@ -67,7 +68,7 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
             <label className="application-third">Current CTC (₹ LPA) *{moneyInput('current',profile.current_salary_lpa)}</label>
             <label className="application-third">Expected CTC (₹ LPA) *{moneyInput('expected',profile.expected_salary_lpa)}</label>
             <div className="application-select-field"><label htmlFor="application-notice">Notice period *</label><ApplicationSelect controlId="application-notice" name="notice" label="Notice period *" value={profile.notice_period_days==null?'':String(profile.notice_period_days)} options={[0,15,30,45,60,90].map(days=>({value:String(days),label:days===0?'Immediately available':`${days} days`}))}/></div>
-            <div className="application-select-field"><label htmlFor="application-location">Location preference *</label><ApplicationSelect controlId="application-location" name="location" label="Location preference *" value={location} options={locations}/></div>
+            <ApplicationLocations initial={profile.career_preferences?.preferred_locations || []} onChange={(values, valid) => {setSelectedLocations(values);setLocationsValid(valid)}}/>
           </div>
           <label className="application-check application-consent"><input type="checkbox" required/><span>{legalPublished ? submissionText || 'Loading application consent…' : talentNetwork ? 'I confirm that my information is accurate and consent to ENTER considering my profile for relevant future opportunities.' : 'I confirm that my information is accurate and consent to ENTER using it to process this application.'}</span></label>
           {error&&<p role="alert" className="error">{error}</p>}
@@ -76,7 +77,7 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
       </section>
       <aside><section className="application-details-card application-resume-summary">
         <div className="application-resume"><FileUp className="application-file-icon" aria-hidden="true"/><div><strong>Resume uploaded <Check size={16} aria-hidden="true"/></strong><p>{profile.latest_resume?.original_name}</p></div><button type="button" onClick={replace}>Replace</button></div>
-        <h2>From your resume</h2><div className="application-resume-facts"><p><BriefcaseBusiness aria-hidden="true"/>{profile.headline}</p><p><Building2 aria-hidden="true"/>{cleanNumber(profile.total_experience)} years experience</p><p><MapPin aria-hidden="true"/>{cityName(profile.location || '')}</p></div>
+        <h2>From your resume</h2><div className="application-resume-facts"><p><BriefcaseBusiness aria-hidden="true"/>{profile.headline}</p><p><Building2 aria-hidden="true"/>{cleanNumber(profile.total_experience)} years experience</p></div>
         <div className="application-skills">{(profile.skills || []).slice(0,5).map(skill=><span key={skill}>{skill}</span>)}</div>
       </section>
       <section className="application-details-card application-meaningful-card">

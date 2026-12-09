@@ -13,7 +13,7 @@ beforeAll(async () => {
 })
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 const profile = { id: 900001, full_name: 'Synthetic Candidate', email: 'synthetic@example.test',
-  phone: '9876543210', location: 'Bengaluru', total_experience: '5', notice_period_days: 30,
+  career_preferences: {preferred_locations: ['Bengaluru']}, phone: '9876543210', location: 'Bengaluru', total_experience: '5', notice_period_days: 30,
   current_salary_lpa: '20', expected_salary_lpa: '25', skills: [] } as unknown as Candidate
 const docs = Object.fromEntries(['terms', 'privacy', 'age', 'submission'].map(purpose => [purpose, {
   text: `Current ${purpose} consent`, version: `${purpose}-approved-current`, sha256: 'synthetic-digest', unpublished: false,

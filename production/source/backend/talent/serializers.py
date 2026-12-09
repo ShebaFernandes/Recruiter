@@ -605,6 +605,14 @@ class CandidateProfileSerializer(serializers.ModelSerializer):
                 "current_salary_lpa", "expected_salary_lpa",
             } and self._field_missing(obj, spec["field"])
         ]
+        locations = (obj.career_preferences or {}).get("preferred_locations", [])
+        if (not isinstance(locations, list) or not locations
+                or any(not isinstance(value, str) or not value.strip() for value in locations)):
+            missing.append({
+                "field": "preferred_locations", "label": "location", "category": "required",
+                "message": "Select at least one location before submitting.",
+                "prompt": "Which locations would you like to work in?",
+            })
         if not obj.resumes.filter(
             processing_status=Resume.ProcessingStatus.COMPLETED,
             scan_status=Resume.ScanStatus.CLEAN,

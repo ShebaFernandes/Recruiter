@@ -7,7 +7,7 @@ import type {Candidate} from '../types'
 afterEach(()=>{cleanup();vi.restoreAllMocks();sessionStorage.clear()})
 vi.mock('../legalReview',()=>({legalPublished:false,useLegalDocuments:()=>null}))
 it('saves essential details, requires compensation and submits with consent',async()=>{
- const profile={full_name:'Alex Example',email:'alex@example.com',phone:'+919876543210',location:'Bengaluru',total_experience:'5',notice_period_days:30,current_salary_lpa:'20',expected_salary_lpa:'25',skills:[],latest_resume:{original_name:'resume.pdf'}} as unknown as Candidate
+ const profile={full_name:'Alex Example',email:'alex@example.com',phone:'+919876543210',location:'Bengaluru',career_preferences:{preferred_locations:['Bengaluru']},total_experience:'5',notice_period_days:30,current_salary_lpa:'20',expected_salary_lpa:'25',skills:[],latest_resume:{original_name:'resume.pdf'}} as unknown as Candidate
  const update=vi.spyOn(api,'updateCandidate').mockResolvedValue(profile)
  vi.spyOn(api,'submitCandidate').mockResolvedValue(profile)
  const submit=vi.fn();render(<ApplicationDetails profile={profile} busy={false} submit={submit} replace={vi.fn()}/> )
@@ -23,7 +23,7 @@ it('saves essential details, requires compensation and submits with consent',asy
 })
 
 it('requires contact details, CTC and consent and leaves career history untouched', () => {
- const profile={full_name:'Alex',email:'alex@example.com',phone:'9876543210',location:'Bengaluru',total_experience:'5.0',notice_period_days:0,current_salary_lpa:'0.00',expected_salary_lpa:'25.00',skills:[]} as unknown as Candidate
+ const profile={full_name:'Alex',email:'alex@example.com',phone:'9876543210',location:'Bengaluru',career_preferences:{preferred_locations:['Bengaluru']},total_experience:'5.0',notice_period_days:0,current_salary_lpa:'0.00',expected_salary_lpa:'25.00',skills:[]} as unknown as Candidate
  render(<ApplicationDetails profile={profile} busy={false} submit={vi.fn()} replace={vi.fn()}/> )
  const form=screen.getAllByRole('button',{name:'Submit application'}).at(-1)!.closest('form')!
  expect(form.checkValidity()).toBe(false)
@@ -54,21 +54,23 @@ it('uses numeric experience and LPA fields without changing other saved location
  expect(screen.getByRole('spinbutton',{name:/Total experience/})).toHaveValue(10)
  expect(screen.queryByRole('combobox',{name:/Total experience/})).toBeNull()
  expect(container.querySelector('.application-resume-facts')).toHaveTextContent('10 years experience')
- expect(container.querySelector('.application-resume-facts')).toHaveTextContent('Bengaluru')
+ expect(container.querySelector('.application-resume-facts')).not.toHaveTextContent('Bengaluru')
  expect(container.querySelector('.application-resume-facts')).not.toHaveTextContent('bangalore')
  expect(screen.getByRole('spinbutton',{name:/Current CTC.*LPA/})).toHaveValue(35)
  expect(screen.getByRole('spinbutton',{name:/Expected CTC.*LPA/})).toHaveValue(45)
  fireEvent.change(screen.getByRole('spinbutton',{name:/Current CTC.*LPA/}),{target:{value:'40'}})
- fireEvent.click(screen.getByRole('combobox',{name:/Location preference/}))
- fireEvent.click(screen.getByRole('option',{name:'Delhi/NCR'}))
+ fireEvent.click(screen.getByRole('button',{name:'Location *'}))
+ fireEvent.click(screen.getByRole('checkbox',{name:'Bengaluru'}))
+ fireEvent.click(screen.getByRole('checkbox',{name:'Delhi/NCR'}))
+ fireEvent.click(screen.getByRole('button',{name:'Done'}))
  fireEvent.click(screen.getByRole('checkbox'))
  fireEvent.submit(screen.getByRole('button',{name:'Submit application'}).closest('form')!)
- await waitFor(()=>expect(update).toHaveBeenCalledWith(expect.objectContaining({current_salary_lpa:'40',expected_salary_lpa:'45',total_experience:'10',career_preferences:{availability:'Actively looking',preferred_locations:['Delhi/NCR','Mumbai']}})))
+ await waitFor(()=>expect(update).toHaveBeenCalledWith(expect.objectContaining({current_salary_lpa:'40',expected_salary_lpa:'45',total_experience:'10',career_preferences:{availability:'Actively looking',preferred_locations:['Mumbai','Delhi/NCR']}})))
  expect(update.mock.calls[0][0]).not.toHaveProperty('location')
 })
 
 it('recovers the optional account-scoped draft in the application and saves it with the details',async()=>{
- const profile={id:1,full_name:'Example',email:'example@example.test',phone:'9876543210',location:'Bengaluru',total_experience:'10',notice_period_days:15,current_salary_lpa:'35',expected_salary_lpa:'45',skills:[],meaningful_work:'Saved answer'} as unknown as Candidate
+ const profile={id:1,full_name:'Example',email:'example@example.test',phone:'9876543210',location:'Bengaluru',career_preferences:{preferred_locations:['Bengaluru']},total_experience:'10',notice_period_days:15,current_salary_lpa:'35',expected_salary_lpa:'45',skills:[],meaningful_work:'Saved answer'} as unknown as Candidate
  sessionStorage.setItem('enter:candidate:1:answer-draft','My unfinished contribution')
  sessionStorage.setItem('enter:candidate:2:answer-draft','Other account')
  const update=vi.spyOn(api,'updateCandidate').mockResolvedValue(profile)
@@ -88,7 +90,7 @@ it('recovers the optional account-scoped draft in the application and saves it w
  expect(sessionStorage.getItem('enter:candidate:2:answer-draft')).toBe('Other account')
 })
 it('retains the optional answer after a failed save and retries without losing text',async()=>{
- const profile={id:1,full_name:'Example',email:'example@example.test',phone:'9876543210',location:'Bengaluru',total_experience:'10',notice_period_days:15,current_salary_lpa:'35',expected_salary_lpa:'45',skills:[]} as unknown as Candidate
+ const profile={id:1,full_name:'Example',email:'example@example.test',phone:'9876543210',location:'Bengaluru',career_preferences:{preferred_locations:['Bengaluru']},total_experience:'10',notice_period_days:15,current_salary_lpa:'35',expected_salary_lpa:'45',skills:[]} as unknown as Candidate
  const update=vi.spyOn(api,'updateCandidate').mockRejectedValueOnce(new Error('Connection unavailable')).mockResolvedValue(profile)
  vi.spyOn(api,'submitCandidate').mockResolvedValue(profile)
  const done=vi.fn();render(<ApplicationDetails profile={profile} busy={false} submit={done} replace={vi.fn()}/> )
@@ -106,12 +108,12 @@ it('retains the optional answer after a failed save and retries without losing t
  expect(update).toHaveBeenLastCalledWith(expect.objectContaining({meaningful_work:'Keep my contribution'}))
 })
 
-it('shows only the three requested locations, keeps consent required without a star, and anchors compact validation to the first field',()=>{
- const profile={id:1,full_name:'',email:'example@example.test',phone:'9876543210',location:'Bengaluru',total_experience:'10',notice_period_days:15,current_salary_lpa:'35',expected_salary_lpa:'45',skills:[]} as unknown as Candidate
+it('shows the three locations and Other, keeps consent required without a star, and anchors compact validation to the first field',()=>{
+ const profile={id:1,full_name:'',email:'example@example.test',phone:'9876543210',location:'Bengaluru',career_preferences:{preferred_locations:['Bengaluru']},total_experience:'10',notice_period_days:15,current_salary_lpa:'35',expected_salary_lpa:'45',skills:[]} as unknown as Candidate
  const {container}=render(<ApplicationDetails profile={profile} busy={false} submit={vi.fn()} replace={vi.fn()}/> )
- fireEvent.click(screen.getByRole('combobox',{name:/Location preference/}))
- expect(screen.getAllByRole('option').map(option=>option.textContent)).toEqual(['Bengaluru','Delhi/NCR','Mumbai'])
- fireEvent.keyDown(screen.getByRole('combobox',{name:/Location preference/}),{key:'Escape'})
+ fireEvent.click(screen.getByRole('button',{name:'Location *'}))
+ for(const city of ['Bengaluru','Delhi/NCR','Mumbai','Other']) expect(screen.getByRole('checkbox',{name:city})).toBeInTheDocument()
+ fireEvent.keyDown(screen.getByRole('button',{name:'Location *'}),{key:'Escape'})
  const consent=screen.getByRole('checkbox')
  expect(consent).toBeRequired()
  expect(consent.closest('label')).not.toHaveTextContent('*')
@@ -129,7 +131,7 @@ it('shows only the three requested locations, keeps consent required without a s
 })
 
 it('restores original career-interest form without extra recruiter consent or automatic discovery opt-in',async()=>{
- const profile={id:42,full_name:'Alex Example',email:'alex@example.invalid',phone:'9876543210',location:'Bengaluru',total_experience:'5',notice_period_days:30,current_salary_lpa:'20',expected_salary_lpa:'25',skills:[],work_preferences:['Remote'],career_preferences:{desired_role:'Backend Engineer'},latest_resume:{original_name:'synthetic.pdf'}} as unknown as Candidate
+ const profile={id:42,full_name:'Alex Example',email:'alex@example.invalid',phone:'9876543210',location:'Bengaluru',total_experience:'5',notice_period_days:30,current_salary_lpa:'20',expected_salary_lpa:'25',skills:[],work_preferences:['Remote'],career_preferences:{desired_role:'Backend Engineer',preferred_locations:['Bengaluru']},latest_resume:{original_name:'synthetic.pdf'}} as unknown as Candidate
  const update=vi.spyOn(api,'updateCandidate').mockResolvedValue(profile)
  vi.spyOn(api,'submitCandidate').mockResolvedValue(profile)
  const membership=vi.spyOn(api,'updateTalentNetwork').mockResolvedValue({joined:true,preferred_role:'Backend Engineer',preferred_location:'Bengaluru',work_preference:'remote',notice_period_days:30,availability:'open'})
@@ -148,4 +150,27 @@ it('restores original career-interest form without extra recruiter consent or au
  expect(membership).not.toHaveBeenCalled()
  expect(update).toHaveBeenCalled()
  expect(apply).not.toHaveBeenCalled();expect(alerts).not.toHaveBeenCalled()
+})
+
+it('requires a candidate selection and supports multiple locations plus Other',async()=>{
+ const profile={id:1,full_name:'Example',email:'example@example.test',phone:'9876543210',location:'Bengaluru',total_experience:'5',notice_period_days:30,current_salary_lpa:'20',expected_salary_lpa:'25',skills:[]} as unknown as Candidate
+ const update=vi.spyOn(api,'updateCandidate').mockResolvedValue(profile)
+ vi.spyOn(api,'submitCandidate').mockResolvedValue(profile)
+ render(<ApplicationDetails profile={profile} busy={false} submit={vi.fn()} replace={vi.fn()}/>)
+ const form=screen.getByRole('button',{name:'Submit application'}).closest('form')!
+ fireEvent.click(screen.getByRole('checkbox',{name:/I confirm/}))
+ expect(form.checkValidity()).toBe(false)
+ fireEvent.submit(form)
+ expect(update).not.toHaveBeenCalled()
+ if(!screen.queryByRole('checkbox',{name:'Mumbai'}))fireEvent.click(screen.getByRole('button',{name:'Location *'}))
+ fireEvent.click(screen.getByRole('checkbox',{name:'Mumbai'}))
+ fireEvent.click(screen.getByRole('checkbox',{name:'Bengaluru'}))
+ fireEvent.click(screen.getByRole('checkbox',{name:'Other'}))
+ expect(form.checkValidity()).toBe(false)
+ fireEvent.change(screen.getByRole('textbox',{name:/Other locations/}),{target:{value:'  Pune, Hyderabad, pune  '}})
+ expect(form.checkValidity()).toBe(true)
+ fireEvent.click(screen.getByRole('button',{name:'Done'}))
+ fireEvent.submit(form)
+ await waitFor(()=>expect(update).toHaveBeenCalledWith(expect.objectContaining({career_preferences:{availability:'Actively looking',preferred_locations:['Mumbai','Bengaluru','Pune','Hyderabad']}})))
+ expect(update.mock.calls[0][0]).not.toHaveProperty('location')
 })

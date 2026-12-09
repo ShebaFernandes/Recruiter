@@ -29,6 +29,7 @@ def test_submission_without_role_preserves_network_path(
         expected_salary_lpa=25,
         notice_period_days=30,
         talent_network_role=existing,
+        career_preferences={"preferred_locations": ["Bengaluru"]},
     )
     Resume.objects.create(
         candidate=profile,

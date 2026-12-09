@@ -71,7 +71,7 @@ def test_candidate_form_values_are_clear_and_zero_values_are_preserved(settings)
     html = response.content.decode()
     for value in ['submitted@example.test', '0 years', '0 LPA', '12.5 LPA',
                   'Immediately available', 'Remote, Hybrid', 'Python, SQL',
-                  'Bengaluru, Mumbai', 'Location preference', 'Actively looking']:
+                  'Bengaluru, Mumbai', 'Location:', 'Actively looking']:
         assert value in html
     assert '&lt;script&gt;Private role&lt;/script&gt;' in html
     assert '<script>Private role</script>' not in html
@@ -89,7 +89,7 @@ def test_candidate_form_values_are_clear_and_zero_values_are_preserved(settings)
     client.force_login(staff)
     limited = client.get(reverse('admin:talent_candidateprofile_change', args=[candidate.pk]))
     assert limited.status_code == 200
-    assert b'Private role' not in limited.content and b'Bengaluru, Mumbai' not in limited.content
+    assert b'Private role' not in limited.content and b'Bengaluru, Mumbai' in limited.content
     candidate.refresh_from_db()
     assert candidate.email == 'submitted@example.test'
     assert candidate.career_preferences['preferred_locations'] == ['Bengaluru', 'Mumbai']

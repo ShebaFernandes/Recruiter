@@ -1,0 +1,41 @@
+import {useEffect, useRef, useState} from 'react'
+import {ChevronDown} from 'lucide-react'
+
+const cities = ['Bengaluru', 'Delhi/NCR', 'Mumbai']
+const normalize = (value:string) => value.trim().replace(/^(bangalore|bangaluru|bengaluru)$/i, 'Bengaluru').replace(/^(delhi|new delhi|gurgaon|gurugram|noida|ncr)$/i, 'Delhi/NCR')
+const unique = (values:string[]) => values.filter((value,index) => values.findIndex(other=>other.toLowerCase()===value.toLowerCase())===index)
+
+export default function ApplicationLocations({initial,onChange}:{initial:string[];onChange:(values:string[],valid:boolean)=>void}) {
+ const initialValues=initial.map(normalize)
+ const [selected,setSelected]=useState(initialValues.filter(value=>cities.includes(value)))
+ const [other,setOther]=useState(initialValues.filter(value=>!cities.includes(value)).join(', '))
+ const [hasOther,setHasOther]=useState(initialValues.some(value=>!cities.includes(value)))
+ const [open,setOpen]=useState(false)
+ const root=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null)
+ const custom=hasOther?other.split(',').map(normalize).filter(Boolean):[]
+ const values=unique([...selected,...custom])
+ const valid=values.length>0&&(!hasOther||custom.length>0)&&custom.every(value=>value.length<=240)&&values.length<=100
+ useEffect(()=>{
+  if(!open)return
+  const close=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node))setOpen(false)}
+  document.addEventListener('pointerdown',close)
+  return()=>document.removeEventListener('pointerdown',close)
+ },[open])
+ function change(next:string[],enabled:boolean,text:string){
+  const customValues=enabled?text.split(',').map(normalize).filter(Boolean):[]
+  const all=unique([...next,...customValues])
+  onChange(all,all.length>0&&(!enabled||customValues.length>0)&&customValues.every(value=>value.length<=240)&&all.length<=100)
+ }
+ return <div ref={root} className="application-select application-select-field application-locations" onKeyDown={event=>{if(event.key==='Escape'){setOpen(false);trigger.current?.focus()}}}>
+  <label id="application-locations-label">Location *</label>
+  <input className="application-select-native" aria-hidden="true" tabIndex={-1} required value={valid?'selected':''} onChange={()=>{}} onInvalid={()=>{setOpen(true);trigger.current?.focus()}}/>
+  <button ref={trigger} type="button" className="application-select-trigger" aria-labelledby="application-locations-label" aria-expanded={open} aria-controls="application-location-choices" onClick={()=>setOpen(!open)}><span>{values.length?values.join(', '):'Choose locations'}</span><ChevronDown size={12}/></button>
+  {open&&<div id="application-location-choices" className="application-location-choices" role="group" aria-label="Choose locations">
+   <small>Select all that apply</small>
+   {cities.map(city=><label key={city}><input type="checkbox" checked={selected.includes(city)} onChange={event=>{const next=event.target.checked?[...selected,city]:selected.filter(item=>item!==city);setSelected(next);change(next,hasOther,other)}}/>{city}</label>)}
+   <label><input type="checkbox" checked={hasOther} onChange={event=>{setHasOther(event.target.checked);change(selected,event.target.checked,other)}}/>Other</label>
+   <button type="button" className="application-locations-done" onClick={()=>{setOpen(false);trigger.current?.focus()}}>Done</button>
+  </div>}
+  {hasOther&&<label className="application-other-location">Other locations *<input type="text" required maxLength={1000} value={other} placeholder="e.g. Pune, Hyderabad" autoComplete="off" onChange={event=>{setOther(event.target.value);change(selected,true,event.target.value)}}/><small>Separate locations with commas.</small></label>}
+ </div>
+}
