@@ -44,19 +44,7 @@
 .enter-business-filters .errorlist{color:var(--error-fg);font-size:11px;margin:4px 0}
 </style>
 {% endblock %}
-{% block search %}{{ block.super }}
-<form method="get" class="enter-candidate-filters" aria-label="Skills and experience filters">
-{% for name,value in candidate_filter_preserved %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
-{{ candidate_filters.non_field_errors }}
-<div class="enter-candidate-filter-row">
-<div class="enter-candidate-skills">{{ candidate_filters.skill_terms.label_tag }}{{ candidate_filters.skill_terms }}{{ candidate_filters.skill_terms.errors }}</div>
-<div>{{ candidate_filters.min_years.label_tag }}{{ candidate_filters.min_years }}{{ candidate_filters.min_years.errors }}</div>
-<div>{{ candidate_filters.max_years.label_tag }}{{ candidate_filters.max_years }}{{ candidate_filters.max_years.errors }}</div>
-<button type="submit">Apply filters</button><a href="{{ candidate_filter_clear }}">Clear</a>
-</div>
-<p>Separate skills with commas to require all: <strong>React Native, iOS</strong>. Experience is total years, inclusive. Java does not match JavaScript.</p>
-</form>
-{% endblock %}
+
 
 {% block footer %}{{ block.super }}
 <dialog class="enter-resume-dialog" aria-labelledby="candidate-resume-title">
@@ -104,6 +92,7 @@
 {% for name,value in candidate_sidebar_preserved %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
 {% with f=candidate_sidebar_filters %}
 {{ candidate_filters.non_field_errors }}
+<div>{{ f.skill_terms.label_tag }}{{ f.skill_terms }}{{ f.skill_terms.errors }}<small>Comma-separated skills must all match. Java does not match JavaScript.</small></div>
 <div>{{ f.college.label_tag }}{{ f.college }}{{ f.college.errors }}</div>
 <div>{{ f.notice.label_tag }}{{ f.notice }}{{ f.notice.errors }}</div>
 <div>{{ f.location_term.label_tag }}{{ f.location_term }}{{ f.location_term.errors }}</div>

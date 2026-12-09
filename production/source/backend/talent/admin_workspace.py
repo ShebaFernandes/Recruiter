@@ -219,7 +219,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
             ]),
             "candidate_sidebar_preserved": [
                 (k, v) for k, values in request.GET.lists() for v in values
-                if k not in (*FILTER_KEYS[1:], "p", "e")
+                if k not in (*FILTER_KEYS, "p", "e")
             ],
             "candidate_sidebar_filters": CandidateFilterForm(request.GET, auto_id="sidebar_%s"),
         }

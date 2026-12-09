@@ -95,7 +95,10 @@ def test_business_filters_combined_and_candidate_selected_location(admin_search)
     response = client.get(url, params)
     assert list(response.context['cl'].queryset) == [match]
     assert ('college', 'Example University') in response.context['candidate_filter_preserved']
-    assert ('skill_terms', 'Java') in response.context['candidate_sidebar_preserved']
+    assert ('skill_terms', 'Java') not in response.context['candidate_sidebar_preserved']
+    assert b'sidebar_skill_terms' in response.content
+    assert b'aria-label="Skills and experience filters"' not in response.content
+    assert response.content.split(b'class="enter-business-filters"', 1)[1].split(b'</form>', 1)[0].count(b'name="skill_terms"') == 1
     assert b'By visibility' not in response.content
     assert b'sidebar_college' in response.content
     assert list(client.get(url, {**params, 'ctc_kind': 'current'}).context['cl'].queryset) == []
