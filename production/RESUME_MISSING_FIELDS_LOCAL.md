@@ -1,4 +1,4 @@
-# Missing resume fields — local preparation, not deployed
+# Missing resume fields — deployed 9 December 2026
 
 Based on GitHub main 2be4d3e47b8d95f30cb0a75733cbf76ff623ee8b.
 
@@ -34,4 +34,20 @@ Local preview updated only after checking scoped files against the prior commit;
 unrelated local LinkedIn workflow and root development edits were retained.
 Approved local admin remains http://127.0.0.1:8010/admin/.
 
-Production records and live source have NOT been changed by this work.
+Authorized release: enter-resume-backfill-20261209-r1.
+Evidence and rollback: /var/lib/enter-resume-backfill-20261209-r1/.
+Drift, fresh encrypted off-host backup/readback/isolated restore and final activation
+checks passed. Backend and resume worker use independent overlays on their exact
+previous image bases; frontend, OAuth, analytics, all 48 jobs and other services
+were preserved. Runtime upload recovery, protected-answer behavior, worker
+availability and admin rendering passed.
+
+Backfill committed 155 missing field values on 112 profiles: 79 education,
+38 company, 38 designation. All 1,290 submitted profiles were checked; all 1,489
+current candidates remain visible. Atomic before/after verification confirmed
+that nonempty fields and all unrelated fields were unchanged. Repeat dry run
+found no further supported recoveries. Remaining: 116 education, 126 company
+(including one protected field), 123 designation; these were not guessed.
+Private audit contains only candidate IDs, field names and before/after hashes.
+No resume text or candidate details were exported or committed.
+
