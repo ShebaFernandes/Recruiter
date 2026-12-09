@@ -1,5 +1,5 @@
 {
-  "review_reference": "restore-production-consent-build-20261209",
+  "review_reference": "compact-location-picker-20261209",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52296f3dd4efeed89f0c6bdc41a7bb3bd689ea1641db0e8c67ec10e243b9ecf6",
@@ -505,7 +505,7 @@
     "frontend/src/components/careerTimelineLayout.test.ts": "d2ff42e19a7e5448ce3baf3c03434bbb83cce76990bbecd64af19ec450367d8b",
     "frontend/src/components/DeferredHiringEnquiryDrawer.tsx": "d8cf89b7302484b034d37b5abb991412752a09249c520964af4007c40311b9c6",
     "frontend/src/components/LandingProductPreview.tsx": "d236a3c66218093e6d1c147fe1947369d5ea70b20216a01cc6995be369321b44",
-    "frontend/src/components/opportunity-application.css": "ac8b28a6b2ca9eb89b0bd884a3dbe0a42bdf5dc1a0e42133afdbc075774c0c45",
+    "frontend/src/components/opportunity-application.css": "1a1175a99c2bae1bf7b14c45ac501d3d4e1f6f0c8a7ff0a9b6e30986b4a0e48a",
     "frontend/src/components/opportunityEligibility.test.ts": "22f997d34761aa6e9e41354b3db3fe4a65169824189b15625abf7c0cda3a08a3",
     "frontend/src/components/CandidatePresentation.tsx": "88fa1d37f0aeb373f5308fcc8c0d7b48f65074132108b972e4c7fc26e0bea52e",
     "frontend/src/components/candidate-platform.css": "8113e0b4cd24e2d9d90a36fb8763f8da37858cc6416e9fb54b6840250a8f325c",
@@ -553,7 +553,7 @@
     "frontend/src/components/CandidateResumePreview.tsx": "a91f27e0931bfc32f96e226a2fbc9aecf4f203de817aba649a2f86476115b8d3",
     "frontend/src/components/CandidateExperience.test.tsx": "eea42ce0c0c02020bb7244426b2ae594d731b31481cb77f640383cfe883fa38d",
     "frontend/src/components/ResumeAccess.test.tsx": "aa41321dbbc1ac215129d392df549debb9e832bd28fb2ef4bb96739beb3775ad",
-    "frontend/src/components/ApplicationDetails.test.tsx": "f331a24e5a4c0e0eddca26b626b774a57bc94e7ac607ffd7dc401217685244fa",
+    "frontend/src/components/ApplicationDetails.test.tsx": "07b1fc967f7d36ec09dd47c3cf2ba678431dfa19d08e84a3fc815f3e4c3048f2",
     "frontend/src/components/ProfileOverview.test.tsx": "0f9f0f25a9d07bcd40c6c065ecca66cfe5bc6b9ac4e9528b3142c299386ad5fa",
     "frontend/src/components/portalLighting.ts": "854f31dfa38f64ce21807dd591763f147d83a163710e14b25d9684917d005ac5",
     "frontend/src/components/Opportunities.test.tsx": "68c5fceb5ec72fb4dac49c231bbf74854eec78efb210d0b14ed30f5e4d63aa7b",
@@ -679,7 +679,7 @@
     "frontend/src/components/Careers.tsx": "25e34ee3ccb85aeef160e8999dc4cc0ca7e1feb8f886e30f79458067781aca56",
     "frontend/src/components/ClosingFooter.test.tsx": "86ff79904cd9a988efb47940fb2044bdf82755aab681845b138c14e2e574160f",
     "frontend/src/components/ui.tsx": "308b7f1c76270280af4b38a1ab352ff7d71b44eafb37cdd9555ec081efe5174c",
-    "frontend/src/components/ApplicationLocations.tsx": "32d1c699f5d914ceaa111a6ea730f7ed3786d1f6dacfc8476d21e74a1fa50b15",
+    "frontend/src/components/ApplicationLocations.tsx": "a03e5272883a2863e5f4d4cae61b907546cc657f03c7a288943c6165c977cd70",
     "frontend/src/assets/sentisum.svg": "cb028cf6cdd42f229dd7fac78d418230df07395af036348adfd2aa8ad5c0a9fd",
     "frontend/src/assets/landing/closing-960.avif": "2289442b3757713b11f8bdad3af96d3b1845a9d47a07d386cb45ccec7c36bec1",
     "frontend/src/assets/landing/clouds_back-960.webp": "5ab15535ae9c8306dde2cf09c0d81c82fb549ca382c1b1c4f21a92d89977e181",
