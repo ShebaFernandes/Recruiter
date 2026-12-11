@@ -29,7 +29,8 @@ if p.get('resume_worker'):
  w=p['resume_worker'];info=json.loads(subprocess.check_output(['docker','inspect',w['name']]))[0]
  hashes=json.loads(subprocess.check_output(['docker','exec','-i',w['name'],'python','-c',code],input=json.dumps(list(w['hashes'])).encode()))
  worker={'image_id':info['Image'],'hashes':hashes}
-print(json.dumps({'resume_worker':worker,'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'images':images,'frontend_hashes':front,'backend_hashes':back,'catalog':catalog,'backup_verifier_sha256':backup_hash,'compose_sha256':hashlib.sha256(config).hexdigest()}))
+gateway_hash=hashlib.sha256(open('/var/lib/enter-mumbai-final-cutover-20261120/Caddyfile.production','rb').read()).hexdigest()
+print(json.dumps({'gateway_sha256':gateway_hash,'resume_worker':worker,'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'images':images,'frontend_hashes':front,'backend_hashes':back,'catalog':catalog,'backup_verifier_sha256':backup_hash,'compose_sha256':hashlib.sha256(config).hexdigest()}))
 '''
 command = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
            '-o', 'StrictHostKeyChecking=yes',
@@ -52,6 +53,8 @@ if expected.get('resume_worker'):
     }
 if 'compose_sha256' in expected:
     checks['compose_configuration'] = observed['compose_sha256'] == expected['compose_sha256']
+if 'gateway_sha256' in expected:
+    checks['workspace_gateway'] = observed['gateway_sha256'] == expected['gateway_sha256']
 checks['backup_verifier'] = observed['backup_verifier_sha256'] == expected['backup_verifier_sha256']
 assert all(checks.values()), 'Production drift: ' + json.dumps(checks)
 if args.establish_config_digest:

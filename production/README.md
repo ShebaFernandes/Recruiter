@@ -228,3 +228,22 @@ production static manifest, 500-row rendering, role restrictions, health, Google
 configuration and final drift all passed. Live read-only verification covered
 2515 candidates and 55 career applications. All 48 job records, frontend file
 hashes, worker images and unrelated service IDs/start times were preserved.
+
+## Admin and workspace release — 11 December 2026
+
+Deployed `enter-admin-workspace-20261211-r1` from canonical source commit
+`fedfe81247a9734a990f0cf51bbd9e860f0c0b3d` after explicit user approval.
+Evidence, fresh backup/restore verification and rollback configuration are retained
+under `/var/lib/enter-admin-workspace-20261211-r1/`.
+Superadmins use `/admin/`; Admins and Members use `/workspace/candidates/` with the
+same underlying permission checks. The release includes the approved spreadsheet,
+team management, section access, submitted-only staff views and neutral admin UI.
+Only the backend image and the public gateway's workspace route changed; the
+frontend image/files, 48 job records and other service identities were preserved.
+The gateway was validated and reloaded using SIGUSR1 without replacing its container.
+Additive migrations 0070–0072 passed. Existing user accounts were not reassigned.
+Production verification passed: 384 backend tests, 688 frontend tests, lint/build,
+asset checks, fresh encrypted backup/readback/isolated restore, private read-only
+500-row rendering and role checks, health and workspace login routing. Live render
+checks covered 2536 candidates and 55 career applications. The checked-in baseline
+also pins the gateway file hash for subsequent drift checks.
