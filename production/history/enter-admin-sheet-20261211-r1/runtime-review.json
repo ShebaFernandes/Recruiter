@@ -1,0 +1,8 @@
+{
+  "runtime_image": "sha256:545dffc5a55ef6442afb3403b77842134eac7dbc45af17c478dca0c9ab2e6409",
+  "runtime_provenance": "Exact running backend image, matched by reconciled production drift gate",
+  "google_auth_version": "2.43.0",
+  "installed_distribution_fingerprint": "772262417372369727f2897f8317112510c35155d681d5991708d6e0717a56c7",
+  "review": "Inherit the exact active runtime rather than reinstall its existing Google authentication package. No dependency changes; verify candidate package fingerprint and runtime startup settings before activation.",
+  "first_attempt": "Backup/readback/isolated restore passed; network-disabled image build stopped during the standard dependency download. No schema or service activation occurred. Evidence retained under /var/lib/enter-admin-sheet-20261211-r1."
+}
