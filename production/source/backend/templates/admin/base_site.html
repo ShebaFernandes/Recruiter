@@ -10,6 +10,10 @@
 <link rel="stylesheet" href="{% static 'admin/enter/ivory.css' %}?v=10">
 <script defer src="{% static 'admin/enter/filter_toggle.js' %}"></script>
 <script defer src="{% static 'admin/enter/linkedin_links.js' %}"></script>
+{% if opts.model_name == 'candidateprofile' or opts.model_name == 'careerapplication' or opts.model_name == 'hiringenquiry' or opts.model_name == 'employeetransitionenquiry' %}
+<link rel="stylesheet" href="{% static 'admin/enter/email_copy.css' %}">
+<script defer src="{% static 'admin/enter/email_copy.js' %}"></script>
+{% endif %}
 {% endblock %}
 {% block branding %}
 <div id="site-name"><a class="enter-admin-brand" href="{% url 'admin:index' %}" aria-label="ENTER Administration">

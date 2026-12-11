@@ -30,6 +30,7 @@ from .admin import (
 from .admin import (
     OpportunityApplicationAdmin as OriginalApplicationAdmin,
 )
+from .admin_email_copy import EmailCopyAdminMixin
 from .admin_resume_columns import ordered_skills, resume_column_values
 from .admin_sheet_editing import SpreadsheetEditingMixin
 from .candidate_admin_filters import (
@@ -171,7 +172,9 @@ class CandidateApplicationPathFilter(admin.SimpleListFilter):
         return queryset
 
 
-class CandidateAdmin(SpreadsheetEditingMixin, CompactListAdminMixin, ImmutableAdmin):
+class CandidateAdmin(
+    EmailCopyAdminMixin, SpreadsheetEditingMixin, CompactListAdminMixin, ImmutableAdmin
+):
     list_per_page = 500
     empty_value_display = ""
     list_editable = ("recruiter_comments", "change_reason", "screening_status")
@@ -1007,7 +1010,7 @@ class CareerPositionFilter(admin.SimpleListFilter):
         return queryset.filter(position=value) if value else queryset
 
 
-class CareersAdmin(SpreadsheetEditingMixin, ReviewAdmin, OriginalCareerAdmin):
+class CareersAdmin(EmailCopyAdminMixin, SpreadsheetEditingMixin, ReviewAdmin, OriginalCareerAdmin):
     def get_list_display(self, request):
         columns = super().get_list_display(request)
         return columns if request.user.is_superuser else tuple(
@@ -1265,7 +1268,9 @@ def submitted_value_table(value):
 
 
 
-class HiringAdmin(CompactListAdminMixin, ReviewAdmin, OriginalHiringAdmin):
+class HiringAdmin(EmailCopyAdminMixin, CompactListAdminMixin, ReviewAdmin, OriginalHiringAdmin):
+    list_filter = ()
+    email_copy_field = "work_email"
     list_select_related = ("alert",)
     search_fields = ("=id", "company", "full_name", "work_email", "details__phone", "details__role")
     readonly_fields = (*OriginalHiringAdmin.readonly_fields, "contact_phone", "submitted_details")
@@ -1361,7 +1366,7 @@ class HiringAdmin(CompactListAdminMixin, ReviewAdmin, OriginalHiringAdmin):
 
 class TransitionAdmin(HiringAdmin, OriginalTransitionAdmin):
     list_display = OriginalTransitionAdmin.list_display
-    list_filter = OriginalTransitionAdmin.list_filter
+    list_filter = ()
     search_fields = ("=id", "company", "full_name", "work_email", "phone")
     fieldsets = OriginalTransitionAdmin.fieldsets
     readonly_fields = OriginalTransitionAdmin.readonly_fields
@@ -1374,7 +1379,7 @@ class TransitionAdmin(HiringAdmin, OriginalTransitionAdmin):
         return queryset
 
     def get_urls(self):
-        return [
+        return self.email_copy_urls() + [
             path(
                 "<int:object_id>/list/",
                 self.admin_site.admin_view(self.download_employee_list),

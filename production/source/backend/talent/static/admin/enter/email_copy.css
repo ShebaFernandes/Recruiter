@@ -1,0 +1,6 @@
+.enter-email-copy{position:relative;display:inline-flex;align-items:center}
+.enter-email-copy>button{display:none;position:absolute;left:0;top:100%;z-index:8;white-space:nowrap;padding:6px 8px;border:1px solid var(--hairline-color);border-radius:5px;background:var(--body-bg);color:var(--body-fg);font:11px/1.4 var(--font-family-primary);cursor:pointer;box-shadow:0 3px 10px #00000018}
+.enter-email-copy:hover>button,.enter-email-copy:focus-within>button{display:block}
+.enter-email-actions{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:11px;color:var(--body-quiet-color)}
+.enter-email-actions>button{border:0;border-radius:4px;background:var(--darkened-bg);color:var(--body-fg);font:inherit;padding:6px 9px;cursor:pointer}
+.enter-email-actions>button:disabled{opacity:.5;cursor:wait}
