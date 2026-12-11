@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/enter/home.css' %}?v=1">{% endblock %}
+{% block coltype %}colM{% endblock %}
+{% block bodyclass %}{{ block.super }} enter-home{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}<h1>Workspace</h1>{% endblock %}
+{% block content %}
+<div class="home-workspace">
+<p class="home-intro">Choose where you’d like to work.</p>
+<div class="home-links" aria-label="Your workspaces">
+{% for app in app_list %}{% if app.name == 'Recruitment workspace' %}{% for model in app.models %}
+{% if model.object_name == 'CandidateProfile' or model.object_name == 'CareerApplication' or model.object_name == 'HiringEnquiry' or model.object_name == 'EmployeeTransitionEnquiry' %}
+<a class="home-workspace-link" href="{{ model.admin_url }}">{{ model.name }}</a>
+{% endif %}{% endfor %}{% endif %}{% endfor %}
+{% if enter_team_access %}<a class="home-workspace-link" href="{% url 'admin:enter_team' %}">Team</a>{% endif %}
+</div>
+
+</div>
+{% endblock %}
+{% block sidebar %}{% endblock %}

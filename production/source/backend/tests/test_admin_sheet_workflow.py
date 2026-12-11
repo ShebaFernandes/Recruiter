@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 import pytest
 from django.contrib.auth.models import Permission, User
-from django.test import Client
+from tests.workspace_client import WorkspaceClient as Client
 from django.urls import reverse
 from talent.candidate_admin_filters import CandidateFilterForm
 from talent.models import CandidateProfile, CareerApplication
@@ -25,7 +25,7 @@ def staff_client(settings, model, change=True):
 def test_sheet_edits_persist_with_audit_and_resume_links(settings, model):
     client = staff_client(settings, model)
     if model == 'candidateprofile':
-        obj = CandidateProfile.objects.create(user=User.objects.create_user('person'),
+        obj = CandidateProfile.objects.create(profile_status="submitted", user=User.objects.create_user('person'),
                                              full_name='Sheet Person')
         values = {'recruiter_comments': 'Called today', 'change_reason': 'Phone screening',
                   'screening_status': 'shortlisted'}
@@ -52,7 +52,7 @@ def test_sheet_edits_persist_with_audit_and_resume_links(settings, model):
 
 def test_view_only_staff_cannot_save_review(settings):
     client = staff_client(settings, 'candidateprofile', change=False)
-    obj = CandidateProfile.objects.create(user=User.objects.create_user('person'))
+    obj = CandidateProfile.objects.create(profile_status="submitted", user=User.objects.create_user('person'))
     url = reverse('admin:talent_candidateprofile_changelist')
     assert b'form-0-screening_status' not in client.get(url).content
     response = client.post(url, {'_save': 'Save', 'form-TOTAL_FORMS': 1,
@@ -63,7 +63,7 @@ def test_view_only_staff_cannot_save_review(settings):
 
 
 def test_notice_is_exact_and_removed_choices_invalid():
-    p = CandidateProfile.objects.create(user=User.objects.create_user('person'),
+    p = CandidateProfile.objects.create(profile_status="submitted", user=User.objects.create_user('person'),
                                        notice_period_days=15)
     qs = CandidateProfile.objects.all()
     assert list(CandidateFilterForm({'notice': '15'}).filter_queryset(qs)) == [p]
@@ -91,7 +91,7 @@ def test_repeat_careers_application_does_not_store_file_or_notify(client):
 
 def test_careers_viewer_cannot_see_profile_only_data(settings):
     client = staff_client(settings, 'careerapplication', change=False)
-    profile = CandidateProfile.objects.create(user=User.objects.create_user('person'),
+    profile = CandidateProfile.objects.create(profile_status="submitted", user=User.objects.create_user('person'),
         email='person@example.test', current_company='Restricted profile company')
     CareerApplication.objects.create(email=profile.email, name='Person')
     url = reverse('admin:talent_careerapplication_changelist')
@@ -107,13 +107,13 @@ def test_name_opens_latest_authorized_resume_directly(settings):
     user = User.objects.get(username='sheet-staff')
     user.user_permissions.add(*Permission.objects.filter(
         codename__in=['view_resume', 'download_candidate_resume']))
-    profile = CandidateProfile.objects.create(user=User.objects.create_user('person'))
+    profile = CandidateProfile.objects.create(profile_status="submitted", user=User.objects.create_user('person'))
     resume = Resume.objects.create(candidate=profile, original_name='resume.pdf',
         file='synthetic.pdf', scan_status='clean', processing_status='completed')
     url = reverse('admin:talent_candidateprofile_resumes', args=[profile.pk]) + '?open=1'
     response = client.get(url)
     assert response.status_code == 302
-    assert response.url == reverse('admin:talent_resume_private', args=[resume.pk])+'?preview=1'
+    assert response.url == f'/workspace/resumes/{resume.pk}/private/?preview=1'
     resume.scan_status = 'infected'
     resume.save(update_fields=['scan_status'])
     assert client.get(url).status_code == 404
@@ -122,12 +122,12 @@ def test_name_opens_latest_authorized_resume_directly(settings):
 def test_column_filters_combine_preserve_and_clear(settings):
     from django.utils import timezone
     client = staff_client(settings, 'candidateprofile')
-    match = CandidateProfile.objects.create(user=User.objects.create_user('match'),
+    match = CandidateProfile.objects.create(profile_status="submitted", user=User.objects.create_user('match'),
         full_name='Asha Review', email='asha@example.test', current_company='Enter Labs',
         headline='Backend Engineer', recruiter_comments='Called today',
         change_reason='Phone screening', screening_status='shortlisted',
         submitted_at=timezone.now())
-    CandidateProfile.objects.create(user=User.objects.create_user('excluded'),
+    CandidateProfile.objects.create(profile_status="submitted", user=User.objects.create_user('excluded'),
                                    full_name='Asha Other', screening_status='new')
     params = {'sheet_name': 'asha', 'sheet_company': 'enter', 'sheet_designation': 'backend',
               'sheet_comments': 'called', 'sheet_reason': 'screening',

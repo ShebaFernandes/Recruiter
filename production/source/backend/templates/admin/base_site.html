@@ -1,19 +1,37 @@
 {% extends "admin/base.html" %}
 {% load static %}
-{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | ENTER Admin{% endblock %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | ENTER {% if request.is_workspace %}Workspace{% else %}Admin{% endif %}{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
 {% block extrahead %}{{ block.super }}
 <link rel="icon" type="image/png" sizes="16x16" href="{% static 'admin/enter/favicon-16.png' %}">
 <link rel="icon" type="image/png" sizes="32x32" href="{% static 'admin/enter/favicon-32.png' %}">
 <link rel="apple-touch-icon" sizes="180x180" href="{% static 'admin/enter/apple-touch-icon.png' %}">
 <link rel="stylesheet" href="{% static 'admin/enter/brand.css' %}">
+<link rel="stylesheet" href="{% static 'admin/enter/ivory.css' %}?v=10">
 <script defer src="{% static 'admin/enter/filter_toggle.js' %}"></script>
 <script defer src="{% static 'admin/enter/linkedin_links.js' %}"></script>
 {% endblock %}
 {% block branding %}
 <div id="site-name"><a class="enter-admin-brand" href="{% url 'admin:index' %}" aria-label="ENTER Administration">
 <svg viewBox="145 145 1110 310" role="img" aria-label="ENTER" focusable="false"><image href="{% static 'admin/enter/enter-wordmark.svg' %}" width="1400" height="600"></image></svg>
-<span>Administration</span></a></div>
+<span class="enter-admin-role">{{ enter_staff_role|default:"Admin" }}</span></a></div>
 {% endblock %}
 {% block nav-global %}{% endblock %}
 
 {% block userlinks %}{% if user.is_superuser %}<a href="{% url 'website-analytics' %}">Website Analytics</a> / {% endif %}{{ block.super }}{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% include "admin/enter/top_navigation.html" %}{% endblock %}
+
+{% block usertools %}{% if has_permission %}
+<div id="user-tools" class="enter-account-header">
+  {% if user.is_superuser %}<a class="enter-analytics-link" href="{% url 'website-analytics' %}">Analytics</a>{% endif %}
+  <details class="enter-account-menu">
+  <summary><span class="enter-account-name">{{ user.get_short_name|default:user.get_username }}</span><span class="enter-account-chevron" aria-hidden="true">⌄</span></summary>
+  <nav class="enter-account-links" aria-label="Account links">
+    <a href="{% url 'admin:enter_account_settings' %}">Account settings</a>
+    <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+  </nav>
+  </details>
+</div>
+{% endif %}{% endblock %}

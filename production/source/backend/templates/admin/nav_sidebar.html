@@ -16,19 +16,5 @@
       </table></div>
     {% endif %}
   {% endfor %}
-  <details class="enter-admin-tools">
-    <summary>Administration tools</summary>
-    {% for app in available_apps %}
-      <div class="module"><table>
-        <caption>{% if app.name == 'Recruitment workspace' %}Resumes and job catalog{% else %}{{ app.name }}{% endif %}</caption>
-        <tbody>
-        {% for model in app.models %}
-          {% if app.name != 'Recruitment workspace' or model.object_name == 'Resume' or model.object_name == 'OpportunityCatalog' %}
-            <tr class="model-{{ model.object_name|lower }}"><th scope="row"><a href="{{ model.admin_url }}"{% if model.admin_url == request.get_full_path %} aria-current="page"{% endif %}>{{ model.name }}</a></th></tr>
-          {% endif %}
-        {% endfor %}
-        </tbody>
-      </table></div>
-    {% endfor %}
-  </details>
+  {% if enter_team_access %}<div class="module"><table><caption>Team workspace</caption><tbody><tr><th scope="row"><a href="{% url 'admin:enter_team' %}"{% if request.path == '/admin/team/' %} aria-current="page"{% endif %}>Team</a></th></tr></tbody></table></div>{% endif %}
 </nav>

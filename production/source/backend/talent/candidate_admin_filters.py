@@ -7,7 +7,7 @@ from django.db.models import Q
 
 SIDEBAR_FILTER_KEYS = (
     "skill_terms", "min_years", "max_years", "college", "notice", "location_term",
-    "role_term", "ctc_kind", "min_ctc", "max_ctc", "profile_status__exact",
+    "role_term", "application_type", "ctc_kind", "min_ctc", "max_ctc", "profile_status__exact",
 )
 COLUMN_FILTER_KEYS = ("sheet_name", "sheet_contact", "sheet_company", "sheet_designation",
                       "sheet_comments", "sheet_reason", "sheet_status", "sheet_job",
@@ -17,6 +17,10 @@ FILTER_KEYS = SIDEBAR_FILTER_KEYS + COLUMN_FILTER_KEYS
 
 
 class CandidateFilterForm(forms.Form):
+    application_type = forms.ChoiceField(required=False, label="Application type", choices=(
+        ("", "All types"), ("network", "Opportunities not listed"),
+        ("opportunity", "Opportunities listed"),
+    ))
     sheet_name = forms.CharField(required=False, max_length=180, label="Name")
     sheet_contact = forms.CharField(required=False, max_length=200, label="Contact")
     sheet_company = forms.CharField(required=False, max_length=180, label="Current company")
@@ -86,6 +90,11 @@ class CandidateFilterForm(forms.Form):
         if not self.is_valid():
             return queryset.none()
         data = self.cleaned_data
+        if data["application_type"] == "network":
+            queryset = queryset.exclude(talent_network_role="")
+        elif data["application_type"] == "opportunity":
+            from .models import OpportunityApplication
+            queryset = queryset.filter(pk__in=OpportunityApplication.objects.values("candidate_id"))
         for key, field in (("sheet_name", "full_name"),
                            ("sheet_comments", "recruiter_comments"),
                            ("sheet_reason", "change_reason")):
@@ -178,7 +187,7 @@ class CandidateFilterForm(forms.Form):
         return queryset.filter(pk__in=matching)
 
 
-    def filter_careers_queryset(self, queryset, *, can_view_profiles):
+    def filter_careers_queryset(self, queryset, *, can_view_profiles, submitted_only=False):
         from django.db.models import Case, DecimalField, Value, When
         from django.db.models.functions import Cast
 
@@ -220,6 +229,8 @@ class CandidateFilterForm(forms.Form):
             profile_form = CandidateFilterForm({key: self.data.get(key, "")
                                                 for key in profile_keys})
             profiles = profile_form.filter_queryset(CandidateProfile.objects.all())
+            if submitted_only:
+                profiles = profiles.filter(profile_status="submitted")
             queryset = queryset.filter(email__in=profiles.values("email"))
         return queryset
 
@@ -248,7 +259,7 @@ def applied_filter_chips(query):
                                if x.strip()))
     for index, skill in enumerate(skills):
         add(skill, ['skill_terms'], skills[:index] + skills[index + 1:])
-    for key, label in [('profile_status__exact', 'Status'), ('role_term', 'Role'),
+    for key, label in [('application_type', 'Application type'), ('profile_status__exact', 'Status'), ('role_term', 'Role'),
                        ('location_term', 'Location'), ('notice', 'Notice'), ('college', 'College'),
                        ('sheet_name', 'Name'), ('sheet_contact', 'Contact'),
                        ('sheet_company', 'Company'), ('sheet_designation', 'Designation'),

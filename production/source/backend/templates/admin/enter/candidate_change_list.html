@@ -34,12 +34,13 @@
 .enter-resume-dialog h2{margin:0 45px 18px 0;font-size:16px;background:none;color:var(--body-fg)}
 .enter-resume-close{position:absolute;right:16px;top:14px;background:transparent;color:var(--body-fg);border:1px solid var(--hairline-color);border-radius:6px;padding:5px 9px;cursor:pointer}
 </style>
-<link rel="stylesheet" href="{% static 'admin/enter/candidate_filters.css' %}?v=compact-4">
-<script defer src="{% static 'admin/enter/candidate_filters.js' %}?v=compact-4"></script>
+<link rel="stylesheet" href="{% static 'admin/enter/candidate_filters.css' %}?v=aligned-ivory-2">
+<script defer src="{% static 'admin/enter/candidate_filters.js' %}?v=toolbar-aligned-3"></script>
 <link rel="stylesheet" href="{% static 'admin/enter/candidate_sheet.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'admin/enter/spreadsheet.css' %}?v=10">
 {% endblock %}
 
-{% block content_title %}<h1>{% if opts.model_name == "careerapplication" %}Career applications{% else %}All candidates{% endif %}</h1>{% endblock %}
+{% block content_title %}<h1>{% if opts.model_name == "careerapplication" %}Career applications{% else %}Candidates{% endif %}</h1>{% endblock %}
 
 {% block search %}
 <div class="enter-search-filters">{{ block.super }}
@@ -80,6 +81,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 <script defer src="{% static 'admin/enter/column_filters.js' %}?v=2"></script>
+<script defer src="{% static 'admin/enter/spreadsheet.js' %}?v=10"></script>
 <style>
 .enter-phone-copy{position:relative;display:inline-flex}.enter-phone-copy button{display:none;position:absolute;left:0;top:100%;z-index:5;white-space:nowrap;padding:7px;border:1px solid var(--hairline-color);background:var(--body-bg);color:var(--body-fg);cursor:pointer}
 .enter-phone-copy:hover button,.enter-phone-copy:focus-within button{display:block}
@@ -98,6 +100,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <div role="alert">{{ candidate_filters.non_field_errors }}</div>
 <section><h3>Profile &amp; Skills</h3>
 {% if request.user.is_superuser %}<div>{{ f.profile_status__exact.label_tag }}<span class="enter-filter-select">{{ f.profile_status__exact }}</span>{{ f.profile_status__exact.errors }}</div>{% endif %}
+{% if opts.model_name == "candidateprofile" %}<div>{{ f.application_type.label_tag }}<span class="enter-filter-select">{{ f.application_type }}</span>{{ f.application_type.errors }}</div>{% endif %}
 <div><label for="{{ f.role_term.id_for_label }}">Role / designation</label>{{ f.role_term }}{{ f.role_term.errors }}</div>
 <div>{{ f.skill_terms.label_tag }}{{ f.skill_terms }}{{ f.skill_terms.errors }}<small id="enter-skill-help">Match all skills. Java excludes JavaScript.</small></div>
 </section>

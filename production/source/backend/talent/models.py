@@ -16,6 +16,21 @@ def candidate_photo_path(instance, filename):
     return f"candidate-photos/{instance.candidate_id}/{uuid.uuid4().hex}{extension}"
 
 
+class StaffMembership(models.Model):
+    sections = models.JSONField(default=list, blank=True)
+    class Role(models.TextChoices):
+        ADMIN = "admin", "Admin"
+        MEMBER = "member", "Member (Recruiter)"
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="staff_membership")
+    role = models.CharField(max_length=10, choices=Role.choices)
+    assigned_by = models.ForeignKey(
+        User, on_delete=models.PROTECT, related_name="assigned_staff_members"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
 class UserRole(models.Model):
     class Role(models.TextChoices):
         RECRUITER = "recruiter", "Recruiter"

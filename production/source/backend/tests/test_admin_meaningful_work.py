@@ -1,6 +1,6 @@
 import pytest
 from django.contrib.auth.models import Permission, User
-from django.test import Client
+from tests.workspace_client import WorkspaceClient as Client
 from django.urls import reverse
 from talent.models import CandidateProfile
 
@@ -13,7 +13,7 @@ def test_saved_answer_visible_only_to_authorized_staff(settings, allowed):
         **settings.STORAGES,
         'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
     }
-    candidate = CandidateProfile.objects.create(
+    candidate = CandidateProfile.objects.create(profile_status="submitted", 
         user=User.objects.create_user('synthetic-candidate'),
         full_name='Synthetic Candidate',
         meaningful_work='Built a platform.\n<script>private answer</script>',
@@ -51,7 +51,7 @@ def test_candidate_form_values_are_clear_and_zero_values_are_preserved(settings)
         **settings.STORAGES,
         'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
     }
-    candidate = CandidateProfile.objects.create(
+    candidate = CandidateProfile.objects.create(profile_status="submitted", 
         user=User.objects.create_user('form-candidate', email='login@example.test'),
         full_name='Form Candidate', email='submitted@example.test', phone='9876543210',
         total_experience=0, experience_provenance='candidate_claim',

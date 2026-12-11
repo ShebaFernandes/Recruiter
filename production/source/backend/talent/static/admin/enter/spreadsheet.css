@@ -1,0 +1,79 @@
+.sheet-toolbar{display:flex;align-items:center;gap:0;border:1px solid var(--hairline-color);border-bottom:0;border-radius:5px 5px 0 0;height:34px;background:var(--body-bg);font-size:11px}
+.sheet-coordinate{box-sizing:border-box;width:74px;padding:0 10px;border-right:1px solid var(--hairline-color);color:var(--link-fg);font-variant-numeric:tabular-nums;font-weight:600;flex:none}
+.sheet-toolbar .sheet-value{box-sizing:border-box;flex:1;min-width:0;height:32px;border:0;background:transparent;color:var(--body-fg);font-size:12px;padding:5px 10px;border-radius:0;outline:none}
+.sheet-toolbar button{border:0;border-left:1px solid var(--hairline-color);border-radius:0;padding:0 12px;height:32px;background:none;color:var(--body-fg);font:inherit;cursor:pointer;white-space:nowrap}
+.sheet-toolbar button:hover{background:var(--darkened-bg)}.sheet-toolbar button:disabled{opacity:.4;cursor:default}
+#changelist .results:has(.enter-spreadsheet){border-radius:0;border-color:var(--hairline-color);max-height:calc(100dvh - 300px);min-height:180px;scrollbar-width:thin}
+#changelist #result_list.enter-spreadsheet{table-layout:fixed;min-width:0;border-collapse:separate;border-spacing:0}
+#changelist #result_list.enter-spreadsheet thead th{box-sizing:border-box;position:sticky;top:0;background:var(--darkened-bg);padding:0 10px 7px;height:52px;border-right:1px solid var(--hairline-color);border-bottom:1px solid var(--hairline-color);overflow:hidden}
+#changelist #result_list.enter-spreadsheet thead .text{height:26px;max-width:calc(100% - 2px);font-size:11px;font-weight:500;gap:4px}
+#changelist #result_list.enter-spreadsheet thead .text>a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0}
+#changelist #result_list.enter-spreadsheet .sheet-letter{display:block;width:100%;height:18px;border:0;background:none;color:var(--body-quiet-color);padding:2px 0 0;text-align:left;font-size:9px;font-weight:500;cursor:pointer;line-height:1}
+#changelist #result_list.enter-spreadsheet .sheet-letter:hover{color:var(--link-fg)}
+#changelist #result_list.enter-spreadsheet td{position:relative;box-sizing:border-box;min-width:0;max-width:none;height:32px;padding:0 8px;font-size:12px;line-height:30px;white-space:nowrap;border-right:1px solid var(--hairline-color);border-bottom:1px solid var(--hairline-color);outline:none;background:var(--body-bg);vertical-align:middle;cursor:cell}
+#changelist #result_list.enter-spreadsheet tbody tr:nth-child(even),#changelist #result_list.enter-spreadsheet tbody tr:hover{background:var(--body-bg)}
+#changelist #result_list.enter-spreadsheet tbody tr:last-child td{border-bottom:1px solid var(--hairline-color)}
+#changelist #result_list.enter-spreadsheet .sheet-display,#changelist #result_list.enter-spreadsheet .enter-sheet-cell{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:30px;line-height:30px;scrollbar-width:none}
+#changelist #result_list.enter-spreadsheet .sheet-display div,#changelist #result_list.enter-spreadsheet .sheet-display p{display:inline;margin:0}
+#changelist #result_list.enter-spreadsheet .sheet-display .enter-profile-links{display:flex;align-items:center;height:30px}
+#changelist #result_list.enter-spreadsheet .field-profile_links .sheet-display,#changelist #result_list.enter-spreadsheet .field-profile_links .enter-sheet-cell{overflow:visible}
+#changelist #result_list.enter-spreadsheet .sheet-source{display:none!important}
+#changelist #result_list.enter-spreadsheet .sheet-row-number,#changelist #result_list.enter-spreadsheet .sheet-corner{box-sizing:border-box;position:sticky;left:0;min-width:40px;max-width:40px;width:40px;padding:0 8px;background:var(--darkened-bg);color:var(--body-quiet-color);font-size:10px;font-weight:400;text-align:right;border-right:1px solid var(--hairline-color);border-bottom:1px solid var(--hairline-color);cursor:pointer;z-index:3}
+#changelist #result_list.enter-spreadsheet .sheet-corner{z-index:6;top:0;padding:0;text-align:center}
+.sheet-corner button{width:100%;height:100%;background:none;border:0;color:var(--body-quiet-color);cursor:pointer}
+#changelist #result_list.enter-spreadsheet td.sheet-selected{background:color-mix(in srgb,var(--body-bg) 90%,var(--link-fg))}
+#changelist #result_list.enter-spreadsheet td.sheet-active{outline:2px solid var(--link-fg);outline-offset:-2px;z-index:1}
+.sheet-column-resize{position:absolute;right:-1px;top:0;bottom:0;width:7px;cursor:col-resize;z-index:7;touch-action:none}
+.sheet-column-resize:hover,.sheet-column-resize:focus{background:var(--link-fg);opacity:.5;outline:none}
+body.sheet-resizing,body.sheet-resizing *{cursor:col-resize!important;user-select:none!important}
+.sheet-status{padding:7px 9px;background:var(--darkened-bg);border:1px solid var(--hairline-color);border-top:0;border-radius:0 0 5px 5px;font-size:10px;line-height:1.4;color:var(--body-quiet-color)}
+#changelist:has(.enter-spreadsheet) .paginator input[type=submit]{display:none}
+.sheet-editor{position:fixed;z-index:250;box-sizing:border-box;width:290px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:12px;background:var(--body-bg);color:var(--body-fg);border:1px solid var(--link-fg);border-radius:5px;box-shadow:0 5px 22px #0002;font-size:12px}
+.sheet-editor>strong{display:block;font-size:11px;margin-bottom:10px;font-weight:600}
+.sheet-editor label{display:block;font-size:11px;color:var(--body-quiet-color);margin-top:8px}
+.sheet-editor input,.sheet-editor textarea,.sheet-editor select{display:block;width:100%;box-sizing:border-box;padding:6px 8px;margin-top:4px;border:1px solid var(--hairline-color);border-radius:4px;background:var(--body-bg);color:var(--body-fg);font:12px/1.4 var(--font-family-primary)}
+.sheet-editor textarea{resize:none}.sheet-editor small{display:block;margin-top:3px;font-size:10px}.sheet-editor input:focus,.sheet-editor textarea:focus,.sheet-editor select:focus{outline:1px solid var(--link-fg);border-color:var(--link-fg)}
+.sheet-editor .sheet-edit-error{margin:7px 0 0;font-size:11px;color:var(--error-fg)}.sheet-editor .sheet-edit-error:empty{display:none}
+.sheet-edit-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.sheet-edit-actions button{padding:6px 10px;background:var(--darkened-bg);color:var(--body-fg);border:1px solid var(--hairline-color);border-radius:4px;font-size:11px;cursor:pointer}.sheet-edit-actions button[type=submit]{background:var(--button-bg);color:var(--button-fg);border-color:var(--button-bg)}
+.sheet-editor select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23839199' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:27px}
+.sheet-editor input[type=number]{appearance:textfield;-moz-appearance:textfield}.sheet-editor input[type=number]::-webkit-inner-spin-button,.sheet-editor input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+#changelist #result_list.enter-spreadsheet{--sheet-gridline:color-mix(in srgb,var(--body-bg) 83%,var(--body-fg))}
+#changelist #result_list.enter-spreadsheet td,#changelist #result_list.enter-spreadsheet thead th,#changelist #result_list.enter-spreadsheet .sheet-row-number{border-color:var(--sheet-gridline)}
+
+/* Keep all spreadsheet actions together without moving the side-panel anchor. */
+#changelist .sheet-toolbar #enter-candidate-filter-btn{position:static;display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;margin:0;padding:0 12px;border:0;border-left:1px solid var(--hairline-color);border-radius:0;background:transparent;font-size:11px;white-space:nowrap}
+#changelist .sheet-toolbar #enter-candidate-filter-btn:hover,#changelist .sheet-toolbar #enter-candidate-filter-btn[aria-expanded=true]{background:var(--darkened-bg)}
+#changelist:has(.sheet-toolbar) .enter-search-filters #toolbar{max-width:100%}
+
+/* Notes are edited in their spreadsheet cell. */
+#changelist #result_list.enter-spreadsheet td.sheet-editing{padding:0;white-space:normal;overflow:visible}
+.sheet-editing>.sheet-display{display:none}
+.sheet-editor.sheet-inline-editor{position:relative;inset:auto;width:100%;max-width:none;max-height:none;padding:0;border:0;border-radius:0;box-shadow:none;overflow:visible;background:var(--body-bg)}
+.sheet-inline-editor>strong,.sheet-inline-editor .sheet-edit-actions{display:none}
+.sheet-inline-editor label{margin:0;font-size:0}
+.sheet-editor.sheet-inline-editor textarea{margin:0;padding:7px 8px;min-height:32px;border:0;border-radius:0;font:12px/1.4 var(--font-family-primary);white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;resize:none;box-shadow:none}
+.sheet-inline-editor .sheet-edit-error{padding:4px 8px}
+#changelist #result_list.enter-spreadsheet td.field-recruiter_comments .sheet-display,#changelist #result_list.enter-spreadsheet td.field-internal_note .sheet-display,#changelist #result_list.enter-spreadsheet td.field-change_reason .sheet-display{white-space:pre-wrap;overflow-wrap:anywhere;max-height:none}
+
+.sheet-editor.sheet-inline-editor select{margin:0;width:100%;min-height:32px;border:0;border-radius:0;font-size:12px}
+
+#changelist #result_list.enter-spreadsheet .sheet-status-select{display:block!important;width:100%;min-width:100px;height:30px;margin:0;padding:4px 26px 4px 7px;font-size:12px;border:1px solid var(--hairline-color);border-radius:4px;background-color:var(--body-bg)}
+.sheet-status-select+.sheet-display{display:none}
+
+#changelist #result_list.enter-spreadsheet td:has(.sheet-status-select)>.sheet-display{display:none}
+#changelist #result_list.enter-spreadsheet .sheet-status-select{height:26px;min-height:26px;padding:3px 22px 3px 7px;font-size:11px;line-height:18px;border-color:var(--enter-line);background-color:var(--enter-paper);appearance:auto;background-image:none;cursor:pointer}
+#changelist #result_list.enter-spreadsheet td:has(.sheet-status-select){padding:3px 6px}
+
+/* Notes share the cell surface, padding, and type rather than a nested form. */
+#changelist #result_list.enter-spreadsheet td.sheet-editing>.sheet-display{display:none}
+#changelist #result_list.enter-spreadsheet td.sheet-editing{vertical-align:top;line-height:normal;background:var(--enter-paper)}
+#changelist #result_list.enter-spreadsheet .sheet-inline-editor{margin:0;padding:0;box-shadow:none;border:0;border-radius:0;background:transparent;line-height:normal}
+#changelist #result_list.enter-spreadsheet .sheet-inline-editor label{display:contents}
+#changelist #result_list.enter-spreadsheet .sheet-inline-editor textarea{display:block;width:100%;margin:0;padding:7px 8px;min-height:32px;max-height:180px;border:0;border-radius:0;background:transparent;outline:none;box-shadow:none;font:12px/18px var(--font-family-primary);overflow-y:auto;resize:none}
+#changelist #result_list.enter-spreadsheet td:is(.field-recruiter_comments,.field-internal_note,.field-change_reason)>.sheet-display{padding:6px 0;line-height:18px;box-sizing:border-box;min-height:30px;white-space:pre-wrap;overflow-wrap:anywhere;text-overflow:clip}
+#changelist #result_list.enter-spreadsheet .sheet-inline-editor .sheet-edit-error{margin:0;padding:4px 8px;line-height:16px}
+
+/* Use column names without the extra spreadsheet letter row. */
+#changelist #result_list.enter-spreadsheet .sheet-letter{display:none}
+#changelist #result_list.enter-spreadsheet thead th{height:36px;padding-top:4px;padding-bottom:4px}

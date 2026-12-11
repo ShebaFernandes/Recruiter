@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 from django.contrib import admin
 from django.contrib.auth.models import User
-from django.test import Client
+from tests.workspace_client import WorkspaceClient as Client
 from django.urls import reverse
 from talent.admin_resume_columns import ordered_skills, resume_column_values
 from talent.models import CandidateProfile, Resume

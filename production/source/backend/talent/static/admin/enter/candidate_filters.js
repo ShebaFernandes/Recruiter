@@ -24,11 +24,14 @@ document.addEventListener('DOMContentLoaded',()=>{
  const positionDrawer=()=>{
   const header=document.querySelector('.breadcrumbs')||document.getElementById('header');
   const table=document.querySelector('#changelist .results');
-  const toolbar=document.querySelector('.enter-filter-toolbar');
+  const toolbar=document.querySelector('.sheet-toolbar')||document.querySelector('.enter-filter-toolbar');
   const top=window.matchMedia('(min-width:1100px)').matches
-   ? (table?table.getBoundingClientRect().top:toolbar?toolbar.getBoundingClientRect().bottom+8:12)
+   ? (toolbar?toolbar.getBoundingClientRect().top:table?table.getBoundingClientRect().top:12)
    : (header?header.getBoundingClientRect().bottom+12:12);
   drawer.style.setProperty('--enter-filter-top',Math.min(Math.max(top,12),Math.max(12,window.innerHeight-240))+'px');
+  const searchRow=document.querySelector('.enter-search-filters');
+  const edge=(searchRow||button).getBoundingClientRect().right;
+  drawer.style.setProperty('--enter-filter-right',Math.max(12,window.innerWidth-edge)+'px');
  };
  positionDrawer();window.addEventListener('resize',positionDrawer);window.addEventListener('scroll',positionDrawer,{passive:true});
 

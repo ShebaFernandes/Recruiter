@@ -1,0 +1,6 @@
+{% extends "admin/base_site.html" %}{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/enter/account.css' %}?v=3">{% endblock %}
+{% block content %}<div class="account-settings">
+<section class="account-section"><h2>Profile</h2><dl>{% if user.get_full_name %}<div><dt>Name</dt><dd>{{ user.get_full_name }}</dd></div>{% endif %}<div><dt>Email</dt><dd>{{ user.email|default:user.get_username }}</dd></div><div><dt>Role</dt><dd><span class="account-role">{{ enter_staff_role }}</span></dd></div></dl></section>
+<section class="account-section"><h2>Security</h2><div class="account-security"><strong>Password</strong>{% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">Change password</a>{% endif %}</div></section>
+</div>{% endblock %}

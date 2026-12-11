@@ -1,0 +1,7 @@
+<nav class="enter-workspace-nav" aria-label="Workspace navigation">
+{% for app in available_apps %}{% if app.name == 'Recruitment workspace' %}{% for model in app.models %}
+{% if model.object_name == 'CandidateProfile' or model.object_name == 'CareerApplication' or model.object_name == 'HiringEnquiry' or model.object_name == 'EmployeeTransitionEnquiry' %}
+<a href="{{ model.admin_url }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>{{ model.name }}</a>
+{% endif %}{% endfor %}{% endif %}{% endfor %}
+{% if enter_team_access %}<a href="{% url 'admin:enter_team' %}"{% if '/admin/team/' in request.path %} aria-current="page"{% endif %}>Team</a>{% endif %}
+</nav>

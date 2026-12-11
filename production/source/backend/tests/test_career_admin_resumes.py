@@ -4,7 +4,7 @@ import pytest
 from django.contrib.admin.models import LogEntry
 from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import Client
+from tests.workspace_client import WorkspaceClient as Client
 from django.urls import reverse
 from docx import Document
 from talent.models import CareerApplication
@@ -125,7 +125,7 @@ def test_malformed_docx_preview_fails_safely(admin_client):
 def candidate_resume(filename="resume.pdf", content=b"%PDF-1.4 synthetic resume"):
     from talent.models import CandidateProfile, Resume
 
-    profile = CandidateProfile.objects.create(
+    profile = CandidateProfile.objects.create(profile_status="submitted", 
         user=User.objects.create_user("synthetic-candidate"), full_name="Synthetic Candidate"
     )
     resume = Resume.objects.create(

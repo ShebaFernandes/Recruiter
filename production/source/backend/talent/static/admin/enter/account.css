@@ -1,0 +1,10 @@
+.account-settings{max-width:480px;box-sizing:border-box;padding:16px 18px;background:var(--enter-paper);border:1px solid #e3e6e0;border-radius:6px}
+.account-section{margin:0;padding:0;border:0;background:none}
+.account-section+.account-section{margin-top:14px;padding-top:13px;border-top:1px solid var(--enter-line)}
+.account-section h2{font-size:11px;font-weight:600;line-height:16px;margin:0 0 9px;color:var(--enter-ink)}
+.account-section dl{margin:0}.account-section dl>div{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;font-size:12px;line-height:18px}
+.account-section dt{color:var(--enter-muted);font-weight:400}.account-section dd{margin:0;overflow-wrap:anywhere}
+.account-role{display:inline-block;padding:2px 7px;border-radius:3px;background:var(--enter-stone);font-size:10px;line-height:17px;color:var(--enter-muted)}
+.account-security{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:28px}.account-security strong{font-size:12px;font-weight:400;line-height:18px}
+.account-security a{font-size:11px;line-height:16px;white-space:nowrap;padding:6px 9px;border-radius:4px;background:var(--enter-stone);color:var(--enter-ink)}.account-security a:hover{background:#e6e9e3;text-decoration:none}
+@media(max-width:500px){.account-settings{max-width:100%;padding:14px}.account-security{gap:10px}.account-section dl>div{grid-template-columns:54px minmax(0,1fr);gap:8px}}

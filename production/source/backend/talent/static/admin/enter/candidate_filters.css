@@ -1,4 +1,4 @@
-#changelist #changelist-filter[data-candidate-drawer]{position:fixed;inset:var(--enter-filter-top,100px) 12px auto auto;height:auto;max-height:calc(100vh - var(--enter-filter-top,100px) - 12px);max-height:calc(100dvh - var(--enter-filter-top,100px) - 12px);margin:0;z-index:200;width:min(300px,100vw);padding:0;overflow:hidden;background:var(--body-bg);color:var(--body-fg);box-sizing:border-box}
+#changelist #changelist-filter[data-candidate-drawer]{position:fixed;inset:var(--enter-filter-top,100px) var(--enter-filter-right,12px) auto auto;height:auto;max-height:calc(100vh - var(--enter-filter-top,100px) - 12px);max-height:calc(100dvh - var(--enter-filter-top,100px) - 12px);margin:0;z-index:200;width:min(300px,100vw);padding:0;overflow:hidden;background:var(--body-bg);color:var(--body-fg);box-sizing:border-box}
 body.enter-filter-open #changelist-filter[data-candidate-drawer]{display:flex;flex-direction:column}
 .enter-filter-header{position:relative;padding:9px 12px;border-bottom:1px solid var(--hairline-color);flex-shrink:0}
 #changelist-filter[data-candidate-drawer] h2{font-size:14px;font-weight:600;background:none;color:var(--body-fg);padding:0;margin:0;text-transform:none;letter-spacing:0}
@@ -82,3 +82,7 @@ body:has([data-candidate-drawer]) #enter-filter-btn{display:none!important}
 @media(min-width:1100px){
  body.enter-candidate-drawer-open .enter-search-filters{width:calc(100% + 320px)}
 }
+
+/* Open in place: translated fixed panels can briefly leave their viewport anchor. */
+body.enter-filter-open #changelist-filter[data-candidate-drawer]{animation:none;transform:none}
+#changelist:has([data-candidate-drawer]){overflow:visible}

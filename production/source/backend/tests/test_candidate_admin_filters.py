@@ -1,6 +1,6 @@
 import pytest
 from django.contrib.auth.models import Permission, User
-from django.test import Client
+from tests.workspace_client import WorkspaceClient as Client
 from django.urls import reverse
 from talent.models import CandidateProfile
 

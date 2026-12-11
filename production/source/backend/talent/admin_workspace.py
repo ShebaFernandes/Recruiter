@@ -31,6 +31,7 @@ from .admin import (
     OpportunityApplicationAdmin as OriginalApplicationAdmin,
 )
 from .admin_resume_columns import ordered_skills, resume_column_values
+from .admin_sheet_editing import SpreadsheetEditingMixin
 from .candidate_admin_filters import (
     FILTER_KEYS,
     SIDEBAR_FILTER_KEYS,
@@ -39,6 +40,7 @@ from .candidate_admin_filters import (
     applied_filter_chips,
 )
 from .contact_fields import display_lpa
+from .staff_sections import candidate_scope
 from .opportunity_views import OPPORTUNITY_IDS
 from .serializers import CandidateProfileSerializer
 
@@ -169,7 +171,7 @@ class CandidateApplicationPathFilter(admin.SimpleListFilter):
         return queryset
 
 
-class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
+class CandidateAdmin(SpreadsheetEditingMixin, CompactListAdminMixin, ImmutableAdmin):
     list_per_page = 500
     empty_value_display = ""
     list_editable = ("recruiter_comments", "change_reason", "screening_status")
@@ -317,7 +319,8 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         columns = list(super().get_list_display(request))
         if not request.user.is_superuser:
             columns.remove("profile_status")
-        application_path = request.GET.get("application_path")
+            columns.remove("submitted_at")
+        application_path = request.GET.get("application_type") or request.GET.get("application_path")
         if application_path == "opportunity":
             columns.insert(columns.index("profile_links") + 1, "applied_jobs")
         elif application_path == "network":
@@ -339,7 +342,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
     def get_list_filter(self, request):
         filters = super().get_list_filter(request)
         return filters if request.user.is_superuser else tuple(
-            item for item in filters if item != "profile_status"
+            item for item in filters if item not in {"profile_status", "submitted_at"}
         )
 
     search_fields = ("=id", "=user__id", "full_name", "email", "user__email", "phone", "headline")
@@ -509,7 +512,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
             preference_fields.append("build_lead_preference")
         groups.append(("Preferences and compensation", {"fields": tuple(preference_fields)}))
         application_fields = ["profile_status"] if request.user.is_superuser else []
-        if obj and obj.submitted_at:
+        if request.user.is_superuser and obj and obj.submitted_at:
             application_fields.append("submitted_at")
         if obj and obj.talent_network_role.strip() not in ("", "Not specified"):
             application_fields.append("network_job")
@@ -1004,7 +1007,19 @@ class CareerPositionFilter(admin.SimpleListFilter):
         return queryset.filter(position=value) if value else queryset
 
 
-class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
+class CareersAdmin(SpreadsheetEditingMixin, ReviewAdmin, OriginalCareerAdmin):
+    def get_list_display(self, request):
+        columns = super().get_list_display(request)
+        return columns if request.user.is_superuser else tuple(
+            column for column in columns if column != "created_at"
+        )
+
+    def get_list_filter(self, request):
+        filters = super().get_list_filter(request)
+        return filters if request.user.is_superuser else tuple(
+            item for item in filters if item != "created_at"
+        )
+
     list_per_page = 500
     empty_value_display = ""
     change_list_template = "admin/enter/candidate_change_list.html"
@@ -1021,7 +1036,8 @@ class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
         queryset = super().get_queryset(request)
         if request.path_info == reverse("admin:talent_careerapplication_changelist"):
             queryset = CandidateFilterForm(request.GET).filter_careers_queryset(
-                queryset, can_view_profiles=request.user.has_perm("talent.view_candidateprofile")
+                queryset, can_view_profiles=request.user.has_perm("talent.view_candidateprofile"),
+                submitted_only=not request.user.is_superuser
             )
         return queryset
 
@@ -1044,6 +1060,7 @@ class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
                     "resumes", queryset=models.Resume.objects.order_by("-uploaded_at", "-pk")[:1],
                     to_attr="admin_column_resumes",
                 ))
+            profiles = candidate_scope(request.user, profiles)
             mapping = {profile.email.casefold(): profile for profile in profiles}
             for row in rows:
                 row._sheet_profile = mapping.get(row.email.casefold())
@@ -1104,13 +1121,13 @@ class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
     def education_display(self, obj):
         return self.profile_column(obj, "education_display")
 
-    @admin.display(description="Current CTC (LPA)")
+    @admin.display(description="Current CTC")
     def current_ctc_lpa(self, obj):
-        return display_lpa(obj.current_ctc)
+        return display_lpa(obj.current_ctc) if obj.current_ctc is not None else ""
 
-    @admin.display(description="Expected CTC (LPA)")
+    @admin.display(description="Expected CTC")
     def expected_ctc_lpa(self, obj):
-        return display_lpa(obj.expected_ctc)
+        return display_lpa(obj.expected_ctc) if obj.expected_ctc is not None else ""
 
     list_display = (
         "name_link", "profile_links", "applied_position", "company_display",
@@ -1161,7 +1178,8 @@ class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
         return [
             f
             for f in self.fields
-            if f != "download_resume" or request.user.has_perm("talent.download_career_resume")
+            if (f != "download_resume" or request.user.has_perm("talent.download_career_resume"))
+            and (f != "created_at" or request.user.is_superuser)
         ]
 
     @admin.display(description="Name", ordering="name")
@@ -1176,7 +1194,7 @@ class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
         return career_position_title(obj.position or (
             obj.motivation.splitlines()[0][10:]
             if obj.motivation.startswith("Position: ")
-            else "Not collected on this legacy submission"
+            else ""
         ))
 
     @admin.display(description="Resume")
@@ -1544,24 +1562,7 @@ def install_workspace(site):
                         (item for item in items if item["object_name"] == "CandidateProfile"), None
                     )
                     if candidates:
-                        candidates["name"] = "All candidates"
-                        index = items.index(candidates) + 1
-                        items[index:index] = [
-                            {
-                                **candidates,
-                                "name": "Opportunities not listed",
-                                "object_name": "TalentNetworkCandidates",
-                                "admin_url": candidates["admin_url"] + "?application_path=network",
-                            },
-                            {
-                                **candidates,
-                                "name": "Opportunities listed",
-                                "object_name": "ListedJobCandidates",
-                                "admin_url": (
-                                    candidates["admin_url"] + "?application_path=opportunity"
-                                ),
-                            },
-                        ]
+                        candidates["name"] = "Candidates"
                 if title == "Recruitment workspace" and permitted(
                     request, models.OpportunityApplication
                 ):

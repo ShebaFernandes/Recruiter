@@ -885,3 +885,11 @@ class GoogleSignupEvidenceAdmin(ReadOnlyForStaffAdminMixin, admin.ModelAdmin):
 from .admin_workspace import install_workspace  # noqa: E402
 
 install_workspace(admin.site)
+
+from .staff_team import install_team  # noqa: E402
+
+install_team(admin.site)
+
+from .staff_sections import install_section_guards  # noqa: E402
+
+install_section_guards(admin.site)
