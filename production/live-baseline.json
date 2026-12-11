@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-11T12:11:34.389594+00:00",
+  "checked_at_utc": "2026-12-11T12:17:40.737010+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -8,8 +8,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:admin-menu-20261211-r1",
-      "image_id": "sha256:cc141a2b50de1a5a5e8203ba93a3462661f4e15e5c7466aabf735bbb7902b374"
+      "image_reference": "enter-backend:company-empty-20261211-r1",
+      "image_id": "sha256:0a388fe2c53d201e18ef4cae9bb61283a5ed9463502220a71e9412c004893dab"
     }
   ],
   "all_frontend_public_hashes": {
@@ -617,8 +617,8 @@
     "tests/test_admin_resume_columns.py": "02e208a44752ba291845894d6e49d6aa96f16b7c53c1258f44a32810c4e15c82",
     "tests/test_opportunity_applications.py": "312f267a5b852a151fa5cbd68f5ba62712f331fa4f56a95df902078e3b176814",
     "tests/test_admin_sheet_workflow.py": "18337d043ada21a89f1f1c5ac861e7c22e3274d83836e56f8f05ff7b52c692a7",
-    "tests/test_workspace_routes.py": "355c0dd54e9fb3f0b97b5697704d6610e2898dced09e97b9186f06fb31da4d6d",
-    "tests/test_staff_team.py": "0932072e8663d65fec2401136282943ea34cddbfd1e4b44f81a183372b55c9b2",
+    "tests/test_workspace_routes.py": "ad18c2094153f0be4b2b3307904d86a214823ccc3deff5c0a7e8ae6081bff8ae",
+    "tests/test_staff_team.py": "d4ddd37126f38ccb3152458d4279b4f7e7bc0f9f67b765a164a3f2835c4a5a90",
     "tests/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
     "tests/legal_helpers.py": "e62ef7394320d1fbb9173e5e709ddb4de148ac0b56fec04373804071153d6f65",
     "tests/test_job_email_alerts.py": "433ff1b975fb88987b7f9b30ea852682c50ad236121428660ceb2e10109368c1",
@@ -667,7 +667,7 @@
     "talent/search_understanding.py": "a1062b58f24b4dfd2e12b241efb5bccdbe6cac584e0dd4826d67b7e0e8d0a314",
     "talent/intelligence_views.py": "da366a9ee2a4bb15c14519d749b8917ffff8ed2d8c15c17a528117830b942d44",
     "talent/job_alert_readiness.py": "7616739bbfd9aa7bc42dd6f8243504fbf7f63c6416b6c57dda3e673a04817e51",
-    "talent/admin_workspace.py": "de73648f76bd9cf72ae95f58a0334cb71ede9543822d44e295cd4fce90d6de55",
+    "talent/admin_workspace.py": "92f025b41a559b01f8b0a72b35fa0c7e29b657539d9e9739b4886aea488fd9e0",
     "talent/ownership_guard.py": "e961dd98b04c8f9de6d1112cd723331fb3655f215abd82bcb055ae2de7fcfa75",
     "talent/engineering_prompt.py": "39c53ad038e53ca2a44cc4ae641cc75b969a29d95a5be44be6edaa3a8e117dc4",
     "talent/role_alert_delivery.py": "c45c848aeb052d1babcbf4b9ba7aa1b02ef8bb16cfc85f2caa2d717bce615f08",
@@ -694,7 +694,7 @@
     "talent/admin_resume_columns.py": "12f943122e19bb767fde831da9c2cf8980faa3d674a59dbf4e03f02390f9eb0e",
     "talent/capability_guard.py": "6c3b4a27b2635ffe9d1e176ca0e351a6e887024eca2355c2c2dffd6c86acc05a",
     "talent/employment_reconciliation.py": "49e4bfdf0691ce391a6ac1e7b294fb944254b8791af87c239b012295c6b62c72",
-    "talent/staff_sections.py": "9e9fa7251b61e88e7186cbb13c83468944b3a87f235feb2dc6e2eb36588b0973",
+    "talent/staff_sections.py": "207c148d8f94971300d550a132c046911fa3e1ff054e36491367aa5663468c0c",
     "talent/admin_access.py": "1ad953e7d27dfc636cec52fe6c3225c0b9c7003104cc44edbfbc9c46918c2010",
     "talent/support_views.py": "ca9e1d1fd61d0230265c7e1c4f90aa9074748ec097e515d379218ebebf4f6924",
     "talent/resume_field_quality.py": "a988a5be26fc8cc694523b645bfd1f58cae7a0d72ca245ea72cc8ad757ee6ec6",
@@ -2741,7 +2741,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "aec1715f78d1fcfe360a00888be9d07ed4386a98659e8aaddd6f96ff2dce1413",
+  "compose_sha256": "b8900c5b891d760fbddc14bdf2684a65d96629bcf1fd621d916dfe09e01aca97",
   "backup_verifier_sha256": "e0da9706e7706fb21f87a33b99945fa9f51e7684a41762e4deda4ad1a91d53cc",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
@@ -2949,8 +2949,8 @@
     }
   },
   "analytics_keyless_verified": true,
-  "source_revision": "b95cdc43a13dffddfa041692bf9dee36238ca720",
+  "source_revision": "27b51cd2416bb1e4a30a8980c8eb080405d45180",
   "analytics_environment_and_readonly_mount_added": true,
-  "release": "enter-admin-menu-20261211-r1",
+  "release": "enter-company-empty-20261211-r1",
   "gateway_sha256": "c44c821629df8ff740928a61823f3abf68db37edb283ed81f8643d2336b7a0cc"
 }

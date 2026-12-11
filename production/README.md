@@ -278,3 +278,19 @@ backup/readback/isolated restore, live sheet/role checks, Company Enquiries deni
 health and browser menu verification. All 48 job records and unrelated service
 identities/start times were preserved. Evidence and rollback configuration:
 `/var/lib/enter-admin-menu-20261211-r1/`.
+
+## Company Enquiries retained with hidden contents — 11 December 2026
+
+The user clarified that Company Enquiries should remain visible with an empty
+page and all stored records preserved. Deployed `enter-company-empty-20261211-r1`
+from source commit `27b51cd2416bb1e4a30a8980c8eb080405d45180` to implement that
+confirmed behavior. Navigation and section access choices are restored, while
+HiringEnquiry admin querysets return no rows (including direct detail/attachment
+lookups). Employee Layoff Support querysets retain their existing behavior.
+No records, attachments, permissions, schema, public enquiry submission or gateway
+settings were changed. The candidate Log in menu from the previous release stays
+live with the exact same frontend image/files. Validation: 387 backend tests,
+689 frontend tests, lint/build/assets, live empty-section and browser checks,
+backup/readback/isolated restore, health, roles and fingerprints. All 48 jobs and
+unrelated service identities/start times are unchanged. Evidence and rollback:
+`/var/lib/enter-company-empty-20261211-r1/`.
