@@ -55,3 +55,13 @@ it('does not treat touch input as a hover', () => {
   const enter=new Event('pointerover',{bubbles:true});Object.defineProperty(enter,'pointerType',{value:'touch'})
   fireEvent(menu,enter);expect(menu.open).toBe(false)
 })
+
+
+it('places candidate login below opportunities in desktop and mobile menus', () => {
+  const {container} = render(<Landing choose={vi.fn()} />)
+  for (const menu of container.querySelectorAll('.ce-candidates-menu__items')) {
+    const links = within(menu as HTMLElement).getAllByRole('link', {hidden: true})
+    expect(links.map(link => link.textContent)).toEqual(['Opportunities', 'Log in'])
+    expect(links[1]).toHaveAttribute('href', '/candidate/login')
+  }
+})

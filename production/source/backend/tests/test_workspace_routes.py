@@ -144,3 +144,17 @@ def test_workspace_login_logout_and_csrf(workspace):
     csrf = Client(enforce_csrf_checks=True)
     csrf.force_login(workspace[1])
     assert csrf.post("/workspace/team/", {"action": "add"}).status_code == 403
+
+
+def test_company_enquiries_removed_for_all_staff_roles(workspace):
+    from talent.staff_sections import SECTION_LABELS, SECTION_PERMISSIONS
+
+    assert 'company' not in SECTION_LABELS
+    assert 'company' not in SECTION_PERMISSIONS
+    for user in workspace[:3]:
+        client = signed_in(user)
+        route = '/admin/talent/candidateprofile/' if user.is_superuser else '/workspace/candidates/'
+        response = client.get(route)
+        assert b'Company Enquiries' not in response.content
+        path = '/admin/talent/hiringenquiry/' if user.is_superuser else '/workspace/company-enquiries/'
+        assert client.get(path).status_code == 403

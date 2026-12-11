@@ -18,7 +18,6 @@ from .models import (
 SECTION_LABELS = {
     "candidates": "Candidates",
     "careers": "Career applications",
-    "company": "Company Enquiries",
     "layoffs": "Employee Layoff Support Enquiries",
 }
 CANDIDATE_PERMISSIONS = {
@@ -35,7 +34,6 @@ SECTION_PERMISSIONS = {
         "change_opportunityapplication",
     },
     "careers": {"view_careerapplication", "change_careerapplication", "download_career_resume"},
-    "company": {"view_hiringenquiry", "change_hiringenquiry", "download_hiring_attachment"},
     "layoffs": {
         "view_employeetransitionenquiry",
         "change_employeetransitionenquiry",
@@ -79,10 +77,12 @@ def section_for_model(name):
 
 
 def request_allowed(request):
+    path = request.path.removeprefix("/admin/")
+    if path.startswith("talent/hiringenquiry/"):
+        return False
     sections = allowed_sections(request.user)
     if sections is None:
         return True
-    path = request.path.removeprefix("/admin/")
     if path in {"", "talent/", "team/", "account/", "logout/", "password_change/", "password_change/done/"}:
         return True
     if path == "opportunities/":
@@ -108,7 +108,6 @@ def install_section_guards(site):
             for section, model_name in (
                 ("candidates", "candidateprofile"),
                 ("careers", "careerapplication"),
-                ("company", "hiringenquiry"),
                 ("layoffs", "employeetransitionenquiry"),
             ):
                 if (sections is None or section in sections) and request.user.has_perm(
@@ -152,7 +151,7 @@ def install_section_guards(site):
                 model
                 for model in app["models"]
                 if (
-                    model["object_name"] not in {"TalentNetworkCandidates", "ListedJobCandidates"}
+                    model["object_name"] not in {"TalentNetworkCandidates", "ListedJobCandidates", "HiringEnquiry"}
                     and (
                         sections is None
                         or section_for_model(model["object_name"]) in sections

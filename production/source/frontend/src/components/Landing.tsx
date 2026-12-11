@@ -38,7 +38,7 @@ function CandidateOpportunitiesMenu({ mobile = false }: { mobile?: boolean }) {
     if (event.key === 'Escape') { event.stopPropagation(); event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() }
   }}>
     <summary className="ce-audience-link" onClick={event => { if (event.detail > 0 && mouseHover()) { event.preventDefault(); if (menu.current) menu.current.open = true } }} data-testid={mobile ? undefined : 'for-candidates'}>For Candidates<ChevronDown size={13} aria-hidden="true" /></summary>
-    <div className="ce-candidates-menu__items"><a href="/opportunities" onClick={() => { if (menu.current) menu.current.open = false }}>Opportunities</a></div>
+    <div className="ce-candidates-menu__items"><a href="/opportunities" onClick={() => { if (menu.current) menu.current.open = false }}>Opportunities</a><a href="/candidate/login" onClick={() => { if (menu.current) menu.current.open = false }}>Log in</a></div>
   </details>
 }
 

@@ -504,10 +504,10 @@ def test_admin_root_opens_first_permitted_sheet_or_team(team):
         {
             "action": "access",
             "member": member.staff_membership.pk,
-            "sections": ["company"],
+            "sections": ["layoffs"],
         },
     )
-    assert client_for(member).get(reverse("admin:index")).url == "/workspace/company-enquiries/"
+    assert client_for(member).get(reverse("admin:index")).url == "/workspace/layoff-enquiries/"
     client_for(manager).post(
         reverse("admin:enter_team"),
         {
