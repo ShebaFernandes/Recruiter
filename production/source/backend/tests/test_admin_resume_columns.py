@@ -386,3 +386,32 @@ def test_competing_jobs_and_remote_label_are_not_recovered():
         'Software Engineer | Otherbrand | Mumbai | 2024 - Present',
     ]:
         assert not resume_column_values(profile(), sample({'raw_text': 'EXPERIENCE\n' + text}))
+
+
+def test_complete_saved_columns_do_not_reparse_resume(monkeypatch):
+    saved = profile()
+    saved.current_company = 'Saved employer'
+    saved.headline = 'Saved designation'
+    saved.education = ['Saved degree']
+
+    def unexpected_parse(*args):
+        raise AssertionError('Complete saved columns must not parse resume text')
+
+    monkeypatch.setattr('talent.admin_resume_columns.trusted_rows', unexpected_parse)
+    assert resume_column_values(saved, sample({'raw_text': 'Unneeded text'})) == {}
+
+
+def test_heading_patterns_are_reused_without_caching_resume_text(monkeypatch):
+    from talent import services
+
+    services._section_heading_patterns.cache_clear()
+    assert services._heading_and_tail('Education: Example University') == (
+        'education', 'Example University'
+    )
+
+    def unexpected_compile(*args, **kwargs):
+        raise AssertionError('Fixed headings must be compiled only once')
+
+    monkeypatch.setattr(services.re, 'escape', unexpected_compile)
+    assert services._heading_and_tail('Work Experience') == ('work experience', '')
+    assert services._heading_and_tail('Ordinary resume content') == ('', '')

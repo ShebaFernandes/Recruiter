@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 from datetime import date, datetime
 from decimal import Decimal
+from functools import lru_cache
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
@@ -354,6 +355,15 @@ def _heading(value):
     return " ".join(re.sub(r"[^a-z ]", " ", value.lower()).split())
 
 
+@lru_cache(maxsize=1)
+def _section_heading_patterns():
+    """Compile fixed headings once; never cache candidate text."""
+    return tuple(
+        (heading, re.compile(rf"(?i)^\s*{re.escape(heading)}\s*(?:[:|]\s*(.*))?$"))
+        for heading in sorted(SECTION_HEADINGS, key=len, reverse=True)
+    )
+
+
 def _heading_and_tail(value):
     """Return a bounded section heading, including common qualified headings."""
     stripped = value.strip().lstrip("�• ")
@@ -366,8 +376,8 @@ def _heading_and_tail(value):
         for heading in SECTION_HEADINGS:
             if compact == heading.replace(" ", ""):
                 return heading, ""
-    for heading in sorted(SECTION_HEADINGS, key=len, reverse=True):
-        match = re.match(rf"(?i)^\s*{re.escape(heading)}\s*(?:[:|]\s*(.*))?$", stripped)
+    for heading, pattern in _section_heading_patterns():
+        match = pattern.match(stripped)
         if match:
             return heading, (match.group(1) or "").strip()
     # Resumes frequently qualify headings (for example, a selected employment

@@ -58,6 +58,8 @@ def resume_column_values(profile, resume):
         or resume.scan_status != "clean"
     ):
         return {}
+    if profile.current_company and profile.headline and profile.education:
+        return {}
     data = resume.extracted_data
     if not isinstance(data, dict) or data.get("_identity_issue") or data.get("_blocked_proposals"):
         return {}
