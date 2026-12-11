@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-11T11:45:38.386716+00:00",
+  "checked_at_utc": "2026-12-11T11:59:29.614618+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -8,8 +8,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:admin-workspace-20261211-r1",
-      "image_id": "sha256:33e03294000bb547ad553e5e903b62a9a3b2c997a6e9f0eeed31710ef627639f"
+      "image_reference": "enter-backend:admin-speed-20261211-r1",
+      "image_id": "sha256:455e9006c07044645ca27aaffd1e1af87508a886f88c77077beb724db2078a53"
     }
   ],
   "all_frontend_public_hashes": {
@@ -675,7 +675,7 @@
     "tests/test_google_oauth.py": "991e988abf401e6139412212a01b288e44350cd57148ddc277e4c5b85180ae43",
     "tests/test_website_analytics.py": "72410feb61081a53aee141ef0688ed41de5728c6f67ef3295df39a8352205632",
     "tests/workspace_client.py": "2ecc62c317d446c31430383b9d2953f2d843c5054a7264025736e1a3148d540a",
-    "tests/test_admin_resume_columns.py": "253966f53db9ed213e8b125deca0905252980307f7cb294387d5f083b6794738",
+    "tests/test_admin_resume_columns.py": "02e208a44752ba291845894d6e49d6aa96f16b7c53c1258f44a32810c4e15c82",
     "tests/test_opportunity_applications.py": "312f267a5b852a151fa5cbd68f5ba62712f331fa4f56a95df902078e3b176814",
     "tests/test_admin_sheet_workflow.py": "18337d043ada21a89f1f1c5ac861e7c22e3274d83836e56f8f05ff7b52c692a7",
     "tests/test_workspace_routes.py": "208daf0c25d2b543574be0a6624dec5f185e3c3a835c0e5c54b094ee3c5bf517",
@@ -701,7 +701,7 @@
     "talent/engineering_details.py": "76a962bb08c8f6f9fc7c1faa477805bc1e07844eb554eaaa338288d35ac59b94",
     "talent/engineering_extraction.py": "a82d362c0be47b72d0abbb28818b24db7344bc4c3e1afb56107e75aa8a0d9703",
     "talent/launch_controls.py": "8f24f8ba1912fef800f23c833a07b3dbe3707a632b78fe34fc0b11b9b4ade1ec",
-    "talent/services.py": "800ab1e19a9c6732829a42a75df16c834218de3cbae17aa326f0fdca542fa4c7",
+    "talent/services.py": "80fa53a2e9630ca4e212993b74437823244d37be6b3538ee7723c11f3b331444",
     "talent/engineering_context.py": "b1eb1227f56035cf712246230360e813b50c28230404be4985fb4988d07a1835",
     "talent/worker_runtime.py": "6edb930b9c1afc12dfeef20e3bf66caed38c001cc174c7c8ed8c4b1f5793c8ec",
     "talent/prompt_conditions.py": "e8f6dc3b714f266af4186d3f8d275df71ddb0d732ce50596c4255f6fd4922738",
@@ -752,7 +752,7 @@
     "talent/prompt_intents.py": "9c0fc2210bd9309ffedb692d0803a5012377adbd777dbfa3e22a414d7da6b67b",
     "talent/account_recovery.py": "77a409cbc6b5ceeba10bd605c133bae2c39487f176f954723c92ec38b7821425",
     "talent/admin.py": "8307d55b5859da6433dc1d4458790ff72149f0c322335838a96ded22e8e2c023",
-    "talent/admin_resume_columns.py": "79a8173ef49849f12fe1b4b91f7c8e5a8a345e6a33125be63867a5f98b8e615f",
+    "talent/admin_resume_columns.py": "12f943122e19bb767fde831da9c2cf8980faa3d674a59dbf4e03f02390f9eb0e",
     "talent/capability_guard.py": "6c3b4a27b2635ffe9d1e176ca0e351a6e887024eca2355c2c2dffd6c86acc05a",
     "talent/employment_reconciliation.py": "49e4bfdf0691ce391a6ac1e7b294fb944254b8791af87c239b012295c6b62c72",
     "talent/staff_sections.py": "207c148d8f94971300d550a132c046911fa3e1ff054e36491367aa5663468c0c",
@@ -2802,7 +2802,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "33a869e820e910e850a6eed3ca60beeef01ee6977db6f583486006ef6ddc400d",
+  "compose_sha256": "4ffc9678d29ce96702c36731cdffa80fb35a2d8bdc57cee66e3a72acbef6fced",
   "backup_verifier_sha256": "e0da9706e7706fb21f87a33b99945fa9f51e7684a41762e4deda4ad1a91d53cc",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
@@ -3010,8 +3010,8 @@
     }
   },
   "analytics_keyless_verified": true,
-  "source_revision": "fedfe81247a9734a990f0cf51bbd9e860f0c0b3d",
+  "source_revision": "07d7fcabbbaa4de999eba21aa2d617d5ea296425",
   "analytics_environment_and_readonly_mount_added": true,
-  "release": "enter-admin-workspace-20261211-r1",
+  "release": "enter-admin-speed-20261211-r1",
   "gateway_sha256": "c44c821629df8ff740928a61823f3abf68db37edb283ed81f8643d2336b7a0cc"
 }

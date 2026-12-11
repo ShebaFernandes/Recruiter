@@ -247,3 +247,17 @@ asset checks, fresh encrypted backup/readback/isolated restore, private read-onl
 500-row rendering and role checks, health and workspace login routing. Live render
 checks covered 2536 candidates and 55 career applications. The checked-in baseline
 also pins the gateway file hash for subsequent drift checks.
+
+## Admin loading performance — 11 December 2026
+
+Deployed `enter-admin-speed-20261211-r1` from canonical source revision
+`07d7fcabbbaa4de999eba21aa2d617d5ea296425` after explicit approval.
+Only fixed resume-heading regex compilation and the complete-saved-column fast
+path changed, with two performance regression tests. No UI, permission, schema,
+frontend, gateway or dependency changes. In a single read-only live snapshot,
+500-row rendering improved from 11.38s to 1.951s with identical HTML except for
+rotating CSRF tokens. Canonical verification passed 386 backend tests, 688 frontend
+tests, lint/build/assets, backup/readback/isolated restore and production role,
+workspace, health and fingerprint checks. Evidence and rollback configuration:
+`/var/lib/enter-admin-speed-20261211-r1/`. Public files, all 48 jobs and unrelated
+service identities/start times were preserved.
