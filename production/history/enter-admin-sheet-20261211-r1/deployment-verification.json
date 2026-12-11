@@ -1,0 +1,32 @@
+{
+  "deployment": {
+    "status": "DEPLOYED",
+    "release": "enter-admin-sheet-20261211-r1",
+    "source_revision": "b647e3fc48f5ac279887db6180a4f84482d96125",
+    "image_id": "sha256:159993ddae6914acad8b998d1f2c2d102b59e89e677113ae8799723d0e031db5",
+    "backup_restore": "PASS",
+    "frontend_unchanged": true,
+    "other_service_ids_and_start_times_unchanged": true,
+    "catalog_count": 48,
+    "checks": "private admin render, roles, 500-row pages, static manifest, health, Google config, exact backend and frontend fingerprints"
+  },
+  "read_only_admin_checks": {
+    "admin_verification": {
+      "candidateprofile": {
+        "count": 2515,
+        "page_size": 500,
+        "render_and_role_checks": "PASS",
+        "seconds": 85.711
+      },
+      "careerapplication": {
+        "count": 55,
+        "page_size": 500,
+        "render_and_role_checks": "PASS",
+        "seconds": 0.305
+      }
+    },
+    "static_manifest": "PASS",
+    "read_only": true,
+    "rss_kib": 187792
+  }
+}

@@ -211,7 +211,20 @@ those runtime changes are preserved, not reactivated by this release.
 
 Validation: all 327 canonical backend tests, 688 frontend tests, frontend lint,
 canonical production build/assets and changed-file Ruff checks passed. Build the
-standard canonical backend Dockerfile on the approved builder; it now runs
-collectstatic so new admin assets are present in the production static manifest.
+standard canonical backend Dockerfile on the approved builder; it preserves the
+exact active runtime/dependency fingerprint and runs collectstatic so new admin
+assets are present in the production static manifest.
 Fresh backup/readback/isolated restore, locked drift, production-mode rendering
 and post-activation checks are required before recording deployment completion.
+
+Deployment completed as `enter-admin-sheet-20261211-r1` from source revision
+`b647e3fc48f5ac279887db6180a4f84482d96125`. Evidence and rollback configuration:
+`/var/lib/enter-admin-sheet-20261211-r1-attempt2/`. The first attempt stopped
+before schema/service activation because the network-disabled standard build tried
+to reinstall an existing dependency. The successful packaging inherits the exact
+active runtime and verifies unchanged package and startup-setting fingerprints.
+Fresh encrypted off-host backup/readback/isolated restore, the additive migration,
+production static manifest, 500-row rendering, role restrictions, health, Google
+configuration and final drift all passed. Live read-only verification covered
+2515 candidates and 55 career applications. All 48 job records, frontend file
+hashes, worker images and unrelated service IDs/start times were preserved.
