@@ -261,3 +261,20 @@ tests, lint/build/assets, backup/readback/isolated restore and production role,
 workspace, health and fingerprint checks. Evidence and rollback configuration:
 `/var/lib/enter-admin-speed-20261211-r1/`. Public files, all 48 jobs and unrelated
 service identities/start times were preserved.
+
+## Company admin removal and candidate login menu — 11 December 2026
+
+Deployed `enter-admin-menu-20261211-r1` from canonical source commit
+`b95cdc43a13dffddfa041692bf9dee36238ca720` at the user's explicit request.
+Company Enquiries is omitted from all admin/workspace navigation and team section
+choices; authenticated direct admin/workspace access is denied. Stored enquiries
+and public enquiry submission remain unchanged. The desktop/mobile For Candidates
+menu now lists Opportunities followed by Log in at `/candidate/login`.
+The standard canonical frontend and backend Dockerfiles were used; the frontend
+matched all locally verified build hashes and retained the exact existing proxy,
+security and runtime configuration. No schema or gateway changes occurred.
+Validation: 387 backend tests, 689 frontend tests, lint/build/assets, fresh encrypted
+backup/readback/isolated restore, live sheet/role checks, Company Enquiries denial,
+health and browser menu verification. All 48 job records and unrelated service
+identities/start times were preserved. Evidence and rollback configuration:
+`/var/lib/enter-admin-menu-20261211-r1/`.
