@@ -146,15 +146,22 @@ def test_workspace_login_logout_and_csrf(workspace):
     assert csrf.post("/workspace/team/", {"action": "add"}).status_code == 403
 
 
-def test_company_enquiries_removed_for_all_staff_roles(workspace):
-    from talent.staff_sections import SECTION_LABELS, SECTION_PERMISSIONS
 
-    assert 'company' not in SECTION_LABELS
-    assert 'company' not in SECTION_PERMISSIONS
-    for user in workspace[:3]:
+def test_company_enquiries_section_is_empty_and_preserves_records(workspace):
+    from talent.models import HiringEnquiry
+    from talent.staff_sections import SECTION_LABELS
+
+    record = HiringEnquiry.objects.create(
+        kind='hire', company='Hidden company', full_name='Hidden contact',
+        work_email='hidden@example.test',
+    )
+    assert 'company' in SECTION_LABELS
+    for user in workspace[:2]:
         client = signed_in(user)
-        route = '/admin/talent/candidateprofile/' if user.is_superuser else '/workspace/candidates/'
-        response = client.get(route)
-        assert b'Company Enquiries' not in response.content
         path = '/admin/talent/hiringenquiry/' if user.is_superuser else '/workspace/company-enquiries/'
-        assert client.get(path).status_code == 403
+        response = client.get(path)
+        assert response.status_code == 200
+        assert response.context['cl'].result_count == 0
+        assert b'Hidden company' not in response.content
+        assert b'Company Enquiries' in response.content
+    assert HiringEnquiry.objects.filter(pk=record.pk).exists()

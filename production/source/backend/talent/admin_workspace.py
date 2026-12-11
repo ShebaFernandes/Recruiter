@@ -1312,6 +1312,8 @@ class HiringAdmin(CompactListAdminMixin, ReviewAdmin, OriginalHiringAdmin):
 
     def get_queryset(self, request):
         queryset = super().get_queryset(request)
+        if self.model is models.HiringEnquiry:
+            return queryset.none()
         if self.is_list_request(request):
             return queryset.defer("details", "notes", "internal_note")
         return queryset.prefetch_related("attachments")
