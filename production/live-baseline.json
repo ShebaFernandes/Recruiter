@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-11T12:17:40.737010+00:00",
+  "checked_at_utc": "2026-12-11T12:58:49.536490+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -8,8 +8,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:company-empty-20261211-r1",
-      "image_id": "sha256:0a388fe2c53d201e18ef4cae9bb61283a5ed9463502220a71e9412c004893dab"
+      "image_reference": "enter-backend:email-copy-20261211-r1",
+      "image_id": "sha256:13d39a31022cdb228ecd8ba4daa89a56ac4b575f0b71647f1f253fead6688ce7"
     }
   ],
   "all_frontend_public_hashes": {
@@ -626,6 +626,7 @@
     "tests/test_candidate_discovery.py": "9e69e33ca09febea9347f058c8936f833cdf72f58a0e385603c30830ac6ed321",
     "tests/test_candidate_admin_filters.py": "3b65e8a37b9b8575f7656fd9d183d340c18a8a278cff4178352720b0662cb456",
     "tests/test_admin_sheet_editing.py": "23fd7a26dca6bbe0a5386c78e18f29a77dd0ea8f7809918b01c23480be75393d",
+    "tests/test_admin_email_copy.py": "250315faf9a678752226ab02b92bae1dfceded254108e0f524a03a3f9e006c37",
     "tests/test_opportunity_admin_display.py": "4b40e34388d615231a86f63231ce1b5ce6bb0720c6235ccd34b499cd5c575920",
     "tests/test_google_signup.py": "babcbdda85535f1c23d26f33907808a95818fdd1dd9840bbba101024d89cb0a2",
     "tests/test_resume_sharing.py": "7496c25c010f8e3229f724cfb93f41ab36f315df954c36b78743f116482fb956",
@@ -634,6 +635,7 @@
     "tests/test_talent_network_form.py": "73fc7c36ca9c01423a61be825761ca92a97a7493f2bd95b7716d2c8b2519ff41",
     "talent/backend_evidence_guard.py": "30018bf3b57944c59cac3fcfdbf09e96f8e409744db4ca3d439ebb786f492ea7",
     "talent/legal.py": "8b99e455d787e64af73a5aa13f2459f95ebbd70e01640c73504b836d9c366b6c",
+    "talent/admin_email_copy.py": "a089ee4020bfa25f79693b1540d9b94080dd1e878fc571b364026b9afb80de71",
     "talent/submission_receipts.py": "b5ac82ff70e73af7ddb37cfe416c6a441f58d5c32007e7473ad2316d411111a5",
     "talent/resume_sharing.py": "95187f7396a29df5faa99e06fcb4c5f2f4306768c17a2eaf903c22ffb11b9ad3",
     "talent/opportunity_catalog.py": "2f50e3c3f6010427829956f733b460ad0908a343a2ebbf4edf3c8e84db0e01a8",
@@ -667,7 +669,7 @@
     "talent/search_understanding.py": "a1062b58f24b4dfd2e12b241efb5bccdbe6cac584e0dd4826d67b7e0e8d0a314",
     "talent/intelligence_views.py": "da366a9ee2a4bb15c14519d749b8917ffff8ed2d8c15c17a528117830b942d44",
     "talent/job_alert_readiness.py": "7616739bbfd9aa7bc42dd6f8243504fbf7f63c6416b6c57dda3e673a04817e51",
-    "talent/admin_workspace.py": "92f025b41a559b01f8b0a72b35fa0c7e29b657539d9e9739b4886aea488fd9e0",
+    "talent/admin_workspace.py": "18f3f934987fc742de69155ab263e47e85e12eca087c345cd8021ad9735d586e",
     "talent/ownership_guard.py": "e961dd98b04c8f9de6d1112cd723331fb3655f215abd82bcb055ae2de7fcfa75",
     "talent/engineering_prompt.py": "39c53ad038e53ca2a44cc4ae641cc75b969a29d95a5be44be6edaa3a8e117dc4",
     "talent/role_alert_delivery.py": "c45c848aeb052d1babcbf4b9ba7aa1b02ef8bb16cfc85f2caa2d717bce615f08",
@@ -812,9 +814,11 @@
     "talent/data/public_opportunities.json": "db25b691aee4c51579f126562b9465e03a6682c54025eea2674562049e3addff",
     "talent/templates/admin/enter/opportunities.html": "eebf3783e51fd492b4fbdd94610f6fe93e5cd7df3ead0811095a8fb825b4aba9",
     "talent/static/admin/enter/spreadsheet.css": "5fe063e510e4c4011f486afed8a0723e968b1e3bbb9e0695b7764d194a52c1d4",
+    "talent/static/admin/enter/email_copy.css": "8016b54cfdae7a6ce5e99cd74af52542f0fb99439e9346e3299a40f37d5043d6",
     "talent/static/admin/enter/account.css": "d768b4b085ffd16cf1b9fb21c6f60f4d9ec9b501c3033573f73e8490725b4437",
     "talent/static/admin/enter/ivory.css": "b96d8fbb0514dae16c409edd4541a99ab9856c05e13cb8909e39850405bdc16a",
     "talent/static/admin/enter/home.css": "339a3d3cbf0faa106e66c46ec6541ab4bcb27119ab2f5e63e8e968464431d43e",
+    "talent/static/admin/enter/email_copy.js": "aabca80fbff688c8af3e69e0281128836e56f2c0db899d726cb9699318e51d88",
     "talent/static/admin/enter/apple-touch-icon.png": "181bd7f9c7026dde1ee61c6d309686b445cea7a7b5c31740b1965b4e0fa57a38",
     "talent/static/admin/enter/team.css": "bc1d57501b24eff07a06eae62a7a123c790b8b6ee81cdf3bf6250a6cf25494f9",
     "talent/static/admin/enter/favicon-16.png": "7f8ec7d1e963f84770f5250fccb399934779c0c78bdec42dd38e22f5c6fb9a1f",
@@ -868,7 +872,7 @@
     "templates/admin/index.html": "22d4082b181d47441cf7e7f0e861b6ba92d2381048115f8b417768546d6e38f7",
     "templates/admin/website_analytics.html": "abe0f86f1f7fc64eb25815f8730917107bb5ea499f9f55d65437285effcf9785",
     "templates/admin/nav_sidebar.html": "34ec80c579fa81fda7ac0f724bdbb2042edbc0eed452a0545b7bcf9db337d310",
-    "templates/admin/base_site.html": "f2b58b784dd20b99eb37f8ad6795e1860f1c6a00ad7f6f4d20c70988f2a432ab",
+    "templates/admin/base_site.html": "39c6793ea0ad840a3663399ea449e54978de7ca3559c78353225b54e1e365274",
     "templates/admin/enter/candidate_resume_preview.html": "ce8fd657c9001e3b1ba523e7a50beb7559891863fa764dc7f20213388671bd37",
     "templates/admin/enter/team_icon.html": "97c1f8d39280f4923ea7be00b2b551bbe29c4262907605348ce4390c197aa3a2",
     "templates/admin/enter/team.html": "360036f7b2f100c884feaf99424163fdcbf2281fbee737a3deb169e0b6bfff2c",
@@ -2741,7 +2745,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "b8900c5b891d760fbddc14bdf2684a65d96629bcf1fd621d916dfe09e01aca97",
+  "compose_sha256": "cdd2651821b1d2c5eadf9cb69d858a69584c422caef8668d7655611a51f697a0",
   "backup_verifier_sha256": "e0da9706e7706fb21f87a33b99945fa9f51e7684a41762e4deda4ad1a91d53cc",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
@@ -2949,8 +2953,8 @@
     }
   },
   "analytics_keyless_verified": true,
-  "source_revision": "27b51cd2416bb1e4a30a8980c8eb080405d45180",
+  "source_revision": "be025b0af4d1fc5b19f7f0842dee97a8d7af8783",
   "analytics_environment_and_readonly_mount_added": true,
-  "release": "enter-company-empty-20261211-r1",
+  "release": "enter-email-copy-20261211-r1",
   "gateway_sha256": "c44c821629df8ff740928a61823f3abf68db37edb283ed81f8643d2336b7a0cc"
 }

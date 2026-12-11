@@ -294,3 +294,21 @@ live with the exact same frontend image/files. Validation: 387 backend tests,
 backup/readback/isolated restore, health, roles and fingerprints. All 48 jobs and
 unrelated service identities/start times are unchanged. Evidence and rollback:
 `/var/lib/enter-company-empty-20261211-r1/`.
+
+## Enquiry filters and email copying — 11 December 2026
+
+Deployed `enter-email-copy-20261211-r1` from canonical source revision
+`be025b0af4d1fc5b19f7f0842dee97a8d7af8783`. Company Enquiries and Employee
+Layoff Support omit list filters and their toggle/panel. Candidates and Career
+applications retain their filters. All four lists support email hover/focus Copy
+controls and Copy all emails. Bulk copying uses the existing permission-scoped
+ChangeList queryset, respects search/filters, ignores pagination, excludes blanks
+and deduplicates addresses. It is GET-only, private/no-store and never changes
+records. Company Enquiries retains its empty queryset, so stored hidden addresses
+cannot be copied. New controls reattach after spreadsheet contact edits.
+Validation: 391 backend tests, 689 frontend tests, lint, canonical build/assets,
+local clipboard checks, live four-model copy/role/filter checks, production clipboard
+verification, fresh encrypted backup/readback/isolated restore, health and drift.
+No schema, public website, gateway or existing permission changes; all 48 jobs and
+unrelated service identities/start times are preserved. Evidence and rollback:
+`/var/lib/enter-email-copy-20261211-r1/`.
