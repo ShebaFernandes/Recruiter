@@ -1288,3 +1288,13 @@ body:has(.opportunity-application-page) { overflow: hidden; }
  outline:none; box-shadow:none; border-bottom-color:#2c624c;
 }
 
+
+/* Company stays alongside contact details without adding a desktop form row. */
+.application-reference-fields>.application-contact-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;min-width:0}
+.application-reference-fields>.application-contact-network{grid-template-columns:repeat(3,minmax(0,1fr))}
+.application-contact-row>label,.application-contact-row>.application-network-work{min-width:0;grid-column:auto}
+@media(max-width:760px){
+ .application-reference-fields>.application-contact-row{gap:10px 12px}
+ .application-reference-fields>.application-contact-network{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .application-contact-network>.application-contact-phone{grid-column:1/-1}
+}

@@ -141,7 +141,7 @@ it('restores original career-interest form without extra recruiter consent or au
  expect(screen.queryByText(/consent has been withdrawn/)).not.toBeInTheDocument()
  expect(screen.queryByRole('textbox',{name:/What role are you looking for/})).not.toBeInTheDocument()
  expect(document.querySelector('input[name="desired_role"]')).toBeNull()
- expect(screen.getByRole('textbox',{name:/Phone number/}).closest('label')).toHaveClass('application-network-phone')
+ expect(screen.getByRole('textbox',{name:/Phone number/}).closest('label')).toHaveClass('application-contact-phone')
  expect(screen.getByRole('combobox',{name:'Work setup'}).closest('fieldset')).toHaveClass('application-network-work')
  fireEvent.click(screen.getByRole('checkbox',{name:/I confirm/}))
  fireEvent.submit(screen.getByRole('button',{name:'Join talent network'}).closest('form')!)
@@ -175,4 +175,19 @@ it('requires a candidate selection and supports multiple locations plus Other',a
  fireEvent.submit(form)
  await waitFor(()=>expect(update).toHaveBeenCalledWith(expect.objectContaining({career_preferences:{availability:'Actively looking',preferred_locations:['Mumbai','Bengaluru','Pune','Hyderabad']}})))
  expect(update.mock.calls[0][0]).not.toHaveProperty('location')
+})
+
+it.each([false,true])('saves company in confirmation (network=%s)',async(talentNetwork)=>{
+ const profile={full_name:'Example',email:'example@example.test',phone:'9876543210',current_company:'Previous company',career_preferences:{preferred_locations:['Bengaluru']},skills:[]} as unknown as Candidate
+ const update=vi.spyOn(api,'updateCandidate').mockResolvedValue(profile)
+ vi.spyOn(api,'submitCandidate').mockResolvedValue(profile)
+ render(<ApplicationDetails profile={profile} talentNetwork={talentNetwork} busy={false} submit={vi.fn()} replace={vi.fn()}/>)
+ const company=screen.getByRole('textbox',{name:'Current company'})
+ expect(company).toHaveValue('Previous company')
+ expect(company).not.toBeRequired()
+ expect(company).toHaveAttribute('maxlength','180')
+ fireEvent.change(company,{target:{value:' New company '}})
+ fireEvent.click(screen.getByRole('checkbox',{name:/I confirm/}))
+ fireEvent.submit(company.closest('form')!)
+ await waitFor(()=>expect(update).toHaveBeenCalledWith(expect.objectContaining({current_company:'New company'})))
 })

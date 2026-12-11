@@ -35,6 +35,7 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
     try {
       await api.updateCandidate({
         full_name:String(data.get('name')), email:String(data.get('email')), phone:String(data.get('phone')),
+        current_company:String(data.get('current_company') || '').trim(),
         total_experience:String(data.get('experience')), notice_period_days:Number(data.get('notice')),
         ...(talentNetwork ? {work_preferences:[String(data.get('work_setup'))].filter(Boolean)} : {}),
         career_preferences:{availability:profile.career_preferences?.availability || (profile.visibility === 'not_looking' ? 'Not looking right now' : 'Actively looking'),preferred_locations:selectedLocations},
@@ -62,8 +63,11 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
           <div className={`application-fields application-reference-fields${talentNetwork ? ' application-network-fields' : ''}`}>
             <label>Full name *<input name="name" defaultValue={profile.full_name} required autoComplete="name" /></label>
             <label>Email *<input name="email" type="email" defaultValue={profile.email} required autoComplete="email" /></label>
-            <label className={talentNetwork ? 'application-network-phone' : 'application-wide'}>Phone number *<div className="application-phone-input"><span aria-hidden="true">+91</span><input name="phone" type="tel" inputMode="numeric" pattern="[0-9]{10}" minLength={10} maxLength={10} title="Enter exactly 10 digits" onInput={event => {event.currentTarget.value=event.currentTarget.value.replace(/[^0-9]/g,'').slice(0,10)}} defaultValue={(profile.phone || '').replace(/[^0-9]/g,'').replace(/^91(?=\d{10}$)/,'')} required autoComplete="tel-national" /></div></label>
+            <div className={`application-contact-row${talentNetwork ? ' application-contact-network' : ''}`}>
+            <label className="application-contact-phone">Phone number *<div className="application-phone-input"><span aria-hidden="true">+91</span><input name="phone" type="tel" inputMode="numeric" pattern="[0-9]{10}" minLength={10} maxLength={10} title="Enter exactly 10 digits" onInput={event => {event.currentTarget.value=event.currentTarget.value.replace(/[^0-9]/g,'').slice(0,10)}} defaultValue={(profile.phone || '').replace(/[^0-9]/g,'').replace(/^91(?=\d{10}$)/,'')} required autoComplete="tel-national" /></div></label>
             {talentNetwork && <fieldset className="application-work-preferences application-network-work"><legend>Work preferences *</legend><select required name="work_setup" aria-label="Work setup" defaultValue={['On-site','Remote','Hybrid'].includes(profile.work_preferences?.[0]) ? profile.work_preferences[0] : ''}><option value="" disabled hidden></option>{['On-site','Remote','Hybrid'].map(value=><option key={value}>{value}</option>)}</select></fieldset>}
+            <label>Current company<input name="current_company" defaultValue={profile.current_company || ''} maxLength={180} autoComplete="organization" placeholder="Company name" /></label>
+            </div>
             <label className="application-third">Total experience (years) *<input name="experience" type="number" inputMode="decimal" min="0" max="70" step="0.1" defaultValue={experience} required onBlur={event => {if(event.currentTarget.value)event.currentTarget.value=cleanNumber(event.currentTarget.value)}}/></label>
             <label className="application-third">Current CTC (₹ LPA) *{moneyInput('current',profile.current_salary_lpa)}</label>
             <label className="application-third">Expected CTC (₹ LPA) *{moneyInput('expected',profile.expected_salary_lpa)}</label>

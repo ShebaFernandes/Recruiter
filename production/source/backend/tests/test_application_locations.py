@@ -55,8 +55,9 @@ def test_admin_only_shows_application_location_and_no_resume_fallback(settings):
     html = client.get(url).content.decode()
     assert html.count("Mumbai, Pune") == 1
     assert "Resume City" not in html
-    assert "Mumbai, Pune" in client.get(reverse("admin:talent_candidateprofile_changelist")).content.decode()
+    listing = client.get(reverse("admin:talent_candidateprofile_changelist")).content.decode()
+    assert "Mumbai, Pune" in listing
     candidate.career_preferences = {}
     candidate.save()
     html = client.get(url).content.decode()
-    assert "Not provided" in html and "Resume City" not in html
+    assert "Not provided" not in html and "Resume City" not in html

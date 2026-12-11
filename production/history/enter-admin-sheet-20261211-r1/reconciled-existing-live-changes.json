@@ -1,0 +1,10 @@
+{
+  "reconciliation": "Preserve documented current-company frontend r3 and approved worker memory-only adjustment",
+  "previous_release": "enter-current-company-20261210-r3",
+  "frontend_image": "sha256:97bf8f489eecacd0fc5bea866ec8416585fc4020d99990d1a92305a6675d3c96",
+  "compose_change_from_r3": {
+    "worker-resume-name.mem_limit": 671088640,
+    "worker-resume-name.memswap_limit": 671088640
+  },
+  "evidence": "Existing docs/incident-2026-12-10/RELEASE_REVIEW.txt states approved worker memory/no-swap is 640 MiB; exact JSON comparison found only those two changes; backend/catalog/worker source hashes unchanged."
+}

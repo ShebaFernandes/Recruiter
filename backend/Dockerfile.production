@@ -15,3 +15,6 @@ WORKDIR /app/backend
 RUN python -c "import json,talent;from pathlib import Path;assert json.loads(Path('talent/data/public_opportunities.json').read_text())"
 
 RUN DEBUG=true APP_ENV=test TESTING=true python manage.py collectstatic --noinput
+
+# Publish fingerprinted admin assets before activation.
+RUN DEBUG=true APP_ENV=test TESTING=true python manage.py collectstatic --noinput

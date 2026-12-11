@@ -63,6 +63,12 @@ class CandidateProfile(models.Model):
         DRAFT = "draft", "Draft"
         SUBMITTED = "submitted", "Submitted"
 
+    screening_status = models.CharField(max_length=20, default="new", db_default="new", choices=[
+        ("new", "New"), ("under_review", "Under Review"),
+        ("shortlisted", "Shortlisted"), ("rejected", "Rejected"),
+    ])
+    recruiter_comments = models.TextField(blank=True, db_default="", verbose_name="Comments")
+    change_reason = models.TextField(blank=True, db_default="", verbose_name="Reason for change")
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="candidate_profile")
     full_name = models.CharField(max_length=180)
     talent_network_role = models.CharField(
@@ -733,6 +739,7 @@ class ApplicationReviewStatus(models.TextChoices):
 
 
 class CareerApplication(models.Model):
+    change_reason = models.TextField(blank=True, db_default="", verbose_name="Reason for change")
     position = models.CharField(max_length=400, blank=True)
     review_status = models.CharField(
         max_length=20, choices=ApplicationReviewStatus.choices, default=ApplicationReviewStatus.NEW,

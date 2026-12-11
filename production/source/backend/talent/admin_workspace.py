@@ -8,7 +8,7 @@ from django.contrib import admin
 from django.contrib.admin.models import CHANGE, LogEntry
 from django.core.exceptions import PermissionDenied
 from django.db.models import Exists, OuterRef, Prefetch, Subquery
-from django.http import FileResponse, Http404, HttpResponse
+from django.http import FileResponse, Http404, HttpResponse, HttpResponseRedirect
 from django.template.loader import render_to_string
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
@@ -32,7 +32,11 @@ from .admin import (
 )
 from .admin_resume_columns import ordered_skills, resume_column_values
 from .candidate_admin_filters import (
-    FILTER_KEYS, CandidateChangeList, CandidateFilterForm, applied_filter_chips,
+    FILTER_KEYS,
+    SIDEBAR_FILTER_KEYS,
+    CandidateChangeList,
+    CandidateFilterForm,
+    applied_filter_chips,
 )
 from .contact_fields import display_lpa
 from .opportunity_views import OPPORTUNITY_IDS
@@ -166,7 +170,22 @@ class CandidateApplicationPathFilter(admin.SimpleListFilter):
 
 
 class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
+    list_per_page = 500
+    empty_value_display = ""
+    list_editable = ("recruiter_comments", "change_reason", "screening_status")
     change_list_template = "admin/enter/candidate_change_list.html"
+
+    def has_change_permission(self, request, obj=None):
+        return admin.ModelAdmin.has_change_permission(self, request, obj)
+
+    def get_changelist_formset(self, request, **kwargs):
+        from django import forms
+        kwargs["widgets"] = {
+            "recruiter_comments": forms.Textarea(attrs={"rows": 2, "cols": 24}),
+            "change_reason": forms.Textarea(attrs={"rows": 2, "cols": 24}),
+        }
+        return super().get_changelist_formset(request, **kwargs)
+
 
     def get_urls(self):
         return [path("<int:object_id>/resumes/",
@@ -175,7 +194,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     @admin.display(description="Full name", ordering="full_name")
     def resume_name(self, obj):
-        return format_html('<a class="enter-candidate-resumes" href="{}">{}</a>',
+        return format_html('<a href="{}?open=1" target="_blank" rel="noopener">{}</a>',
                            reverse("admin:talent_candidateprofile_resumes", args=[obj.pk]),
                            obj.full_name or "Unnamed candidate")
 
@@ -195,6 +214,12 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
                 available.append(resume_admin.authorized_resume(request, str(resume.pk)))
             except (Http404, PermissionDenied):
                 continue
+        if request.GET.get("open") == "1":
+            if not available:
+                return HttpResponse("No available resume for this candidate.", status=404)
+            return HttpResponseRedirect(reverse(
+                "admin:talent_resume_private", args=[available[0].pk]
+            ) + "?preview=1")
         context = {**self.admin_site.each_context(request), "candidate": obj,
                    "title": "Candidate resumes",
                    "latest_resume": available[0] if available else None,
@@ -222,7 +247,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
             ]),
             "candidate_sidebar_preserved": [
                 (k, v) for k, values in request.GET.lists() for v in values
-                if k not in (*FILTER_KEYS, "p", "e")
+                if k not in (*SIDEBAR_FILTER_KEYS, "p", "e")
             ],
             "candidate_applied_chips": applied_filter_chips(request.GET),
             "candidate_sidebar_filters": CandidateFilterForm(request.GET, auto_id="sidebar_%s"),
@@ -240,7 +265,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
     @admin.display(description="What is the most meaningful thing you've built? (optional)")
     def meaningful_work_answer(self, obj):
         if not obj.meaningful_work.strip():
-            return "Not provided (optional)."
+            return ""
         return format_html('<div style="white-space:pre-wrap">{}</div>', obj.meaningful_work)
 
     @admin.display(description="Application path")
@@ -263,7 +288,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         return format_html_join(
             "", "<div>{}</div>",
             [(catalog_title(row.opportunity_id),) for row in obj.admin_applications],
-        ) or "—"
+        ) or ""
 
     @admin.display(description="Job applied for (latest)")
     def latest_opportunity(self, obj):
@@ -273,11 +298,11 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     @admin.display(description="Current CTC", ordering="current_salary_lpa")
     def current_ctc_display(self, obj):
-        return display_lpa(obj.current_salary_lpa)
+        return display_lpa(obj.current_salary_lpa) if obj.current_salary_lpa is not None else ""
 
     @admin.display(description="Expected CTC", ordering="expected_salary_lpa")
     def expected_ctc_display(self, obj):
-        return display_lpa(obj.expected_salary_lpa)
+        return display_lpa(obj.expected_salary_lpa) if obj.expected_salary_lpa is not None else ""
 
     change_form_template = "admin/enter/candidate_change_form.html"
     list_display = (
@@ -286,9 +311,12 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         "expected_ctc_display", "notice_display",
         "skills_display", "education_display",
         "profile_status", "submitted_at", "latest_opportunity",
+        "recruiter_comments", "change_reason", "screening_status",
     )
     def get_list_display(self, request):
         columns = list(super().get_list_display(request))
+        if not request.user.is_superuser:
+            columns.remove("profile_status")
         application_path = request.GET.get("application_path")
         if application_path == "opportunity":
             columns.insert(columns.index("profile_links") + 1, "applied_jobs")
@@ -308,6 +336,12 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         GoogleLinkedFilter,
         CandidateApplicationPathFilter,
     )
+    def get_list_filter(self, request):
+        filters = super().get_list_filter(request)
+        return filters if request.user.is_superuser else tuple(
+            item for item in filters if item != "profile_status"
+        )
+
     search_fields = ("=id", "=user__id", "full_name", "email", "user__email", "phone", "headline")
     list_select_related = ("user",)
     ordering = ("-profile_updated_at",)
@@ -373,53 +407,53 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
 
     @admin.display(description="Current company", ordering="current_company")
     def company_display(self, obj):
-        return self.resume_value(obj, 'current_company') or "Not provided"
+        return self.resume_value(obj, 'current_company') or ""
 
     @admin.display(description="Current designation", ordering="headline")
     def designation_display(self, obj):
-        return self.resume_value(obj, 'headline') or "Not provided"
+        return self.resume_value(obj, 'headline') or ""
 
     @admin.display(description="Email", ordering="email")
     def contact_email(self, obj):
-        return obj.email or "Not provided"
+        return obj.email or ""
 
     @admin.display(description="Location")
     def application_locations(self, obj):
         values = (obj.career_preferences or {}).get("preferred_locations", [])
         if not isinstance(values, list):
-            return "Not provided"
+            return ""
         return ", ".join(value.strip() for value in values
-                         if isinstance(value, str) and value.strip()) or "Not provided"
+                         if isinstance(value, str) and value.strip()) or ""
 
     @admin.display(description="Total experience", ordering="total_experience")
     def experience_display(self, obj):
         years = obj.known_total_experience
         if years is None:
-            return "Not provided"
+            return ""
         value = format(years, "f")
         return f"{value.rstrip('0').rstrip('.') if '.' in value else value} years"
 
     @admin.display(description="Notice period", ordering="notice_period_days")
     def notice_display(self, obj):
         if obj.notice_period_days is None:
-            return "Not provided"
+            return ""
         if obj.notice_period_days == 0:
             return "Immediately available"
         return f"{obj.notice_period_days} days"
 
     @admin.display(description="Work preferences")
     def work_preferences_display(self, obj):
-        return self.readable(obj.work_preferences) if obj.work_preferences else "Not provided"
+        return self.readable(obj.work_preferences) if obj.work_preferences else ""
 
     @admin.display(description="Skills")
     def skills_display(self, obj):
         strongest = getattr(obj, '_admin_visible_preferences', {}).get('strongest_skills', [])
-        return self.readable(ordered_skills(obj.skills, strongest)) or "Not provided"
+        return self.readable(ordered_skills(obj.skills, strongest)) or ""
 
     @admin.display(description="Education")
     def education_display(self, obj):
         values = self.resume_value(obj, "education") or []
-        return format_html_join("", "<div>{}</div>", [(item,) for item in values]) or "Not provided"
+        return format_html_join("", "<div>{}</div>", [(item,) for item in values]) or ""
 
     @admin.display(description="Candidate preferences")
     def preferences_display(self, obj):
@@ -474,7 +508,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         if obj and obj.build_lead_preference is not None:
             preference_fields.append("build_lead_preference")
         groups.append(("Preferences and compensation", {"fields": tuple(preference_fields)}))
-        application_fields = ["profile_status"]
+        application_fields = ["profile_status"] if request.user.is_superuser else []
         if obj and obj.submitted_at:
             application_fields.append("submitted_at")
         if obj and obj.talent_network_role.strip() not in ("", "Not specified"):
@@ -482,7 +516,8 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         if (obj and permitted(request, models.OpportunityApplication)
                 and obj.opportunityapplication_set.exists()):
             application_fields.append("application_records")
-        groups.append(("Applications", {"fields": tuple(application_fields)}))
+        if application_fields:
+            groups.append(("Applications", {"fields": tuple(application_fields)}))
         groups.append(("System and consent records", {
             "fields": ("id", "login_email", "registered_at", "account_active", "email_verified_at",
                        "google_status", "experience_provenance", "visibility", "employment_type",
@@ -512,6 +547,10 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
         )
 
     def get_queryset(self, request):
+        if not request.user.is_superuser and any(
+            key.startswith("profile_status") for key in request.GET
+        ):
+            raise PermissionDenied
         queryset = super().get_queryset(request).annotate(
             latest_applied_opportunity=Subquery(
                 models.OpportunityApplication.objects.filter(candidate_id=OuterRef("pk"))
@@ -544,6 +583,7 @@ class CandidateAdmin(CompactListAdminMixin, ImmutableAdmin):
                 "work_preferences", "skills", "education", "linkedin_url", "github_url",
                 "summary", "industry", "company_type", "build_lead_preference",
                 "meaningful_work", "employment_type",
+                "recruiter_comments", "change_reason", "screening_status",
             )
         return queryset.prefetch_related("user__external_identities")
 
@@ -965,6 +1005,105 @@ class CareerPositionFilter(admin.SimpleListFilter):
 
 
 class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
+    list_per_page = 500
+    empty_value_display = ""
+    change_list_template = "admin/enter/candidate_change_list.html"
+    list_editable = ("internal_note", "change_reason", "review_status")
+
+    def get_changelist(self, request, **kwargs):
+        return CandidateChangeList
+
+    def get_queryset(self, request):
+        if not request.user.is_superuser and any(
+            key.startswith("profile_status") for key in request.GET
+        ):
+            raise PermissionDenied
+        queryset = super().get_queryset(request)
+        if request.path_info == reverse("admin:talent_careerapplication_changelist"):
+            queryset = CandidateFilterForm(request.GET).filter_careers_queryset(
+                queryset, can_view_profiles=request.user.has_perm("talent.view_candidateprofile")
+            )
+        return queryset
+
+    def changelist_view(self, request, extra_context=None):
+        form = CandidateFilterForm(request.GET, auto_id="sidebar_%s")
+        form.is_valid()
+        context = {"candidate_filters": form, "candidate_sidebar_filters": form,
+                   "candidate_sidebar_preserved": [(k, v) for k, vs in request.GET.lists()
+                       for v in vs if k not in (*SIDEBAR_FILTER_KEYS, "p", "e")],
+                   "candidate_applied_chips": applied_filter_chips(request.GET),
+                   "candidate_filter_clear": "?" + urlencode([(k, v)
+                       for k, vs in request.GET.lists() for v in vs
+                       if k not in (*FILTER_KEYS, "p", "e")]), **(extra_context or {})}
+        response = super().changelist_view(request, extra_context=context)
+        if (getattr(response, "context_data", None) and "cl" in response.context_data
+                and request.user.has_perm("talent.view_candidateprofile")):
+            rows = list(response.context_data["cl"].result_list)
+            profiles = models.CandidateProfile.objects.filter(
+                email__in=[row.email for row in rows]).prefetch_related(Prefetch(
+                    "resumes", queryset=models.Resume.objects.order_by("-uploaded_at", "-pk")[:1],
+                    to_attr="admin_column_resumes",
+                ))
+            mapping = {profile.email.casefold(): profile for profile in profiles}
+            for row in rows:
+                row._sheet_profile = mapping.get(row.email.casefold())
+        return response
+
+    def get_changelist_form(self, request, **kwargs):
+        form = super().get_changelist_form(request, **kwargs)
+        class SheetForm(form):
+            def __init__(self, *args, **kw):
+                super().__init__(*args, **kw)
+                self.fields["internal_note"].label = "Comments"
+                self.fields["review_status"].label = "Screening status"
+        return SheetForm
+
+    def get_changelist_formset(self, request, **kwargs):
+        from django import forms
+        kwargs["widgets"] = {key: forms.Textarea(attrs={"rows": 2, "cols": 24})
+                             for key in ("internal_note", "change_reason")}
+        return super().get_changelist_formset(request, **kwargs)
+
+    @admin.display(description="Profiles")
+    def profile_links(self, obj):
+        from types import SimpleNamespace
+        return CandidateAdmin.profile_links(self, SimpleNamespace(
+            email=obj.email, phone=obj.phone, linkedin_url=obj.linkedin, github_url=""))
+
+    def profile_column(self, obj, method):
+        profile = getattr(obj, "_sheet_profile", None)
+        if not profile:
+            return ""
+        return getattr(self.admin_site._registry[models.CandidateProfile], method)(profile)
+
+    @admin.display(description="Current company")
+    def company_display(self, obj):
+        return self.profile_column(obj, "company_display")
+
+    @admin.display(description="Current designation")
+    def designation_display(self, obj):
+        return self.profile_column(obj, "designation_display")
+
+    @admin.display(description="Location")
+    def application_locations(self, obj):
+        return self.profile_column(obj, "application_locations")
+
+    @admin.display(description="Total experience")
+    def experience_display(self, obj):
+        return self.profile_column(obj, "experience_display")
+
+    @admin.display(description="Notice period")
+    def notice_display(self, obj):
+        return self.profile_column(obj, "notice_display")
+
+    @admin.display(description="Skills")
+    def skills_display(self, obj):
+        return self.profile_column(obj, "skills_display")
+
+    @admin.display(description="Education")
+    def education_display(self, obj):
+        return self.profile_column(obj, "education_display")
+
     @admin.display(description="Current CTC (LPA)")
     def current_ctc_lpa(self, obj):
         return display_lpa(obj.current_ctc)
@@ -974,10 +1113,12 @@ class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
         return display_lpa(obj.expected_ctc)
 
     list_display = (
-        "name_link", "email", "applied_position",
-        "current_ctc_lpa", "expected_ctc_lpa", "review_status", "created_at",
+        "name_link", "profile_links", "applied_position", "company_display",
+        "designation_display", "application_locations", "experience_display",
+        "current_ctc_lpa", "expected_ctc_lpa", "notice_display", "skills_display",
+        "education_display", "internal_note", "change_reason", "review_status", "created_at",
     )
-    list_display_links = ("name_link",)
+    list_display_links = None
     list_filter = ("review_status", "created_at", CareerPositionFilter)
     search_fields = ("=id", "name", "email", "phone", "position", "motivation")
     readonly_fields = (
@@ -1025,7 +1166,9 @@ class CareersAdmin(ReviewAdmin, OriginalCareerAdmin):
 
     @admin.display(description="Name", ordering="name")
     def name_link(self, obj):
-        return obj.name
+        return format_html('<a href="{}?preview=1" target="_blank" rel="noopener">{}</a>',
+                           reverse("admin:talent_careerapplication_resume", args=[obj.pk]),
+                           obj.name)
 
     @admin.display(description="Applied position")
     def applied_position(self, obj):

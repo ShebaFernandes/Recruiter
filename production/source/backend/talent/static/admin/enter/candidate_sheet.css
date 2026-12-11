@@ -1,0 +1,64 @@
+/* Compact review sheet, scoped to the two candidate workspaces. */
+#content{padding-top:18px}
+#content>h1{font-size:17px;font-weight:600;letter-spacing:-.02em;margin-bottom:14px}
+#changelist{--sheet-border:color-mix(in srgb,var(--hairline-color) 60%,transparent)}
+#changelist .results{border-color:var(--sheet-border);border-radius:8px;scrollbar-width:thin;max-height:calc(100dvh - 250px)}
+#changelist #result_list thead th{font-size:10.5px;letter-spacing:0;font-weight:600;padding:8px 10px;background:var(--darkened-bg);border-bottom:1px solid var(--sheet-border)}
+#changelist #result_list td,#changelist #result_list tbody th{font-size:12px;line-height:1.4;padding:5px 10px;border-right:0;border-bottom:1px solid var(--sheet-border);height:30px}
+#changelist #result_list tbody tr:last-child td{border-bottom:0}
+#changelist #result_list tbody tr{background:var(--body-bg)}
+#changelist #result_list tbody tr:nth-child(even){background:color-mix(in srgb,var(--body-bg) 96%,var(--body-fg))}
+#changelist #result_list tbody tr:hover{background:color-mix(in srgb,var(--body-bg) 92%,var(--link-fg))}
+#changelist #result_list tbody td:first-child{background:var(--body-bg);box-shadow:1px 0 var(--sheet-border)}
+#changelist #result_list .field-resume_name,#changelist #result_list .field-name_link{min-width:150px;max-width:190px;font-weight:500}
+#changelist .enter-sheet-cell{max-height:32px;scrollbar-width:thin}
+#changelist .enter-profile-links{gap:4px}
+#changelist .enter-profile-links a{width:23px;height:23px;border-radius:5px;background:color-mix(in srgb,var(--body-bg) 94%,var(--link-fg))}
+#changelist .enter-profile-links svg{width:15px;height:15px}
+#changelist #result_list textarea{box-sizing:border-box;min-width:150px;width:170px;height:29px;min-height:29px;padding:5px 7px;margin:0;resize:none;border:1px solid transparent;border-radius:5px;background:color-mix(in srgb,var(--body-bg) 97%,var(--body-fg));color:var(--body-fg);font:12px/1.4 var(--font-family-primary)}
+#changelist #result_list textarea:hover{border-color:var(--hairline-color)}
+#changelist #result_list textarea:focus{outline:none;border-color:var(--link-fg);background:var(--body-bg);box-shadow:0 0 0 2px color-mix(in srgb,var(--link-fg) 12%,transparent)}
+#changelist #result_list select{box-sizing:border-box;height:28px;min-width:114px;padding:3px 7px;margin:0;border:1px solid var(--sheet-border);border-radius:5px;background:var(--body-bg);color:var(--body-fg);font-size:11px}
+#changelist #result_list select:focus-visible{outline:2px solid var(--link-fg);outline-offset:1px}
+#changelist .paginator{padding:9px 0;border:0;background:none}
+#changelist .paginator input[type=submit]{padding:7px 13px;font-size:11px;font-weight:600;border-radius:5px;line-height:1.3}
+#changelist .enter-search-filters{justify-content:flex-start;min-height:30px;margin-bottom:10px}
+#changelist .enter-search-filters #toolbar{margin:0;max-width:calc(100% - 85px)}
+#changelist .enter-search-filters #changelist-search>div{justify-content:flex-start;gap:10px}
+#changelist .enter-search-pill{height:30px;width:280px;border-radius:6px}
+#changelist .enter-search-submit{height:24px;width:24px;border-radius:4px;background:transparent}
+#changelist #toolbar .small{font-size:11px;color:var(--body-quiet-color)}
+#changelist #enter-candidate-filter-btn{height:30px;padding:5px 9px;font-size:11px;border-radius:5px}
+#changelist-filter[data-candidate-drawer]{box-shadow:0 8px 24px #00000018}
+#changelist .enter-phone-copy button{border-radius:5px;font-size:11px;box-shadow:0 3px 10px #00000018}
+@media(max-width:767px){#content{padding:14px 12px}#content>h1{font-size:16px}#changelist .enter-search-pill{width:210px}#changelist .results{max-height:calc(100dvh - 280px)}}
+#result_list thead .text{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#result_list .enter-column-filter-button{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--body-quiet-color);cursor:pointer;flex-shrink:0}
+#result_list .enter-column-filter-button:hover,#result_list .enter-column-filter-button[aria-expanded=true]{background:color-mix(in srgb,var(--body-bg) 86%,var(--link-fg));color:var(--link-fg)}
+#result_list .enter-column-filter-button.is-active{color:var(--link-fg);background:color-mix(in srgb,var(--body-bg) 88%,var(--link-fg))}
+#result_list .enter-column-filter-button:focus-visible{outline:2px solid var(--link-fg);outline-offset:1px}
+.enter-column-filter{position:fixed;z-index:210;width:224px;box-sizing:border-box;padding:12px;border:1px solid var(--hairline-color);border-radius:7px;background:var(--body-bg);color:var(--body-fg);box-shadow:0 6px 24px #00000026;font:12px/1.4 var(--font-family-primary);max-height:calc(100dvh - 16px);overflow:auto}
+.enter-column-filter strong{display:block;font-size:12px;font-weight:600;margin-bottom:10px}
+.enter-column-filter label{display:block;font-size:11px;margin:8px 0;color:var(--body-quiet-color)}
+.enter-column-filter label[hidden]{display:none}
+.enter-column-filter input:not([type=hidden]),.enter-column-filter select{display:block;width:100%;box-sizing:border-box;margin-top:4px;height:30px;padding:5px 7px;border:1px solid var(--hairline-color);border-radius:5px;background:var(--body-bg);color:var(--body-fg);font:12px var(--font-family-primary)}
+.enter-column-filter input:focus,.enter-column-filter select:focus{outline:1px solid var(--link-fg);border-color:var(--link-fg)}
+.enter-column-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:9px;border-top:1px solid var(--hairline-color)}
+.enter-column-actions a{font-size:11px;color:var(--body-quiet-color)}
+.enter-column-actions button{padding:6px 12px;border:0;border-radius:4px;background:var(--button-bg);color:var(--button-fg);font-size:11px;font-weight:600;cursor:pointer}
+
+/* Keep one inset chevron per dropdown and remove textarea corner grips. */
+#changelist #result_list textarea{resize:none;overflow-x:hidden;border-color:var(--sheet-border);box-shadow:none}
+#changelist #result_list textarea::-webkit-resizer{display:none}
+#changelist #result_list select,
+#changelist-filter[data-candidate-drawer] select,
+.enter-column-filter select{
+ appearance:none;-webkit-appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23839199' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 10px center;background-size:10px 6px;
+ padding-right:29px;cursor:pointer;
+}
+#changelist-filter[data-candidate-drawer] .enter-filter-select::after{display:none}
+.enter-column-filter input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.enter-column-filter input[type=number]::-webkit-inner-spin-button,
+.enter-column-filter input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}

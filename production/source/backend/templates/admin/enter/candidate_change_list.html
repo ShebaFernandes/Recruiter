@@ -27,6 +27,8 @@
 #result_list .field-profile_links{min-width:104px}#result_list .field-designation_display{min-width:154px}#result_list .field-resume_name{min-width:154px}#result_list .field-skills_display,#result_list .field-education_display,#result_list .field-summary{min-width:220px}
 .enter-sheet-cell{max-height:34px;overflow:auto;scrollbar-width:thin;min-width:0}.enter-sheet-cell p,.enter-sheet-cell dl{margin:0}.enter-sheet-cell dd{margin:0 0 4px}
 #result_list tbody tr:hover{background:var(--selected-row)}
+#result_list tbody td:first-child,#result_list tbody th:first-child{position:sticky;left:0;z-index:1;background:var(--body-bg)}
+#result_list thead th:first-child{left:0;z-index:3}
 .enter-resume-dialog{box-sizing:border-box;width:min(680px,94vw);max-height:85vh;overflow:auto;padding:20px;border:1px solid var(--hairline-color);border-radius:12px;background:var(--body-bg);color:var(--body-fg)}
 .enter-resume-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 .enter-resume-dialog h2{margin:0 45px 18px 0;font-size:16px;background:none;color:var(--body-fg)}
@@ -34,7 +36,10 @@
 </style>
 <link rel="stylesheet" href="{% static 'admin/enter/candidate_filters.css' %}?v=compact-4">
 <script defer src="{% static 'admin/enter/candidate_filters.js' %}?v=compact-4"></script>
+<link rel="stylesheet" href="{% static 'admin/enter/candidate_sheet.css' %}?v=3">
 {% endblock %}
+
+{% block content_title %}<h1>{% if opts.model_name == "careerapplication" %}Career applications{% else %}All candidates{% endif %}</h1>{% endblock %}
 
 {% block search %}
 <div class="enter-search-filters">{{ block.super }}
@@ -43,41 +48,44 @@
 {% endblock %}
 
 {% block footer %}{{ block.super }}
-<dialog class="enter-resume-dialog" aria-labelledby="candidate-resume-title">
-<button type="button" class="enter-resume-close" aria-label="Close resumes">✕</button>
-<div class="enter-resume-panel"></div>
-</dialog>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const choice=document.getElementById('enter-location-choice'),field=document.querySelector('[name=location_term]');
+ const cities=['Bengaluru','Delhi/NCR','Mumbai'];
+ choice.value=field.value?(cities.includes(field.value)?field.value:'Other'):'';
+ function sync(){field.hidden=choice.value!=='Other';if(choice.value!=='Other')field.value=choice.value;}
+ sync();choice.addEventListener('change',()=>{if(choice.value==='Other'){field.value='';field.hidden=false;field.focus();}else sync();});
+});
+</script>
 <script>
 (() => {
+ for(const [column,label] of [['internal_note','Comments'],['review_status','Screening status']]){
+  const title=document.querySelector('#result_list .column-'+column+' .text');
+  if(title)(title.querySelector('a')||title).textContent=label;
+ }
  document.querySelectorAll('#result_list tbody td').forEach(cell=>{
+  if(cell.querySelector('input,textarea,select'))return;
   const content=document.createElement('div');content.className='enter-sheet-cell';
   while(cell.firstChild)content.append(cell.firstChild);cell.append(content);
  });
- const dialog=document.querySelector('.enter-resume-dialog');
- if(!dialog || !dialog.showModal) return;
- const panel=dialog.querySelector('.enter-resume-panel');
- let controller;
- dialog.querySelector('button').addEventListener('click',()=>dialog.close());
- dialog.addEventListener('close',()=>{if(controller)controller.abort();panel.replaceChildren();});
- document.addEventListener('click',async event=>{
-  const link=event.target.closest('a.enter-candidate-resumes');
-  if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  controller=new AbortController();
-  panel.innerHTML='<h2 id="candidate-resume-title">Loading resumes…</h2>';
-  dialog.showModal();
-  try {
-   const response=await fetch(link.href+'?panel=1',{credentials:'same-origin',signal:controller.signal});
-   if(!response.ok || response.redirected) throw new Error('access');
-   panel.innerHTML=await response.text();
-  } catch(error) {
-   if(error.name==='AbortError')return;
-   panel.innerHTML='<h2 id="candidate-resume-title">Resumes unavailable</h2><p>Your session may have expired or you may not have resume access.</p>';
-   const retry=document.createElement('a');retry.href=link.href;retry.textContent='Open resume page';panel.append(retry);
-  }
+ document.querySelectorAll('a[href^="tel:"]').forEach(link=>{
+  const wrap=document.createElement('span');wrap.className='enter-phone-copy';
+  link.before(wrap);wrap.append(link);
+  const button=document.createElement('button');button.type='button';
+  const phone=link.getAttribute('href').slice(4);
+  button.textContent=phone+' · Copy';button.setAttribute('aria-label','Copy phone '+phone);
+  button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(phone);button.textContent='Copied';}catch{button.textContent=phone;}});
+  wrap.append(button);
  });
 })();
 </script>
+<script defer src="{% static 'admin/enter/column_filters.js' %}?v=2"></script>
+<style>
+.enter-phone-copy{position:relative;display:inline-flex}.enter-phone-copy button{display:none;position:absolute;left:0;top:100%;z-index:5;white-space:nowrap;padding:7px;border:1px solid var(--hairline-color);background:var(--body-bg);color:var(--body-fg);cursor:pointer}
+.enter-phone-copy:hover button,.enter-phone-copy:focus-within button{display:block}
+#result_list .field-profile_links .enter-sheet-cell{overflow:visible}
+#result_list textarea{min-width:180px;font-size:12px}#result_list select{font-size:12px}
+</style>
 {% endblock %}
 
 {% block filters %}
@@ -89,13 +97,13 @@
 {% with f=candidate_sidebar_filters %}
 <div role="alert">{{ candidate_filters.non_field_errors }}</div>
 <section><h3>Profile &amp; Skills</h3>
-<div>{{ f.profile_status__exact.label_tag }}<span class="enter-filter-select">{{ f.profile_status__exact }}</span>{{ f.profile_status__exact.errors }}</div>
+{% if request.user.is_superuser %}<div>{{ f.profile_status__exact.label_tag }}<span class="enter-filter-select">{{ f.profile_status__exact }}</span>{{ f.profile_status__exact.errors }}</div>{% endif %}
 <div><label for="{{ f.role_term.id_for_label }}">Role / designation</label>{{ f.role_term }}{{ f.role_term.errors }}</div>
 <div>{{ f.skill_terms.label_tag }}{{ f.skill_terms }}{{ f.skill_terms.errors }}<small id="enter-skill-help">Match all skills. Java excludes JavaScript.</small></div>
 </section>
 <section><h3>Experience &amp; Availability</h3>
 <fieldset><legend>Experience (years)</legend><div class="enter-filter-pair enter-filter-range"><div>{{ f.min_years.label_tag }}{{ f.min_years }}{{ f.min_years.errors }}</div><div>{{ f.max_years.label_tag }}{{ f.max_years }}{{ f.max_years.errors }}</div></div></fieldset>
-<div class="enter-filter-pair"><div>{{ f.location_term.label_tag }}{{ f.location_term }}{{ f.location_term.errors }}</div><div>{{ f.notice.label_tag }}<span class="enter-filter-select">{{ f.notice }}</span>{{ f.notice.errors }}</div></div>
+<div class="enter-filter-pair"><div>{{ f.location_term.label_tag }}<select id="enter-location-choice" aria-label="Location"><option value="">Any</option><option>Bengaluru</option><option>Delhi/NCR</option><option>Mumbai</option><option>Other</option></select>{{ f.location_term }}{{ f.location_term.errors }}</div><div>{{ f.notice.label_tag }}<span class="enter-filter-select">{{ f.notice }}</span>{{ f.notice.errors }}</div></div>
 </section>
 <section><h3>Compensation</h3>
 <input type="hidden" name="ctc_kind" value="{% if f.ctc_kind.value == 'expected' %}expected{% else %}current{% endif %}">

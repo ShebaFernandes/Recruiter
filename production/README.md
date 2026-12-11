@@ -187,3 +187,31 @@ Release `enter-align-filter-20261209-r1` changes only candidate_filters.js to al
 Release `enter-search-filter-20261209-r3` changes only candidate-list search/filter presentation: one compact toolbar, rounded icon search, no duplicate footer total, autocomplete disabled on search/filter controls, and a stationary Filters button while the sheet narrows beside the panel. Existing filtering, pagination, candidate records and all 48 jobs are preserved. Validation: 313 backend tests, 686 frontend tests, lint/build/assets, locked drift checks, fresh encrypted off-host backup/readback/isolated restore, live search/status filtering and exact button-position checks. Evidence: `/var/lib/enter-search-filter-20261209-r3/`. The first activation rolled back on generated asset hashes; the final check verifies those copies against the reviewed CSS/JS source.
 
 Release `enter-github-logo-20261209-r1` replaces only the GH text in candidate profile links with ENTER's existing GitHub SVG. URLs, permissions, search/filter behavior, candidate records, public assets and all 48 jobs are preserved. Validation: 313 backend tests, live SVG rendering, read-only candidate/filter checks, locked drift, fresh encrypted off-host backup/readback/isolated restore and post-activation drift passed. Evidence and rollback: `/var/lib/enter-github-logo-20261209-r1/`.
+
+## Admin review sheet — 11 December 2026
+
+User-approved release `enter-admin-sheet-20261211-r1` shows up to 500 rows on All
+candidates and Career applications. Names open the latest authorized resume in a
+new tab; PDF viewer downloads and DOCX original downloads retain existing checks.
+Missing candidate values are blank. Phone icons expose a copy action. Comments,
+reason for change and screening status are editable with normal staff change
+permissions and admin history. Compact controls have consistent dropdown arrows
+and no textarea resize grips. Header filters preserve other active criteria;
+profile-status visibility and filtering are restricted to superusers. Careers
+submissions serialize duplicate identity/job checks before storage or notification;
+listed opportunity applications retain their existing uniqueness constraint.
+
+Migration 0067 adds review fields with database defaults so the previous backend
+and existing worker remain compatible during rollback. Retain these additive
+columns during rollback. No accounts, permissions, candidate answers, resume
+contents, job IDs, frontend image, workers or notification settings are changed.
+The canonical source also records the already-deployed current-company frontend
+r3 and reconciles the documented worker memory/no-swap setting and backup verifier;
+those runtime changes are preserved, not reactivated by this release.
+
+Validation: all 327 canonical backend tests, 688 frontend tests, frontend lint,
+canonical production build/assets and changed-file Ruff checks passed. Build the
+standard canonical backend Dockerfile on the approved builder; it now runs
+collectstatic so new admin assets are present in the production static manifest.
+Fresh backup/readback/isolated restore, locked drift, production-mode rendering
+and post-activation checks are required before recording deployment completion.

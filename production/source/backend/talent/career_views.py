@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from django.db import transaction
+from django.db import connection, transaction
 from rest_framework import serializers
 from rest_framework.decorators import (
     api_view,
@@ -48,8 +48,22 @@ def career_application(request):
     serializer.is_valid(raise_exception=True)
     data = dict(serializer.validated_data)
     resume = data.pop("resume")
-    stored_name = store_private_upload(resume, "career-applications", resume.name)
+    # Serialize the same normalized identity/job before checking or storing a resume.
+    # Existing historic records remain intact; repeat submissions create no file or mail.
+    data["email"] = data["email"].strip().lower()
+    data["position"] = " ".join(data.get("position", "").split())
     with transaction.atomic():
+        import hashlib
+        key = int.from_bytes(hashlib.sha256(
+            (data["email"] + "\0" + data["position"].casefold()).encode()
+        ).digest()[:8], "big", signed=True)
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT pg_advisory_xact_lock(%s)", [key])
+        if CareerApplication.objects.filter(
+            email__iexact=data["email"], position__iexact=data["position"]
+        ).exists():
+            return Response({"detail": "You have already applied for this job."}, status=400)
+        stored_name = store_private_upload(resume, "career-applications", resume.name)
         application = CareerApplication.objects.create(
             **data,
             resume=stored_name,
