@@ -17,7 +17,7 @@ def test_application_requires_login(client):
 def test_candidate_application_persists_and_prevents_duplicates(client):
     user = User.objects.create_user(username="opportunity-candidate")
     profile = CandidateProfile.objects.create(user=user, phone="9876543210",
-        email_verified_at=timezone.now(),
+        email_verified_at=timezone.now(), current_company="Example Ltd", location="Bengaluru",
         profile_status=CandidateProfile.ProfileStatus.SUBMITTED,
         career_preferences={"preferred_locations": ["Bengaluru"]})
     Resume.objects.create(

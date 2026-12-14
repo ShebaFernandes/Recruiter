@@ -82,10 +82,10 @@ def test_pagination_preserves_filters_and_permissions(admin_search):
 
 def test_business_filters_combined_and_candidate_selected_location(admin_search):
     match = candidate('Combined Match', 4, ['Java'], education=['B.Tech, Example University'],
-        notice_period_days=15, career_preferences={'preferred_locations': ['Bengaluru', 'Mumbai']},
+        notice_period_days=15, location='Bengaluru', career_preferences={'preferred_locations': ['Mumbai']},
         headline='Backend Engineer', current_salary_lpa=20, expected_salary_lpa=30)
     candidate('Resume Location Only', 4, ['Java'], education=['Example University'],
-        location='Bengaluru', notice_period_days=15, headline='Backend Engineer',
+        location='Pune', notice_period_days=15, headline='Backend Engineer',
         current_salary_lpa=20, expected_salary_lpa=30)
     client, url = admin_search
     params = {'college': 'Example University', 'notice': '15', 'location_term': 'bengaluru',
@@ -173,7 +173,7 @@ def test_candidate_columns_are_scoped_to_application_path(admin_search, path):
 
 def test_candidate_location_shows_saved_selection_without_resume_fallback(admin_search):
     selected = candidate(
-        "Selected Locations", 4, ["Java"], location="Resume city",
+        "Selected Locations", 4, ["Java"], location="Bengaluru",
         career_preferences={"preferred_locations": ["Bengaluru", "Mumbai", "Pune"]},
     )
     legacy = candidate("No Selected Location", 4, ["Java"], location="Resume city")
@@ -181,8 +181,9 @@ def test_candidate_location_shows_saved_selection_without_resume_fallback(admin_
     response = client.get(url)
     assert response.status_code == 200
     html = response.content.decode()
-    assert "Bengaluru, Mumbai, Pune" in html
-    assert "Resume city" not in html
+    assert "Bengaluru, Mumbai, Pune" not in html
+    assert "Bengaluru" in html
+    assert "Resume city" in html
     assert "Not provided" not in html
     selected.refresh_from_db()
     legacy.refresh_from_db()

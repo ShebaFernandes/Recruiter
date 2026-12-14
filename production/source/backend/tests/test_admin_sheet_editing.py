@@ -42,12 +42,14 @@ def test_edit_profile_fields_validate_persist_and_audit():
     assert edit(client, url(p), 'company_display', 'Reviewed Company').status_code == 200
     assert edit(client, url(p), 'experience_display', '4.5').status_code == 200
     assert edit(client, url(p), 'current_ctc_display', '0').status_code == 200
-    assert edit(client, url(p), 'application_locations', 'Bengaluru\nPune').status_code == 200
+    assert edit(client, url(p), 'application_locations', 'Bengaluru\nPune').status_code == 400
+    assert edit(client, url(p), 'application_locations', 'Bengaluru').status_code == 200
     p.refresh_from_db()
     assert p.current_company == 'Reviewed Company'
     assert str(p.total_experience) == '4.5' and p.experience_provenance == 'admin_review'
     assert p.current_salary_lpa == 0
-    assert p.career_preferences == {'preferred_locations': ['Bengaluru', 'Pune'],
+    assert p.location == 'Bengaluru'
+    assert p.career_preferences == {'preferred_locations': ['Mumbai'],
                                     'motivators': ['Keep private']}
     assert LogEntry.objects.filter(object_id=str(p.pk)).count() == 4
     history = ''.join(LogEntry.objects.values_list('change_message', flat=True))
@@ -124,8 +126,10 @@ def test_career_edits_and_linked_profile_permissions():
     assert edit(client, path, 'company_display', 'Updated shared profile').status_code == 200
     p.refresh_from_db()
     career.refresh_from_db()
-    assert p.current_company == 'Updated shared profile' and career.current_ctc == '12.5'
+    assert p.current_company != 'Updated shared profile'
+    assert career.current_company == 'Updated shared profile' and career.current_ctc == '12.5'
     staff = User.objects.get(username='spreadsheet-staff')
     staff.user_permissions.remove(Permission.objects.get(codename='change_candidateprofile'))
-    assert client.get(path, {'column': 'company_display'}).status_code == 403
+    assert client.get(path, {'column': 'company_display'}).status_code == 200
+    assert client.get(path, {'column': 'designation_display'}).status_code == 403
     assert client.get(path, {'column': 'current_ctc_lpa'}).status_code == 200

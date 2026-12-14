@@ -522,6 +522,10 @@ class CandidateProfileSerializer(serializers.ModelSerializer):
             "discovery_status",
         ]
 
+    def validate_location(self, value):
+        from .current_location import validate_current_location
+        return validate_current_location(value) if value else value
+
     def validate_build_lead_preference(self, value):
         if value is not None and not 0 <= value <= 100:
             raise serializers.ValidationError("Choose a Build–Lead value from 0 to 100.")
@@ -605,14 +609,12 @@ class CandidateProfileSerializer(serializers.ModelSerializer):
                 "current_salary_lpa", "expected_salary_lpa",
             } and self._field_missing(obj, spec["field"])
         ]
-        locations = (obj.career_preferences or {}).get("preferred_locations", [])
-        if (not isinstance(locations, list) or not locations
-                or any(not isinstance(value, str) or not value.strip() for value in locations)):
-            missing.append({
-                "field": "preferred_locations", "label": "location", "category": "required",
-                "message": "Select at least one location before submitting.",
-                "prompt": "Which locations would you like to work in?",
-            })
+        for field, label in (("current_company", "current company"), ("location", "current location")):
+            value = getattr(obj, field, "")
+            if not value.strip() or (field == "location" and any(c in value for c in ",;\n\r")):
+                missing.append({"field": field, "label": label, "category": "required",
+                                "message": f"Confirm your {label} before submitting.",
+                                "prompt": f"What is your {label}?"})
         if not obj.resumes.filter(
             processing_status=Resume.ProcessingStatus.COMPLETED,
             scan_status=Resume.ScanStatus.CLEAN,

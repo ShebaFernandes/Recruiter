@@ -23,10 +23,12 @@ PROFILE_FIELDS = {
     'notice_display': 'notice_period_days', 'skills_display': 'skills',
     'education_display': 'education', 'work_preferences_display': 'work_preferences',
     'recruiter_comments': 'recruiter_comments', 'change_reason': 'change_reason',
-    'screening_status': 'screening_status', 'application_locations': 'preferred_locations',
+    'screening_status': 'screening_status', 'application_locations': 'location',
     'profile_links': 'contacts',
 }
-CAREER_FIELDS = {'name_link': 'name', 'profile_links': 'contacts',
+CAREER_FIELDS = {'company_display': 'current_company', 'application_locations': 'current_location',
+                 'experience_display': 'total_experience', 'notice_display': 'notice_period_days',
+                 'name_link': 'name', 'profile_links': 'contacts',
                  'current_ctc_lpa': 'current_ctc', 'expected_ctc_lpa': 'expected_ctc',
                  'internal_note': 'internal_note', 'change_reason': 'change_reason',
                  'review_status': 'review_status'}
@@ -112,6 +114,16 @@ def clean(field, value, obj):
                                     decimal_places=2).clean(value)
         return (str(result) if result is not None else '') if isinstance(
             obj, CareerApplication) else result
+    if field in {'location', 'current_location'}:
+        from .current_location import validate_current_location
+        text = forms.CharField(required=False, max_length=120).clean(value)
+        if text:
+            from rest_framework.exceptions import ValidationError
+            try:
+                validate_current_location(text)
+            except ValidationError as error:
+                raise forms.ValidationError('Enter one current city.') from error
+        return text
     maximum = 10000 if field in {'recruiter_comments', 'internal_note', 'change_reason'} else (
         240 if field == 'headline' else 180)
     return forms.CharField(required=field in {'name', 'full_name'}, max_length=maximum).clean(value)
@@ -204,7 +216,7 @@ def sheet_cell(model_admin, request, object_id):
                 ):
                     setattr(obj, field, value)
                     changed.append(field)
-                    if field == 'total_experience':
+                    if field == 'total_experience' and isinstance(obj, CandidateProfile):
                         obj.experience_provenance = 'admin_review'
                         changed.append('experience_provenance')
                 if changed:
@@ -221,7 +233,7 @@ def sheet_cell(model_admin, request, object_id):
                         queryset=type(obj).objects.filter(pk=obj.pk), action_flag=CHANGE,
                         change_message=[{'changed': {'fields': [field]}}])
             value = stored_value(obj, field)
-            if field in {'current_company', 'headline', 'education'} and not value:
+            if isinstance(obj, CandidateProfile) and field in {'current_company', 'headline', 'education'} and not value:
                 obj.admin_column_resumes = list(obj.resumes.order_by('-uploaded_at', '-pk')[:1])
                 value = owner.resume_value(obj, field) or ([] if field == 'education' else '')
             if field in LIST_FIELDS:

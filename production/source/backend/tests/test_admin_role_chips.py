@@ -123,7 +123,7 @@ def test_role_filters_do_not_bypass_section_access(role_staff):
 
 @pytest.mark.parametrize('query,field,value', [
     ('React', 'skills', ['React', 'Python']),
-    ('Bengaluru', 'career_preferences', {'preferred_locations': ['Bengaluru']}),
+    ('Bengaluru', 'location', 'Bengaluru'),
     ('Backend', 'talent_network_role', 'Backend Engineer'),
 ])
 def test_reference_search_matches_skills_location_and_chosen_role(role_staff, query, field, value):

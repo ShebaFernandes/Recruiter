@@ -31,7 +31,15 @@ class CareerApplicationSerializer(serializers.Serializer):
     linkedin = serializers.URLField(max_length=500)
     current_ctc = LPAField(label="Current CTC (LPA)")
     expected_ctc = LPAField(label="Expected CTC (LPA)")
+    current_company = serializers.CharField(max_length=180)
+    current_location = serializers.CharField(max_length=120)
+    total_experience = serializers.DecimalField(max_digits=4, decimal_places=1, min_value=0, max_value=70)
+    notice_period_days = serializers.ChoiceField(choices=[0, 15, 30, 45, 60, 90])
     motivation = serializers.CharField(max_length=5000)
+
+    def validate_current_location(self, value):
+        from .current_location import validate_current_location
+        return validate_current_location(value)
     resume = serializers.FileField()
 
     def validate_resume(self, value):

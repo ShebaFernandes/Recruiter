@@ -351,7 +351,7 @@ class CandidateAdmin(
 
     search_fields = (
         "=id", "=user__id", "full_name", "email", "user__email", "phone", "headline",
-        "talent_network_role", "skills", "career_preferences__preferred_locations",
+        "talent_network_role", "skills", "location",
     )
     list_select_related = ("user",)
     ordering = ("-profile_updated_at",)
@@ -427,13 +427,9 @@ class CandidateAdmin(
     def contact_email(self, obj):
         return obj.email or ""
 
-    @admin.display(description="Location")
+    @admin.display(description="Current location", ordering="location")
     def application_locations(self, obj):
-        values = (obj.career_preferences or {}).get("preferred_locations", [])
-        if not isinstance(values, list):
-            return ""
-        return ", ".join(value.strip() for value in values
-                         if isinstance(value, str) and value.strip()) or ""
+        return obj.location or ""
 
     @admin.display(description="Total experience", ordering="total_experience")
     def experience_display(self, obj):
@@ -1102,23 +1098,23 @@ class CareersAdmin(EmailCopyAdminMixin, SpreadsheetEditingMixin, ReviewAdmin, Or
 
     @admin.display(description="Current company")
     def company_display(self, obj):
-        return self.profile_column(obj, "company_display")
+        return obj.current_company or self.profile_column(obj, "company_display")
 
     @admin.display(description="Current designation")
     def designation_display(self, obj):
         return self.profile_column(obj, "designation_display")
 
-    @admin.display(description="Location")
+    @admin.display(description="Current location")
     def application_locations(self, obj):
-        return self.profile_column(obj, "application_locations")
+        return obj.current_location or self.profile_column(obj, "application_locations")
 
     @admin.display(description="Total experience")
     def experience_display(self, obj):
-        return self.profile_column(obj, "experience_display")
+        return f"{obj.total_experience:g} years" if obj.total_experience is not None else self.profile_column(obj, "experience_display")
 
     @admin.display(description="Notice period")
     def notice_display(self, obj):
-        return self.profile_column(obj, "notice_display")
+        return ("Immediately available" if obj.notice_period_days == 0 else f"{obj.notice_period_days} days") if obj.notice_period_days is not None else self.profile_column(obj, "notice_display")
 
     @admin.display(description="Skills")
     def skills_display(self, obj):
@@ -1158,6 +1154,7 @@ class CareersAdmin(EmailCopyAdminMixin, SpreadsheetEditingMixin, ReviewAdmin, Or
         "phone",
         "applied_position",
         "linkedin",
+        "current_company", "current_location", "total_experience", "notice_period_days",
         "current_ctc_lpa",
         "expected_ctc_lpa",
         "motivation",

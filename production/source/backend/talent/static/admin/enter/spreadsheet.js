@@ -32,7 +32,7 @@
   const valueBar=document.createElement('input');valueBar.className='sheet-value';valueBar.readOnly=true;valueBar.setAttribute('aria-label','Selected cell value');
   const edit=document.createElement('button');edit.type='button';edit.textContent='Edit cell';edit.title='Edit selected cell (F2)';
   const copy=document.createElement('button');copy.type='button';copy.textContent='Copy';
-  toolbar.append(valueBar);if(!document.querySelector('.enter-role-chips'))toolbar.append(edit,copy);viewport.before(toolbar);
+  toolbar.append(valueBar);viewport.before(toolbar);
   const filterButton=document.getElementById('enter-candidate-filter-btn');
   if(filterButton){const oldToolbar=filterButton.closest('.enter-filter-toolbar');toolbar.insertBefore(filterButton,edit.parentNode===toolbar?edit:null);if(oldToolbar)oldToolbar.remove();}
   const status=document.createElement('div');status.className='sheet-status';status.setAttribute('role','status');

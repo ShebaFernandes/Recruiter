@@ -53,7 +53,7 @@ def test_candidate_form_values_are_clear_and_zero_values_are_preserved(settings)
     }
     candidate = CandidateProfile.objects.create(profile_status="submitted", 
         user=User.objects.create_user('form-candidate', email='login@example.test'),
-        full_name='Form Candidate', email='submitted@example.test', phone='9876543210',
+        location='Bengaluru', full_name='Form Candidate', email='submitted@example.test', phone='9876543210',
         total_experience=0, experience_provenance='candidate_claim',
         current_salary_lpa=Decimal('0'), expected_salary_lpa=Decimal('12.5'),
         notice_period_days=0, work_preferences=['Remote', 'Hybrid'],
@@ -71,7 +71,7 @@ def test_candidate_form_values_are_clear_and_zero_values_are_preserved(settings)
     html = response.content.decode()
     for value in ['submitted@example.test', '0 years', '0 LPA', '12.5 LPA',
                   'Immediately available', 'Remote, Hybrid', 'Python, SQL',
-                  'Bengaluru, Mumbai', 'Location:', 'Actively looking']:
+                  'Bengaluru', 'Current location:', 'Actively looking']:
         assert value in html
     assert '&lt;script&gt;Private role&lt;/script&gt;' in html
     assert '<script>Private role</script>' not in html
@@ -89,7 +89,7 @@ def test_candidate_form_values_are_clear_and_zero_values_are_preserved(settings)
     client.force_login(staff)
     limited = client.get(reverse('admin:talent_candidateprofile_change', args=[candidate.pk]))
     assert limited.status_code == 200
-    assert b'Private role' not in limited.content and b'Bengaluru, Mumbai' in limited.content
+    assert b'Private role' not in limited.content and b'Bengaluru' in limited.content
     candidate.refresh_from_db()
     assert candidate.email == 'submitted@example.test'
     assert candidate.career_preferences['preferred_locations'] == ['Bengaluru', 'Mumbai']

@@ -145,7 +145,7 @@ class CandidateFilterForm(forms.Form):
             queryset = queryset.filter(total_experience__lte=data["max_years"])
         if data["location_term"]:
             queryset = queryset.filter(
-                career_preferences__preferred_locations__icontains=data["location_term"]
+                location__icontains=data["location_term"]
             )
         if data["notice"]:
             queryset = queryset.filter(notice_period_days=int(data["notice"]))

@@ -3,7 +3,7 @@ import type { Candidate } from '../types'
 import { api } from '../api'
 import { FileUp, Check, BriefcaseBusiness, Building2 } from 'lucide-react'
 import ApplicationSelect from './ApplicationSelect'
-import ApplicationLocations from './ApplicationLocations'
+import CurrentLocation from './CurrentLocation'
 import CompactFormValidation from './CompactFormValidation'
 import { legalPublished, useLegalDocuments } from '../legalReview'
 
@@ -20,25 +20,18 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
     catch { return profile.meaningful_work || '' }
   })
   const experience = cleanNumber(profile.total_experience)
-  const [selectedLocations, setSelectedLocations] = useState<string[]>(
-    () => profile.career_preferences?.preferred_locations || [],
-  )
-  const [locationsValid, setLocationsValid] = useState(selectedLocations.length > 0)
 
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();setSaving(true);setError('')
     const data = new FormData(event.currentTarget)
-    if (!locationsValid || !selectedLocations.length) {
-      setError('Select at least one location and complete any Other location.');setSaving(false);return
-    }
     try {
       await api.updateCandidate({
         full_name:String(data.get('name')), email:String(data.get('email')), phone:String(data.get('phone')),
         current_company:String(data.get('current_company') || '').trim(),
         total_experience:String(data.get('experience')), notice_period_days:Number(data.get('notice')),
         ...(talentNetwork ? {work_preferences:[String(data.get('work_setup'))].filter(Boolean)} : {}),
-        career_preferences:{availability:profile.career_preferences?.availability || (profile.visibility === 'not_looking' ? 'Not looking right now' : 'Actively looking'),preferred_locations:selectedLocations},
+        location:String(data.get('location') || '').trim(),
         current_salary_lpa:String(data.get('current')), expected_salary_lpa:String(data.get('expected')),
         meaningful_work:meaningfulWork,
       })
@@ -51,7 +44,7 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
     finally { setSaving(false) }
   }
 
-  const moneyInput = (name: string, value: string | null) => <input name={name} type="number" inputMode="decimal" min="0" step="0.01" defaultValue={cleanNumber(value)} required onBlur={event => {if(event.currentTarget.value)event.currentTarget.value=cleanNumber(event.currentTarget.value)}}/>
+  const moneyInput = (name: string, value: string | null) => <input name={name} autoComplete="off" type="number" inputMode="decimal" min="0" step="0.01" defaultValue={cleanNumber(value)} required onBlur={event => {if(event.currentTarget.value)event.currentTarget.value=cleanNumber(event.currentTarget.value)}}/>
 
 
   return <div className="application-details">
@@ -59,20 +52,20 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
     <div className="application-details-grid">
       <section className="application-details-card">
         <h1>Confirm your details</h1><p>We’ve read your resume and pre-filled some details. Please review and update if needed.</p>
-        <form id="candidate-application-details" onSubmit={save}><CompactFormValidation/><fieldset disabled={busy||saving}>
+        <form id="candidate-application-details" autoComplete="off" onSubmit={save}><CompactFormValidation/><fieldset disabled={busy||saving}>
           <div className={`application-fields application-reference-fields${talentNetwork ? ' application-network-fields' : ''}`}>
             <label>Full name *<input name="name" defaultValue={profile.full_name} required autoComplete="name" /></label>
             <label>Email *<input name="email" type="email" defaultValue={profile.email} required autoComplete="email" /></label>
             <div className={`application-contact-row${talentNetwork ? ' application-contact-network' : ''}`}>
             <label className="application-contact-phone">Phone number *<div className="application-phone-input"><span aria-hidden="true">+91</span><input name="phone" type="tel" inputMode="numeric" pattern="[0-9]{10}" minLength={10} maxLength={10} title="Enter exactly 10 digits" onInput={event => {event.currentTarget.value=event.currentTarget.value.replace(/[^0-9]/g,'').slice(0,10)}} defaultValue={(profile.phone || '').replace(/[^0-9]/g,'').replace(/^91(?=\d{10}$)/,'')} required autoComplete="tel-national" /></div></label>
             {talentNetwork && <fieldset className="application-work-preferences application-network-work"><legend>Work preferences *</legend><select required name="work_setup" aria-label="Work setup" defaultValue={['On-site','Remote','Hybrid'].includes(profile.work_preferences?.[0]) ? profile.work_preferences[0] : ''}><option value="" disabled hidden></option>{['On-site','Remote','Hybrid'].map(value=><option key={value}>{value}</option>)}</select></fieldset>}
-            <label>Current company<input name="current_company" defaultValue={profile.current_company || ''} maxLength={180} autoComplete="organization" placeholder="Company name" /></label>
+            <label>Current company *<input name="current_company" defaultValue={profile.current_company || ''} maxLength={180} autoComplete="organization" placeholder="Company name" required /></label>
             </div>
             <label className="application-third">Total experience (years) *<input name="experience" type="number" inputMode="decimal" min="0" max="70" step="0.1" defaultValue={experience} required onBlur={event => {if(event.currentTarget.value)event.currentTarget.value=cleanNumber(event.currentTarget.value)}}/></label>
             <label className="application-third">Current CTC (₹ LPA) *{moneyInput('current',profile.current_salary_lpa)}</label>
             <label className="application-third">Expected CTC (₹ LPA) *{moneyInput('expected',profile.expected_salary_lpa)}</label>
             <div className="application-select-field"><label htmlFor="application-notice">Notice period *</label><ApplicationSelect controlId="application-notice" name="notice" label="Notice period *" value={profile.notice_period_days==null?'':String(profile.notice_period_days)} options={[0,15,30,45,60,90].map(days=>({value:String(days),label:days===0?'Immediately available':`${days} days`}))}/></div>
-            <ApplicationLocations initial={profile.career_preferences?.preferred_locations || []} onChange={(values, valid) => {setSelectedLocations(values);setLocationsValid(valid)}}/>
+            <CurrentLocation name="location" initial={profile.location || ''} />
           </div>
           <label className="application-check application-consent"><input type="checkbox" required/><span>{legalPublished ? submissionText || 'Loading application consent…' : talentNetwork ? 'I confirm that my information is accurate and consent to ENTER considering my profile for relevant future opportunities.' : 'I confirm that my information is accurate and consent to ENTER using it to process this application.'}</span></label>
           {error&&<p role="alert" className="error">{error}</p>}
