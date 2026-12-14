@@ -312,3 +312,18 @@ verification, fresh encrypted backup/readback/isolated restore, health and drift
 No schema, public website, gateway or existing permission changes; all 48 jobs and
 unrelated service identities/start times are preserved. Evidence and rollback:
 `/var/lib/enter-email-copy-20261211-r1/`.
+
+## Admin control removals — 14 December 2026
+
+Deployed `enter-admin-controls-20261214-r1` from canonical source commit
+`1a5a2f27bb9157d09bdf56039c5c9c45a429b194` after explicit user approval and the
+user restored SSH access. Only two UI controls changed: Copy all emails is no
+longer created on the four lists, and Candidates/Career applications no longer
+load the column-filter script or show header filter icons/popups. Individual
+email/phone copying, main Filters controls, sorting, editing, permissions and data
+are unchanged. No server access rules were changed by this deployment.
+Validation: 18 focused tests, 391 backend tests, 689 frontend tests, lint/build/assets,
+fresh encrypted backup/readback/isolated restore, production render/role/static
+checks, browser checks on both sheets, health and final fingerprints. No schema,
+public website, gateway or background-service changes; all 48 jobs are preserved.
+Evidence and rollback configuration: `/var/lib/enter-admin-controls-20261214-r1/`.
