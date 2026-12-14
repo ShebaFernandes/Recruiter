@@ -1,5 +1,5 @@
 {
-  "review_reference": "approved-application-details-20261214",
+  "review_reference": "enquiry-plural-typo-20261214",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "ec6f7278993a30998c1bd45b35942baca88abe10fbbd2027e5292ddd3f75938d",
@@ -127,7 +127,7 @@
     "backend/talent/intelligence_filters.py": "735e0a2ba56e91f2d8261ca0f8cce4476472d759c987c61be750ada92ac06b2e",
     "backend/talent/employment_history.py": "b02fd4fec135cd9f66913d2b2ad5ef90a9ff06ff892f7c3d12ddc15c98f80c0f",
     "backend/talent/opportunity_views.py": "ba5d7b3a905a13f0672a91aadf2884907494739576e2472bac4c57ae7158c351",
-    "backend/talent/models.py": "47e7aedca0f75cd7b843bd17e76e66611e56acc53ac9bca21623725041cbf640",
+    "backend/talent/models.py": "4ffdcdd0be95523a414821d65e1b2d2e4c4a1a0a9db0c14fc0350dd21b6e522c",
     "backend/talent/gemini_evaluation.py": "4bdb7e23da6d228c399ff318500ac5f1a179ffdcf70c82882c8b06ce6882ac87",
     "backend/talent/legal_middleware.py": "9415d90f4f8d111d58bf70bd41ec70b9197e56b71c0aeff1787bdda95bd2d3bb",
     "backend/talent/recruiter_interactions.py": "9f85077a35c1885c193089df36435abce60b632f6e19626c4ede83fdfcd5f433",
@@ -261,6 +261,7 @@
     "backend/talent/migrations/0033_merge_production_public_pages.py": "449238f3c516d1cd8d8abee551a67e57e8a9feb926cdd6aecb6e0d83aa2b34c7",
     "backend/talent/migrations/0030_careerapplication.py": "7e03bbbdb0c70563ef20624f83b5376f96e5606ea23aa7f65a19cd9d9aabb37c",
     "backend/talent/migrations/0006_candidateupdatenotification_change_type_and_more.py": "62d8d0b0f363ee2f147f25fe9b93efaca0e377327236e2a88a3554e563b786e8",
+    "backend/talent/migrations/0074_enquiry_plural_labels.py": "096eccef313c9ee63b3bb7130448a8950655f8c599250175c412352a2ea325ef",
     "backend/talent/migrations/0055_recruiter_interaction_history.py": "669327d85449c2d9e19c1286b4490b8586f1d1f18745069e0b85314a4c5a7d80",
     "backend/talent/migrations/0049_engineering_project_checkpoint.py": "816d950bb58003489f02f238a6913b1f5ce373dd61d0f4951155d1127501db51",
     "backend/talent/migrations/0064_candidate_opportunities_delivery.py": "28544fdafef90802ff34c9e55a39c85cd5086ee77897f60f32960a7c331e3242",

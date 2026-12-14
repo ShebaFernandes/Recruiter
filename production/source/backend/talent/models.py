@@ -508,6 +508,7 @@ class EmployeeTransitionEnquiry(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name_plural = "employee transition enquiries"
         permissions = [("download_employee_list", "Download private impacted employee lists")]
 
 
@@ -541,6 +542,7 @@ class HiringEnquiry(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name_plural = "hiring enquiries"
         permissions = [("download_hiring_attachment", "Download private company attachments")]
 
 
