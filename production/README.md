@@ -327,3 +327,24 @@ fresh encrypted backup/readback/isolated restore, production render/role/static
 checks, browser checks on both sheets, health and final fingerprints. No schema,
 public website, gateway or background-service changes; all 48 jobs are preserved.
 Evidence and rollback configuration: `/var/lib/enter-admin-controls-20261214-r1/`.
+
+## Candidate-only role navigation — 14 December 2026
+
+Deployed `enter-candidate-roles-20261214-r1` from canonical source revision
+`2001ba177602705d611755293220e1640d005031` after explicit approval of the final
+Candidates-only layout. Candidates has six centred role-category pills; only
+Engineering expands into its eight reference subroles. Category/subrole filters
+use saved designations, selected network roles and applied public job titles,
+combine with existing filters/search, preserve query state and reset pagination.
+Invalid combinations fail closed; existing submitted-only and section checks remain.
+The search is 400px wide and centred, with the result count beside it. It supports
+saved role, skills and candidate-selected location searches. Candidates no longer
+shows the Edit cell/Copy toolbar buttons; keyboard cell editing and copying remain.
+Career applications has no role pills, no altered search layout and retains its
+existing toolbar controls. No schema, public website, gateway, permissions or
+background services changed; all 48 public jobs and stored records are preserved.
+Validation: 408 backend tests, 689 frontend tests, lint/build/assets, local keyboard
+editing, live 400px/centering geometry, Engineering/AI and Career UI checks,
+production role/render/static checks, fresh encrypted backup/readback/isolated
+restore, health and fingerprint checks. Evidence and rollback configuration:
+`/var/lib/enter-candidate-roles-20261214-r1/`.
