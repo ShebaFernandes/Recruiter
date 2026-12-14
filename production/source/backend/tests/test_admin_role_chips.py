@@ -132,3 +132,15 @@ def test_reference_search_matches_skills_location_and_chosen_role(role_staff, qu
     response = signed_in(role_staff[1]).get('/workspace/candidates/', {'q': query})
     assert response.status_code == 200
     assert list(response.context['cl'].result_list) == [matching]
+
+
+@pytest.mark.parametrize('group', [
+    'ai-ml', 'product-design', 'business-gtm', 'founding', 'leadership',
+])
+def test_non_engineering_categories_have_no_subroles(role_staff, group):
+    response = signed_in(role_staff[0]).get('/admin/talent/candidateprofile/', {
+        'role_group': group,
+    })
+    assert response.status_code == 200
+    assert response.context['admin_role_specialties'] == []
+    assert b'enter-role-specialties' not in response.content

@@ -147,6 +147,8 @@ def role_pattern(group, specialty=""):
         return "|".join(
             f"(?:{pattern})" for pattern in [selected[2], *(item[2] for item in selected[3])]
         )
+    if group != "engineering":
+        return None
     return next((item[2] for item in selected[3] if item[0] == specialty), None)
 
 
@@ -203,7 +205,7 @@ def role_chip_context(request):
                 "active": key == specialty,
                 "url": url(group, "" if key == specialty else key),
             }
-            for key, label, _ in GROUPS.get(group, ("", "", "", ()))[3]
+            for key, label, _ in (GROUPS[group][3] if group == "engineering" else ())
         ],
         "admin_role_label": GROUPS.get(group, ("", "", "", ()))[1],
     }
