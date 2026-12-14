@@ -142,7 +142,8 @@ def test_column_filters_combine_preserve_and_clear(settings):
     assert 'sheet_status=' not in status_chip['url']
     assert 'sheet_name=asha' in status_chip['url']
     assert 'sheet_' not in response.context['candidate_filter_clear']
-    assert b'column_filters.js' in response.content
+    assert b'column_filters.js' not in response.content
+    assert b'id="enter-candidate-filter-btn"' in response.content
 
 
 def test_careers_column_filters_use_application_values_without_profile_access():

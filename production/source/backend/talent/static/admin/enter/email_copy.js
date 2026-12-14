@@ -15,14 +15,7 @@
     const button=document.createElement('button');button.type='button';button.textContent=email+' · Copy';button.setAttribute('aria-label','Copy email '+email);button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();copy(email,button);});wrap.append(button);
    });
   }
-  const actions=document.createElement('div');actions.className='enter-email-actions';
-  const bulk=document.createElement('button');bulk.type='button';bulk.textContent='Copy all emails';bulk.title='Copy email addresses from all matching records you can access';
-  bulk.addEventListener('click',async()=>{bulk.disabled=true;status.textContent='Loading emails…';try{
-   const response=await fetch(location.pathname+'copy-emails/'+location.search,{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw Error('Could not copy emails.');const {emails}=await response.json();
-   if(!emails.length){status.textContent='No email addresses to copy';return;}
-   await navigator.clipboard.writeText(emails.join('\n'));status.textContent=emails.length+' email addresses copied';
-  }catch(error){status.textContent=error.message||'Could not copy emails.';}finally{bulk.disabled=false;}});
-  actions.append(bulk,status);const toolbar=document.getElementById('toolbar');if(toolbar)toolbar.after(actions);else list.prepend(actions);
+  status.classList.add('visually-hidden');list.prepend(status);
   wire();const table=document.getElementById('result_list');if(table)new MutationObserver(wire).observe(table,{childList:true,subtree:true});
  });
 })();

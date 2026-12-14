@@ -1,5 +1,5 @@
 {
-  "review_reference": "enquiry-filters-email-copy-20261211",
+  "review_reference": "admin-control-removal-20261214",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "ec6f7278993a30998c1bd45b35942baca88abe10fbbd2027e5292ddd3f75938d",
@@ -92,7 +92,7 @@
     "backend/tests/workspace_client.py": "2ecc62c317d446c31430383b9d2953f2d843c5054a7264025736e1a3148d540a",
     "backend/tests/test_admin_resume_columns.py": "02e208a44752ba291845894d6e49d6aa96f16b7c53c1258f44a32810c4e15c82",
     "backend/tests/test_opportunity_applications.py": "312f267a5b852a151fa5cbd68f5ba62712f331fa4f56a95df902078e3b176814",
-    "backend/tests/test_admin_sheet_workflow.py": "18337d043ada21a89f1f1c5ac861e7c22e3274d83836e56f8f05ff7b52c692a7",
+    "backend/tests/test_admin_sheet_workflow.py": "0d259e19e390553d8789ba892d4efbb7f9986adbabba7657c5e95d32bf3bad8a",
     "backend/tests/test_workspace_routes.py": "ad18c2094153f0be4b2b3307904d86a214823ccc3deff5c0a7e8ae6081bff8ae",
     "backend/tests/test_staff_team.py": "d4ddd37126f38ccb3152458d4279b4f7e7bc0f9f67b765a164a3f2835c4a5a90",
     "backend/tests/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
@@ -294,7 +294,7 @@
     "backend/talent/static/admin/enter/account.css": "d768b4b085ffd16cf1b9fb21c6f60f4d9ec9b501c3033573f73e8490725b4437",
     "backend/talent/static/admin/enter/ivory.css": "b96d8fbb0514dae16c409edd4541a99ab9856c05e13cb8909e39850405bdc16a",
     "backend/talent/static/admin/enter/home.css": "339a3d3cbf0faa106e66c46ec6541ab4bcb27119ab2f5e63e8e968464431d43e",
-    "backend/talent/static/admin/enter/email_copy.js": "aabca80fbff688c8af3e69e0281128836e56f2c0db899d726cb9699318e51d88",
+    "backend/talent/static/admin/enter/email_copy.js": "e3f865d70da3697cc7f47dd37890356cb86f49f337f0bb2fee03d6404e8226b4",
     "backend/talent/static/admin/enter/apple-touch-icon.png": "181bd7f9c7026dde1ee61c6d309686b445cea7a7b5c31740b1965b4e0fa57a38",
     "backend/talent/static/admin/enter/team.css": "bc1d57501b24eff07a06eae62a7a123c790b8b6ee81cdf3bf6250a6cf25494f9",
     "backend/talent/static/admin/enter/favicon-16.png": "7f8ec7d1e963f84770f5250fccb399934779c0c78bdec42dd38e22f5c6fb9a1f",
@@ -353,7 +353,7 @@
     "backend/templates/admin/enter/team_icon.html": "97c1f8d39280f4923ea7be00b2b551bbe29c4262907605348ce4390c197aa3a2",
     "backend/templates/admin/enter/team.html": "360036f7b2f100c884feaf99424163fdcbf2281fbee737a3deb169e0b6bfff2c",
     "backend/templates/admin/enter/candidate_resumes.html": "eaed0ca8159bf3df14f2c57ece89c31106772a7cac9fe6b6d3e01ac52f3345ad",
-    "backend/templates/admin/enter/candidate_change_list.html": "7c4ee8e7e0242b511794763d74f86ecdda59f32883fa150058866abbe304d3af",
+    "backend/templates/admin/enter/candidate_change_list.html": "de5ad9734052a9589d5d1b18feec573b5e7a691ba1fc2476206c652ce467f633",
     "backend/templates/admin/enter/top_navigation.html": "7d92c60d97de7a4713f153c7feda90e041d93ac7db57a0f556ca5d8ff99057e4",
     "backend/templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22",
     "backend/templates/admin/enter/resume_row.html": "87549b7f422d97afe700bd691f55ab6effc4c023f691dd67000d186ce9685b1a",
