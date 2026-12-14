@@ -348,3 +348,26 @@ editing, live 400px/centering geometry, Engineering/AI and Career UI checks,
 production role/render/static checks, fresh encrypted backup/readback/isolated
 restore, health and fingerprint checks. Evidence and rollback configuration:
 `/var/lib/enter-candidate-roles-20261214-r1/`.
+
+
+### Required application details and control polish — 14 December 2026
+
+Deployed `enter-application-details-20261214-r1` from canonical source revision
+`9508ab6c21670dd995f1f60c101b202c737e281e` after explicit production approval.
+Talent-network/opportunity confirmation requires current company and one current
+city, without replacing historical preferred-work-location data. Careers now saves
+required current company, one current city, total experience and notice period;
+all visible Careers application fields are required. Zero experience/CTC and
+immediate availability remain valid. Existing applications are preserved by the
+four-field additive migration, with database defaults/nullability retaining rollback
+compatibility. Saved Careers details display and edit on their own application row.
+Public application numeric spinners are hidden, dropdown chevrons are compact and
+inset, and form/salary autocomplete is disabled. Remaining Edit cell/Copy toolbar
+buttons are removed; keyboard editing and individual contact copying remain.
+Permissions, job catalog, gateway, worker, unrelated services and existing data are
+unchanged. Validation: 427 backend tests, 688 frontend tests, lint, production build
+and asset checks; migration/default checks; read-only live admin/render/role checks;
+fresh backup/readback/isolated restore; health, exact source/image checks and
+post-deployment drift. The live Careers form was visually verified without submitting
+an application or sending email. Evidence and rollback configuration:
+`/var/lib/enter-application-details-20261214-r1/`.
