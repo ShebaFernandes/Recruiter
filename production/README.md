@@ -371,3 +371,18 @@ fresh backup/readback/isolated restore; health, exact source/image checks and
 post-deployment drift. The live Careers form was visually verified without submitting
 an application or sending email. Evidence and rollback configuration:
 `/var/lib/enter-application-details-20261214-r1/`.
+
+
+### Enquiry count spelling — 14 December 2026
+
+Deployed `enter-enquiry-plural-20261214-r1` from canonical source revision
+`c5053333d90c3650ce013d465bc27ee350b96893`. Only the model plural labels change:
+“hiring enquiries” and “employee transition enquiries”. Migration 0074 records
+model display options only; no data/table schema or permissions are changed.
+427 backend tests, 688 frontend tests, lint/build/assets, exact live render/spelling,
+backup/readback/isolated restore, readiness and post-activation drift passed.
+The first attempt stopped before activation because free disk was below the
+unchanged 5 GiB backup gate. Two confirmed unused intermediate build stages from
+the prior release were removed; runtime/rollback images and all data were preserved.
+Successful evidence: `/var/lib/enter-enquiry-plural-20261214-r1-attempt2/`.
+Frontend, worker, catalog and unrelated services remain unchanged.

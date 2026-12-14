@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T06:48:19.398063+00:00",
+  "checked_at_utc": "2026-12-14T07:12:24.364508+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -8,8 +8,8 @@
     },
     {
       "name": "/enter-mumbai-test-backend-candidate-release-1",
-      "image_reference": "enter-backend:application-details-20261214-r1",
-      "image_id": "sha256:39752ed14343c2c4a812f7f2528214c7a8464000e74bea0d168136e614fff75c"
+      "image_reference": "enter-backend:enquiry-plural-20261214-r1",
+      "image_id": "sha256:326d14fc87fe87bae5b6ad8c96a59b777e3a48ee9c2884aebb270d0c5447f805"
     }
   ],
   "all_frontend_public_hashes": {
@@ -653,7 +653,7 @@
     "talent/intelligence_filters.py": "735e0a2ba56e91f2d8261ca0f8cce4476472d759c987c61be750ada92ac06b2e",
     "talent/employment_history.py": "b02fd4fec135cd9f66913d2b2ad5ef90a9ff06ff892f7c3d12ddc15c98f80c0f",
     "talent/opportunity_views.py": "ba5d7b3a905a13f0672a91aadf2884907494739576e2472bac4c57ae7158c351",
-    "talent/models.py": "47e7aedca0f75cd7b843bd17e76e66611e56acc53ac9bca21623725041cbf640",
+    "talent/models.py": "4ffdcdd0be95523a414821d65e1b2d2e4c4a1a0a9db0c14fc0350dd21b6e522c",
     "talent/gemini_evaluation.py": "4bdb7e23da6d228c399ff318500ac5f1a179ffdcf70c82882c8b06ce6882ac87",
     "talent/legal_middleware.py": "9415d90f4f8d111d58bf70bd41ec70b9197e56b71c0aeff1787bdda95bd2d3bb",
     "talent/recruiter_interactions.py": "9f85077a35c1885c193089df36435abce60b632f6e19626c4ede83fdfcd5f433",
@@ -787,6 +787,7 @@
     "talent/migrations/0033_merge_production_public_pages.py": "449238f3c516d1cd8d8abee551a67e57e8a9feb926cdd6aecb6e0d83aa2b34c7",
     "talent/migrations/0030_careerapplication.py": "7e03bbbdb0c70563ef20624f83b5376f96e5606ea23aa7f65a19cd9d9aabb37c",
     "talent/migrations/0006_candidateupdatenotification_change_type_and_more.py": "62d8d0b0f363ee2f147f25fe9b93efaca0e377327236e2a88a3554e563b786e8",
+    "talent/migrations/0074_enquiry_plural_labels.py": "096eccef313c9ee63b3bb7130448a8950655f8c599250175c412352a2ea325ef",
     "talent/migrations/0055_recruiter_interaction_history.py": "669327d85449c2d9e19c1286b4490b8586f1d1f18745069e0b85314a4c5a7d80",
     "talent/migrations/0049_engineering_project_checkpoint.py": "816d950bb58003489f02f238a6913b1f5ce373dd61d0f4951155d1127501db51",
     "talent/migrations/0064_candidate_opportunities_delivery.py": "28544fdafef90802ff34c9e55a39c85cd5086ee77897f60f32960a7c331e3242",
@@ -2754,7 +2755,7 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "5e39627bb6ef0dffd0f5c66a954f6b30a23a10a1018bce35f95e8a6c2360573a",
+  "compose_sha256": "85a07d877e4620a1d5d3e4fe5c9e302c2a17edfd39f533c169f66b70cc2b228c",
   "backup_verifier_sha256": "e0da9706e7706fb21f87a33b99945fa9f51e7684a41762e4deda4ad1a91d53cc",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
@@ -2962,8 +2963,8 @@
     }
   },
   "analytics_keyless_verified": true,
-  "source_revision": "9508ab6c21670dd995f1f60c101b202c737e281e",
+  "source_revision": "c5053333d90c3650ce013d465bc27ee350b96893",
   "analytics_environment_and_readonly_mount_added": true,
-  "release": "enter-application-details-20261214-r1",
+  "release": "enter-enquiry-plural-20261214-r1",
   "gateway_sha256": "c44c821629df8ff740928a61823f3abf68db37edb283ed81f8643d2336b7a0cc"
 }
