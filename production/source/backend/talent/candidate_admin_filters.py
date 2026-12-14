@@ -12,11 +12,13 @@ SIDEBAR_FILTER_KEYS = (
 COLUMN_FILTER_KEYS = ("sheet_name", "sheet_contact", "sheet_company", "sheet_designation",
                       "sheet_comments", "sheet_reason", "sheet_status", "sheet_job",
                       "sheet_date_from", "sheet_date_to")
-FILTER_KEYS = SIDEBAR_FILTER_KEYS + COLUMN_FILTER_KEYS
+FILTER_KEYS = SIDEBAR_FILTER_KEYS + COLUMN_FILTER_KEYS + ("role_group", "role_specialty")
 
 
 
 class CandidateFilterForm(forms.Form):
+    role_group = forms.CharField(required=False, max_length=40)
+    role_specialty = forms.CharField(required=False, max_length=60)
     application_type = forms.ChoiceField(required=False, label="Application type", choices=(
         ("", "All types"), ("network", "Opportunities not listed"),
         ("opportunity", "Opportunities listed"),
@@ -75,6 +77,11 @@ class CandidateFilterForm(forms.Form):
 
     def clean(self):
         data = super().clean()
+        from .admin_role_chips import role_pattern
+        if (data.get("role_group") or data.get("role_specialty")) and role_pattern(
+            data.get("role_group", ""), data.get("role_specialty", "")
+        ) is None:
+            raise forms.ValidationError("Choose a valid role category and specialty.")
         low, high = data.get("min_years"), data.get("max_years")
         if low is not None and high is not None and low > high:
             raise forms.ValidationError("Minimum experience must not exceed maximum experience.")
@@ -90,6 +97,8 @@ class CandidateFilterForm(forms.Form):
         if not self.is_valid():
             return queryset.none()
         data = self.cleaned_data
+        from .admin_role_chips import filter_roles
+        queryset = filter_roles(queryset, data["role_group"], data["role_specialty"])
         if data["application_type"] == "network":
             queryset = queryset.exclude(talent_network_role="")
         elif data["application_type"] == "opportunity":

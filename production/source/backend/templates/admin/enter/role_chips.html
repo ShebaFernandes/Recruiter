@@ -1,0 +1,8 @@
+<nav class="enter-role-chips" aria-label="Candidate roles">
+<div class="enter-role-chip-row" role="group" aria-label="Role categories">
+{% for chip in admin_role_groups %}<a class="enter-role-chip{% if chip.active %} is-active{% endif %}" href="{{ chip.url }}"{% if chip.active %} aria-current="true" title="Click again to clear"{% endif %}>{{ chip.label }}</a>{% endfor %}
+</div>
+{% if admin_role_specialties %}<div class="enter-role-chip-row enter-role-specialties" role="group" aria-label="{{ admin_role_label }} specialties">
+{% for chip in admin_role_specialties %}<a class="enter-role-chip{% if chip.active %} is-active{% endif %}" href="{{ chip.url }}"{% if chip.active %} aria-current="true" title="Click again to clear"{% endif %}>{{ chip.label }}</a>{% endfor %}
+</div>{% endif %}
+</nav>

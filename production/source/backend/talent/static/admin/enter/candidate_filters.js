@@ -11,6 +11,12 @@ document.addEventListener('DOMContentLoaded',()=>{
    field.before(pill);pill.append(field);field.placeholder='Search candidates…';field.setAttribute('aria-label','Search candidates');field.setAttribute('autocomplete','off');
    const action=document.createElement('button');action.type='submit';action.className='enter-search-submit';action.setAttribute('aria-label','Search');action.title='Search';
    action.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>';
+   if(document.querySelector('.enter-role-chips')){
+    search.closest('.enter-search-filters').classList.add('enter-role-search');
+    pill.classList.add('enter-role-search-pill');
+    const icon=document.createElement('span');icon.className='enter-role-search-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML=action.innerHTML;pill.prepend(icon);
+    action.textContent='Search';field.placeholder='Search by role, skills or location';
+   }
    pill.append(action);submit.remove();
   }
  }

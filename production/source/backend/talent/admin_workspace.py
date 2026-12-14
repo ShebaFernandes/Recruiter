@@ -31,6 +31,7 @@ from .admin import (
     OpportunityApplicationAdmin as OriginalApplicationAdmin,
 )
 from .admin_email_copy import EmailCopyAdminMixin
+from .admin_role_chips import role_chip_context
 from .admin_resume_columns import ordered_skills, resume_column_values
 from .admin_sheet_editing import SpreadsheetEditingMixin
 from .candidate_admin_filters import (
@@ -245,7 +246,7 @@ class CandidateAdmin(
                      if key not in ("skill_terms", "min_years", "max_years", "p", "e")
                      for value in values]
         context = {
-            **(extra_context or {}), "candidate_filters": form,
+            **(extra_context or {}), **role_chip_context(request), "candidate_filters": form,
             "candidate_filter_preserved": preserved,
             "candidate_filter_clear": "?" + urlencode([
                 (k, v) for k, v in preserved if k not in FILTER_KEYS
@@ -348,7 +349,10 @@ class CandidateAdmin(
             item for item in filters if item not in {"profile_status", "submitted_at"}
         )
 
-    search_fields = ("=id", "=user__id", "full_name", "email", "user__email", "phone", "headline")
+    search_fields = (
+        "=id", "=user__id", "full_name", "email", "user__email", "phone", "headline",
+        "talent_network_role", "skills", "career_preferences__preferred_locations",
+    )
     list_select_related = ("user",)
     ordering = ("-profile_updated_at",)
     inlines = ()

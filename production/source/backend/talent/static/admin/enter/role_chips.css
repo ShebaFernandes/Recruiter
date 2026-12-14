@@ -1,0 +1,29 @@
+.enter-role-chips{display:flex;flex-direction:column;gap:7px;margin:0 0 12px}
+.enter-role-chip-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.enter-role-chips .enter-role-chip{display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--hairline-color);border-radius:999px;background:var(--body-bg);color:var(--body-fg);font:12px/1.4 var(--font-family-primary);text-decoration:none;white-space:nowrap}
+.enter-role-chips .enter-role-chip:hover{background:var(--darkened-bg);border-color:var(--body-quiet-color)}
+.enter-role-chips .enter-role-chip.is-active{background:var(--selected-bg);border-color:var(--body-quiet-color);font-weight:600}
+.enter-role-chips .enter-role-chip:focus-visible{outline:2px solid var(--link-fg);outline-offset:2px}
+#changelist:has(.enter-role-chips) .results:has(.enter-spreadsheet){max-height:calc(100dvh - 340px)}
+#changelist:has(.enter-role-specialties) .results:has(.enter-spreadsheet){max-height:calc(100dvh - 375px)}
+
+#changelist .enter-role-search{position:relative;display:block;margin:0 0 12px;min-height:36px}
+#changelist .enter-role-search #toolbar{max-width:none;width:100%;padding:0;margin:0;background:none}
+#changelist .enter-role-search #changelist-search>div{display:flex;justify-content:center;align-items:center;gap:0;position:relative}
+#changelist .enter-role-search .enter-role-search-pill{width:min(400px,100%);height:34px;border-radius:999px;background:var(--body-bg)}
+#changelist .enter-role-search .enter-role-search-icon{display:flex;align-items:center;flex:none;margin-left:12px;color:var(--body-quiet-color)}
+#changelist .enter-role-search #toolbar .enter-role-search-pill #searchbar{height:30px;padding:6px 9px;font-size:12px}
+#changelist .enter-role-search .enter-search-submit{width:auto;height:26px;padding:0 14px;margin-right:3px;border-radius:999px;background:#292d30;color:#fff;font-size:12px;font-weight:600}
+#changelist .enter-role-search #toolbar .small{position:absolute;left:calc(50% + 212px);top:9px;white-space:nowrap;margin:0;font-size:10px;line-height:16px}
+@media(max-width:1100px){
+ .enter-role-chips .enter-role-chip{padding:5px 10px;font-size:11px}
+}
+@media(max-width:650px){
+ #changelist .enter-role-search #changelist-search>div{justify-content:center;gap:8px}
+ #changelist .enter-role-search .enter-role-search-pill{width:min(400px,calc(100% - 110px))}
+ #changelist .enter-role-search #toolbar .small{position:static;font-size:9px;line-height:14px;max-width:102px}
+ #changelist .enter-role-search #toolbar .enter-role-search-pill #searchbar{font-size:11px;padding-left:6px}
+ #changelist .enter-role-search .enter-search-submit{padding:0 10px;font-size:11px}
+}
+
+#changelist .enter-role-search .enter-filter-toolbar{position:absolute;right:0;top:0}
