@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "scope": "job-alert worker only",
+  "native_acceptance": {
+    "probes": {
+      "2026-12-15T06:54:18.99114954Z": 2.196172,
+      "2026-12-15T06:54:51.189005222Z": 2.730088,
+      "2026-12-15T06:55:23.921439444Z": 3.17157,
+      "2026-12-15T06:55:57.093883061Z": 3.096193,
+      "2026-12-15T06:56:30.191301337Z": 2.752645,
+      "2026-12-15T06:57:02.945642183Z": 2.340927
+    },
+    "image": "sha256:8b202812299f94ea74a4b6d5170524939e39dd08b862464ee33c64dfcb79395c",
+    "container": "f10d11c0268b109a2f5f67f7f02314b9abc8450b86ee7ae828110a2b847f6796",
+    "status": "PASS",
+    "native_architecture": "x86_64",
+    "completed_at": 1797317827.4022546,
+    "other_services_unchanged": true,
+    "resources_unchanged": true,
+    "environment_values_unchanged": true,
+    "health_timeout_seconds": 10
+  },
+  "measurements": {
+    "metrics": {
+      "before": {
+        "observation_seconds": 317.86747908592224,
+        "worker_cpu_seconds": 72.627728,
+        "average_one_cpu_percent": 22.848429857893112,
+        "host_cpu_average_percent": 26.08720330998193,
+        "probe_count": 8,
+        "median_probe_seconds": 9.149380922317505,
+        "maximum_probe_seconds": 9.827520847320557
+      },
+      "after": {
+        "observation_seconds": 209.61848187446594,
+        "worker_cpu_seconds": 19.053263,
+        "average_one_cpu_percent": 9.089495749430347,
+        "host_cpu_average_percent": 19.209893342076036,
+        "probe_count": 7,
+        "median_probe_seconds": 2.730087995529175,
+        "maximum_probe_seconds": 3.171570062637329
+      }
+    },
+    "six_acceptance_median_seconds": 2.7413665,
+    "six_acceptance_maximum_seconds": 3.17157,
+    "probe_median_reduction_percent": 70.03768316921686,
+    "worker_cpu_reduction_percent": 60.218291558925955,
+    "all_web_checks_200": true,
+    "min_disk_free_bytes": 5539942400,
+    "min_memory_available_bytes": 5322047488,
+    "health_failure_count": 0
+  },
+  "resources": {
+    "Memory": 402653184,
+    "MemorySwap": 805306368,
+    "NanoCpus": 1000000000,
+    "PidsLimit": null,
+    "ReadonlyRootfs": true,
+    "Init": true
+  },
+  "healthcheck": {
+    "Test": [
+      "CMD",
+      "python",
+      "manage.py",
+      "check_candidate_job_alerts",
+      "--real-delivery",
+      "--worker"
+    ],
+    "Interval": 30000000000,
+    "Timeout": 10000000000,
+    "StartPeriod": 30000000000,
+    "Retries": 3
+  },
+  "queues": {
+    "talent_candidatejobemail": {
+      "cancelled": 7,
+      "sent": 26
+    },
+    "talent_candidaterolealert": {
+      "sent": 186
+    },
+    "talent_resumeprocessingjob": {
+      "failed": 23,
+      "completed": 2930
+    },
+    "migration_leaf": "0074_enquiry_plural_labels"
+  },
+  "heartbeat_age_seconds": 0.3766756057739258,
+  "all_application_source_hashes_unchanged": true,
+  "application_file_count": 326,
+  "all_other_services_unchanged": true,
+  "no_image_build_or_transfer": true,
+  "no_migrations_or_gemini_or_historical_processing": true,
+  "rollback_retained": true,
+  "backup_reused": true
+}

@@ -386,3 +386,12 @@ unchanged 5 GiB backup gate. Two confirmed unused intermediate build stages from
 the prior release were removed; runtime/rollback images and all data were preserved.
 Successful evidence: `/var/lib/enter-enquiry-plural-20261214-r1-attempt2/`.
 Frontend, worker, catalog and unrelated services remain unchanged.
+
+
+## Job-alert startup cache — 15 December 2026
+
+Release `enter-job-alert-health-cache-20261215-r1` changes only the job-alert worker to image `sha256:8b202812299f94ea74a4b6d5170524939e39dd08b862464ee33c64dfcb79395c`. Its 326 application-source hashes match the retained base/rollback image `sha256:5549ed077074e9a6426ddc90ddb7598682dd6b2f53c0d6f9a8d4825dff8df32f`. The build-time hash-checked bytecode helper is from `7eb5284`; the replacement/rollback procedure is from `b8ac3fc`. All runtime environment values, mounts, health criteria, 10-second timeout and resource limits are preserved. No image build/transfer or new infrastructure was needed.
+
+The verified encrypted backup/readback/isolated restore was reused within its existing two-hour freshness rule. Five-minute native baseline and six native post-replacement probes passed; median probe duration fell from 9.15 to 2.74 seconds, maximum accepted duration was 3.17 seconds, and observed job-worker CPU fell about 60%. See `job-alert-native-release.json`. Evidence: `/var/lib/enter-job-alert-controlled-20261215-r1/`.
+
+API, frontend and resume-worker deployments, application source, migration history (through 0074), Gemini settings and historical resumes are unchanged. Hybrid extraction remains a separate, unactivated release. Preserve the existing application `source_revision` above; the added job-worker revision is component-specific. The live drift gate now also checks this worker's exact image, application hashes, limits and health configuration.

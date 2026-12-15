@@ -1,0 +1,13 @@
+# Local/offline overlay for exact cached images, including the unchanged alert worker.
+# Use the classic local builder when digest-only FROM references are not supported
+# by BuildKit. Resolve/tag BASE_IMAGE locally first; never build on production.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+USER root
+COPY production/prepare_healthcheck_bytecode.py /tmp/prepare_healthcheck_bytecode.py
+RUN APP_ENV=test DEBUG=true TESTING=true DATABASE_URL=sqlite:///:memory: \
+    RESUME_AI_ENABLED=false RESUME_HYBRID_AI_ENABLED=false \
+    python /tmp/prepare_healthcheck_bytecode.py \
+    && rm /tmp/prepare_healthcheck_bytecode.py
+ARG RUNTIME_USER=nobody:nogroup
+USER ${RUNTIME_USER}

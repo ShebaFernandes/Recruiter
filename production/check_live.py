@@ -29,15 +29,21 @@ if p.get('resume_worker'):
  w=p['resume_worker'];info=json.loads(subprocess.check_output(['docker','inspect',w['name']]))[0]
  hashes=json.loads(subprocess.check_output(['docker','exec','-i',w['name'],'python','-c',code],input=json.dumps(list(w['hashes'])).encode()))
  worker={'image_id':info['Image'],'hashes':hashes}
+job_worker=None
+if p.get('job_alert_worker'):
+ w=p['job_alert_worker'];info=json.loads(subprocess.check_output(['docker','inspect',w['name']]))[0]
+ hashes=json.loads(subprocess.check_output(['docker','exec','-i',w['name'],'python','-c',code],input=json.dumps(list(w['hashes'])).encode()))
+ resources={k:info['HostConfig'].get(k) for k in w['resources']}
+ job_worker={'image_id':info['Image'],'hashes':hashes,'resources':resources,'healthcheck':info['Config'].get('Healthcheck')}
 gateway_hash=hashlib.sha256(open('/var/lib/enter-mumbai-final-cutover-20261120/Caddyfile.production','rb').read()).hexdigest()
-print(json.dumps({'gateway_sha256':gateway_hash,'resume_worker':worker,'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'images':images,'frontend_hashes':front,'backend_hashes':back,'catalog':catalog,'backup_verifier_sha256':backup_hash,'compose_sha256':hashlib.sha256(config).hexdigest()}))
+print(json.dumps({'gateway_sha256':gateway_hash,'resume_worker':worker,'job_alert_worker':job_worker,'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'images':images,'frontend_hashes':front,'backend_hashes':back,'catalog':catalog,'backup_verifier_sha256':backup_hash,'compose_sha256':hashlib.sha256(config).hexdigest()}))
 '''
 command = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
            '-o', 'StrictHostKeyChecking=yes',
            '-o', 'UserKnownHostsFile=/Users/enter/.ssh/known_hosts',
            '-i', str(Path.home()/'.ssh/enter-staging-key.pem'), 'ubuntu@15.252.193.91',
            'sudo python3 -c ' + shlex.quote(remote)]
-result = subprocess.run(command, input=json.dumps({'backend_files': list(expected['backend_hashes']), 'resume_worker': expected.get('resume_worker')}),
+result = subprocess.run(command, input=json.dumps({'backend_files': list(expected['backend_hashes']), 'resume_worker': expected.get('resume_worker'), 'job_alert_worker': expected.get('job_alert_worker')}),
                         text=True, capture_output=True, check=True, timeout=120)
 observed = json.loads(result.stdout)
 checks = {
@@ -50,6 +56,11 @@ if expected.get('resume_worker'):
     checks['resume_worker_image_and_source'] = observed['resume_worker'] == {
         'image_id': expected['resume_worker']['image_id'],
         'hashes': expected['resume_worker']['hashes'],
+    }
+if expected.get('job_alert_worker'):
+    role = expected['job_alert_worker']
+    checks['job_alert_worker_image_source_and_limits'] = observed['job_alert_worker'] == {
+        key: role[key] for key in ['image_id', 'hashes', 'resources', 'healthcheck']
     }
 if 'compose_sha256' in expected:
     checks['compose_configuration'] = observed['compose_sha256'] == expected['compose_sha256']
