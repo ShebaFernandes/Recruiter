@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T07:12:24.364508+00:00",
+  "checked_at_utc": "2026-12-15T10:57:31.476671+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
@@ -2755,15 +2755,15 @@
       "techEnvironment": []
     }
   ],
-  "compose_sha256": "eced89cc49736fabe38de1f938705c1a8795d614ac2aaf7005ad1d16a8193ba3",
+  "compose_sha256": "62bd2d09d66380ab27ed4e850e7a38df15e6d41e369c6f1e447ba3950ab1a818",
   "backup_verifier_sha256": "e0da9706e7706fb21f87a33b99945fa9f51e7684a41762e4deda4ad1a91d53cc",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
   "only_intended_configuration_images_changed": false,
   "resume_worker": {
     "name": "enter-mumbai-test-worker-resume-name-1",
-    "image_id": "sha256:109cb7a7cbb75d8ea2c50ee177eb43d877b86022af5e149c7a1bb6a97433e482",
-    "image_reference": "enter-resume-worker:resume-backfill-20261209-r1",
+    "image_id": "sha256:6133a646ba3f186d9e5355aee579ddbdd7ed2d1ef858ae4b13d876a3eee8d846",
+    "image_reference": "sha256:6133a646ba3f186d9e5355aee579ddbdd7ed2d1ef858ae4b13d876a3eee8d846",
     "hashes": {
       "talent/hiring_views.py": "cb82fe17625365aa1a097897958fa2f9bac205cd83ba6bfddb5f3bd2ac59492a",
       "talent/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
@@ -3331,5 +3331,18 @@
     "procedure_revision": "b8ac3fce86e667d31f0aeb74714c867a53aa345a",
     "checked_at_utc": "2026-12-15T06:57:50.687102+00:00",
     "scope": "Only job-alert image changed; API/frontend/resume-worker source and image pins above remain unchanged."
+  },
+  "resume_worker_only_release": {
+    "release": "enter-resume-startup-only-20261215-r3",
+    "controller_revision": "d4893e908e8ae5f4b14f303205cf00a25835c192",
+    "cache_build_revision": "8c3a269f1513367174a3f33d24cf02cfec950b85",
+    "base_source_image": "sha256:109cb7a7cbb75d8ea2c50ee177eb43d877b86022af5e149c7a1bb6a97433e482",
+    "application_source_hashes_unchanged": true,
+    "image": "sha256:6133a646ba3f186d9e5355aee579ddbdd7ed2d1ef858ae4b13d876a3eee8d846",
+    "image_bytes_transferred": 0,
+    "native_acceptance": "Six same-container probes below five seconds; 17 isolated native contracts; two post-processing probes",
+    "api_frontend_job_alert_and_other_services_unchanged": true,
+    "gemini_enabled": false,
+    "migrations_applied": false
   }
 }

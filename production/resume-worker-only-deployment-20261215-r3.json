@@ -1,0 +1,174 @@
+{
+  "status": "DEPLOYED_AND_ACCEPTED",
+  "controller_commit": "d4893e908e8ae5f4b14f303205cf00a25835c192",
+  "cache_layer_build_commit": "8c3a269f1513367174a3f33d24cf02cfec950b85",
+  "deployed_worker_image": "sha256:6133a646ba3f186d9e5355aee579ddbdd7ed2d1ef858ae4b13d876a3eee8d846",
+  "worker_container": "91d951517b8e118d24106b28d0b7a2b4e616f074011eea20716a96c10c4bfc56",
+  "native_architecture": "x86_64",
+  "rebuild": false,
+  "image_bytes_transferred": 0,
+  "only_service_replaced": "worker-resume-name",
+  "native_health": {
+    "before_seconds": {
+      "2026-12-15T10:44:34.138514028Z": 8.757422,
+      "2026-12-15T10:45:12.897476624Z": 8.640149,
+      "2026-12-15T10:45:51.539277694Z": 8.257837,
+      "2026-12-15T10:46:29.798394595Z": 8.532049,
+      "2026-12-15T10:47:08.33133213Z": 7.897014,
+      "2026-12-15T10:47:46.230140412Z": 7.885638,
+      "2026-12-15T10:48:24.117381629Z": 7.783948,
+      "2026-12-15T10:49:01.90400825Z": 7.22099,
+      "2026-12-15T10:49:39.126790669Z": 7.248072
+    },
+    "before_mean_seconds": 8.024791,
+    "after_six_consecutive_seconds": {
+      "2026-12-15T10:49:56.404001332Z": 2.447527,
+      "2026-12-15T10:50:28.852759459Z": 2.339328,
+      "2026-12-15T10:51:01.193641179Z": 2.410663,
+      "2026-12-15T10:51:33.605650498Z": 2.220448,
+      "2026-12-15T10:52:05.827523768Z": 2.47648,
+      "2026-12-15T10:52:38.304722745Z": 2.309478
+    },
+    "after_mean_seconds": 2.3673206666666666,
+    "latency_reduction_percent": 70.49990876190213,
+    "post_processing_checks": {
+      "2026-12-15T10:54:15.720265743Z": 2.270638,
+      "2026-12-15T10:54:47.993052433Z": 2.281613
+    },
+    "all_checks_same_container": true,
+    "health_timeout_seconds": 10,
+    "failures_or_restarts": 0
+  },
+  "native_worker_cpu": {
+    "before": {
+      "window_seconds": 317.0321431159973,
+      "percent_of_one_cpu": 22.894016766446157,
+      "maximum_observed_cgroup_memory_bytes": 179290112
+    },
+    "after": {
+      "window_seconds": 214.72378420829773,
+      "percent_of_one_cpu": 8.809888513164989,
+      "maximum_observed_cgroup_memory_bytes": 135008256
+    },
+    "measurement_scope": "Observed cgroup CPU over separate idle/health-check windows; percentage of one CPU, not whole-host utilisation or per-probe CPU."
+  },
+  "native_processing": {
+    "status": "PASS",
+    "label": "native-rollout-r3",
+    "emulation_in_process": false,
+    "checks": [
+      "pdf_bounded_child_completed_manual_fields_and_file_preserved",
+      "docx_bounded_child_completed_manual_fields_and_file_preserved",
+      "live_lease_duplicate_busy",
+      "wrong_idempotency_key_rejected",
+      "retry_backoff_delayed",
+      "attempt_limit_terminal",
+      "stale_lease_reclaimed",
+      "stale_child_cannot_overwrite_new_lease",
+      "child_timeout_releases_lease_for_retry",
+      "worker_once_heartbeat_stopped",
+      "sqs_ack_contract_busy",
+      "sqs_ack_contract_delayed",
+      "sqs_ack_contract_superseded",
+      "sqs_ack_contract_completed",
+      "sqs_ack_contract_duplicate",
+      "sqs_ack_contract_failed",
+      "sqs_ack_contract_missing"
+    ],
+    "count": 17,
+    "schema_leaf_expected": "0074_enquiry_plural_labels",
+    "gemini": false,
+    "hard_timeout_seconds": 240,
+    "child_memory_mb": 320,
+    "elapsed_seconds": 10.836872577667236,
+    "native_architecture": "x86_64",
+    "production_records_accessed": false,
+    "production_queue_messages_received": false,
+    "isolated_database": "temporary SQLite; no production DB connection",
+    "scanner_tested": "Existing clean synthetic fixtures; ClamAV configuration unchanged"
+  },
+  "worker_memory_peak_bytes": 271278080,
+  "final_production_health": {
+    "source_image_configuration_drift": "PASS",
+    "all_services_healthy": true,
+    "other_service_identities_and_runtime_settings_preserved": true,
+    "optimised_job_alert_image": "sha256:8b202812299f94ea74a4b6d5170524939e39dd08b862464ee33c64dfcb79395c",
+    "host_cpu_percent_5s": 12.3,
+    "load_average": [
+      0.55078125,
+      0.40380859375,
+      0.37451171875
+    ],
+    "disk_free_gib": 24.486740112304688,
+    "memory_available_gib": 5.0930633544921875,
+    "public": {
+      "https://enter.careers/": "200 0.046060",
+      "https://enter.careers/api/v1/health/ready/": "200 0.076811"
+    },
+    "backup": {
+      "verified_at": 1797328859.3855567,
+      "age_seconds": 3314.0497233867645,
+      "sha256": "fc7310fc8af8ac855a487b67f3064b71e38fee366a4327ecabcbda540925c60b",
+      "bytes": 15139409,
+      "receipt": {
+        "backup": "PASS",
+        "checksum": "PASS",
+        "restore": "PASS"
+      },
+      "private_state_permissions": "0o600"
+    }
+  },
+  "queue": {
+    "database": {
+      "failed": 23,
+      "completed": 2945
+    },
+    "sqs": {
+      "ApproximateNumberOfMessages": "0",
+      "ApproximateNumberOfMessagesNotVisible": "0",
+      "ApproximateNumberOfMessagesDelayed": "0"
+    },
+    "synthetic_contract_uses_mocked_sqs_acknowledgements": true,
+    "no_live_queue_messages_consumed_by_test": true
+  },
+  "preserved_limits": {
+    "worker_memory_mib": 640,
+    "memory_swap_mib": 640,
+    "worker_cpus": 1,
+    "pids": 64,
+    "read_only": true,
+    "child_address_space_mib": 320,
+    "child_cpu_seconds": 235,
+    "hard_timeout_seconds": 240,
+    "lease_seconds": 300,
+    "sqs_visibility_seconds": 360,
+    "health_interval_seconds": 30,
+    "health_timeout_seconds": 10,
+    "health_retries": 3,
+    "health_start_period_seconds": 30,
+    "disk_floor_gib": 5
+  },
+  "data_and_scope": {
+    "application_source_hashes_unchanged": true,
+    "api_frontend_notifier_database_scanner_gateway_and_job_alert_not_replaced": true,
+    "production_records_accessed_by_synthetic_test": false,
+    "synthetic_tmp_directory_removed": true,
+    "manual_fields_and_resume_files_preserved": true,
+    "migration_leaf": "0074_enquiry_plural_labels",
+    "migrations_applied": false,
+    "historical_resumes_reprocessed": false,
+    "historical_notifications_unsent": 28,
+    "gemini_enabled": false,
+    "reliability_or_hybrid_release_deployed": false,
+    "infrastructure_or_cost_changes": false,
+    "protective_snapshot_retained": "snap-036ac5f586985f925; not before 22 December 2026 14:34:05 IST, subsequent verified backups and explicit deletion approval required"
+  },
+  "rollback": {
+    "used": false,
+    "original_image_retained": "sha256:109cb7a7cbb75d8ea2c50ee177eb43d877b86022af5e149c7a1bb6a97433e482",
+    "private_previous_compose_and_attempt_evidence": "/var/lib/enter-resume-controlled-20261215-r3",
+    "procedure": "Restore only original image/spec through reviewed controller; independently verify recovery; preserve all data and other services; no automatic retry"
+  },
+  "source_baseline": "Approved image-only transition and unchanged worker source hashes verified before recording new baseline. Existing API source_revision and job-alert baseline retained.",
+  "further_deployment_authorised": false
+}
