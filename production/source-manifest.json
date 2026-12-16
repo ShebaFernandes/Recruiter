@@ -1,5 +1,5 @@
 {
-  "review_reference": "four-jobs-user-approved-20261216",
+  "review_reference": "four-job-description-and-data-engineer-details-user-approved-20261216",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52e325f5f204eacc01cd2f215818860c6758f023e0a082528f68214440fb2b86",
@@ -315,7 +315,7 @@
     "backend/talent/migrations/0012_recruiter_administrator_approval.py": "74812cebacfd1c5d093c510e912cbbb5baa6f32dc98ab718d39969d45076728a",
     "backend/talent/migrations/0061_careerapplication_ctc_fields.py": "b70d1bf975a5fbe3f87c9d104ccdf5b5168e406f2890bc6b8d4a61b5ded657c1",
     "backend/talent/management/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "backend/talent/data/public_opportunities.json": "1729a23b17640919cec243f5d3ea178c50bff009de91a33699c2f2cbc76925ea",
+    "backend/talent/data/public_opportunities.json": "e2181aacdf1a01d65b60589ae92b438f9c4fa37ea3c6b51c151964f58358b3c9",
     "backend/talent/templates/admin/enter/opportunities.html": "eebf3783e51fd492b4fbdd94610f6fe93e5cd7df3ead0811095a8fb825b4aba9",
     "backend/talent/static/admin/enter/spreadsheet.css": "5fe063e510e4c4011f486afed8a0723e968b1e3bbb9e0695b7764d194a52c1d4",
     "backend/talent/static/admin/enter/email_copy.css": "8016b54cfdae7a6ce5e99cd74af52542f0fb99439e9346e3299a40f37d5043d6",
@@ -404,7 +404,7 @@
     "backend/tests/fixtures/hybrid/paid_probe_resumes.json": "c1b42abefd515ef08c7502a5e242ef97aa316ad1de27294097617f159111d319",
     "backend/tests/fixtures/hybrid/local_review_40.json": "f45b482ff39c5ce4be5ab8a7d6690335e53b2f7d483315bdfe44ba3ed0ec9f2a",
     "frontend/catalog/opportunity-publication.json": "413df1434e8c7b515088fa696208dbf61a676d8dc748816dbdabf34710f67fee",
-    "frontend/catalog/restoration-contract.json": "1729a23b17640919cec243f5d3ea178c50bff009de91a33699c2f2cbc76925ea",
+    "frontend/catalog/restoration-contract.json": "e2181aacdf1a01d65b60589ae92b438f9c4fa37ea3c6b51c151964f58358b3c9",
     "frontend/catalog/opportunity-publication.schema.json": "3abc83a64216b9e3d2299a92633d286fbcd6dee41c1329857945f204d7b7ddf8",
     "frontend/catalog/OPPORTUNITY_REVIEW_INVENTORY.txt": "df7f56cc2226be6c9a569406fa4c744c0c4b4ae253e601af97cfbfae0ccb055a",
     "frontend/catalog/PUBLICATION_REVIEW.txt": "1450157022f5900bc51d39c360a13dcea7aa32dc2230b90c60ac3f7e6b5c5488",
@@ -675,7 +675,7 @@
     "frontend/src/components/profile-drawer-summary.css": "a9eae9c88d3f5413f34efc8714dfe6dae7356333ab52bea75d50b5d6a1b7b6e6",
     "frontend/src/components/SidebarRecentSearches.test.tsx": "0cb19d87350701293ed816750cc22bf76afd2e87648b471dfff298ad73fffc24",
     "frontend/src/components/AmbitionHires.tsx": "4c53754cf672d00ce41396906ac5fcf97048debf1544ebb8400f18ee9854e482",
-    "frontend/src/components/opportunityRoles.ts": "08faeda385bb45b99c984e5805b98e1ef32852b91705363e1e694dd1daaff76b",
+    "frontend/src/components/opportunityRoles.ts": "3a1880f154201e39a1779ec7a8db4f4bf438f2beb29ccf4d636a014a39b205b6",
     "frontend/src/components/JDUploadFeedback.tsx": "9831db8b25b67fabcb4eab00999fa194996d5a2bbdb5e4136239423af839af42",
     "frontend/src/components/ProfilePages.tsx": "722d24ed01c82bd7c866c7fa229fa634d019cee8cd483a7326112a3b3a7ea6ef",
     "frontend/src/components/PlatformBackground.tsx": "2f3eab4b3e56764ec6b3f267f901e1f9e62d61187b8322baae4584f1c22d9dbb",

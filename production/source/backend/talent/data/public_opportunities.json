@@ -1861,7 +1861,7 @@
     "location": "Mumbai",
     "mode": "Work from office",
     "salary": "42 LPA",
-    "description": "42 LPA | Mumbai | WFO | 12–15 Years\n\nOwn the end-to-end people charter, working directly with the founder and leadership team. Drive people strategy, organisational design, workforce planning and build scalable HR systems in a high-growth, regulated fintech environment.\nThis is a strategic yet hands-on HR leadership role, requiring strong HRBP experience across the entire gamut of HR.",
+    "description": "Own the end-to-end people charter, working directly with the founder and leadership team. Drive people strategy, organisational design, workforce planning and build scalable HR systems in a high-growth, regulated fintech environment.\nThis is a strategic yet hands-on HR leadership role, requiring strong HRBP experience across the entire gamut of HR.",
     "skills": [
       "HR Business Partnering",
       "People Strategy",
@@ -1903,7 +1903,7 @@
     "location": "Mumbai",
     "mode": "Work from office",
     "salary": "25 LPA",
-    "description": "5+ Years | WFO | Founding Team | Mumbai| 25 LPA\n\nOwn the data architecture and batch computation engine of an AI-native customer intelligence platform. Build production-grade data pipelines, scalable ingestion systems and analytical computation engines from scratch.\nThis is a deeply hands-on, data-intensive engineering role, not a conventional backend development position.",
+    "description": "Own the data architecture and batch computation engine of an AI-native customer intelligence platform. Build production-grade data pipelines, scalable ingestion systems and analytical computation engines from scratch.\nThis is a deeply hands-on, data-intensive engineering role, not a conventional backend development position.",
     "skills": [
       "Python",
       "PostgreSQL",
@@ -1946,11 +1946,11 @@
     "id": "data-engineer-ii",
     "title": "Data Engineer - II",
     "category": "Engineering",
-    "experience": "3+ Years",
+    "experience": "2+ Years",
     "location": "Bengaluru",
     "mode": "Work from office",
-    "salary": "",
-    "description": "Bengaluru | 3+ Years | Full-time | WFO\n\nOwn the design and evolution of a large-scale data warehouse serving millions of users. Architect medallion layers on BigQuery, build reliable batch and streaming pipelines, and drive data modelling and architectural decisions.\nThis is a hands-on data engineering role with strong technical ownership and AI-augmented engineering.",
+    "salary": "25 LPA",
+    "description": "Own the design and evolution of a large-scale data warehouse serving millions of users. Architect medallion layers on BigQuery, build reliable batch and streaming pipelines, and drive data modelling and architectural decisions.\nThis is a hands-on data engineering role with strong technical ownership and AI-augmented engineering.",
     "skills": [
       "Data Warehousing",
       "BigQuery",
@@ -1996,7 +1996,7 @@
     "location": "Bengaluru",
     "mode": "Hybrid",
     "salary": "50 LPA",
-    "description": "50 LPA | Bengaluru | Hybrid | 5+ Years\n\nThis is a deeply hands-on ML engineering role focused on model training, multimodal document understanding and production deployment. Build and scale core document intelligence models, transforming complex enterprise documents into high-precision structured data. Own end-to-end post-training of open-source LLMs and Vision-Language Models (VLMs).",
+    "description": "This is a deeply hands-on ML engineering role focused on model training, multimodal document understanding and production deployment. Build and scale core document intelligence models, transforming complex enterprise documents into high-precision structured data. Own end-to-end post-training of open-source LLMs and Vision-Language Models (VLMs).",
     "skills": [
       "Python",
       "PyTorch",
