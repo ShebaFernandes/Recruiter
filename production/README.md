@@ -395,3 +395,22 @@ Release `enter-job-alert-health-cache-20261215-r1` changes only the job-alert wo
 The verified encrypted backup/readback/isolated restore was reused within its existing two-hour freshness rule. Five-minute native baseline and six native post-replacement probes passed; median probe duration fell from 9.15 to 2.74 seconds, maximum accepted duration was 3.17 seconds, and observed job-worker CPU fell about 60%. See `job-alert-native-release.json`. Evidence: `/var/lib/enter-job-alert-controlled-20261215-r1/`.
 
 API, frontend and resume-worker deployments, application source, migration history (through 0074), Gemini settings and historical resumes are unchanged. Hybrid extraction remains a separate, unactivated release. Preserve the existing application `source_revision` above; the added job-worker revision is component-specific. The live drift gate now also checks this worker's exact image, application hashes, limits and health configuration.
+
+## Rules-only extraction complete — 16 December 2026
+
+The final warm API handover is deployed and verified. Active API is
+`enter-mumbai-test-backend-hybrid-warm-1`, image `8ec3d16eb403…`, application
+source `794318d402733a12e225bb5f167f1c7bdd507201`, production binding `38303902`.
+The same-container six native checks took 0.287–0.392 seconds; all 284 monitored
+public requests succeeded. Genuine CEO-approved isolated recovery passed first.
+Fresh independently owned Candidate and Career resumes completed scanning/async
+processing and populated designation, skills and education in both production
+Admin lists. See `rules-only-deployment-20261216.md` and its JSON evidence.
+
+API and resume-worker rules flags are now true; every AI/paid/external-processing
+switch remains false. Migrations 0075–0078, workers and frontend were not repeated
+or replaced. Original API is retained healthy for rollback and existing backup/
+SQL monitoring targets; preserve it. The live baseline now pins active/standby
+roles and all eight new proxy routes. Earlier partial-deployment sections above
+are historical. Existing resumes and 28 held notifications are untouched; no
+historical reprocessing or Gemini activation is authorised by this release.

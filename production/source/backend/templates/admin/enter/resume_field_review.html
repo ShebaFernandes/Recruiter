@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>Resume version: {{ resume.version|default:"Not queued" }} · Status: {{ resume.processing_status|default:"Not processed" }}</p>
+{% if resume.processing_error %}<p>Processing did not finish. A safe retry is available below.</p>{% endif %}
+<form method="post">{% csrf_token %}
+<input type="hidden" name="resume_version" value="{{ resume.version|default:1 }}">
+<input type="hidden" name="run_id" value="{{ run.pk }}">
+<table><thead><tr><th>Field</th><th>Status / source</th><th>Review reasons</th><th>Proposed value</th><th>Apply</th></tr></thead><tbody>
+{% for row in field_rows %}<tr><td>{{ row.label }}</td><td>{{ row.quality.status|default:"Not assessed" }} / {{ row.quality.source|default:"—" }}</td><td>{{ row.quality.reasons|join:", " }}</td><td>{{ row.proposal|default_if_none:"" }}{% if row.evidence %}<details><summary>Source evidence</summary>{% for quote in row.evidence %}<p style="white-space:pre-wrap">{{ quote }}</p>{% endfor %}</details>{% endif %}</td><td>{% if run and can_change %}<input type="checkbox" name="fields" value="{{ row.key }}" aria-label="Apply {{ row.label }}">{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% if can_change %}<p><label><input type="checkbox" name="retry_unresolved" value="yes"> Retry an earlier failed or incomplete run</label></p><div class="submit-row"><button class="button" name="action" value="missing">Retry missing fields</button> <button class="button" name="action" value="review">Create review proposals</button>{% if run %} <button class="button default" name="action" value="approve">Apply selected reviewed fields</button> <button class="button" name="action" value="rollback">Undo unchanged writes</button>{% endif %}</div>{% endif %}
+<p>Manual corrections and newer resume versions remain protected. Reprocessing does not grant external-AI consent.</p>
+</form>
+{% endblock %}

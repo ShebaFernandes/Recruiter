@@ -1,0 +1,248 @@
+{
+  "status": "RULES_ONLY_DEPLOYED_VERIFIED",
+  "date": "2026-12-16",
+  "application_source_revision": "794318d402733a12e225bb5f167f1c7bdd507201",
+  "controller_revision": "38303902",
+  "warm_core_revision": "1e3f191",
+  "recovery": {
+    "status": "PASS",
+    "receipt": {
+      "verified_at": 1797397307.9094846,
+      "key": "postgres/hourly/2026/12/15/170030-fc6415ed7da94be7a09436628b7e6cab.dump",
+      "sha256": "06db29ea8f24916beb45d4ca8eca9ed87ed8eeec4cbbc33b856d43f2653eb836",
+      "bytes": 15262271,
+      "class": "recovery",
+      "duration_seconds": 27.5,
+      "deletion_reconciled": true,
+      "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "receipt_age_seconds": 300.51783180236816,
+    "original_policy_unchanged": true,
+    "production_containers_unchanged": true,
+    "scratch_cleanup_proof": {
+      "status": "PASS",
+      "scratch_containers_created_since_run_remaining": [],
+      "preexisting_scratch_containers_preserved": [
+        {
+          "name": "/enter-restore-check-73d9302eb68b4747ace68dc10d01116c",
+          "created": "2026-12-08T12:00:41.069791898Z",
+          "running": false
+        }
+      ]
+    }
+  },
+  "native_health_seconds": [
+    0.392389,
+    0.342828,
+    0.312059,
+    0.286638,
+    0.296402,
+    0.332027
+  ],
+  "native_health_median_seconds": 0.32204299999999997,
+  "production_uploads_and_admin": {
+    "status": "PASS",
+    "request_execution": "Authenticated/CSRF production view dispatch; storage, scanner and asynchronous worker use the configured runtime backends",
+    "candidate_upload_http": 202,
+    "career_upload_http": 201,
+    "candidate_submission_seconds": 0.7441251589916646,
+    "career_submission_seconds": 1.1726840680348687,
+    "async_completion_seconds": 7.723981991992332,
+    "independent_same_email_resumes": true,
+    "rows": [
+      {
+        "owner": "candidate",
+        "owner_id": 2982,
+        "resume_id": 3149,
+        "job_id": 3138,
+        "version": 1,
+        "headline": "Backend Engineer",
+        "skills": [
+          "Python",
+          "Django",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "education": [
+          "Bachelor of Technology in Computer Science \u00b7 Example University \u00b7 2019"
+        ],
+        "file_sha256": "3960afb2c27c530e52e55cc0f02c9d5d92397d00ef9f0938e264b8935802094c",
+        "scan": "clean",
+        "processing": "completed"
+      },
+      {
+        "owner": "career",
+        "owner_id": 60,
+        "resume_id": 3150,
+        "job_id": 3139,
+        "version": 1,
+        "headline": "Financial Analyst",
+        "skills": [
+          "Financial Modelling",
+          "Risk Management",
+          "QuickBooks",
+          "Credit Analysis"
+        ],
+        "education": [
+          "MBA in Finance \u00b7 Example Business School \u00b7 2019"
+        ],
+        "file_sha256": "3141789b6e757a44e2a245df2b1b6f9878ccc70a6c53f11881bf8011b26787fd",
+        "scan": "clean",
+        "processing": "completed"
+      }
+    ],
+    "admin": [
+      {
+        "path": "/admin/talent/candidateprofile/",
+        "status": 200,
+        "all_three_fields_rendered": true
+      },
+      {
+        "path": "/admin/talent/careerapplication/",
+        "status": 200,
+        "all_three_fields_rendered": true
+      }
+    ],
+    "new_ai_requests": 0,
+    "external_email_sent": false,
+    "synthetic_notification_and_receipt_held": true,
+    "retained_labelled_synthetic_records": {
+      "user_id": 2989,
+      "candidate_id": 2982,
+      "career_application_id": 60,
+      "resume_ids": [
+        3149,
+        3150
+      ],
+      "job_ids": [
+        3138,
+        3139
+      ],
+      "synthetic_notification_ids": [
+        70
+      ]
+    }
+  },
+  "final_production": {
+    "status": "PASS",
+    "utc": "2026-12-16T05:20:03.729596+00:00",
+    "monitored_seconds": 662.8993752002716,
+    "monitored_http_requests": 260,
+    "monitored_http_failures": 0,
+    "cpu_mean_percent": 15.115097365713428,
+    "cpu_peak_percent": 81.48148148148148,
+    "minimum_memory_available": 5117091840,
+    "minimum_disk_free": 25736749056,
+    "current_memory_available": 5277245440,
+    "current_disk_free": 25736732672,
+    "current_load1": 0.42578125,
+    "proxy_errors_since_baseline": [],
+    "runtime": [
+      {
+        "name": "/enter-mumbai-test-backend-hybrid-warm-1",
+        "id": "55dba4a76b19116af37e8fbac074493d97cfd22bc20862f6ffc2d8b31385bb41",
+        "image": "sha256:8ec3d16eb40367ae5ec917f54465bc8afea1372fcf29b94fb5907f6a96a21f8f",
+        "started": "2026-12-16T05:14:42.960430023Z",
+        "health": "healthy",
+        "rules_enabled": "true",
+        "memory_limit": 536870912,
+        "cpus": 1.0,
+        "pids_limit": null,
+        "health_timeout_seconds": 10.0
+      },
+      {
+        "name": "/enter-mumbai-test-backend-candidate-release-1",
+        "id": "4bcfc869198bd2381d85c77b11f8ba71c1b9cac316fd8e474d5124c0e0ea5633",
+        "image": "sha256:8ec3d16eb40367ae5ec917f54465bc8afea1372fcf29b94fb5907f6a96a21f8f",
+        "started": "2026-12-15T13:25:04.138650636Z",
+        "health": "healthy",
+        "rules_enabled": "false",
+        "memory_limit": 536870912,
+        "cpus": 1.0,
+        "pids_limit": null,
+        "health_timeout_seconds": 10.0
+      },
+      {
+        "name": "/enter-mumbai-test-worker-resume-name-1",
+        "id": "3ce4ad36966fcc3661d91f886c9cae4995e8c48f5abe9bb7da7a91ad7827ea73",
+        "image": "sha256:be9ed01acf5f8adf54bf010c31e31e6e6f21d89684b7720fdc87cb2a1b23df57",
+        "started": "2026-12-15T13:21:16.191677115Z",
+        "health": "healthy",
+        "rules_enabled": "true",
+        "memory_limit": 671088640,
+        "cpus": 1.0,
+        "pids_limit": 64,
+        "health_timeout_seconds": 10.0
+      },
+      {
+        "name": "/enter-mumbai-test-candidate-job-alerts-1",
+        "id": "f10d11c0268b109a2f5f67f7f02314b9abc8450b86ee7ae828110a2b847f6796",
+        "image": "sha256:8b202812299f94ea74a4b6d5170524939e39dd08b862464ee33c64dfcb79395c",
+        "started": "2026-12-15T06:54:13.780569321Z",
+        "health": "healthy",
+        "rules_enabled": null,
+        "memory_limit": 402653184,
+        "cpus": 1.0,
+        "pids_limit": null,
+        "health_timeout_seconds": 10.0
+      }
+    ],
+    "database": {
+      "held_unsent": 28,
+      "migration_leaf": "0078_resume_field_result_idempotency",
+      "ai_usage_rows": 1,
+      "synthetic_jobs": [
+        [
+          3138,
+          "completed"
+        ],
+        [
+          3139,
+          "completed"
+        ]
+      ]
+    },
+    "public": {
+      "/": 200,
+      "/api/v1/health/ready/": 200,
+      "/api/v1/auth/csrf/": 200,
+      "/admin/login/": 200
+    },
+    "monitor_service": {
+      "Result": "success",
+      "ActiveState": "inactive"
+    },
+    "rollback_api_healthy": true,
+    "new_infrastructure": false,
+    "image_transfer_bytes": 0
+  },
+  "complete_monitor_summary": {
+    "status": "PASS",
+    "samples": 142,
+    "http_requests": 284,
+    "http_failures": 0,
+    "cpu_mean_percent": 14.515694484189499,
+    "cpu_peak_percent": 81.48148148148148,
+    "memory_minimum_available_bytes": 5117091840,
+    "disk_minimum_free_bytes": 25736638464,
+    "monitor_safety_stop_absent": true,
+    "activation_stop_absent": true,
+    "temporary_observer_completed": true,
+    "deployment_lock_released": true
+  },
+  "preservation": {
+    "unchanged_tables": [
+      "career_applications",
+      "historical_resumes"
+    ],
+    "concurrent_new_upload_profiles": [],
+    "unexplained_profile_changes": [],
+    "deleted_profiles": [],
+    "requires_review": false
+  },
+  "historical_reprocessing": false,
+  "gemini_enabled": false,
+  "new_infrastructure": false,
+  "new_migrations": false,
+  "image_transfer_bytes": 0
+}

@@ -194,7 +194,7 @@ def _claim_job(job_id, idempotency_key=None):
     with transaction.atomic():
         try:
             job = (
-                ResumeProcessingJob.objects.select_for_update()
+                ResumeProcessingJob.objects.select_for_update(of=("self",))
                 .select_related("resume__candidate")
                 .get(pk=job_id)
             )
@@ -202,6 +202,8 @@ def _claim_job(job_id, idempotency_key=None):
             # An account may be deleted after SQS delivery. Treat its stale
             # message as handled so it cannot crash or poison the worker.
             return None, "missing"
+        if job.resume.career_application_id and not settings.RESUME_HYBRID_ENABLED:
+            return None, "delayed"
         if idempotency_key and str(job.idempotency_key) != str(idempotency_key):
             return None, "invalid"
         if job.state == ResumeProcessingJob.State.COMPLETED:
@@ -228,6 +230,16 @@ def _claim_job(job_id, idempotency_key=None):
             )
             return None, "failed"
         if job.available_at > timezone.now():
+            return None, "delayed"
+        if job.resume.extracted_data.get("_hybrid_reprocess") and (
+            ResumeProcessingJob.objects.filter(
+                state="queued", available_at__lte=timezone.now(),
+                resume__extracted_data___hybrid_reprocess__isnull=True,
+            ).exclude(pk=job.pk).exists()
+        ):
+            # Never claim historical work while a fresh upload is ready.
+            job.available_at = timezone.now() + timedelta(seconds=30)
+            job.save(update_fields=["available_at", "updated_at"])
             return None, "delayed"
         job.state = ResumeProcessingJob.State.PROCESSING
         job.attempts += 1
@@ -384,6 +396,9 @@ def _apply_extracted_resume(resume, extracted):
     safe, conflicts = {}, {}
     latest = profile.resumes.first().pk == resume.pk
     for field, value in proposals.items():
+        if extracted.get("_hybrid_fields") and (field in {"headline", "skills", "education"}
+                or (field == "current_company" and saved.get(field))):
+            continue
         if field == "work_experiences":
             continue
         if comparable(field, value) == saved[field]:
@@ -603,11 +618,15 @@ def _reserve_ai_attempt(
             ).exists():
                 return False
             resume.extracted_data["_profile_sections_input_hash"] = input_fingerprint
-        used = max(
-            resume.extracted_data.get("_ai_requests", 0),
-            resume.ai_usage.count(),
+        hybrid = settings.RESUME_HYBRID_ENABLED and not engineering
+        used = (
+            resume.ai_usage.filter(processing_job_key=current.idempotency_key).count()
+            if hybrid
+            else max(resume.extracted_data.get("_ai_requests", 0), resume.ai_usage.count())
         )
         limit = settings.RESUME_AI_MAX_ATTEMPTS
+        if hybrid:
+            limit = min(2, limit)
         if engineering:
             limit = getattr(settings, "ENGINEERING_AI_MAX_REQUESTS_PER_RESUME", 0) or limit
         if used >= limit:
@@ -655,6 +674,7 @@ def _reserve_ai_attempt(
                 return False
         usage = ResumeAIUsage.objects.create(
             resume=resume,
+            processing_job_key=current.idempotency_key if hybrid else None,
             attempt=used + 1,
             provider=settings.RESUME_AI_PROVIDER,
             model=settings.RESUME_AI_MODEL,
@@ -742,7 +762,9 @@ def _cache_ai_result(claimed, usage_id, interpreted, response, latency_ms):
             "provider": response.provider,
             "model": response.model,
         }
-        resume.extracted_data = data
+        from .resume_text_safety import database_safe_extraction
+
+        resume.extracted_data = database_safe_extraction(data)
         resume.save(update_fields=["extracted_data"])
 
 
@@ -753,6 +775,8 @@ def _retry_or_fail(job_id, message, scan_failed=False, claimed=None, recover_sta
         )
         if claimed and not _owns_attempt(job, claimed):
             return "superseded"
+        if job.resume.scan_status != Resume.ScanStatus.CLEAN:
+            scan_failed = True
         terminal = job.attempts >= job.max_attempts
         delay = min(settings.RESUME_RETRY_BASE_SECONDS * (2 ** max(job.attempts - 1, 0)), 900)
         if recover_stale:
@@ -812,17 +836,45 @@ def _set_job_phase(job, phase):
     ).update(phase=phase, updated_at=timezone.now())
 
 
+FAILURE_KINDS = {'unicode_artifact', 'field_length', 'memory_limit',
+                 'parser_structure', 'processing_error'}
+
+
+def processing_failure_kind(error):
+    sqlstate = getattr(getattr(error, '__cause__', None), 'sqlstate', None)
+    if sqlstate == '22P05':
+        return 'unicode_artifact'
+    if sqlstate == '22001':
+        return 'field_length'
+    if isinstance(error, MemoryError):
+        return 'memory_limit'
+    if isinstance(error, AttributeError):
+        return 'parser_structure'
+    return 'processing_error'
+
+
 def process_resume_job(job_id, idempotency_key=None, claimed=None):
     job, outcome = (claimed, "claimed") if claimed else _claim_job(job_id, idempotency_key)
     if not job:
         return outcome
     resume = Resume.objects.select_related("candidate").get(pk=job.resume_id)
+    if resume.career_application_id:
+        from .resume_field_jobs import process_career_job
+        return process_career_job(job, resume)
     rules_only_retry = bool(resume.extracted_data.get("_rules_only_retry"))
     resume_ai_allowed = _resume_ai_allowed(resume) and not rules_only_retry
     try:
         if resume.scan_status != Resume.ScanStatus.CLEAN:
             with resume.file.open("rb") as file_object:
-                get_resume_scanner().scan(file_object)
+                try:
+                    get_resume_scanner().scan(file_object)
+                except (ResumeInfectedError, ResumeScanError):
+                    raise
+                except Exception:
+                    logger.warning(
+                        "resume_scanner_failed job_id=%s failure_kind=scanner_error", job.pk
+                    )
+                    raise ResumeScanError("The malware scanner did not complete safely.") from None
             # Journal the future clean key outside the merge transaction. A rollback or
             # killed child after S3 copy must not strand a private object indefinitely.
             FileCleanupJob.objects.get_or_create(
@@ -864,6 +916,8 @@ def process_resume_job(job_id, idempotency_key=None, claimed=None):
             extracted["_ai_cached_result"] = cached
         if rules_only_retry:
             extracted["_rules_only_retry"] = True
+            if previous_private.get("_reliability_recoveries"):
+                extracted["_reliability_recoveries"] = previous_private["_reliability_recoveries"]
             extracted["_candidate_retry_count"] = previous_private.get("_candidate_retry_count", 0)
         resume.extracted_data = extracted
         if not resume_identity_issue(resume, resume.candidate):
@@ -876,8 +930,8 @@ def process_resume_job(job_id, idempotency_key=None, claimed=None):
                 lambda usage_id, result, response, latency_ms: _cache_ai_result(
                     job, usage_id, result, response, latency_ms
                 ),
-                ai_allowed=resume_ai_allowed,
-                candidate_requested_ai=resume_ai_allowed,
+                ai_allowed=resume_ai_allowed and not settings.RESUME_HYBRID_ENABLED,
+                candidate_requested_ai=resume_ai_allowed and not settings.RESUME_HYBRID_ENABLED,
             )
             if rules_only_retry:
                 recovered = (
@@ -894,10 +948,17 @@ def process_resume_job(job_id, idempotency_key=None, claimed=None):
                     }
         else:
             extracted["_interpretation"] = {"source": "rules", "reason": "identity_check"}
+        if settings.RESUME_HYBRID_ENABLED and not resume_identity_issue(resume, resume.candidate):
+            from .resume_field_jobs import extract_version
+            extracted = extract_version(resume, extracted, job, previous=previous_private)
+            extracted["_hybrid_mode"] = previous_private.get("_hybrid_mode", "missing")
         if extracted.get("_layout_conflict_ids"):
             from .resume_layout import protect_layout_conflicts
 
             protect_layout_conflicts(extracted)
+        from .resume_text_safety import database_safe_extraction
+
+        extracted = database_safe_extraction(extracted)
         # Alternative raw views exist only while this worker validates evidence.
         # The private resume remains in file storage; persist bounded metadata only.
         extracted.pop("_evidence_views", None)
@@ -912,12 +973,27 @@ def process_resume_job(job_id, idempotency_key=None, claimed=None):
             # Serialize candidate edits, uploads and review with the worker merge.
             profile = CandidateProfile.objects.select_for_update().get(pk=resume.candidate_id)
             locked_resume = (
-                Resume.objects.select_for_update().select_related("candidate").get(pk=resume.pk)
+                Resume.objects.select_for_update(of=("self",)).select_related("candidate").get(pk=resume.pk)
             )
             locked_resume.candidate = profile
             extracted["_ai_requests"] = locked_resume.extracted_data.get("_ai_requests", 0)
             locked_resume.extracted_data = extracted
-            _apply_extracted_resume(locked_resume, extracted)
+            if settings.RESUME_HYBRID_ENABLED and extracted.get('_hybrid_fields'):
+                from .resume_field_jobs import apply_fields
+
+                apply_fields(
+                    locked_resume,
+                    extracted,
+                    mode=locked_resume.extracted_data.get("_hybrid_mode", "missing"),
+                )
+                # Existing merge handles the other fields/history, but not these protected fields.
+                field_values = {
+                    key: extracted.pop(key, None) for key in ("headline", "skills", "education")
+                }
+                _apply_extracted_resume(locked_resume, extracted)
+                extracted.update(field_values)
+            else:
+                _apply_extracted_resume(locked_resume, extracted)
             locked_resume.processing_status = Resume.ProcessingStatus.COMPLETED
             locked_resume.scan_status = Resume.ScanStatus.CLEAN
             locked_resume.processing_error = ""
@@ -976,9 +1052,10 @@ def process_resume_job(job_id, idempotency_key=None, claimed=None):
         return _retry_or_fail(
             job.pk, "Security scanning could not be completed.", scan_failed=True, claimed=job
         )
-    except Exception:
-        # Never log parser/provider exception strings or tracebacks containing document data.
-        logger.warning("Resume processing failed job_id=%s category=processing_error", job.pk)
+    except Exception as error:
+        kind = processing_failure_kind(error)
+        logger.warning("Resume processing failed job_id=%s failure_kind=%s", job.pk, kind,
+                       extra={"resume_failure_kind": kind})
         return _retry_or_fail(job.pk, "Resume processing could not be completed.", claimed=job)
 
 

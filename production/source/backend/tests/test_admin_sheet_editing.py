@@ -117,7 +117,7 @@ def test_manual_clear_is_not_refilled_from_resume():
     assert resume.file.name == 'never-read.pdf'
 
 
-def test_career_edits_and_linked_profile_permissions():
+def test_career_edits_use_own_fields_without_candidate_edit_permission():
     client, p = client_and_profile()
     career = CareerApplication.objects.create(
         name='Application Name', email=p.email, position='Job')
@@ -131,5 +131,9 @@ def test_career_edits_and_linked_profile_permissions():
     staff = User.objects.get(username='spreadsheet-staff')
     staff.user_permissions.remove(Permission.objects.get(codename='change_candidateprofile'))
     assert client.get(path, {'column': 'company_display'}).status_code == 200
-    assert client.get(path, {'column': 'designation_display'}).status_code == 403
+    assert client.get(path, {'column': 'designation_display'}).status_code == 200
+    assert edit(client, path, 'designation_display', 'Independent Title').status_code == 200
+    career.refresh_from_db()
+    p.refresh_from_db()
+    assert career.headline == 'Independent Title' and p.headline != 'Independent Title'
     assert client.get(path, {'column': 'current_ctc_lpa'}).status_code == 200

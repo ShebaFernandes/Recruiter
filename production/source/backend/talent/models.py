@@ -335,9 +335,13 @@ class Resume(models.Model):
         FAILED = "failed", "Scan failed"
 
     candidate = models.ForeignKey(
-        CandidateProfile, on_delete=models.CASCADE, related_name="resumes"
+        CandidateProfile, null=True, blank=True, on_delete=models.CASCADE, related_name="resumes"
     )
-    file = models.FileField(upload_to="quarantine/%Y/%m/")
+    career_application = models.ForeignKey(
+        "CareerApplication", null=True, blank=True, on_delete=models.CASCADE,
+        related_name="resume_versions",
+    )
+    file = models.FileField(max_length=512, upload_to="quarantine/%Y/%m/")
     original_name = models.CharField(max_length=255)
     extracted_data = models.JSONField(default=dict)
     version = models.PositiveIntegerField(default=1)
@@ -365,7 +369,14 @@ class Resume(models.Model):
 
     class Meta:
         ordering = ["-version"]
-        permissions = [("download_candidate_resume", "Download private candidate resumes")]
+        constraints = [models.CheckConstraint(
+            condition=(models.Q(candidate__isnull=False, career_application__isnull=True)
+                       | models.Q(candidate__isnull=True, career_application__isnull=False)),
+            name="resume_exactly_one_owner",
+        ), models.UniqueConstraint(fields=["career_application", "version"],
+                                   name="career_resume_version_unique")]
+        permissions = [("download_candidate_resume", "Download private candidate resumes"),
+                       ("review_resume_extraction", "Review and retry private resume extraction")]
 
 
 
@@ -420,6 +431,7 @@ class ResumeAIUsage(models.Model):
         on_delete=models.SET_NULL,
         related_name="ai_usage",
     )
+    processing_job_key = models.UUIDField(null=True, blank=True)
     attempt = models.PositiveSmallIntegerField()
     provider = models.CharField(max_length=40)
     model = models.CharField(max_length=120)
@@ -448,8 +460,11 @@ class ResumeAIUsage(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["resume", "attempt"], name="unique_resume_ai_attempt"
-            )
+                fields=["resume", "attempt"], condition=models.Q(processing_job_key__isnull=True),
+                name="unique_resume_ai_attempt"
+            ),
+            models.UniqueConstraint(fields=["processing_job_key", "attempt"],
+                                    name="unique_processing_job_ai_attempt"),
         ]
         indexes = [
             models.Index(
@@ -571,6 +586,7 @@ class EnquiryNotification(models.Model):
         "CareerApplication", null=True, blank=True, on_delete=models.CASCADE,
         related_name="alert",
     )
+    held = models.BooleanField(default=False, db_default=False, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
     available_at = models.DateTimeField(default=timezone.now, db_index=True)
     locked_until = models.DateTimeField(null=True, blank=True)
@@ -773,6 +789,10 @@ class CareerApplication(models.Model):
     current_location = models.CharField(max_length=120, blank=True, default="", db_default="")
     total_experience = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True)
     notice_period_days = models.PositiveSmallIntegerField(null=True, blank=True)
+    headline = models.CharField(max_length=240, blank=True, default="", db_default="")
+    skills = models.JSONField(default=list, blank=True, db_default=[])
+    education = models.JSONField(default=list, blank=True, db_default=[])
+    extraction_protected_fields = models.JSONField(default=list, blank=True, db_default=[])
     motivation = models.TextField()
     resume = models.FileField(upload_to="career-applications/")
     original_filename = models.CharField(max_length=255)
@@ -916,3 +936,24 @@ class ResumeShareGrant(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     revoked_at = models.DateTimeField(null=True, blank=True)
     last_accessed_at = models.DateTimeField(null=True, blank=True)
+
+
+class ResumeExtractionRun(models.Model):
+    """Private field proposals and conditional rollback snapshots; never public output."""
+    resume = models.ForeignKey(Resume, on_delete=models.CASCADE, related_name="field_runs")
+    parser_version = models.CharField(max_length=60)
+    document_sha256 = models.CharField(max_length=64)
+    result_sha256 = models.CharField(max_length=64, default="", db_default="")
+    mode = models.CharField(max_length=20, default="missing")
+    before_values = models.JSONField(default=dict)
+    proposed_values = models.JSONField(default=dict)
+    applied_values = models.JSONField(default=dict)
+    assessments = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+    rolled_back_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(
+            fields=["resume", "parser_version", "document_sha256", "result_sha256", "mode"],
+            name="unique_resume_field_run",
+        )]

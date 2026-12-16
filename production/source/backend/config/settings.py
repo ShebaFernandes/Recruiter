@@ -415,6 +415,15 @@ ANTHROPIC_SEARCH_MAX_OUTPUT_TOKENS = int(
     os.getenv("ANTHROPIC_SEARCH_MAX_OUTPUT_TOKENS", "2048")
 )
 # Resume interpretation is independent of recruiter search and requires explicit approval.
+RESUME_HYBRID_ENABLED = os.getenv("RESUME_HYBRID_ENABLED", "false").lower() == "true"
+RESUME_HYBRID_AI_ENABLED = os.getenv("RESUME_HYBRID_AI_ENABLED", "false").lower() == "true"
+# Separate scope approval: prior summary-only consent does not authorise field fallback.
+RESUME_HYBRID_AI_CONSENT_VERSION = os.getenv("RESUME_HYBRID_AI_CONSENT_VERSION", "")
+RESUME_HYBRID_REQUESTS_PER_MINUTE = int(os.getenv("RESUME_HYBRID_REQUESTS_PER_MINUTE", "6"))
+RESUME_HYBRID_MAX_CONCURRENT_AI = int(os.getenv("RESUME_HYBRID_MAX_CONCURRENT_AI", "1"))
+if not (1 <= RESUME_HYBRID_REQUESTS_PER_MINUTE <= 60
+        and 1 <= RESUME_HYBRID_MAX_CONCURRENT_AI <= 4):
+    raise ImproperlyConfigured("Invalid hybrid AI concurrency/rate limits.")
 RESUME_AI_ENABLED = os.getenv("RESUME_AI_ENABLED", "false").lower() == "true"
 # Worker containers set this to true so they crash fast on bad AI config.
 # Web/admin services leave it false so incomplete AI config auto-disables AI
@@ -501,8 +510,12 @@ if (
 ):
     raise ImproperlyConfigured("Invalid bounded resume AI configuration.")
 # Optional conservative INR envelopes, including a buffer for FX and billing taxes.
-RESUME_AI_DAILY_BUDGET_INR = Decimal(os.getenv("RESUME_AI_DAILY_BUDGET_INR", "0"))
-RESUME_AI_MONTHLY_BUDGET_INR = Decimal(os.getenv("RESUME_AI_MONTHLY_BUDGET_INR", "0"))
+RESUME_AI_DAILY_BUDGET_INR = Decimal(
+    os.getenv("RESUME_AI_DAILY_BUDGET_INR", "50" if RESUME_HYBRID_ENABLED else "0")
+)
+RESUME_AI_MONTHLY_BUDGET_INR = Decimal(
+    os.getenv("RESUME_AI_MONTHLY_BUDGET_INR", "1000" if RESUME_HYBRID_ENABLED else "0")
+)
 RESUME_AI_INR_PER_USD_CEILING = Decimal(os.getenv("RESUME_AI_INR_PER_USD_CEILING", "150"))
 if RESUME_AI_DAILY_BUDGET_INR or RESUME_AI_MONTHLY_BUDGET_INR:
     if (not RESUME_AI_DAILY_BUDGET_INR.is_finite()
@@ -860,3 +873,6 @@ CANDIDATE_JOB_EMAIL_ENABLED = os.getenv("CANDIDATE_JOB_EMAIL_ENABLED", "false").
 # The release never enables local-only review or recruiter authentication pilots.
 RESUME_REVIEW_AI_ENABLED = False
 LOCAL_DUAL_ROLE_EMAILS = set()
+
+if RESUME_HYBRID_AI_ENABLED and (not RESUME_HYBRID_ENABLED or RESUME_AI_PROVIDER != "gemini"):
+    raise ImproperlyConfigured("Hybrid AI requires the shared engine and Gemini provider.")

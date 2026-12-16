@@ -45,7 +45,10 @@ def _clean_values(values, *, education):
             rejected.append(original)
             continue
         if education:
-            action = ACTION.search(value)
+            action = next((match for match in ACTION.finditer(value)
+                if not (match[0].casefold() == 'integrated' and ACADEMIC.search(value))
+                and not (match[0].casefold() == 'built'
+                         and re.match(r'(?i)built\s+environment', value[match.start():]))), None)
             academic = ACADEMIC.search(value)
             if action:
                 if academic and academic.start() < action.start():

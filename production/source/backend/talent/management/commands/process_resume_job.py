@@ -1,4 +1,5 @@
 import json
+import logging
 import resource
 import sys
 
@@ -6,7 +7,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand
 
 from talent.models import ResumeProcessingJob
-from talent.resume_processing import _owns_attempt, process_resume_job
+from talent.resume_processing import FAILURE_KINDS, _owns_attempt, process_resume_job
 
 
 def _tighten_resource_limit(kind, requested):
@@ -39,5 +40,22 @@ class Command(BaseCommand):
               or not _owns_attempt(job, job)):
             outcome = "superseded"
         else:
-            outcome = process_resume_job(job.pk, claimed=job)
+            failures = []
+
+            class SafeFailureCapture(logging.Handler):
+                def emit(self, record):
+                    kind = getattr(record, 'resume_failure_kind', None)
+                    if kind in FAILURE_KINDS:
+                        failures.append(kind)
+
+            logger = logging.getLogger('talent.resume_processing')
+            capture = SafeFailureCapture()
+            logger.addHandler(capture)
+            try:
+                outcome = process_resume_job(job.pk, claimed=job)
+            finally:
+                logger.removeHandler(capture)
+            self.stdout.write(json.dumps({'outcome': outcome,
+                                         'failure_kind': failures[-1] if failures else None}))
+            return
         self.stdout.write(json.dumps({"outcome": outcome}))

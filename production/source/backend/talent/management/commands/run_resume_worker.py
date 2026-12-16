@@ -17,6 +17,7 @@ from talent.resume_processing import (
     receive_sqs_message,
 )
 from talent.storage_cleanup import drain_cleanup, verify_pending_deletions
+from talent.worker_probe_server import WorkerProbeServer
 from talent.worker_runtime import heartbeat, run_bounded_job
 
 logger = logging.getLogger(__name__)
@@ -33,6 +34,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         if recovery_quarantined():
             raise CommandError("Recovery quarantine: workers and storage cleanup are disabled.")
+        probe_server = WorkerProbeServer() if os.path.isfile("/.dockerenv") else None
         processed = 0
         failures = 0
         worker_id = f"{socket.gethostname()[:50]}:{os.getpid()}:{uuid.uuid4().hex[:8]}"
@@ -85,4 +87,6 @@ class Command(BaseCommand):
                 heartbeat(worker_id, "stopped")
             except DatabaseError:
                 pass
+            if probe_server:
+                probe_server.close()
         self.stdout.write(self.style.SUCCESS(f"Processed {processed} resume job(s)."))

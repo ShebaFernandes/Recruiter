@@ -229,14 +229,23 @@ class CandidateFilterForm(forms.Form):
                 queryset = queryset.filter(sheet_ctc_value__gte=data["min_ctc"])
             if data["max_ctc"] is not None:
                 queryset = queryset.filter(sheet_ctc_value__lte=data["max_ctc"])
-        profile_keys = ("profile_status__exact", "skill_terms", "college", "location_term",
-                        "role_term", "notice", "min_years", "max_years",
-                        "sheet_company", "sheet_designation")
+        # These fields belong to the application itself, never an email-linked profile.
+        for key, field in (("college", "education"), ("role_term", "headline"),
+                           ("sheet_designation", "headline")):
+            if data[key]:
+                queryset = queryset.filter(**{field + "__icontains": data[key]})
+        for skill in data["skill_terms"].split(","):
+            if skill.strip():
+                pattern = r"(?i)(?<![a-z0-9])" + re.escape(skill.strip()) + r"(?![a-z0-9])"
+                queryset = queryset.filter(skills__iregex=pattern)
+        profile_keys = ("profile_status__exact", "location_term", "notice", "min_years",
+                        "max_years", "sheet_company")
         if any(data.get(key) not in (None, "") for key in profile_keys):
             if not can_view_profiles:
                 return queryset.none()
-            profile_form = CandidateFilterForm({key: self.data.get(key, "")
-                                                for key in profile_keys})
+            profile_form = CandidateFilterForm(
+                {key: self.data.get(key, "") for key in profile_keys}
+            )
             profiles = profile_form.filter_queryset(CandidateProfile.objects.all())
             if submitted_only:
                 profiles = profiles.filter(profile_status="submitted")

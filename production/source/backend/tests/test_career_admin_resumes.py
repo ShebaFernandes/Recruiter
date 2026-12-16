@@ -55,6 +55,20 @@ def test_pdf_detail_links_inline_download_and_audit(admin_client):
     assert LogEntry.objects.filter(object_id=str(obj.pk)).count() == 2
 
 
+def test_versioned_career_file_requires_clean_security_scan(admin_client):
+    from talent.models import Resume
+
+    obj = application()
+    resume = Resume.objects.create(career_application=obj, file=obj.resume.name,
+                                   original_name=obj.original_filename, scan_status="infected")
+    path = reverse("admin:talent_careerapplication_resume", args=[obj.pk])
+    assert admin_client.get(path).status_code == 403
+    assert admin_client.get(path + "?preview=1").status_code == 403
+    resume.scan_status = "clean"
+    resume.save()
+    assert admin_client.get(path).status_code == 200
+
+
 def test_docx_escaped_private_preview_and_original_download(admin_client):
     doc = Document()
     doc.add_paragraph("Synthetic experience <script>alert(1)</script>")

@@ -1,10 +1,26 @@
-# Preserve the exact active runtime and dependencies; replace only canonical source.
-FROM sha256:545dffc5a55ef6442afb3403b77842134eac7dbc45af17c478dca0c9ab2e6409 AS verify
+# Preserve the pinned OS/runtime; apply only hash-verified compatible security patches.
+FROM sha256:545dffc5a55ef6442afb3403b77842134eac7dbc45af17c478dca0c9ab2e6409 AS security-runtime
+USER root
+# Security-only updates within Alpine 3.24; preserve the pinned OS/base.
+RUN apk add --no-cache --upgrade \
+      busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 \
+      krb5-libs=1.22.3-r0 libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 \
+      libexpat=2.11.0-r0 sqlite-libs=3.54.1-r0 zlib=1.4-r0
+COPY production/security-runtime-requirements.txt /tmp/enter-security-requirements.txt
+RUN uv pip install --python /opt/venv/bin/python --no-deps --require-hashes --no-cache \
+      -r /tmp/enter-security-requirements.txt \
+    && uv pip check --python /opt/venv/bin/python \
+    && python -c "import importlib.metadata as m; assert m.version('Django') == '5.2.20'; assert m.version('filelock') == '4.3.0'" \
+    && rm /tmp/enter-security-requirements.txt \
+    && rm -f /usr/local/bin/uv /usr/local/bin/uvx
+USER nobody:nogroup
+
+FROM security-runtime AS verify
 WORKDIR /canonical
 COPY --chown=nobody:nogroup production/ /canonical/
 RUN python /canonical/check_source.py
 
-FROM sha256:545dffc5a55ef6442afb3403b77842134eac7dbc45af17c478dca0c9ab2e6409
+FROM security-runtime
 COPY --from=verify --chown=nobody:nogroup /canonical/source/backend/ /app/backend/
 COPY --from=verify --chown=nobody:nogroup /canonical/source/deploy/ /app/deploy/
 COPY --from=verify --chown=nobody:nogroup /canonical/source/review/ /app/review/
@@ -12,3 +28,12 @@ WORKDIR /app/backend
 RUN python -c "import json,talent;from pathlib import Path;assert json.loads(Path('talent/data/public_opportunities.json').read_text())"
 # Publish fingerprinted admin assets before activation.
 RUN DEBUG=true APP_ENV=test TESTING=true python manage.py collectstatic --noinput
+# Cache the actual probe import paths at build time. Runtime remains read-only and
+# retains PYTHONDONTWRITEBYTECODE, full Django validation and the existing timeout.
+USER root
+COPY production/prepare_healthcheck_bytecode.py /tmp/prepare_healthcheck_bytecode.py
+RUN APP_ENV=test DEBUG=true TESTING=true DATABASE_URL=sqlite:///:memory: \
+    RESUME_AI_ENABLED=false RESUME_HYBRID_AI_ENABLED=false \
+    python /tmp/prepare_healthcheck_bytecode.py \
+    && rm /tmp/prepare_healthcheck_bytecode.py
+USER nobody:nogroup

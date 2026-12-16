@@ -26,12 +26,22 @@ PROFILE_FIELDS = {
     'screening_status': 'screening_status', 'application_locations': 'location',
     'profile_links': 'contacts',
 }
-CAREER_FIELDS = {'company_display': 'current_company', 'application_locations': 'current_location',
-                 'experience_display': 'total_experience', 'notice_display': 'notice_period_days',
-                 'name_link': 'name', 'profile_links': 'contacts',
-                 'current_ctc_lpa': 'current_ctc', 'expected_ctc_lpa': 'expected_ctc',
-                 'internal_note': 'internal_note', 'change_reason': 'change_reason',
-                 'review_status': 'review_status'}
+CAREER_FIELDS = {
+    "designation_display": "headline",
+    "skills_display": "skills",
+    "education_display": "education",
+    "company_display": "current_company",
+    "application_locations": "current_location",
+    "experience_display": "total_experience",
+    "notice_display": "notice_period_days",
+    "name_link": "name",
+    "profile_links": "contacts",
+    "current_ctc_lpa": "current_ctc",
+    "expected_ctc_lpa": "expected_ctc",
+    "internal_note": "internal_note",
+    "change_reason": "change_reason",
+    "review_status": "review_status",
+}
 LIST_FIELDS = {'skills', 'education', 'work_preferences', 'preferred_locations'}
 CONTACT_FIELDS = ('email', 'phone', 'linkedin_url', 'github_url')
 STATUS = [('', 'Choose status'), ('new', 'New'), ('under_review', 'Under Review'),
@@ -100,8 +110,10 @@ def clean(field, value, obj):
     if field in LIST_FIELDS:
         text = forms.CharField(required=False, max_length=10000).clean(value)
         items = list(dict.fromkeys(x.strip() for x in text.splitlines() if x.strip()))
-        if len(items) > 50 or any(len(x) > (1000 if field == 'education' else 200) for x in items):
+        if field != 'skills' and len(items) > 50:
             raise forms.ValidationError('Use up to 50 short entries, one per line.')
+        if any(len(x) > (1000 if field == 'education' else 200) for x in items):
+            raise forms.ValidationError('Use short entries, one per line.')
         return items
     if field in {'screening_status', 'review_status'}:
         return forms.ChoiceField(choices=STATUS[1:]).clean(value)
@@ -226,6 +238,9 @@ def sheet_cell(model_admin, request, object_id):
                         obj.reviewed_at = timezone.now()
                         changed.append('reviewed_at')
                     obj.save(update_fields=changed)
+                    if isinstance(obj, CareerApplication):
+                        from .resume_field_jobs import protect_career_fields
+                        protect_career_fields(obj, changed)
                     if isinstance(obj, CandidateProfile):
                         from .candidate_experience import record_candidate_edits
                         record_candidate_edits(obj, changed)

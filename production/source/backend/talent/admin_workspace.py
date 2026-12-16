@@ -31,8 +31,9 @@ from .admin import (
     OpportunityApplicationAdmin as OriginalApplicationAdmin,
 )
 from .admin_email_copy import EmailCopyAdminMixin
-from .admin_role_chips import role_chip_context
 from .admin_resume_columns import ordered_skills, resume_column_values
+from .admin_resume_extraction import ExtractionReviewAdminMixin
+from .admin_role_chips import role_chip_context
 from .admin_sheet_editing import SpreadsheetEditingMixin
 from .candidate_admin_filters import (
     FILTER_KEYS,
@@ -42,9 +43,9 @@ from .candidate_admin_filters import (
     applied_filter_chips,
 )
 from .contact_fields import display_lpa
-from .staff_sections import candidate_scope
 from .opportunity_views import OPPORTUNITY_IDS
 from .serializers import CandidateProfileSerializer
+from .staff_sections import candidate_scope
 
 
 def permitted(request, model, action="view"):
@@ -174,7 +175,11 @@ class CandidateApplicationPathFilter(admin.SimpleListFilter):
 
 
 class CandidateAdmin(
-    EmailCopyAdminMixin, SpreadsheetEditingMixin, CompactListAdminMixin, ImmutableAdmin
+    ExtractionReviewAdminMixin,
+    EmailCopyAdminMixin,
+    SpreadsheetEditingMixin,
+    CompactListAdminMixin,
+    ImmutableAdmin,
 ):
     list_per_page = 500
     empty_value_display = ""
@@ -545,6 +550,10 @@ class CandidateAdmin(
                     continue
             obj._admin_available_resumes = available
             groups.insert(0, ("Resume", {"fields": ("resume_actions",)}))
+        if self.can_review_extraction(request,obj):
+            groups.append(
+                ("Resume extraction", {"fields": ("extraction_status",), "classes": ("collapse",)})
+            )
         return groups
 
     def get_readonly_fields(self, request, obj=None):
@@ -765,7 +774,7 @@ class CandidateResumeAdmin(CompactListAdminMixin, ImmutableAdmin):
     readonly_fields = fields
 
     def get_queryset(self, request):
-        queryset = super().get_queryset(request)
+        queryset = super().get_queryset(request).filter(candidate__isnull=False)
         if self.is_list_request(request):
             return queryset.only(
                 "id", "candidate", "candidate__full_name", "original_name", "version",
@@ -1010,7 +1019,13 @@ class CareerPositionFilter(admin.SimpleListFilter):
         return queryset.filter(position=value) if value else queryset
 
 
-class CareersAdmin(EmailCopyAdminMixin, SpreadsheetEditingMixin, ReviewAdmin, OriginalCareerAdmin):
+class CareersAdmin(
+    ExtractionReviewAdminMixin,
+    EmailCopyAdminMixin,
+    SpreadsheetEditingMixin,
+    ReviewAdmin,
+    OriginalCareerAdmin,
+):
     def get_list_display(self, request):
         columns = super().get_list_display(request)
         return columns if request.user.is_superuser else tuple(
@@ -1102,7 +1117,7 @@ class CareersAdmin(EmailCopyAdminMixin, SpreadsheetEditingMixin, ReviewAdmin, Or
 
     @admin.display(description="Current designation")
     def designation_display(self, obj):
-        return self.profile_column(obj, "designation_display")
+        return obj.headline or ""
 
     @admin.display(description="Current location")
     def application_locations(self, obj):
@@ -1118,11 +1133,15 @@ class CareersAdmin(EmailCopyAdminMixin, SpreadsheetEditingMixin, ReviewAdmin, Or
 
     @admin.display(description="Skills")
     def skills_display(self, obj):
-        return self.profile_column(obj, "skills_display")
+        return ", ".join(obj.skills) if obj.skills else ""
 
     @admin.display(description="Education")
     def education_display(self, obj):
-        return self.profile_column(obj, "education_display")
+        return (
+            format_html_join("", "<div>{}</div>", [(x,) for x in obj.education])
+            if obj.education
+            else ""
+        )
 
     @admin.display(description="Current CTC")
     def current_ctc_lpa(self, obj):
@@ -1143,6 +1162,7 @@ class CareersAdmin(EmailCopyAdminMixin, SpreadsheetEditingMixin, ReviewAdmin, Or
     search_fields = ("=id", "name", "email", "phone", "position", "motivation")
     readonly_fields = (
         *OriginalCareerAdmin.readonly_fields,
+        "extraction_status",
         "current_ctc_lpa", "expected_ctc_lpa",
         "position",
         "applied_position",
@@ -1155,6 +1175,7 @@ class CareersAdmin(EmailCopyAdminMixin, SpreadsheetEditingMixin, ReviewAdmin, Or
         "applied_position",
         "linkedin",
         "current_company", "current_location", "total_experience", "notice_period_days",
+        "headline", "skills", "education",
         "current_ctc_lpa",
         "expected_ctc_lpa",
         "motivation",
@@ -1179,12 +1200,16 @@ class CareersAdmin(EmailCopyAdminMixin, SpreadsheetEditingMixin, ReviewAdmin, Or
         return admin.ModelAdmin.has_change_permission(self, request, obj)
 
     def get_fields(self, request, obj=None):
-        return [
+        fields = [
             f
             for f in self.fields
             if (f != "download_resume" or request.user.has_perm("talent.download_career_resume"))
             and (f != "created_at" or request.user.is_superuser)
         ]
+
+        if self.can_review_extraction(request,obj):
+            fields.append("extraction_status")
+        return fields
 
     @admin.display(description="Name", ordering="name")
     def name_link(self, obj):
@@ -1224,6 +1249,9 @@ class CareersAdmin(EmailCopyAdminMixin, SpreadsheetEditingMixin, ReviewAdmin, Or
         obj = self.get_object(request, object_id)
         if not obj or not obj.resume:
             raise Http404
+        version = obj.resume_versions.filter(file=obj.resume.name).order_by("-version").first()
+        if version and version.scan_status != "clean":
+            raise PermissionDenied
         preview = request.GET.get("preview") == "1"
         filename = obj.original_filename or Path(obj.resume.name).name
         if preview and Path(filename).suffix.lower() == ".docx":

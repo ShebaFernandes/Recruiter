@@ -997,8 +997,13 @@ def _parse_resume_legacy(file_obj, filename):
         file_obj.seek(0)
         for page in PdfReader(file_obj).pages:
             for reference in page.get("/Annots", []):
-                action = reference.get_object().get("/A")
-                if action and action.get("/S") == "/URI":
+                annotation = reference.get_object()
+                if not hasattr(annotation, "get"):
+                    continue
+                action = annotation.get("/A")
+                if hasattr(action, "get_object"):
+                    action = action.get_object()
+                if hasattr(action, "get") and action.get("/S") == "/URI":
                     uri = str(action.get("/URI", ""))
                     if any(_profile_url(uri, host) for host in ("linkedin.com", "github.com")):
                         text += "\n" + uri
@@ -1019,7 +1024,9 @@ def _parse_resume_legacy(file_obj, filename):
 
 def parse_resume(file_obj, filename):
     """Keep the public parser contract; layout routing is opt-in and local only."""
-    baseline = _parse_resume_legacy(file_obj, filename)
+    from .resume_text_safety import database_safe_extraction
+
+    baseline = database_safe_extraction(_parse_resume_legacy(file_obj, filename))
     mode = (getattr(settings, 'RESUME_LAYOUT_MODE', 'disabled')
             if settings.configured else 'disabled')
     if mode == 'disabled':
@@ -1034,7 +1041,7 @@ def parse_resume(file_obj, filename):
         baseline['_layout_routing'] = {**routed['_layout_routing'], 'mode': 'shadow'}
         return baseline
     routed['_layout_routing']['mode'] = 'enabled'
-    return routed
+    return database_safe_extraction(routed)
 
 
 def _parse_resume_text(text, filename, evidence_views, layout, layout_regions):

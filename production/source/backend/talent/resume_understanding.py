@@ -176,8 +176,11 @@ def _validate_shape(value, schema):
     if isinstance(kind, list):
         if value is None and "null" in kind:
             return
-        kind = "string"
-    if kind == "object":
+        kind = next(item for item in kind if item != "null")
+    if kind == "boolean":
+        if type(value) is not bool:
+            raise AIProviderMalformedResponse(stage="schema_validation")
+    elif kind == "object":
         required = set(schema.get("required", []))
         if (
             not isinstance(value, dict)
@@ -189,11 +192,12 @@ def _validate_shape(value, schema):
             if key in value:
                 _validate_shape(value[key], child)
     elif kind == "array":
-        if not isinstance(value, list) or len(value) > schema["maxItems"]:
+        if not isinstance(value, list) or len(value) > schema.get("maxItems", len(value)):
             raise AIProviderMalformedResponse(stage="schema_validation")
         for item in value:
             _validate_shape(item, schema["items"])
-    elif not isinstance(value, str) or len(value) > schema["maxLength"]:
+    elif (not isinstance(value, str) or len(value) > schema.get("maxLength", len(value))
+          or ("enum" in schema and value not in schema["enum"])):
         raise AIProviderMalformedResponse(stage="schema_validation")
 
 

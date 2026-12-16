@@ -1,0 +1,56 @@
+[
+  {
+    "id": "backend_unlisted_tools",
+    "text": "Synthetic Applicant\nExperience\nAcme Labs | Backend Engineer | Jan 2023 - Present\nUsed Weaviate and Temporal.io for workflow orchestration.\nEducation\nBachelor of Science in Computing",
+    "expected": {
+      "headline": "Backend Engineer",
+      "skills": [
+        "Weaviate",
+        "Temporal.io",
+        "workflow orchestration"
+      ],
+      "education": [
+        "Bachelor of Science in Computing"
+      ]
+    },
+    "synthetic": true,
+    "label_source": "Manually authored synthetic ground truth; no real people or resumes."
+  },
+  {
+    "id": "split_employment_header",
+    "text": "Synthetic Applicant\nProfessional Experience\nEmployer: Example Labs\nCurrent position: Developer Advocate\nEmployment dates: Jan 2023 - Present\nSkills\nPython, SQL\nEducation\nIntegrated M.Sc in Computer Science",
+    "expected": {
+      "headline": "Developer Advocate",
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "education": [
+        "Integrated M.Sc in Computer Science"
+      ]
+    },
+    "synthetic": true,
+    "label_source": "Manually authored synthetic ground truth; no real people or resumes."
+  },
+  {
+    "id": "scanned_ocr_current_role",
+    "synthetic": true,
+    "label_source": "Manually authored synthetic scanned PDF and checked OCR transcript; no real person or resume.",
+    "text": "Synthetic Applicant\n\nExperience\n\nAcme Labs | Backend Engineer | Jan 2022 - Present\nBuilt APIs using Python.\n\nTechnical Skills\n\nPython, Django, PostgreSQL, Docker\n\nEducation\n\nIntegrated M.Sc in Mathematics\n\nExample University\n\n2018 - 2023\n[LOCAL_OCR_TEXT_PAGE]",
+    "layout": {
+      "layout_uncertain": true
+    },
+    "expected": {
+      "headline": "Backend Engineer",
+      "skills": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "education": [
+        "Integrated M.Sc in Mathematics"
+      ]
+    }
+  }
+]

@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from django.conf import settings
 from django.db import connection, transaction
 from rest_framework import serializers
 from rest_framework.decorators import (
@@ -56,6 +57,25 @@ def career_application(request):
     serializer.is_valid(raise_exception=True)
     data = dict(serializer.validated_data)
     resume = data.pop("resume")
+    # Voluntary, versioned consent is separate from submitting a job application.
+    # Reuse the Candidate upload's legal document; never infer consent from a CV.
+    consent_document = None
+    if str(request.data.get("resume_ai_accepted", "")).lower() == "true":
+        from . import legal
+
+        try:
+            consent_document = legal.documents().get("resume_ai")
+        except OSError:
+            consent_document = None
+        if not consent_document:
+            return Response(
+                {"detail": "AI resume processing consent is not currently available."}, status=409
+            )
+        legal.validate_acceptance(
+            {"resume_ai_accepted": True,
+             "resume_ai_version": request.data.get("resume_ai_version")},
+            "resume_ai", consent_document,
+        )
     # Serialize the same normalized identity/job before checking or storing a resume.
     # Existing historic records remain intact; repeat submissions create no file or mail.
     data["email"] = data["email"].strip().lower()
@@ -77,6 +97,9 @@ def career_application(request):
             resume=stored_name,
             original_filename=Path(resume.name).name[:255],
         )
+        if settings.RESUME_HYBRID_ENABLED:
+            from .resume_field_jobs import queue_career_resume
+            queue_career_resume(application, consent_document=consent_document)
         EnquiryNotification.objects.create(career_application=application)
         from .submission_receipts import acknowledge
         acknowledge(f'career:{application.pk}', application.email, application.name,

@@ -109,7 +109,8 @@ def enabled():
 
 
 def enqueue_resume(resume):
-    if enabled() and resume.processing_status == "completed" and resume.scan_status == "clean":
+    if (resume.candidate_id is not None and enabled()
+            and resume.processing_status == "completed" and resume.scan_status == "clean"):
         job = EngineeringExtractionJob.objects.get_or_create(
             resume=resume, extractor_version=VERSION
         )[0]
