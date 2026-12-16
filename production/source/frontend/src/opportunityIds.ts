@@ -52,4 +52,6 @@ export const opportunityIds = [
   "founding-data-engineer",
   "data-engineer-ii",
   "senior-machine-learning-engineer",
+  "lead-ai-engineer-vertical-ai-agents",
+  "senior-product-manager",
 ] as const
