@@ -194,6 +194,22 @@
     "devops-architect": {
       "approved": true,
       "published": true
+    },
+    "lead-hr": {
+      "approved": true,
+      "published": true
+    },
+    "founding-data-engineer": {
+      "approved": true,
+      "published": true
+    },
+    "data-engineer-ii": {
+      "approved": true,
+      "published": true
+    },
+    "senior-machine-learning-engineer": {
+      "approved": true,
+      "published": true
     }
   }
 }

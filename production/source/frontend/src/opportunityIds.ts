@@ -48,4 +48,8 @@ export const opportunityIds = [
   "devops-architect",
   "head-of-ai-document-legal-ai",
   "ai-full-stack-architect",
+  "lead-hr",
+  "founding-data-engineer",
+  "data-engineer-ii",
+  "senior-machine-learning-engineer",
 ] as const

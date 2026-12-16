@@ -4,7 +4,7 @@ import expected from '../../catalog/restoration-contract.json'
 import {matchesOpportunityTrack,matchesOpportunitySpecialty} from './opportunityTracks'
 it('preserves every approved job field, stable ID and the confirmed Remote options',()=>{
  expect(roles).toEqual(expected)
- expect(new Set(roles.map(r=>r.id)).size).toBe(48)
+ expect(new Set(roles.map(r=>r.id)).size).toBe(52)
  for(const id of ['founding-backend-engineer','founding-full-stack-engineer','ai-ml-engineer-speech-models']) expect(roles.find(r=>r.id===id)?.mode).toBe('Work from office / Remote')
 })
 it('keeps renamed roles correctly browsable while preserving newer multi-track filters',()=>{
