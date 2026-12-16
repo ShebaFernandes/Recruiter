@@ -414,3 +414,8 @@ SQL monitoring targets; preserve it. The live baseline now pins active/standby
 roles and all eight new proxy routes. Earlier partial-deployment sections above
 are historical. Existing resumes and 28 held notifications are untouched; no
 historical reprocessing or Gemini activation is authorised by this release.
+
+
+## Four approved opportunities — 16 December 2026
+
+Published Lead HR, Founding Data Engineer, Data Engineer - II and Senior Machine Learning Engineer from source revision `2482558ca40e5668255fc6b679f755df03e1f238`. The catalog now has 52 jobs; the previous 48 records are unchanged. The active API changes only its catalog JSON, and the frontend retains the existing design with the four approved descriptions and route IDs. Resume extraction code, both workers, AI flags, all runtime settings, gateway and monitoring remain unchanged; no migrations or notification release occurred. All final production drift checks pass. See `four-opportunities-20261216.md` for validation and runtime evidence.

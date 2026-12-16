@@ -1,19 +1,19 @@
 {
-  "checked_at_utc": "2026-12-16T05:19:12.060996+00:00",
+  "checked_at_utc": "2026-12-16T07:33:56.681831+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
-      "image_reference": "enter-frontend:application-details-20261214-r1",
-      "image_id": "sha256:2c07c1a235fc0bf4bbed59ac4fe69679ea592d9e3484d8abf606f04dbd8bb8c4"
+      "image_reference": "sha256:1f2255325fdba6fada1d95de3a4a458b52717121f86a2a3465da8beae3751e8d",
+      "image_id": "sha256:1f2255325fdba6fada1d95de3a4a458b52717121f86a2a3465da8beae3751e8d"
     },
     {
       "name": "/enter-mumbai-test-backend-hybrid-warm-1",
-      "image_reference": "sha256:8ec3d16eb40367ae5ec917f54465bc8afea1372fcf29b94fb5907f6a96a21f8f",
-      "image_id": "sha256:8ec3d16eb40367ae5ec917f54465bc8afea1372fcf29b94fb5907f6a96a21f8f"
+      "image_reference": "sha256:d96ae3e865fbc12a144bf06311367b6d39e896e02e7955f1df96ff802829af51",
+      "image_id": "sha256:d96ae3e865fbc12a144bf06311367b6d39e896e02e7955f1df96ff802829af51"
     }
   ],
   "all_frontend_public_hashes": {
-    "index.html": "c569b9d77f2807819beb5a89afd2b4d60ef754a8ebf6c7d3fdf093cb7b5938af",
+    "index.html": "b61a2d1066a2f82243c232038784819264872972dee02e305b8b1a39703132c8",
     "enter-wordmark.svg": "90ecc460ed335919b94201bbe71d5cc9e689eac405d095988a6dfbfb16047627",
     "enter-icon.png": "30db816f0f67043d42a055d587bb714df9e4636d455f96a11dc462ac3a8035ec",
     "enter-logo.jpeg": "a3bfd19363a7bd3fa9965a699f24c2795646dd11353ec00bb4ab2a7633540012",
@@ -601,7 +601,27 @@
     "media/hiring-enquiry-landscape-v1.png": "5a4e3c7084b8cfce696dc20206197eedae4027742887cbbe2d02994578f413c7",
     "media/ambition-hires-mountain.jpg": "6825da8b527162330d029af58d0a0015abe07fc7e97918011427a3f901faddc8",
     "media/enter-landscape-poster.jpg": "bb5778ae6fcb0177675a255ac9396c94445085dcb8f2ef50ffb98fe6389e931b",
-    "apple-touch-icon.png": "181bd7f9c7026dde1ee61c6d309686b445cea7a7b5c31740b1965b4e0fa57a38"
+    "apple-touch-icon.png": "181bd7f9c7026dde1ee61c6d309686b445cea7a7b5c31740b1965b4e0fa57a38",
+    "assets/SiteFooter-B4stVkeE.js": "01d0da0f6020a9c42704d5df878f3c49798722ef38d7182bd69abc290fae9b69",
+    "assets/CareerJourney-DcPI4x9d.js": "804b3785489a3a47d8d4f18c738ee4e3b1adc080a07af177cc7acc7a2b813798",
+    "assets/CandidateExperience-FupCOykT.js": "a0c20fd47214ec1ad9195bbc0ca7ea2b82e635526220846afc2843f1ffd8be76",
+    "assets/file-text-BVwekn8A.js": "39ade9898e4fa46e8b3a85b02297e18ca4d21a70f025c6b1216190e4ef6b89d7",
+    "assets/Opportunities-BU0eyr6r.js": "12ab5f583fa36325008ecab83d1eb9ff89c99689a7477bdf900250d39ca2315a",
+    "assets/OpportunityApplication-CJnPaZ73.js": "4ec6fda254166afd1fcce2cbc6d2d8aae4a1f0374adeb5712a6e80c012c76d16",
+    "assets/PlatformScreens-Dr2mFVLT.js": "58fe206a0ffbcb9a062a32a61a9c5d16bd35cd060527cbccc9510f1a45727d46",
+    "assets/resources-B3fZiSfs.js": "b2a0e285d7c00287607e599c212325d9aeec8f6ee229eac3d8abfb3615b0931e",
+    "assets/HiringEnquiryDrawer-BdYjXmYx.js": "dd9caa72f47dd46b42aaa72ed160a643e6c4f87d86fc5f6ff7a6de48956d5c4c",
+    "assets/CurrentLocation-CRA-peOx.js": "9f0e2430c84a229cf230388da5b1f254b0ac075b8749a4a0c3735b2f603c233a",
+    "assets/RecruiterSearch-BkU5_YJ0.js": "348e5a90b09f34cc8d0a03f2bfda53049d5b22c58e53287582c015bad67f9830",
+    "assets/GoogleLogin-DXky_2MX.js": "4027617e22b48632d746bacbc66e7e2a420c9d7bdb57ce040626002af9c6ca21",
+    "assets/RoleJDViewer-DTks8N09.js": "1101b89d3a2f1ab9b41b5d5b6dd38ce1cb41af9f68290f55ec013de33d674684",
+    "assets/Careers-Cc3RpkH6.js": "7303eb92dbd9d6f663952f8d8add7df5ba5c1f9d37b17f43300de0c9bce0bc71",
+    "assets/download-BT9fpPhD.js": "871bc2bb8ae4f06b750694f32cf7871a99dc5481da793e8e8ccd62ff7633e042",
+    "assets/ResumeAccess-PCgh4aGC.js": "9b77eeca7f1a6cea14d0ef6c8034482f2e10c91fd50ebe8478d90ce43b8ed9ae",
+    "assets/index-CszjBp3n.js": "dd86174e73806102e57b6e6b3c7e0a87a7bbea7928164cde5c80faa59ccaa3e5",
+    "assets/CandidatePresentation-C71KvnRP.js": "b6b5cb80938d6d9ecc1739fdde4da90b65894354b1120f22d755ee397ad1e537",
+    "assets/arrow-up-right-droTMPR0.js": "d52f9e44e90ecee4d63cd399470f551bd75b487984b1da4ac3143a7ea8c1d0b7",
+    "assets/LegalReview--_fHATSH.js": "741852cc3f57fe6449ee958f26201f26c764ebc9b1bcdaf14ef3209a55e56d7a"
   },
   "backend_hashes": {
     "manage.py": "fbb9519d72b24849a2e41c1727fd99b6d84a3799994f1a9e4ee9554312e69ec9",
@@ -841,7 +861,7 @@
     "talent/migrations/0012_recruiter_administrator_approval.py": "74812cebacfd1c5d093c510e912cbbb5baa6f32dc98ab718d39969d45076728a",
     "talent/migrations/0061_careerapplication_ctc_fields.py": "b70d1bf975a5fbe3f87c9d104ccdf5b5168e406f2890bc6b8d4a61b5ded657c1",
     "talent/management/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "talent/data/public_opportunities.json": "db25b691aee4c51579f126562b9465e03a6682c54025eea2674562049e3addff",
+    "talent/data/public_opportunities.json": "1729a23b17640919cec243f5d3ea178c50bff009de91a33699c2f2cbc76925ea",
     "talent/templates/admin/enter/opportunities.html": "eebf3783e51fd492b4fbdd94610f6fe93e5cd7df3ead0811095a8fb825b4aba9",
     "talent/static/admin/enter/spreadsheet.css": "5fe063e510e4c4011f486afed8a0723e968b1e3bbb9e0695b7764d194a52c1d4",
     "talent/static/admin/enter/email_copy.css": "8016b54cfdae7a6ce5e99cd74af52542f0fb99439e9346e3299a40f37d5043d6",
@@ -2784,9 +2804,191 @@
         "Complex production challenges, technical decisions and personal learnings."
       ],
       "techEnvironment": []
+    },
+    {
+      "id": "lead-hr",
+      "title": "Lead HR",
+      "category": "Leadership",
+      "experience": "12\u201315 Years",
+      "location": "Mumbai",
+      "mode": "Work from office",
+      "salary": "42 LPA",
+      "description": "42 LPA | Mumbai | WFO | 12\u201315 Years\n\nOwn the end-to-end people charter, working directly with the founder and leadership team. Drive people strategy, organisational design, workforce planning and build scalable HR systems in a high-growth, regulated fintech environment.\nThis is a strategic yet hands-on HR leadership role, requiring strong HRBP experience across the entire gamut of HR.",
+      "skills": [
+        "HR Business Partnering",
+        "People Strategy",
+        "Organisational Design",
+        "Workforce Planning",
+        "Performance Management",
+        "Restructuring",
+        "HR & Administration",
+        "Statutory Compliance",
+        "CXO Stakeholder Management"
+      ],
+      "standout": "Experience across established organisations and high-growth startups, particularly in Tech, Finance or Fintech. Experience building HR functions from scratch, establishing leadership cadence and designing compensation, rewards and ESOP frameworks.",
+      "mismatch": "HR professionals primarily focused on Talent Acquisition, HR Operations or policy administration without significant experience in strategic HRBP and organisational transformation.",
+      "interviews": [
+        "People Strategy",
+        "Organisational Restructuring",
+        "Leadership Cadence",
+        "Workforce Planning",
+        "Performance Frameworks",
+        "Compensation & ESOPs",
+        "HR Compliance"
+      ],
+      "expect": [
+        "HR functions and people systems you've built from scratch.",
+        "Organisational restructuring and workforce planning initiatives you've led.",
+        "Experience partnering directly with founders and CXOs.",
+        "Performance and compensation frameworks you've designed.",
+        "Complex people challenges and their business impact."
+      ],
+      "techEnvironment": [],
+      "domain": "Leadership",
+      "mismatchHeading": "WHO THIS ROLE MAY NOT BE RIGHT FOR"
+    },
+    {
+      "id": "founding-data-engineer",
+      "title": "Founding Data Engineer",
+      "category": "Founding & 0\u21921",
+      "experience": "5+ Years",
+      "location": "Mumbai",
+      "mode": "Work from office",
+      "salary": "25 LPA",
+      "description": "5+ Years | WFO | Founding Team | Mumbai| 25 LPA\n\nOwn the data architecture and batch computation engine of an AI-native customer intelligence platform. Build production-grade data pipelines, scalable ingestion systems and analytical computation engines from scratch.\nThis is a deeply hands-on, data-intensive engineering role, not a conventional backend development position.",
+      "skills": [
+        "Python",
+        "PostgreSQL",
+        "Advanced SQL",
+        "Data Modelling",
+        "Data Pipelines",
+        "Batch Processing",
+        "Set-based Computation",
+        "Data Reconciliation",
+        "Multi-tenant Architecture",
+        "Production Testing"
+      ],
+      "standout": "Experience building data-intensive systems from scratch, optimising large-scale PostgreSQL workloads and developing reliable ingestion and reconciliation pipelines. Exposure to Django, E-commerce, Kafka, incremental computation and probabilistic data structures.",
+      "mismatch": "Backend engineers primarily focused on CRUD applications, API development or ORM-based database operations without deep SQL, data modelling and production data pipeline experience.",
+      "interviews": [
+        "PostgreSQL Internals",
+        "Query Optimisation",
+        "SQL Transformations",
+        "Window Functions",
+        "Batch Computation",
+        "Data Pipeline Reliability",
+        "Idempotency",
+        "Backfill & Replay",
+        "Python"
+      ],
+      "expect": [
+        "Production data pipelines you've independently built and owned.",
+        "Complex SQL transformations and batch performance optimisation.",
+        "Converting raw event data into cohort, retention and funnel metrics.",
+        "Handling silent data loss, webhook failures and reconciliation.",
+        "Multi-tenant isolation, idempotency and failure recovery.",
+        "Testing strategies for data correctness and reliability."
+      ],
+      "techEnvironment": [],
+      "team": "Founding Team",
+      "domain": "Founding & 0\u21921",
+      "mismatchHeading": "WHO THIS ROLE MAY NOT BE RIGHT FOR"
+    },
+    {
+      "id": "data-engineer-ii",
+      "title": "Data Engineer - II",
+      "category": "Engineering",
+      "experience": "3+ Years",
+      "location": "Bengaluru",
+      "mode": "Work from office",
+      "salary": "",
+      "description": "Bengaluru | 3+ Years | Full-time | WFO\n\nOwn the design and evolution of a large-scale data warehouse serving millions of users. Architect medallion layers on BigQuery, build reliable batch and streaming pipelines, and drive data modelling and architectural decisions.\nThis is a hands-on data engineering role with strong technical ownership and AI-augmented engineering.",
+      "skills": [
+        "Data Warehousing",
+        "BigQuery",
+        "Advanced SQL",
+        "Python",
+        "PySpark",
+        "Kafka",
+        "Medallion Architecture",
+        "Dimensional Modelling",
+        "ETL Pipelines",
+        "Data Quality",
+        "AI Coding Agents"
+      ],
+      "standout": "Experience designing large-scale data warehouses, optimising BigQuery performance and building reliable batch and streaming pipelines. Hands-on experience with Claude Code, Cursor or equivalent AI tools, reusable AI workflows and MCP integrations. Exposure to Gaming, Fintech or high-volume consumer platforms.",
+      "mismatch": "Data engineers primarily focused on maintaining existing ETL pipelines, reporting or dashboarding without independent data modelling, warehouse design and optimisation experience.",
+      "interviews": [
+        "BigQuery Optimisation",
+        "Medallion Architecture",
+        "Data Modelling",
+        "Partitioning & Clustering",
+        "PySpark",
+        "Kafka",
+        "Data Reconciliation",
+        "AI-Augmented Engineering"
+      ],
+      "expect": [
+        "Data warehouses you've independently designed and scaled.",
+        "Grain definition, schema design and deduplication strategies.",
+        "BigQuery cost and performance optimization.",
+        "Batch and streaming pipeline architecture.",
+        "Data quality, observability, idempotency and backfill strategies."
+      ],
+      "techEnvironment": [],
+      "employmentType": "Full-time",
+      "domain": "Engineering",
+      "mismatchHeading": "WHO THIS ROLE MAY NOT BE RIGHT FOR"
+    },
+    {
+      "id": "senior-machine-learning-engineer",
+      "title": "Senior Machine Learning Engineer",
+      "category": "AI & ML",
+      "experience": "5+ Years",
+      "location": "Bengaluru",
+      "mode": "Hybrid",
+      "salary": "50 LPA",
+      "description": "50 LPA | Bengaluru | Hybrid | 5+ Years\n\nThis is a deeply hands-on ML engineering role focused on model training, multimodal document understanding and production deployment. Build and scale core document intelligence models, transforming complex enterprise documents into high-precision structured data. Own end-to-end post-training of open-source LLMs and Vision-Language Models (VLMs).",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "LLM/VLM Fine-tuning",
+        "SFT",
+        "LoRA/QLoRA",
+        "DPO",
+        "Hugging Face",
+        "OCR",
+        "Document Intelligence",
+        "Information Extraction",
+        "Model Evaluation",
+        "Production ML"
+      ],
+      "standout": "Experience fine-tuning VLMs on document images, reinforcement learning with verifiable rewards (RLVR/GRPO), synthetic data generation, complex table extraction and inference optimisation using vLLM or SGLang.",
+      "mismatch": "Engineers primarily focused on LLM API integrations, prompt engineering or RAG applications without hands-on model training, fine-tuning and production ML experience.",
+      "interviews": [
+        "LLM/VLM Post-Training",
+        "Dataset Curation",
+        "Document Parsing",
+        "Layout Understanding",
+        "Structured Extraction",
+        "Semantic NLP",
+        "Model Evaluation",
+        "Inference Optimisation"
+      ],
+      "expect": [
+        "Open-source LLMs and VLMs you've fine-tuned and deployed.",
+        "Training datasets, post-training techniques and alignment trade-offs.",
+        "Complex document, table and layout extraction challenges.",
+        "Synthetic data generation and model evaluation frameworks.",
+        "Hallucination reduction, schema adherence and constrained decoding.",
+        "Production model accuracy, latency, throughput and inference cost optimisation."
+      ],
+      "techEnvironment": [],
+      "domain": "AI & ML",
+      "mismatchHeading": "WHO THIS ROLE MAY NOT BE RIGHT FOR"
     }
   ],
-  "compose_sha256": "67ded1828c2d9f505a0b8aba7edde0d337ffbec138ae7107972f8cbc462af802",
+  "compose_sha256": "2c88b2a168fce0513ac43de84e3c288f6584042c98970a008b51b487094f9893",
   "backup_verifier_sha256": "e0da9706e7706fb21f87a33b99945fa9f51e7684a41762e4deda4ad1a91d53cc",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
@@ -3124,9 +3326,9 @@
     }
   },
   "analytics_keyless_verified": true,
-  "source_revision": "794318d402733a12e225bb5f167f1c7bdd507201",
+  "source_revision": "2482558ca40e5668255fc6b679f755df03e1f238",
   "analytics_environment_and_readonly_mount_added": true,
-  "release": "enter-reconciled-runtime-partial-20261215-r3",
+  "release": "enter-four-jobs-20261216-r1",
   "gateway_sha256": "c2d361850f582c54cd85fc36b5903993b1e429877a6ed4316a7b216e2395366a",
   "job_alert_worker": {
     "name": "enter-mumbai-test-candidate-job-alerts-1",
@@ -3554,7 +3756,7 @@
   },
   "active_api": {
     "name": "enter-mumbai-test-backend-hybrid-warm-1",
-    "image_id": "sha256:8ec3d16eb40367ae5ec917f54465bc8afea1372fcf29b94fb5907f6a96a21f8f",
+    "image_id": "sha256:d96ae3e865fbc12a144bf06311367b6d39e896e02e7955f1df96ff802829af51",
     "hashes": {
       "manage.py": "fbb9519d72b24849a2e41c1727fd99b6d84a3799994f1a9e4ee9554312e69ec9",
       "config/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
@@ -3793,7 +3995,7 @@
       "talent/migrations/0012_recruiter_administrator_approval.py": "74812cebacfd1c5d093c510e912cbbb5baa6f32dc98ab718d39969d45076728a",
       "talent/migrations/0061_careerapplication_ctc_fields.py": "b70d1bf975a5fbe3f87c9d104ccdf5b5168e406f2890bc6b8d4a61b5ded657c1",
       "talent/management/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "talent/data/public_opportunities.json": "db25b691aee4c51579f126562b9465e03a6682c54025eea2674562049e3addff",
+      "talent/data/public_opportunities.json": "1729a23b17640919cec243f5d3ea178c50bff009de91a33699c2f2cbc76925ea",
       "talent/templates/admin/enter/opportunities.html": "eebf3783e51fd492b4fbdd94610f6fe93e5cd7df3ead0811095a8fb825b4aba9",
       "talent/static/admin/enter/spreadsheet.css": "5fe063e510e4c4011f486afed8a0723e968b1e3bbb9e0695b7764d194a52c1d4",
       "talent/static/admin/enter/email_copy.css": "8016b54cfdae7a6ce5e99cd74af52542f0fb99439e9346e3299a40f37d5043d6",
