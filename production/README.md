@@ -421,3 +421,8 @@ historical reprocessing or Gemini activation is authorised by this release.
 Published Lead HR, Founding Data Engineer, Data Engineer - II and Senior Machine Learning Engineer from source revision `2482558ca40e5668255fc6b679f755df03e1f238`. The catalog now has 52 jobs; the previous 48 records are unchanged. The active API changes only its catalog JSON, and the frontend retains the existing design with the four approved descriptions and route IDs. Resume extraction code, both workers, AI flags, all runtime settings, gateway and monitoring remain unchanged; no migrations or notification release occurred. All final production drift checks pass. See `four-opportunities-20261216.md` for validation and runtime evidence.
 
 Follow-up `enter-four-jobs-20261216-r2` removes repeated description-body metadata from those four jobs and sets Data Engineer - II to **2+ Years / 25 LPA**. Source revision `2e8e5ba88f3253e8eefe8a60d359c8e63af9f135`; all 52 jobs and previous production features remain preserved. Final independent source/assets/catalog/worker/configuration checks pass.
+
+
+## WFO wording and Lead HR experience — 16 December 2026
+
+Release `enter-wfo-wording-20261216-r1`, source `718d70496f51229d17188ff8e05d8c8aa185f2c5`, uses **WFO** throughout published job work modes, including **WFO / Remote**. Lead HR is **42 LPA / Mumbai / WFO / 12+ Years**. All 52 stable job IDs, other job fields and UI are preserved. WFO aliases preserve existing on-site matching semantics. Workers, extraction code, Gemini switches, candidate data and notification ledgers remain unchanged; no notification scan/replay or migrations ran. Final independent live drift passes. See `wfo-wording-20261216.md`.
