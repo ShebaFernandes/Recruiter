@@ -27,6 +27,7 @@ ALIASES = {
     "bangalore": "bengaluru",
     "onsite": "on-site",
     "work from office": "on-site",
+    "wfo": "on-site",
     "work from home": "remote",
 }
 

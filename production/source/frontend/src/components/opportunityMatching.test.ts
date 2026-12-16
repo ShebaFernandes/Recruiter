@@ -27,3 +27,11 @@ it('does not guess absent experience or match partial skill names',()=>{
 it('accepts skills inside explicit composite requirements',()=>{
  expect(opportunityMatch({...role,skills:['Python / Golang']},profile({skills:['Python']})).relevant).toBe(true)
 })
+
+it('keeps WFO equivalent to the existing on-site work preference',()=>{
+ const candidate=profile({skills:['AWS'],total_experience:'5',work_preferences:['On-site']})
+ const result=opportunityMatch({...role,mode:'WFO'},candidate)
+ expect(result.score).toBe(opportunityMatch(role,candidate).score)
+ expect(result.cautions).toEqual([])
+ expect(result.reasons.join(' ')).toContain('WFO')
+})

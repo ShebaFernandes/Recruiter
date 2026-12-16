@@ -97,3 +97,7 @@ def test_aliases_match_composite_requirements(client):
                                   'skills': ['Python / Golang'], 'experience': '4+ years',
                                   'location': 'Remote', 'mode': 'Remote'}, profile)
     assert result['relevant']
+
+
+def test_wfo_keeps_existing_on_site_matching_semantics():
+    assert discovery.normal('WFO') == discovery.normal('Work from office') == 'on-site'

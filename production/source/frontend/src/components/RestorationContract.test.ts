@@ -5,7 +5,7 @@ import {matchesOpportunityTrack,matchesOpportunitySpecialty} from './opportunity
 it('preserves every approved job field, stable ID and the confirmed Remote options',()=>{
  expect(roles).toEqual(expected)
  expect(new Set(roles.map(r=>r.id)).size).toBe(52)
- for(const id of ['founding-backend-engineer','founding-full-stack-engineer','ai-ml-engineer-speech-models']) expect(roles.find(r=>r.id===id)?.mode).toBe('Work from office / Remote')
+ for(const id of ['founding-backend-engineer','founding-full-stack-engineer','ai-ml-engineer-speech-models']) expect(roles.find(r=>r.id===id)?.mode).toBe('WFO / Remote')
 })
 it('keeps renamed roles correctly browsable while preserving newer multi-track filters',()=>{
  const founding=roles.find(r=>r.id==='product-manager-ai-powered-experiences')!

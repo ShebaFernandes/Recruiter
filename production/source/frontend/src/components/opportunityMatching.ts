@@ -6,7 +6,7 @@ const aliases:Record<string,string> = {
  'reactjs':'react', 'react.js':'react', 'nodejs':'node.js', 'node js':'node.js',
  'postgres':'postgresql', 'k8s':'kubernetes', 'golang':'go', 'amazon web services':'aws',
  'ml':'machine learning', 'ai':'artificial intelligence', 'bangalore':'bengaluru',
- 'work from office':'on-site', 'onsite':'on-site', 'work from home':'remote',
+ 'work from office':'on-site', 'wfo':'on-site', 'onsite':'on-site', 'work from home':'remote',
 }
 function normalize(value:string) {
  const clean=value.toLowerCase().trim().replace(/\s+/g,' ')
