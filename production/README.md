@@ -419,3 +419,5 @@ historical reprocessing or Gemini activation is authorised by this release.
 ## Four approved opportunities — 16 December 2026
 
 Published Lead HR, Founding Data Engineer, Data Engineer - II and Senior Machine Learning Engineer from source revision `2482558ca40e5668255fc6b679f755df03e1f238`. The catalog now has 52 jobs; the previous 48 records are unchanged. The active API changes only its catalog JSON, and the frontend retains the existing design with the four approved descriptions and route IDs. Resume extraction code, both workers, AI flags, all runtime settings, gateway and monitoring remain unchanged; no migrations or notification release occurred. All final production drift checks pass. See `four-opportunities-20261216.md` for validation and runtime evidence.
+
+Follow-up `enter-four-jobs-20261216-r2` removes repeated description-body metadata from those four jobs and sets Data Engineer - II to **2+ Years / 25 LPA**. Source revision `2e8e5ba88f3253e8eefe8a60d359c8e63af9f135`; all 52 jobs and previous production features remain preserved. Final independent source/assets/catalog/worker/configuration checks pass.

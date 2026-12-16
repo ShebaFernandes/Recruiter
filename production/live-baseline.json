@@ -1,19 +1,19 @@
 {
-  "checked_at_utc": "2026-12-16T07:33:56.681831+00:00",
+  "checked_at_utc": "2026-12-16T07:41:47.615779+00:00",
   "containers": [
     {
       "name": "/enter-mumbai-test-frontend-candidate-release-1",
-      "image_reference": "sha256:1f2255325fdba6fada1d95de3a4a458b52717121f86a2a3465da8beae3751e8d",
-      "image_id": "sha256:1f2255325fdba6fada1d95de3a4a458b52717121f86a2a3465da8beae3751e8d"
+      "image_reference": "sha256:f8f9dc26c3618d930650b5b4dbf7ea3e4dd69fae25020290343b1bf04391f36c",
+      "image_id": "sha256:f8f9dc26c3618d930650b5b4dbf7ea3e4dd69fae25020290343b1bf04391f36c"
     },
     {
       "name": "/enter-mumbai-test-backend-hybrid-warm-1",
-      "image_reference": "sha256:d96ae3e865fbc12a144bf06311367b6d39e896e02e7955f1df96ff802829af51",
-      "image_id": "sha256:d96ae3e865fbc12a144bf06311367b6d39e896e02e7955f1df96ff802829af51"
+      "image_reference": "sha256:df7ed6878bedd2a5f6537c13a1391dc0c3f14f0bbe79345b05551b595132c055",
+      "image_id": "sha256:df7ed6878bedd2a5f6537c13a1391dc0c3f14f0bbe79345b05551b595132c055"
     }
   ],
   "all_frontend_public_hashes": {
-    "index.html": "b61a2d1066a2f82243c232038784819264872972dee02e305b8b1a39703132c8",
+    "index.html": "3a1bc686d1fda56c207e4a38a7c2814da1131c2debd6ca3716fb211befc4c6fd",
     "enter-wordmark.svg": "90ecc460ed335919b94201bbe71d5cc9e689eac405d095988a6dfbfb16047627",
     "enter-icon.png": "30db816f0f67043d42a055d587bb714df9e4636d455f96a11dc462ac3a8035ec",
     "enter-logo.jpeg": "a3bfd19363a7bd3fa9965a699f24c2795646dd11353ec00bb4ab2a7633540012",
@@ -621,7 +621,27 @@
     "assets/index-CszjBp3n.js": "dd86174e73806102e57b6e6b3c7e0a87a7bbea7928164cde5c80faa59ccaa3e5",
     "assets/CandidatePresentation-C71KvnRP.js": "b6b5cb80938d6d9ecc1739fdde4da90b65894354b1120f22d755ee397ad1e537",
     "assets/arrow-up-right-droTMPR0.js": "d52f9e44e90ecee4d63cd399470f551bd75b487984b1da4ac3143a7ea8c1d0b7",
-    "assets/LegalReview--_fHATSH.js": "741852cc3f57fe6449ee958f26201f26c764ebc9b1bcdaf14ef3209a55e56d7a"
+    "assets/LegalReview--_fHATSH.js": "741852cc3f57fe6449ee958f26201f26c764ebc9b1bcdaf14ef3209a55e56d7a",
+    "assets/CandidateExperience-DqtxAnAV.js": "20d9b81af688edd8104f57364351a316d5e815780e2356e1a54f28067a393150",
+    "assets/resources-CbOOk_3m.js": "20979ccc717f7bc9f635c6f053f5f85f26d2524ed109a4c421b54645c6ec6006",
+    "assets/OpportunityApplication-BvlxYg3G.js": "8959c0ca511ba33a4b73aacb9e17ca4b7cd4fa426f230ae9c612b9ff93b79b12",
+    "assets/CandidatePresentation-DiWQ9MvP.js": "59b86113520507dc59e565d399eaac6d21ee896a1afa5fa64face6b5c5825151",
+    "assets/SiteFooter-Bcsq_G8F.js": "0912ee06a5f678c0c5c0184271fa86074a1dbd3abaa4c9e5928c2209e8d0390e",
+    "assets/Opportunities-CZ8MzZVK.js": "c7e333b724680d407b66df44e1091a4311477da5c0700a33e4616ab9ae80827f",
+    "assets/Careers-B9kNr__s.js": "e47ff72667dafa87d53467fb8ce30c39c04c602b2b351fd89f5c0cfc2596e318",
+    "assets/index-DjSViH19.js": "8f22da2588030153560dd35b80b7739961e1a95ed90649f84151e225aba2b7ba",
+    "assets/CurrentLocation-Dl8ddrN7.js": "c452e8cf09d3f72da7fb6800b556e3bffa837538be898a660e2589252a02f48e",
+    "assets/CareerJourney-iHesAnva.js": "4c113bd0f2dbbee136f89679577c7fda8ede598469fc6fb3f7a309a3e4284cd8",
+    "assets/download-BzXWDzsL.js": "c0660865e5e9bf90ad459113363802bcf45421def51a330c6c5b5bb43f0c3175",
+    "assets/RecruiterSearch-CttRW-gu.js": "e343b201eccf4e5785a2d4a5b506c151d87552cde0b6e4c12f6b32db427663f2",
+    "assets/RoleJDViewer-Uhu8_yTK.js": "292482dc9f52fc3eb72c9a718887537a5d585618138466dd1c91f7fec72d0c9f",
+    "assets/HiringEnquiryDrawer-BOsLdhnM.js": "52ce72e91e8cd2ac9aac69194b95b73b9e56045e8b2f321fe5492ce168320ad7",
+    "assets/file-text-CZg1y4eZ.js": "6db9289a8e26a309c79a6d65a0de47d906c9e339bc62daae5165ec3efb170bb5",
+    "assets/ResumeAccess-CsOzH2kj.js": "ec2021fa49ef92ca0832b6c6a75d0e12fc3ad5ea2db34318a83aa1aa5b113e85",
+    "assets/GoogleLogin-BwOwV6Di.js": "64e12eb3f3e91b0d277c277f07afa1581c25f4559d65408fdecd68ac26614c33",
+    "assets/LegalReview-CDkqogk-.js": "cf5444eeae4af91350a223305c1058d1d264ea1a5e2cb573c4a8804a1e497cf9",
+    "assets/arrow-up-right-ImK0CdRA.js": "e3c53d3a1c3708bfd9be8d30a03ee01c1f7c0f24afd08c539a16e504b425fd73",
+    "assets/PlatformScreens-CxxAsvFq.js": "ee87470d5a5b432480cedc4f8b74c4b99a28700a676c9172ca15edae9623a4df"
   },
   "backend_hashes": {
     "manage.py": "fbb9519d72b24849a2e41c1727fd99b6d84a3799994f1a9e4ee9554312e69ec9",
@@ -861,7 +881,7 @@
     "talent/migrations/0012_recruiter_administrator_approval.py": "74812cebacfd1c5d093c510e912cbbb5baa6f32dc98ab718d39969d45076728a",
     "talent/migrations/0061_careerapplication_ctc_fields.py": "b70d1bf975a5fbe3f87c9d104ccdf5b5168e406f2890bc6b8d4a61b5ded657c1",
     "talent/management/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "talent/data/public_opportunities.json": "1729a23b17640919cec243f5d3ea178c50bff009de91a33699c2f2cbc76925ea",
+    "talent/data/public_opportunities.json": "e2181aacdf1a01d65b60589ae92b438f9c4fa37ea3c6b51c151964f58358b3c9",
     "talent/templates/admin/enter/opportunities.html": "eebf3783e51fd492b4fbdd94610f6fe93e5cd7df3ead0811095a8fb825b4aba9",
     "talent/static/admin/enter/spreadsheet.css": "5fe063e510e4c4011f486afed8a0723e968b1e3bbb9e0695b7764d194a52c1d4",
     "talent/static/admin/enter/email_copy.css": "8016b54cfdae7a6ce5e99cd74af52542f0fb99439e9346e3299a40f37d5043d6",
@@ -2813,7 +2833,7 @@
       "location": "Mumbai",
       "mode": "Work from office",
       "salary": "42 LPA",
-      "description": "42 LPA | Mumbai | WFO | 12\u201315 Years\n\nOwn the end-to-end people charter, working directly with the founder and leadership team. Drive people strategy, organisational design, workforce planning and build scalable HR systems in a high-growth, regulated fintech environment.\nThis is a strategic yet hands-on HR leadership role, requiring strong HRBP experience across the entire gamut of HR.",
+      "description": "Own the end-to-end people charter, working directly with the founder and leadership team. Drive people strategy, organisational design, workforce planning and build scalable HR systems in a high-growth, regulated fintech environment.\nThis is a strategic yet hands-on HR leadership role, requiring strong HRBP experience across the entire gamut of HR.",
       "skills": [
         "HR Business Partnering",
         "People Strategy",
@@ -2855,7 +2875,7 @@
       "location": "Mumbai",
       "mode": "Work from office",
       "salary": "25 LPA",
-      "description": "5+ Years | WFO | Founding Team | Mumbai| 25 LPA\n\nOwn the data architecture and batch computation engine of an AI-native customer intelligence platform. Build production-grade data pipelines, scalable ingestion systems and analytical computation engines from scratch.\nThis is a deeply hands-on, data-intensive engineering role, not a conventional backend development position.",
+      "description": "Own the data architecture and batch computation engine of an AI-native customer intelligence platform. Build production-grade data pipelines, scalable ingestion systems and analytical computation engines from scratch.\nThis is a deeply hands-on, data-intensive engineering role, not a conventional backend development position.",
       "skills": [
         "Python",
         "PostgreSQL",
@@ -2898,11 +2918,11 @@
       "id": "data-engineer-ii",
       "title": "Data Engineer - II",
       "category": "Engineering",
-      "experience": "3+ Years",
+      "experience": "2+ Years",
       "location": "Bengaluru",
       "mode": "Work from office",
-      "salary": "",
-      "description": "Bengaluru | 3+ Years | Full-time | WFO\n\nOwn the design and evolution of a large-scale data warehouse serving millions of users. Architect medallion layers on BigQuery, build reliable batch and streaming pipelines, and drive data modelling and architectural decisions.\nThis is a hands-on data engineering role with strong technical ownership and AI-augmented engineering.",
+      "salary": "25 LPA",
+      "description": "Own the design and evolution of a large-scale data warehouse serving millions of users. Architect medallion layers on BigQuery, build reliable batch and streaming pipelines, and drive data modelling and architectural decisions.\nThis is a hands-on data engineering role with strong technical ownership and AI-augmented engineering.",
       "skills": [
         "Data Warehousing",
         "BigQuery",
@@ -2948,7 +2968,7 @@
       "location": "Bengaluru",
       "mode": "Hybrid",
       "salary": "50 LPA",
-      "description": "50 LPA | Bengaluru | Hybrid | 5+ Years\n\nThis is a deeply hands-on ML engineering role focused on model training, multimodal document understanding and production deployment. Build and scale core document intelligence models, transforming complex enterprise documents into high-precision structured data. Own end-to-end post-training of open-source LLMs and Vision-Language Models (VLMs).",
+      "description": "This is a deeply hands-on ML engineering role focused on model training, multimodal document understanding and production deployment. Build and scale core document intelligence models, transforming complex enterprise documents into high-precision structured data. Own end-to-end post-training of open-source LLMs and Vision-Language Models (VLMs).",
       "skills": [
         "Python",
         "PyTorch",
@@ -2988,7 +3008,7 @@
       "mismatchHeading": "WHO THIS ROLE MAY NOT BE RIGHT FOR"
     }
   ],
-  "compose_sha256": "2c88b2a168fce0513ac43de84e3c288f6584042c98970a008b51b487094f9893",
+  "compose_sha256": "35c8def44937f511625a669eb86d5c6451693bd2cc606851378dae1795465323",
   "backup_verifier_sha256": "e0da9706e7706fb21f87a33b99945fa9f51e7684a41762e4deda4ad1a91d53cc",
   "background_workers_running": true,
   "backend_and_alert_worker_healthy": true,
@@ -3326,9 +3346,9 @@
     }
   },
   "analytics_keyless_verified": true,
-  "source_revision": "2482558ca40e5668255fc6b679f755df03e1f238",
+  "source_revision": "2e8e5ba88f3253e8eefe8a60d359c8e63af9f135",
   "analytics_environment_and_readonly_mount_added": true,
-  "release": "enter-four-jobs-20261216-r1",
+  "release": "enter-four-jobs-20261216-r2",
   "gateway_sha256": "c2d361850f582c54cd85fc36b5903993b1e429877a6ed4316a7b216e2395366a",
   "job_alert_worker": {
     "name": "enter-mumbai-test-candidate-job-alerts-1",
@@ -3756,7 +3776,7 @@
   },
   "active_api": {
     "name": "enter-mumbai-test-backend-hybrid-warm-1",
-    "image_id": "sha256:d96ae3e865fbc12a144bf06311367b6d39e896e02e7955f1df96ff802829af51",
+    "image_id": "sha256:df7ed6878bedd2a5f6537c13a1391dc0c3f14f0bbe79345b05551b595132c055",
     "hashes": {
       "manage.py": "fbb9519d72b24849a2e41c1727fd99b6d84a3799994f1a9e4ee9554312e69ec9",
       "config/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
@@ -3995,7 +4015,7 @@
       "talent/migrations/0012_recruiter_administrator_approval.py": "74812cebacfd1c5d093c510e912cbbb5baa6f32dc98ab718d39969d45076728a",
       "talent/migrations/0061_careerapplication_ctc_fields.py": "b70d1bf975a5fbe3f87c9d104ccdf5b5168e406f2890bc6b8d4a61b5ded657c1",
       "talent/management/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "talent/data/public_opportunities.json": "1729a23b17640919cec243f5d3ea178c50bff009de91a33699c2f2cbc76925ea",
+      "talent/data/public_opportunities.json": "e2181aacdf1a01d65b60589ae92b438f9c4fa37ea3c6b51c151964f58358b3c9",
       "talent/templates/admin/enter/opportunities.html": "eebf3783e51fd492b4fbdd94610f6fe93e5cd7df3ead0811095a8fb825b4aba9",
       "talent/static/admin/enter/spreadsheet.css": "5fe063e510e4c4011f486afed8a0723e968b1e3bbb9e0695b7764d194a52c1d4",
       "talent/static/admin/enter/email_copy.css": "8016b54cfdae7a6ce5e99cd74af52542f0fb99439e9346e3299a40f37d5043d6",
