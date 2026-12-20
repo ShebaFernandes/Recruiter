@@ -1,0 +1,18 @@
+{
+  "backend_passed": 612,
+  "backend_existing_skips": 8,
+  "frontend_passed": 693,
+  "python_changed_files_ruff": "PASS",
+  "frontend_lint": "PASS",
+  "production_build_and_assets": "PASS",
+  "fresh_backup_readback_isolated_restore": "PASS",
+  "backup_verified_at_utc": "2026-12-20T07:14:17Z",
+  "installed_runtime_packages_unchanged": true,
+  "full_runtime_configuration_comparison": "PASS",
+  "migration_checks_only_no_migrations_applied": true,
+  "read_only_validation_addresses": 7,
+  "production_invitation_submissions": 0,
+  "production_invitation_emails": 0,
+  "browser_verified_live_form_without_submission": true,
+  "sydney_data_modified": false
+}

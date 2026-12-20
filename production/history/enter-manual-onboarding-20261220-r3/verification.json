@@ -1,0 +1,12 @@
+{
+  "status": "deployed-and-verified",
+  "source_revision": "f0cd31b1347f34b5215a2912cae954d15c6ad82c",
+  "image_id": "sha256:344d32c8735230f7dae13846bbc11b1495dc361f3d08275a7ba0cbc1e1e0ea05",
+  "seven_accounts_unchanged": true,
+  "candidate_profiles_and_credentials_unchanged": true,
+  "emails_sent": 0,
+  "invitation_submissions": 0,
+  "all_original_services_retained": true,
+  "website_healthy": true,
+  "verified_at_utc": "2026-12-20T07:25:43.250854+00:00"
+}

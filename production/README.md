@@ -445,3 +445,38 @@ Public non-secret release evidence and previous baseline are saved in `history/e
 ## Independent warm job-alert health component — 18 December 2026
 
 Release `enter-job-alert-warm-health-20261218-r1` changes only the job-alert worker command, health-test command and read-only canonical health helper. The validated cached AMD64 image remains `8b202812…`; matching mail catalog remains 48 jobs, public catalog 54. Full runtime-delta, six strict live probes and independent source/assets/configuration drift passed. API/frontend/resume worker, retained rollback services, monitoring, schema 0081, candidate/manual data, all 28 holds, privacy/budget controls and Gemini-disabled state are preserved. Stage 1 `6fb33522` remains the application release. No rebuild or migration ran. See `job-alert-warm-health-release-20261218.md` and JSON receipts. Stage 2 requires a fresh binding to this health component baseline and separate execution approval; prior tests and handover/extraction evidence remain reusable.
+
+## Manual candidate-to-Member invitations — 20 December 2026
+
+Release `enter-manual-onboarding-20261220-r3` deploys application source
+`f0cd31b1347f34b5215a2912cae954d15c6ad82c` to the active API
+`enter-mumbai-test-backend-manual-invitations-1`, image
+`sha256:344d32c8735230f7dae13846bbc11b1495dc361f3d08275a7ba0cbc1e1e0ea05`.
+The existing Add member form now accepts eligible existing candidate emails,
+reuses their accounts without changing candidate profiles, names, usernames,
+passwords or candidate roles, and defaults new Members to Candidates only.
+Only an explicitly submitted successful invitation sends the branded HTML/plain
+email. Existing active team members use Access/Edit; only Superadmins can
+reinvite inactive Members. Deletion, recovery and privileged-identity guards
+remain enforced, and delivery failure rolls back the account-access transaction.
+
+Latest main was reconciled with the committed, already deployed Stage 1 notice
+and warm job-alert health baseline from `6572a3e9`; exact pre-activation drift
+passed. No unfinished root/local overlays were included. The canonical backend
+Dockerfile pins the exact currently deployed `d60a993d…` runtime; installed
+Python/Alpine package inventories and the service user/group remain identical.
+Two preflight build/runtime corrections stopped safely before traffic changes;
+all evidence is retained. Validation: 612 backend tests passed (8 existing skips),
+693 frontend tests, lint, production build/assets, migration checks without
+applying migrations, fresh encrypted backup/readback/isolated restore, complete
+runtime/source comparison, read-only form validation for all seven addresses,
+public health and final independent drift. Their profile, credential, token and
+access fingerprints are unchanged; zero invitation POSTs or emails occurred.
+
+The existing notice API remains running as immediate route rollback. Every
+original service, frontend asset, all 54 jobs, both workers, monitoring settings,
+Gemini-disabled controls, held notifications, database and Sydney recovery data
+are preserved. Evidence and original configuration:
+`/var/lib/enter-manual-onboarding-20261220-r3/`; public receipts and prior baseline
+are in `history/enter-manual-onboarding-20261220-r3/`. Future deployments must
+start from this source/baseline rather than restoring an older active route.
