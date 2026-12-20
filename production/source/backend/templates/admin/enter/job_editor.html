@@ -10,6 +10,15 @@
   </header>
   <form method="post" class="job-edit-form">
     {% csrf_token %}{{ form.version }}{{ form.non_field_errors }}
+    {% if duplicate_warning %}
+    <section class="job-duplicate-warning" role="alert" aria-labelledby="duplicate-warning-title">
+      <h2 id="duplicate-warning-title">A matching job already exists</h2>
+      <p>These jobs have the same title, location and work mode. No changes have been published. Review them before continuing.</p>
+      <ul>{% for match in duplicate_warning.matches %}<li><a href="{{ match.url }}" target="_blank" rel="noopener">{{ match.title }}</a><span>{{ match.location }} · {{ match.mode }} · {{ match.status }}</span></li>{% endfor %}</ul>
+      <input type="hidden" name="duplicate_confirmation" value="{{ duplicate_warning.confirmation }}">
+      <p class="job-duplicate-note">If this is a separate opening, use <strong>Publish as a separate opening</strong> below. Changing the details will run the check again.</p>
+    </section>
+    {% endif %}
     <section class="job-card" aria-labelledby="job-basics-heading">
       <div class="job-section-heading"><span class="job-section-number" aria-hidden="true">01</span><div><h2 id="job-basics-heading">Job details</h2><p>The essentials candidates see first.</p></div></div>
       <div class="job-fields job-fields-basics">
@@ -41,9 +50,9 @@
     </section>
     <div class="job-save-bar">
       <div><button class="job-save-draft" name="intent" value="save">Save draft</button><button class="job-preview-button" name="intent" value="preview"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>Save &amp; preview</button></div>
-      <div>{% if posting.state == 'published' %}<button class="job-close" name="intent" value="close">Close job</button>{% endif %}<button class="job-primary" name="intent" value="publish">{% if posting.state == 'published' %}Publish changes{% else %}Publish job{% endif %}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div>{% if posting.state == 'published' %}<button class="job-close" name="intent" value="close">Close job</button>{% endif %}<button class="job-primary" name="intent" value="publish">{% if duplicate_warning %}Publish as a separate opening{% elif posting.state == 'published' %}Publish changes{% else %}Publish job{% endif %}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
-    <p class="job-note">Only Publish makes this job visible on Opportunities. Closing keeps its applications. Publishing does not send emails.</p>
+    <p class="job-note">Publishing checks for matching title, location and work mode. Existing jobs and applications are kept. Publishing does not send emails.</p>
   </form>
 </div>
 {% endblock %}

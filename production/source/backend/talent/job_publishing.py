@@ -21,6 +21,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods
 
 from .account_recovery import recovery_quarantined
+from .job_duplicates import DuplicateJobWarning, lock_job_writes, review_duplicates
 from .models import OpportunityPosting, OpportunityPublicationEvent
 from .staff_team import is_team_admin
 
@@ -206,10 +207,11 @@ def preview_job(request, reference):
 
 
 @transaction.atomic
-def save_job(actor, form, action, reference=None):
+def save_job(actor, form, action, reference=None, *, duplicate_confirmation=""):
     # Check fresh authority under a lock; lock the row for stale-write/racing publish protection.
     actor = User.objects.select_for_update().get(pk=actor.pk)
     require_publisher(actor)
+    lock_job_writes()
     if action not in {"save", "preview", "publish", "close"}:
         raise forms.ValidationError("Choose a valid job action.")
     if action == "publish" and not form.validate_publication():
@@ -231,7 +233,13 @@ def save_job(actor, form, action, reference=None):
             + uuid.uuid4().hex[:12],
             version=0,
         )
-    posting.draft = form.payload()
+    payload = form.payload()
+    reviewed_matches = []
+    if action == "publish":
+        reviewed_matches = review_duplicates(
+            actor, payload, reference, form.cleaned_data["version"], duplicate_confirmation
+        )
+    posting.draft = payload
     if action == "publish":
         posting.published = copy.deepcopy(posting.draft)
         posting.state = "published"
@@ -241,8 +249,14 @@ def save_job(actor, form, action, reference=None):
     posting.version += 1
     posting.updated_by = actor
     posting.save()
+    audit_payload = copy.deepcopy(posting.draft)
+    if reviewed_matches:
+        audit_payload["_duplicate_review"] = {
+            "matching_references": reviewed_matches,
+            "confirmed_by": actor.pk,
+        }
     OpportunityPublicationEvent.objects.create(
-        posting=posting, actor=actor, action=action, version=posting.version, payload=posting.draft
+        posting=posting, actor=actor, action=action, version=posting.version, payload=audit_payload
     )
     return posting
 
@@ -280,6 +294,7 @@ def install_job_publishing(site):
     def editor(request, reference=None):
         require_publisher(request.user)
         posting = None
+        duplicate_warning = None
         if reference:
             try:
                 posting = OpportunityPosting.objects.get(reference=reference)
@@ -293,7 +308,15 @@ def install_job_publishing(site):
             action = request.POST.get("intent", "save")
             if action != "publish" or form.validate_publication():
                 try:
-                    posting = save_job(request.user, form, action, reference)
+                    posting = save_job(
+                        request.user,
+                        form,
+                        action,
+                        reference,
+                        duplicate_confirmation=request.POST.get("duplicate_confirmation", ""),
+                    )
+                except DuplicateJobWarning as warning:
+                    duplicate_warning = warning
                 except forms.ValidationError as exc:
                     form.add_error(None, exc)
                 else:
@@ -321,6 +344,7 @@ def install_job_publishing(site):
                 "title": "Edit job" if posting else "Add job",
                 "form": form,
                 "posting": posting,
+                "duplicate_warning": duplicate_warning,
             },
         )
 

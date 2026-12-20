@@ -89,3 +89,10 @@ html[data-theme="dark"] .job-workspace {
 @media(prefers-reduced-motion:reduce) { .job-field input, .job-field select, .job-field textarea { transition: none; } }
 
 .job-field [aria-invalid="true"] { border-color: #b7635d; }
+
+.job-duplicate-warning{padding:22px 24px;margin-bottom:22px;border:1px solid #dfcba1;border-radius:12px;background:#fffbf1;color:#624b24}
+.job-duplicate-warning h2{font-size:16px;color:inherit;margin:0 0 9px}.job-duplicate-warning p{font-size:13px;line-height:1.6;margin:0}
+.job-duplicate-warning ul{list-style:none;padding:0;margin:16px 0}.job-duplicate-warning li{display:flex;flex-wrap:wrap;gap:5px 16px;padding:10px 0;border-top:1px solid #eadfc7}
+.job-duplicate-warning a{font-weight:600;color:#624b24;text-decoration:underline;text-underline-offset:3px}.job-duplicate-warning li span{color:#796a50;font-size:12px}
+.job-duplicate-warning .job-duplicate-note{font-size:12px}html[data-theme="dark"] .job-duplicate-warning{background:#302a1d;border-color:#71603a;color:#e4c88e}
+html[data-theme="dark"] .job-duplicate-warning a{color:#e4c88e}html[data-theme="dark"] .job-duplicate-warning li span{color:#cbbd9e}
