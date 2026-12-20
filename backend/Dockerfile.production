@@ -1,6 +1,6 @@
 # Preserve the exact reviewed runtime already deployed in Mumbai; no package resolution.
 FROM sha256:d60a993de85ed63c12a016168e9e2d1845aa18469b56799805b237d8df6694a6 AS security-runtime
-USER nobody:nogroup
+USER nobody
 
 FROM security-runtime AS verify
 WORKDIR /canonical
@@ -23,4 +23,4 @@ RUN APP_ENV=test DEBUG=true TESTING=true DATABASE_URL=sqlite:///:memory: \
     RESUME_AI_ENABLED=false RESUME_HYBRID_AI_ENABLED=false \
     python /tmp/prepare_healthcheck_bytecode.py \
     && rm /tmp/prepare_healthcheck_bytecode.py
-USER nobody:nogroup
+USER nobody
