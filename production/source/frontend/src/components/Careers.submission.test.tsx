@@ -4,10 +4,14 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { api } from '../api'
 import Careers from './Careers'
 
-vi.mock('../api', () => ({ api: { submitCareerApplication: vi.fn() } }))
-afterEach(() => { document.body.innerHTML = ''; vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllGlobals() })
+const serviceNotice = vi.hoisted(() => ({ enabled: false }))
+vi.mock('../legalReview', () => ({ useLegalDocuments: () => serviceNotice.enabled ? { resume_processing: { text:'Fictional requested service', version:'fictional-service-v1', sha256:'a'.repeat(64), unpublished:false } } : null }))
 
-it('submits the selected position separately without altering the Why ENTER answer', async () => {
+vi.mock('../api', () => ({ api: { submitCareerApplication: vi.fn() } }))
+afterEach(() => { serviceNotice.enabled = false; document.body.innerHTML = ''; vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllGlobals() })
+
+it.each([false, true])('submits the selected position and truthful notice version (notice=%s)', async enabled => {
+  serviceNotice.enabled = enabled
   vi.mocked(api.submitCareerApplication).mockResolvedValue({ id: 1, detail: 'Received' })
   // jsdom does not populate FormData from programmatically assigned FileLists.
   const BrowserFormData = globalThis.FormData
@@ -42,6 +46,7 @@ it('submits the selected position separately without altering the Why ENTER answ
   const body = vi.mocked(api.submitCareerApplication).mock.calls[0][0]
   expect(body.get('position')).toBe('Recruitment Specialist · Recruiters-IND · Bengaluru -IND')
   expect(body.get('motivation')).toBe('My original answer')
+  expect(body.get('resume_processing_version')).toBe(enabled ? 'fictional-service-v1' : null)
 })
 
 it('requires every visible application field', () => {

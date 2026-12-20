@@ -1,20 +1,9 @@
 ENTER CANDIDATE PLATFORM — PRIVACY POLICY
-Document identifier: enter-candidate-privacy-v1.6-no-notice-draft
-Base document: enter-candidate-privacy-v1.5 (live in production, effective 18 November 2026)
+Document identifier: enter-candidate-privacy-v1.7-resume-service
 PUBLICATION STATUS: APPROVED
-
-This file is layered directly on the exact text currently live at
-https://enter.careers/privacy (fetched from the production API on 18 November
-2026, SHA-256 82cc181d3f50645d61ae8de39a3604c4258c1e8534ce9f7dfde213604545aec5).
-Every clause is unchanged from that live text except the four insertions below,
-each marked [GOOGLE SIGNUP ADDITION]. Nothing about Resume AI / Gemini processing,
-retention, or overseas-processing disclosure is altered. This copy has no
-effective date, no approved hash, and authorizes nothing. See
-AMENDMENTS_SUMMARY.txt for a clause-by-clause list and the .diff file for a
-literal unified diff against the live text.
+Approval reference: ENTER-GEMINI-OPTION1-20261216; user confirmation of completed legal review for both application flows, retaining existing controls and an effective rules-only refusal route. Terms and unrelated policy clauses remain unchanged.
 
 PROPOSED PUBLIC COPY
-
 ENTER Candidate Platform Privacy Policy
 
 1. Who we are and who this service is for
@@ -75,17 +64,9 @@ save, preview, and submit your profile; provide password recovery and support;
 honour privacy and deletion requests; prevent abuse and investigate incidents;
 maintain and recover the service; and meet applicable legal obligations.
 
-Uploading or updating a resume requests one combined Gemini generation
-for ENTER's read on you and What stood out to us only. ENTER sends only the
-necessary extracted profile text to Google's paid Gemini API. It saves and reuses
-the results, regenerating only when relevant input changes. Other resume fields
-use rule-based extraction. Provider failures or exhausted usage budgets use
-rule-based summaries. ENTER removes recognized direct contact details before sending the
-text where practical, but employment history and other personal information
-contained in the resume may remain. Gemini's suggestions are evidence-validated,
-may still be incomplete or wrong, and must remain reviewable and correctable by
-the candidate. ENTER does not use this processing to make a solely automated
-hiring decision and does not guarantee an interview, placement, or job.
+Your Candidate profile confirmation or Career Application submission requests resume processing for that profile or application. Our own tools run first. Where they cannot reliably identify Current Designation, Education or relevant professional and technical Skills, processing may include Google's paid Gemini API for those fields under the approved requested-service arrangement. It does not process every resume. Candidate uploads before profile confirmation remain rules-only, and earlier uploads are not automatically opted in.
+
+Only selected relevant text is sent, not the original resume file. Recognised contact details are removed where practical, but employment, education and other personal information may remain. This is not guaranteed anonymisation. The provider, overseas processing and retention arrangements are described below. AI results are checked against resume evidence, may still be incomplete or incorrect, and remain reviewable and correctable. Candidate-entered and verified manual corrections are protected. AI failures or exhausted budgets leave rules-only processing available. This processing does not permit recruiter sharing, model training or solely automated hiring decisions, and does not guarantee an interview or job. You may request rules-only processing or withdraw applicable permission through the contact route in section 7 without losing the ability to submit. Recorded restrictions apply to replacement resumes; requests already sent cannot be recalled, and AI results returned after withdrawal is recorded are discarded.
 
 India's Digital Personal Data Protection Act, 2023 and Digital Personal Data
 Protection Rules, 2025 are being brought into force in phases. ENTER applies the
@@ -222,5 +203,4 @@ Privacy owner: Dikshita Verma, CEO
 Email: sheba@enterrecruitment.com
 Postal address: ENTER Recruitment Private Limited, Regent Insignia, KHB Block
 Koramangala, 5th Block, Koramangala, Bengaluru, Karnataka 560034, India.
-
 END OF PROPOSED PUBLIC COPY

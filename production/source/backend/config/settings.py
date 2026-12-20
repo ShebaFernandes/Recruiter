@@ -652,18 +652,35 @@ LEGAL_RESUME_AI_VERSION = os.getenv(
     "LEGAL_RESUME_AI_VERSION", "enter-resume-ai-consent-v1.0"
 )
 LEGAL_EFFECTIVE_DATE = os.getenv("LEGAL_EFFECTIVE_DATE", "")
+LEGAL_PRIVACY_EFFECTIVE_DATE = os.getenv("LEGAL_PRIVACY_EFFECTIVE_DATE", "")
+LEGAL_RESUME_SERVICE_EFFECTIVE_DATE = os.getenv("LEGAL_RESUME_SERVICE_EFFECTIVE_DATE", "")
 LEGAL_PRIVACY_SHA256 = os.getenv("LEGAL_PRIVACY_SHA256", "")
 LEGAL_TERMS_SHA256 = os.getenv("LEGAL_TERMS_SHA256", "")
 LEGAL_AGE_SHA256 = os.getenv("LEGAL_AGE_SHA256", "")
 LEGAL_SUBMISSION_SHA256 = os.getenv("LEGAL_SUBMISSION_SHA256", "")
 LEGAL_RESUME_AI_SHA256 = os.getenv("LEGAL_RESUME_AI_SHA256", "")
-if RESUME_AI_ENABLED and (
+# Option 1 is a separately classified service request, never inferred AI consent.
+LEGAL_RESUME_SERVICE_APPROVED = os.getenv("LEGAL_RESUME_SERVICE_APPROVED", "false").lower() == "true"
+LEGAL_RESUME_SERVICE_VERSION = os.getenv("LEGAL_RESUME_SERVICE_VERSION", "")
+LEGAL_RESUME_SERVICE_SHA256 = os.getenv("LEGAL_RESUME_SERVICE_SHA256", "")
+LEGAL_RESUME_SERVICE_PRIVACY_SHA256 = os.getenv("LEGAL_RESUME_SERVICE_PRIVACY_SHA256", "")
+LEGAL_RESUME_SERVICE_DECISION_REFERENCE = os.getenv("LEGAL_RESUME_SERVICE_DECISION_REFERENCE", "")
+RESUME_SERVICE_STARTS_AT = os.getenv("RESUME_SERVICE_STARTS_AT", "")
+_service_permission_configured = (
+    LEGAL_RESUME_SERVICE_APPROVED and LEGAL_CONTENT_APPROVED and not LEGAL_WORKFLOW_PREVIEW
+    and LEGAL_RESUME_SERVICE_VERSION and len(LEGAL_RESUME_SERVICE_SHA256) == 64
+    and LEGAL_RESUME_SERVICE_DECISION_REFERENCE and RESUME_SERVICE_STARTS_AT
+    and LEGAL_RESUME_SERVICE_PRIVACY_SHA256 == LEGAL_PRIVACY_SHA256
+    and len(LEGAL_RESUME_SERVICE_PRIVACY_SHA256) == 64
+    and LEGAL_RESUME_SERVICE_EFFECTIVE_DATE and LEGAL_PRIVACY_EFFECTIVE_DATE
+)
+if RESUME_AI_ENABLED and not _service_permission_configured and (
     not LEGAL_RESUME_AI_APPROVED
     or not LEGAL_RESUME_AI_VERSION
     or not LEGAL_RESUME_AI_SHA256
 ):
     _resume_ai_config_error(
-        "Resume AI requires an approved, hash-pinned candidate consent document."
+        "Resume AI requires approved hash-pinned consent or requested-service authorisation."
     )
 if LEGAL_WORKFLOW_PREVIEW and (not DEBUG or APP_ENV not in {"local", "test"}):
     raise ImproperlyConfigured("Unpublished legal workflow requires local development/test.")

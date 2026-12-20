@@ -1,3 +1,4 @@
+import hashlib
 import json
 import logging
 import socket
@@ -11,7 +12,7 @@ import boto3
 from botocore.config import Config
 from django.conf import settings
 from django.core.files.base import File
-from django.db import transaction
+from django.db import DatabaseError, transaction
 from django.db.models import Q, Sum
 from django.utils import timezone
 from django.utils.module_loading import import_string
@@ -545,9 +546,28 @@ def resume_ai_processing_approved():
 
 def _resume_ai_allowed(resume):
     """Require current per-resume permission and the configured rollout boundary."""
+    from .resume_rights import external_ai_denied
+
+    try:
+        if external_ai_denied(resume):
+            return False
+    except DatabaseError:
+        return False
     if settings.RESUME_AI_PROVIDER == "local_qwen" and not settings.LOCAL_QWEN_CANDIDATE_APPROVED:
         return False
-    if (
+    from .resume_service_requests import service_request_allowed
+
+    service_allowed = service_request_allowed(resume)
+    if settings.LEGAL_RESUME_SERVICE_APPROVED and not service_allowed:
+        # Selecting Option 1 never revives old voluntary-consent/summary permissions.
+        return False
+    if service_allowed and (
+        settings.RESUME_AI_ROLLOUT_MODE != "canary"
+        or not 1 <= len(settings.RESUME_AI_CANARY_RESUME_IDS) <= 3
+    ):
+        # This release is authorised only for a small, finite requested-service canary.
+        return False
+    if not service_allowed and (
         not resume.ai_processing_consent_at
         or resume.ai_processing_consent_version != settings.LEGAL_RESUME_AI_VERSION
         or resume.ai_processing_consent_sha256 != settings.LEGAL_RESUME_AI_SHA256
@@ -862,7 +882,12 @@ def process_resume_job(job_id, idempotency_key=None, claimed=None):
         from .resume_field_jobs import process_career_job
         return process_career_job(job, resume)
     rules_only_retry = bool(resume.extracted_data.get("_rules_only_retry"))
-    resume_ai_allowed = _resume_ai_allowed(resume) and not rules_only_retry
+    from .resume_service_requests import service_request_allowed
+    # The requested-service basis covers only the shared three-field fallback,
+    # not legacy full-profile/summary generations.
+    resume_ai_allowed = (
+        _resume_ai_allowed(resume) and not rules_only_retry and not service_request_allowed(resume)
+    )
     try:
         if resume.scan_status != Resume.ScanStatus.CLEAN:
             with resume.file.open("rb") as file_object:
@@ -895,6 +920,12 @@ def process_resume_job(job_id, idempotency_key=None, claimed=None):
             return "superseded"
         with resume.file.open("rb") as file_object:
             extracted = parse_resume(file_object, resume.original_name)
+            if settings.LEGAL_RESUME_SERVICE_APPROVED:
+                file_object.seek(0)
+                service_file_hash = hashlib.sha256()
+                for chunk in iter(lambda: file_object.read(65536), b""):
+                    service_file_hash.update(chunk)
+                resume.file_sha256 = service_file_hash.hexdigest()
         if not extracted.get("raw_text", "").strip():
             raise ValueError("No readable text was found in this resume.")
         previous_private = resume.extracted_data

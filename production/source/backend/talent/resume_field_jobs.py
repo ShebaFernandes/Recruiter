@@ -7,7 +7,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from django.conf import settings
-from django.db import transaction
+from django.db import DatabaseError, transaction
 from django.utils import timezone
 
 from .models import (
@@ -22,7 +22,7 @@ from .models import (
 from .resume_fields import FIELDS, VERSION, extract_fields, project_fields
 
 
-def queue_career_resume(application, *, consent_document=None):
+def queue_career_resume(application, *, consent_document=None, file_sha256=""):
     """An independently owned version; no email lookup and no synchronous parsing."""
     with transaction.atomic():
         owner = CareerApplication.objects.select_for_update().get(pk=application.pk)
@@ -33,6 +33,7 @@ def queue_career_resume(application, *, consent_document=None):
             career_application=owner,
             file=owner.resume.name,
             original_name=owner.original_filename or Path(owner.resume.name).name,
+            file_sha256=file_sha256,
             version=(existing.version + 1 if existing else 1),
             ai_processing_consent_at=timezone.now() if consent_document else None,
             ai_processing_consent_version=consent_document["version"] if consent_document else "",
@@ -86,6 +87,7 @@ def extract_version(resume, rules, job, *, previous=None):
         _resume_ai_allowed,
         resume_ai_processing_approved,
     )
+    from .resume_service_requests import service_request_allowed
     from .resume_text_safety import database_safe_extraction
 
     previous = (resume.extracted_data or {}) if previous is None else previous
@@ -96,6 +98,7 @@ def extract_version(resume, rules, job, *, previous=None):
         and not previous.get("_rules_only_retry")
         and (
             settings.APP_ENV != "production"
+            or service_request_allowed(resume)
             or (bool(settings.RESUME_HYBRID_AI_CONSENT_VERSION)
                 and resume.ai_processing_consent_version
                 == settings.RESUME_HYBRID_AI_CONSENT_VERSION)
@@ -117,6 +120,18 @@ def extract_version(resume, rules, job, *, previous=None):
     ):
         cached = None
     rules = database_safe_extraction(rules)
+
+    def permission_current():
+        from .resume_rights import external_ai_denied
+
+        try:
+            current = Resume.objects.get(pk=resume.pk)
+            if external_ai_denied(current):
+                return False
+            return not allowed or _resume_ai_allowed(current)
+        except (Resume.DoesNotExist, DatabaseError):
+            return False
+
     fields = extract_fields(
         rules,
         ai_allowed=allowed,
@@ -125,6 +140,7 @@ def extract_version(resume, rules, job, *, previous=None):
         cached=cached,
         resume_version=resume.version,
         ai_excluded_fields=protected,
+        still_allowed=permission_current,
     )
     return database_safe_extraction(project_fields(rules, fields))
 
@@ -271,6 +287,7 @@ def process_career_job(job, resume):
             digest = hasher.hexdigest()
         if not rules.get("raw_text", "").strip():
             raise ValueError("No readable text")
+        resume.file_sha256 = digest
         extracted = extract_version(resume, rules, job)
         extracted.pop("_evidence_views", None)
         extracted.pop("_layout_regions", None)

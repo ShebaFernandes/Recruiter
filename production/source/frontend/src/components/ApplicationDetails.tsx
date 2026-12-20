@@ -1,3 +1,4 @@
+import ResumeProcessingNotice from './ResumeProcessingNotice'
 import { useState, type FormEvent } from 'react'
 import type { Candidate } from '../types'
 import { api } from '../api'
@@ -35,9 +36,12 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
         current_salary_lpa:String(data.get('current')), expected_salary_lpa:String(data.get('expected')),
         meaningful_work:meaningfulWork,
       })
-      const saved = talentNetwork
-        ? await api.submitCandidate(true,legal?.submission.version,undefined,true)
-        : await api.submitCandidate(true,legal?.submission.version,undefined)
+      const processingVersion = legal?.resume_processing?.unpublished === false ? legal.resume_processing.version : undefined
+      const saved = processingVersion
+        ? await api.submitCandidate(true,legal?.submission.version,undefined,talentNetwork,processingVersion)
+        : talentNetwork
+          ? await api.submitCandidate(true,legal?.submission.version,undefined,true)
+          : await api.submitCandidate(true,legal?.submission.version,undefined)
       try { sessionStorage.removeItem(draftKey) } catch { /* Tab storage can be unavailable. */ }
       submit(saved)
     } catch(cause) { setError(cause instanceof Error ? cause.message : 'Could not save your details.') }
@@ -67,7 +71,7 @@ export default function ApplicationDetails({ profile, busy, submit, replace, tal
             <div className="application-select-field"><label htmlFor="application-notice">Notice period *</label><ApplicationSelect controlId="application-notice" name="notice" label="Notice period *" value={profile.notice_period_days==null?'':String(profile.notice_period_days)} options={[0,15,30,45,60,90].map(days=>({value:String(days),label:days===0?'Immediately available':`${days} days`}))}/></div>
             <CurrentLocation name="location" initial={profile.location || ''} />
           </div>
-          <label className="application-check application-consent"><input type="checkbox" required/><span>{legalPublished ? submissionText || 'Loading application consent…' : talentNetwork ? 'I confirm that my information is accurate and consent to ENTER considering my profile for relevant future opportunities.' : 'I confirm that my information is accurate and consent to ENTER using it to process this application.'}</span></label>
+          <label className="application-check application-consent"><input type="checkbox" required/><span><ResumeProcessingNotice text={legalPublished ? submissionText || 'Loading application consent…' : talentNetwork ? 'I confirm that my information is accurate and consent to ENTER considering my profile for relevant future opportunities.' : 'I confirm that my information is accurate and consent to ENTER using it to process this application.'} review={Boolean(legal?.resume_processing?.unpublished === false) || (import.meta.env.DEV && import.meta.env.VITE_GEMINI_NOTICE_REVIEW === 'true' && legalPublished && Boolean(submissionText))}/></span></label>
           {error&&<p role="alert" className="error">{error}</p>}
           <button className="primary application-submit" disabled={legalPublished&&!legal}>{busy||saving?'Submitting…':talentNetwork?'Join talent network':'Submit application'}</button>
         </fieldset></form>

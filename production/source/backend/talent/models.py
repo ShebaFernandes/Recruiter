@@ -957,3 +957,51 @@ class ResumeExtractionRun(models.Model):
             fields=["resume", "parser_version", "document_sha256", "result_sha256", "mode"],
             name="unique_resume_field_run",
         )]
+
+
+class ResumeAIRestriction(models.Model):
+    """Append-only refusal/withdrawal evidence; never a grant of AI permission."""
+    candidate = models.ForeignKey(
+        CandidateProfile, null=True, blank=True, on_delete=models.CASCADE,
+        related_name="ai_restrictions",
+    )
+    career_application = models.ForeignKey(
+        CareerApplication, null=True, blank=True, on_delete=models.CASCADE,
+        related_name="ai_restrictions",
+    )
+    kind = models.CharField(max_length=10, choices=[("refused", "Refused"), ("withdrawn", "Withdrawn")])
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
+    reference_sha256 = models.CharField(max_length=64)
+    requested_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(models.Q(candidate__isnull=False, career_application__isnull=True)
+                           | models.Q(candidate__isnull=True, career_application__isnull=False)),
+                name="ai_restriction_exact_owner",
+            ),
+            models.UniqueConstraint(fields=["candidate", "reference_sha256"],
+                                    name="ai_restriction_candidate_reference"),
+            models.UniqueConstraint(fields=["career_application", "reference_sha256"],
+                                    name="ai_restriction_career_reference"),
+        ]
+
+
+class ResumeServiceRequest(models.Model):
+    """Requested-service evidence, deliberately separate from voluntary AI consent."""
+    resume = models.OneToOneField(Resume, on_delete=models.CASCADE, related_name="service_request")
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
+    flow = models.CharField(max_length=24)
+    action = models.CharField(max_length=30)
+    resume_version = models.PositiveIntegerField()
+    file_sha256 = models.CharField(max_length=64)
+    notice_version = models.CharField(max_length=100)
+    notice_sha256 = models.CharField(max_length=64)
+    notice_text = models.TextField()
+    decision_reference = models.CharField(max_length=200)
+    basis = models.CharField(max_length=40, default="requested_service_processing")
+    privacy_version = models.CharField(max_length=100)
+    privacy_sha256 = models.CharField(max_length=64)
+    followup_queued_at = models.DateTimeField(null=True, blank=True)
+    received_at = models.DateTimeField(auto_now_add=True)

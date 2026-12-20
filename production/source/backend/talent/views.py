@@ -586,6 +586,15 @@ def submit_candidate_profile(request):
         profile.submission_consent_at = None
         profile.submission_consent_version = ""
         profile.save(update_fields=["submission_consent_at", "submission_consent_version"])
+    if settings.LEGAL_RESUME_SERVICE_APPROVED:
+        from .resume_service_requests import queue_current_service_followup, record_service_request
+
+        latest = profile.resumes.order_by("-version", "-pk").first()
+        if latest and record_service_request(
+            latest, action="profile_submit", actor=request.user,
+            submitted_version=request.data.get("resume_processing_version"),
+        ):
+            transaction.on_commit(lambda: queue_current_service_followup(latest))
     legal.activity(profile)
     from .submission_receipts import acknowledge
     resume = profile.resumes.first()

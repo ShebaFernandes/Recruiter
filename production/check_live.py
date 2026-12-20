@@ -13,13 +13,13 @@ parser.add_argument('--establish-config-digest', action='store_true')
 args = parser.parse_args()
 expected = json.loads((root / 'live-baseline.json').read_text())
 sys.path.insert(0, str(root / 'acceptance'))
-from active_api_contract import api_target
+from active_api_contract import api_target, frontend_target
 from api_baseline_contract import active_checks
 active_api_name = api_target(expected)
 remote = r'''
 import hashlib,json,subprocess,sys,datetime
 p=json.load(sys.stdin)
-f='enter-mumbai-test-frontend-candidate-release-1';b=p['api_name']
+f=p['frontend_name'];b=p['api_name']
 rows=json.loads(subprocess.check_output(['docker','inspect',f,b]))
 images={x['Name']:x['Image'] for x in rows}
 lines=subprocess.check_output(['docker','exec',f,'sh','-c',"find /usr/share/nginx/html -type f -exec sha256sum {} \\;"],text=True).splitlines()
@@ -65,7 +65,7 @@ command = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
            '-o', 'UserKnownHostsFile=/Users/enter/.ssh/known_hosts',
            '-i', str(Path.home()/'.ssh/enter-staging-key.pem'), 'ubuntu@15.252.193.91',
            'sudo python3 -c ' + shlex.quote(remote)]
-result = subprocess.run(command, input=json.dumps({'api_name': active_api_name, 'active_api': expected.get('active_api'), 'standby_api': expected.get('standby_api'), 'backend_files': list(expected['backend_hashes']), 'resume_worker': expected.get('resume_worker'), 'job_alert_worker': expected.get('job_alert_worker')}),
+result = subprocess.run(command, input=json.dumps({'frontend_name': frontend_target(expected), 'api_name': active_api_name, 'active_api': expected.get('active_api'), 'standby_api': expected.get('standby_api'), 'backend_files': list(expected['backend_hashes']), 'resume_worker': expected.get('resume_worker'), 'job_alert_worker': expected.get('job_alert_worker')}),
                         text=True, capture_output=True, check=True, timeout=120)
 observed = json.loads(result.stdout)
 checks = {

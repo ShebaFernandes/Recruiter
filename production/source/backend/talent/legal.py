@@ -85,6 +85,8 @@ def documents():
             "permission before sharing my profile or resume with approved recruiters."
         ),
     }
+    if settings.LEGAL_RESUME_SERVICE_APPROVED and published():
+        texts["resume_processing"] = _published_text(root / "RESUME_PROCESSING_PUBLICATION.txt")
     if settings.LEGAL_RESUME_AI_APPROVED:
         texts["resume_ai"] = _published_text(root / "RESUME_AI_CONSENT_PUBLICATION.txt")
     versions = {
@@ -93,6 +95,7 @@ def documents():
         "age": settings.LEGAL_AGE_VERSION,
         "submission": settings.LEGAL_SUBMISSION_VERSION,
         "resume_ai": settings.LEGAL_RESUME_AI_VERSION,
+        "resume_processing": settings.LEGAL_RESUME_SERVICE_VERSION,
     }
     expected_hashes = {
         "terms": settings.LEGAL_TERMS_SHA256,
@@ -100,6 +103,7 @@ def documents():
         "age": settings.LEGAL_AGE_SHA256,
         "submission": settings.LEGAL_SUBMISSION_SHA256,
         "resume_ai": settings.LEGAL_RESUME_AI_SHA256,
+        "resume_processing": settings.LEGAL_RESUME_SERVICE_SHA256,
     }
     result = {}
     for purpose, text in texts.items():
@@ -114,7 +118,11 @@ def documents():
             "version": (
                 versions[purpose] if published() else f"unpublished-{purpose}-{digest[:16]}"
             ),
-            "effective_date": settings.LEGAL_EFFECTIVE_DATE if published() else None,
+            "effective_date": (
+                {"privacy": settings.LEGAL_PRIVACY_EFFECTIVE_DATE or settings.LEGAL_EFFECTIVE_DATE,
+                 "resume_processing": settings.LEGAL_RESUME_SERVICE_EFFECTIVE_DATE}
+                .get(purpose, settings.LEGAL_EFFECTIVE_DATE) if published() else None
+            ),
             "unpublished": not published(),
         }
     return result

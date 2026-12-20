@@ -8,6 +8,7 @@ from urllib.parse import quote
 from django.conf import settings
 from django.core.mail import send_mail
 from django.db import transaction
+from django.template.loader import render_to_string
 from django.utils import timezone
 
 from .models import AccountActionToken
@@ -39,10 +40,20 @@ def _expiry_wording(seconds):
             return f"{count} {unit}{'' if count == 1 else 's'}"
 
 
-def _send_account_email(user, purpose, parameter, subject, introduction, ttl):
+def _send_account_email(
+    user, purpose, parameter, subject, introduction, ttl, *, html_template=None
+):
     try:
         token = issue_account_token(user, purpose)
         link = f"{settings.FRONTEND_URL.rstrip('/')}/?{parameter}={quote(token)}"
+        html_message = None
+        if html_template:
+            html_message = render_to_string(html_template, {
+                "name": user.first_name or "there",
+                "link": link,
+                "workspace_url": f"{settings.FRONTEND_URL.rstrip('/')}/workspace/",
+                "expiry": _expiry_wording(ttl),
+            })
         sent = send_mail(
             subject,
             f"{introduction}\n\n{link}\n\n"
@@ -51,6 +62,7 @@ def _send_account_email(user, purpose, parameter, subject, introduction, ttl):
             settings.DEFAULT_FROM_EMAIL,
             [user.email],
             fail_silently=False,
+            html_message=html_message,
         )
         if sent != 1:
             raise smtplib.SMTPException("No message accepted")

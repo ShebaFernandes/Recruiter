@@ -104,7 +104,8 @@ def test_admin_creation_ignores_forged_privileges(team):
     assert created.staff_membership.role == "member"
     assert created.staff_membership.assigned_by == manager
     assert not created.is_superuser
-    assert not created.user_permissions.exists()
+    assert created.has_perm("talent.view_candidateprofile")
+    assert not created.has_perm("talent.view_careerapplication")
     assert not created.check_password("FixturePass!7361")
     from django.core import mail
 

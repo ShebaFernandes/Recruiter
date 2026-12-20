@@ -34,7 +34,9 @@ class CareerApplicationSerializer(serializers.Serializer):
     expected_ctc = LPAField(label="Expected CTC (LPA)")
     current_company = serializers.CharField(max_length=180)
     current_location = serializers.CharField(max_length=120)
-    total_experience = serializers.DecimalField(max_digits=4, decimal_places=1, min_value=0, max_value=70)
+    total_experience = serializers.DecimalField(
+        max_digits=4, decimal_places=1, min_value=0, max_value=70
+    )
     notice_period_days = serializers.ChoiceField(choices=[0, 15, 30, 45, 60, 90])
     motivation = serializers.CharField(max_length=5000)
 
@@ -91,6 +93,13 @@ def career_application(request):
             email__iexact=data["email"], position__iexact=data["position"]
         ).exists():
             return Response({"detail": "You have already applied for this job."}, status=400)
+        request_digest = ""
+        if settings.LEGAL_RESUME_SERVICE_APPROVED:
+            hasher = hashlib.sha256()
+            for chunk in resume.chunks():
+                hasher.update(chunk)
+            request_digest = hasher.hexdigest()
+            resume.seek(0)
         stored_name = store_private_upload(resume, "career-applications", resume.name)
         application = CareerApplication.objects.create(
             **data,
@@ -99,7 +108,16 @@ def career_application(request):
         )
         if settings.RESUME_HYBRID_ENABLED:
             from .resume_field_jobs import queue_career_resume
-            queue_career_resume(application, consent_document=consent_document)
+            version = queue_career_resume(
+                application, consent_document=consent_document, file_sha256=request_digest
+            )
+            if settings.LEGAL_RESUME_SERVICE_APPROVED:
+                from .resume_service_requests import record_service_request
+
+                record_service_request(
+                    version, action="career_submit",
+                    submitted_version=request.data.get("resume_processing_version"),
+                )
         EnquiryNotification.objects.create(career_application=application)
         from .submission_receipts import acknowledge
         acknowledge(f'career:{application.pk}', application.email, application.name,

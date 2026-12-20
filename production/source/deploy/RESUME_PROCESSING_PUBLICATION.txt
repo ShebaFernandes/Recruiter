@@ -1,0 +1,11 @@
+ENTER REQUESTED RESUME PROCESSING — OPTION 1
+PUBLICATION STATUS: APPROVED
+Approval reference: ENTER-GEMINI-OPTION1-20261216. The user explicitly confirmed that the completed legal review accepted Option 1 for both flows, following Dikshita Verma's recorded overall approval. Publication and activation remain subject to the reviewed release gates.
+
+PROPOSED PUBLIC COPY
+ENTER uses its own tools to read the resume you submit for your Candidate profile or Career Application. Where those tools cannot reliably identify Current Designation, Education or relevant professional and technical Skills, the requested processing may include Google's paid Gemini API for those fields only.
+
+ENTER sends selected relevant text, not the original resume file. Recognised contact details are removed where practical, but other personal information may remain. Google may process the text overseas. Paid-service content is not used to improve Google's products; Google's abuse-monitoring arrangements describe 55-day retention and authorised review of flagged content. This is not guaranteed anonymity or zero retention.
+
+You can request rules-only processing or withdraw applicable permission using the existing contact route in the Privacy Policy without losing the ability to submit. Recorded restrictions apply to replacement resumes. Requests already sent cannot be recalled; returned AI values are discarded after withdrawal is recorded. Manual corrections are protected. This processing is not permission for recruiter sharing, model training or an automated hiring decision. Existing retention and deletion commitments remain unchanged. Previously uploaded resumes are not automatically opted in.
+END OF PROPOSED PUBLIC COPY

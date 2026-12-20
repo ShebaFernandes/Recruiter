@@ -19,7 +19,7 @@ from .services import (
     RESUME_SKILLS,
 )
 
-VERSION = "resume-fields-v2"
+VERSION = "resume-fields-v3.1"
 FIELDS = ("headline", "skills", "education")
 EXPERIENCE_HEADINGS = EXPERIENCE_HEADINGS | {
     "clinical experience",
@@ -83,7 +83,8 @@ QUALIFICATION = re.compile(
     r"secondary school|A[- ]levels?|GCSE|IB diploma|B\.?\s?(?:Tech|Eng|Sc|Com|Des|Arch|"
     r"Ed|CA|BA|E)\b|"
     r"M\.?\s?(?:Tech|Eng|Sc|Com|Des|Arch|Ed|CA|BA|E)\b|BBA|BCA|MCA|MBA|PGDM|PGD|LLB|"
-    r"LLM|BE|MS|BS|BA|MA)\b"
+    r"LLM|BE|MS|BS|BA|MA|M\.?\s?Res\.?|M\.?\s?Phil\.?|D\.?\s?Phil\.?|"
+    r"MBBS|BDS|HND|HNC|PGCert|PGDip|EdD|PharmD)\b"
 )
 INSTITUTION = re.compile(
     r"(?i)\b(?:university|college|institute|school|polytechnic|academy|IIT|IIIT|NIT|IIM|BITS)\b"
@@ -520,18 +521,51 @@ def extract_skills(text, rules):
     )
 
 
+def _incomplete_degree(value):
+    return bool(
+        re.search(r"(?i)(?:\b(?:of|in|and|with|for|the)|[&/(-])\s*$", value)
+        or re.fullmatch(
+            r"(?i)(?:integrated\s+)?(?:bachelor|master|doctor|associate)(?:s|'s)?", value
+        )
+    )
+
+
+def _degree_text(lines):
+    index = next((i for i, line in enumerate(lines) if QUALIFICATION.search(line)), None)
+    if index is None:
+        return None
+    degree = re.split(r"\s+[|·]\s+|\s+[–—]\s+", lines[index])[0].strip()
+    degree = re.sub(r"\s*\(?\b(?:19|20)\d{2}\b.*$", "", degree).strip(" ,|-–—")
+    # Join only unfinished qualification text or an explicit specialisation continuation.
+    # Keep the original contiguous lines as evidence; never cross institutions/dates/degrees.
+    for continuation in lines[index + 1:]:
+        if (
+            QUALIFICATION.search(continuation)
+            or INSTITUTION.search(continuation)
+            or re.search(r"\b(?:19|20)\d{2}\b", continuation)
+            or re.match(r"(?i)^(?:GPA|CGPA|grade|percentage|thesis|dissertation)\b", continuation)
+        ):
+            break
+        if not (_incomplete_degree(degree) or re.match(r"(?i)^(?:in|with)\b", continuation)):
+            break
+        degree = f"{degree} {continuation.strip()}"
+    return degree
+
+
+def _education_year(value):
+    match = re.search(r"\b(?:19|20)\d{2}\b", value or "")
+    return match[0] if match else None
+
+
 def education_record(lines):
     evidence = "\n".join(lines)
-    degree_line = next((line for line in lines if QUALIFICATION.search(line)), None)
-    if not degree_line:
+    degree = _degree_text(lines)
+    if not degree:
         return None
-    # "Integrated" and "Built Environment" are qualification text, not work actions.
-    degree = re.split(r"\s+[|·]\s+|\s+[–—]\s+", degree_line)[0].strip()
-    degree = re.sub(r"\s*\(?\b(?:19|20)\d{2}\b.*$", "", degree).strip(" ,|-–—")
+    degree_line = next(line for line in lines if QUALIFICATION.search(line))
     institution = next(
         (
-            line.strip()
-            for line in lines
+            line.strip() for line in lines
             if INSTITUTION.search(line) and not QUALIFICATION.search(line)
         ),
         "",
@@ -545,17 +579,24 @@ def education_record(lines):
     dated = DATE_RANGE_PATTERN.search(evidence)
     start_date = dated["start"] if dated else None
     completion_date = dated["end"] if dated and not ONGOING.search(dated["end"]) else None
-    expected_year = (
-        years[-1] if ongoing and re.search(r"(?i)\bexpected\b", evidence) and years else None
+    expected = re.search(r"(?i)\bexpected\b[^\n]*?\b((?:19|20)\d{2})\b", evidence)
+    completed = re.search(
+        r"(?i)\b(?:graduated|graduation|completed|completion)\b[^\n]*?\b((?:19|20)\d{2})\b",
+        evidence,
     )
-    graduation_year = years[-1] if years and not ongoing else None
+    # Prefer this qualification's completion interval, not the last year in its text.
+    graduation_year = None if ongoing else (
+        _education_year(completion_date)
+        or (completed[1] if completed else None)
+        or (years[-1] if years else None)
+    )
     return {
         "degree": degree,
         "specialisation": specialization[1].strip() if specialization else "",
         "institution": institution,
-        "start_year": years[0] if len(years) > 1 else None,
+        "start_year": _education_year(start_date) or (years[0] if len(years) > 1 else None),
         "graduation_year": graduation_year,
-        "expected_graduation_year": expected_year,
+        "expected_graduation_year": expected[1] if ongoing and expected else None,
         "ongoing": ongoing,
         "start_date": start_date,
         "completion_date": completion_date,
@@ -564,8 +605,7 @@ def education_record(lines):
     }
 
 
-def extract_education(text):
-    lines = section_lines(text, EDUCATION_HEADINGS)
+def _education_groups(lines):
     groups, current = [], []
     for line in lines:
         if QUALIFICATION.search(line) and any(QUALIFICATION.search(x) for x in current):
@@ -574,13 +614,50 @@ def extract_education(text):
         current.append(line)
     if current:
         groups.append(current)
+    return groups
+
+
+def extract_education(text):
+    lines = section_lines(text, EDUCATION_HEADINGS)
+    groups = _education_groups(lines)
     records = [record for group in groups if (record := education_record(group))]
     if not records:
         return [], assess(
             "review" if lines else "missing",
             ("education_section_unresolved" if lines else "education_missing",),
         )
-    return records, assess("accepted", evidence=[x["evidence"] for x in records])
+    reasons = []
+    if any(_incomplete_degree(record["degree"]) for record in records):
+        reasons.append("incomplete_qualification")
+    if any(len(list(DATE_RANGE_PATTERN.finditer("\n".join(group)))) > 1 for group in groups):
+        reasons.append("multiple_education_timelines_unresolved")
+    return records, assess(
+        "review" if reasons else "accepted", reasons, evidence=[x["evidence"] for x in records]
+    )
+
+
+def _education_evidence_record(row):
+    degree = normalise(row["degree"] or "")
+    matching = []
+    for group in _education_groups(row["evidence"].splitlines()):
+        record = education_record(group)
+        if not record:
+            continue
+        actual_degree = normalise(record["degree"])
+        if actual_degree != degree and not actual_degree.startswith(degree + " "):
+            continue
+        if (row["institution"] and record["institution"]
+                and normalise(row["institution"]) != normalise(record["institution"])):
+            continue
+        matching.append(record)
+    if len(matching) != 1:
+        return None
+    record = matching[0]
+    if any(row[key] and row[key] != record[key] for key in ("start_year", "graduation_year")):
+        return None
+    if row["ongoing"] is not None and row["ongoing"] != record["ongoing"]:
+        return None
+    return record
 
 
 def extract_designation(text, rules):
@@ -915,16 +992,19 @@ def validate_ai(data, payload, result, fields):
                 ]
                 if (
                     row["degree"]
-                    and not re.search(r"(?i)\b(?:of|in|and)\s*$", row["degree"])
+                    and not _incomplete_degree(row["degree"])
                     and QUALIFICATION.search(row["degree"])
                     and values
                     and all(supported(value, evidence) for value in values)
                     and (row["ongoing"] is not True or ONGOING.search(evidence))
+                    and (details := _education_evidence_record(row)) is not None
                 ):
-                    details = education_record(evidence.splitlines()) or {}
                     records.append(
                         {
                             **row,
+                            # Keep the complete evidence-supported qualification when
+                            # the provider separates degree and specialisation.
+                            "degree": details["degree"],
                             "source": "gemini",
                             "start_date": details.get("start_date"),
                             "completion_date": details.get("completion_date"),
@@ -933,7 +1013,9 @@ def validate_ai(data, payload, result, fields):
                     )
                 else:
                     rejected.append({"field": field, "reason": "unsupported_education"})
-            if records:
+            if records and not any(item["field"] == field for item in rejected):
+                # Invalid AI rows must not replace multiple rules qualifications
+                # with a seemingly complete but incomplete subset.
                 output["education"] = records
                 accepted = True
         if accepted:
@@ -980,8 +1062,19 @@ def revalidate_cached(cached, payload, result, fields):
                 for row in cached.get(field, [])
                 if row.get("source") == "gemini"
             ]
+    checked_fields = fields
+    if (
+        "education" in fields
+        and cached.get("ai_reason") == "partial_validation"
+        and not data.get("education")
+        and cached.get("education") == result.get("education")
+    ):
+        # A rejected Education response retained exactly these freshly revalidated
+        # rules records. Cache that safe result, not another purchase of the same call.
+        data.pop("education")
+        checked_fields = [field for field in fields if field != "education"]
     try:
-        checked, rejected = validate_ai(data, payload, result, fields)
+        checked, rejected = validate_ai(data, payload, result, checked_fields)
     except (ValueError, TypeError, KeyError, AttributeError):
         return None
     if rejected:
@@ -1006,6 +1099,7 @@ def extract_fields(
     provider=None,
     resume_version=1,
     ai_excluded_fields=(),
+    still_allowed=None,
 ):
     started = time.monotonic()
     result = rules_fields(rules)
@@ -1044,6 +1138,14 @@ def extract_fields(
         ai_attempts=0,
         ai_reason="disabled",
     )
+
+    def permission_current():
+        return still_allowed is None or still_allowed()
+
+    if not permission_current():
+        result["ai_reason"] = "permission_revoked"
+        result["latency_ms"] = int((time.monotonic() - started) * 1000)
+        return result
     cache_result = None
     if (
         cached
@@ -1073,9 +1175,18 @@ def extract_fields(
             result["ai_reason"] = "input_limit"
             if tokens <= settings.RESUME_AI_MAX_INPUT_TOKENS:
                 for _attempt in range(min(2, settings.RESUME_AI_MAX_ATTEMPTS)):
+                    if not permission_current():
+                        result["ai_reason"] = "permission_revoked"
+                        break
                     usage_id = reserve(tokens) if reserve else None
                     if not usage_id:
                         result["ai_reason"] = "budget_or_rate_limit"
+                        break
+                    if not permission_current():
+                        # Keep the reservation conservatively charged; do not send data.
+                        result["ai_reason"] = "permission_revoked"
+                        if record:
+                            record(usage_id, None, "permission_revoked", 0)
                         break
                     result["ai_attempts"] += 1
                     response = None
@@ -1084,6 +1195,14 @@ def extract_fields(
                         response = (provider or resume_provider()).generate(
                             INSTRUCTIONS, payload, schema, "resume_fields"
                         )
+                        if not permission_current():
+                            # An in-flight request cannot be recalled. Account for its usage,
+                            # discard its values, and prevent subsequent requests.
+                            result["ai_reason"] = "permission_revoked"
+                            if record:
+                                record(usage_id, response, "permission_revoked",
+                                       int((time.monotonic() - call_started) * 1000))
+                            break
                         result, rejected = validate_ai(response.data, payload, result, unresolved)
                         result["ai_reason"] = "validated" if not rejected else "partial_validation"
                         if record:

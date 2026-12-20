@@ -21,3 +21,18 @@ def api_target(baseline):
     if not re.fullmatch(r"[a-z][a-z0-9-]{1,62}", role["gateway_upstream"]):
         raise ValueError("Unsafe active API upstream")
     return name
+
+
+def frontend_target(baseline):
+    role = baseline.get("active_frontend")
+    if role is None:
+        return "enter-mumbai-test-frontend-candidate-release-1"
+    name = role["name"]
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{1,127}", name):
+        raise ValueError("Unsafe active frontend target")
+    matches = [row for row in baseline["containers"] if row["name"].lstrip("/") == name]
+    if len(matches) != 1 or matches[0]["image_id"] != role["image_id"]:
+        raise ValueError("Active frontend does not match reviewed pin")
+    if not re.fullmatch(r"[a-z][a-z0-9-]{1,62}", role["gateway_upstream"]):
+        raise ValueError("Unsafe active frontend upstream")
+    return name

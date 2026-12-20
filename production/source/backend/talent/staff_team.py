@@ -18,8 +18,16 @@ from django.urls import path
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_GET, require_http_methods
 
+from .account_recovery import recovery_quarantined
 from .account_security import AccountEmailDeliveryError, _send_account_email
-from .models import AccountActionToken, StaffMembership
+from .models import (
+    AccountActionToken,
+    CandidateProfile,
+    DeletedAccountTombstone,
+    DeletionRequest,
+    StaffMembership,
+    UserRole,
+)
 from .staff_sections import ALL_PERMISSIONS, SECTION_LABELS, SECTION_PERMISSIONS
 
 ROLE_GROUPS = {"admin": "ENTER Workspace Admin", "member": "ENTER Workspace Member"}
@@ -87,6 +95,50 @@ class AssignmentFields(forms.Form):
         return values
 
 
+def existing_invitation_account(actor, email, *, for_update=False):
+    """Resolve a manual invitation without replacing a candidate's account or credentials."""
+    if recovery_quarantined():
+        raise forms.ValidationError("Team invitations are unavailable during account recovery.")
+    matches = User.objects.filter(Q(email__iexact=email) | Q(username__iexact=email))
+    if for_update:
+        matches = matches.select_for_update()
+    matches = list(matches.order_by("pk")[:2])
+    if not matches:
+        return None
+    if len(matches) != 1 or matches[0].email.lower() != email:
+        raise forms.ValidationError(
+            "This email conflicts with an existing account. Contact a Superadmin."
+        )
+    user = matches[0]
+    if user.pk == actor.pk or user.is_superuser:
+        raise forms.ValidationError("This account cannot be added through a team invitation.")
+    identity = {"subject_user_id": user.pk, "subject_joined_at": user.date_joined}
+    if (
+        DeletionRequest.objects.filter(**identity).exists()
+        or DeletedAccountTombstone.objects.filter(**identity).exists()
+    ):
+        raise forms.ValidationError("This account is unavailable for a team invitation.")
+    membership = StaffMembership.objects.filter(user=user).first()
+    if membership:
+        if membership.role != "member" or user.is_active:
+            raise forms.ValidationError("This account is already on the team. Use Access or Edit.")
+        if not actor.is_superuser:
+            raise forms.ValidationError("Only a Superadmin can invite a deleted team member again.")
+        return user
+    if not user.is_active:
+        raise forms.ValidationError("This account is inactive. Contact a Superadmin.")
+    if user.is_staff or user.groups.exists() or user.user_permissions.exists():
+        if not (actor.is_superuser and user.is_staff):
+            raise forms.ValidationError("Only a Superadmin can invite an existing staff account.")
+        return user
+    if not (
+        UserRole.objects.filter(user=user, role="candidate").exists()
+        or CandidateProfile.objects.filter(user=user).exists()
+    ):
+        raise forms.ValidationError("This email belongs to another account. Contact a Superadmin.")
+    return user
+
+
 class AddMemberForm(forms.Form):
     full_name = forms.CharField(max_length=150, label="Name")
     email = forms.EmailField(label="Email")
@@ -94,6 +146,7 @@ class AddMemberForm(forms.Form):
 
     def __init__(self, *args, actor, **kwargs):
         super().__init__(*args, **kwargs)
+        self.actor = actor
         if not actor.is_superuser:
             self.fields.pop("role")
         for name, field in self.fields.items():
@@ -103,8 +156,7 @@ class AddMemberForm(forms.Form):
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
-        if User.objects.filter(Q(email__iexact=email) | Q(username__iexact=email)).exists():
-            raise forms.ValidationError("An account already uses this email.")
+        existing_invitation_account(self.actor, email)
         return email
 
 
@@ -138,7 +190,7 @@ class ExistingStaffForm(AssignmentFields):
 
 
 @transaction.atomic
-def assign_role(actor, user, role, assigned_by, active=True):
+def assign_role(actor, user, role, assigned_by, active=True, *, sections=None):
     """The only role mutation path; re-check locks and authority on every write."""
     actor = User.objects.select_for_update().get(pk=actor.pk)
     if not is_team_admin(actor):
@@ -149,6 +201,16 @@ def assign_role(actor, user, role, assigned_by, active=True):
         raise PermissionDenied("You cannot change your own access or a Superadmin account.")
     if role not in ROLE_GROUPS:
         raise PermissionDenied
+    if sections is not None:
+        if (
+            role != "member"
+            or not isinstance(sections, (list, tuple))
+            or not all(
+                isinstance(section, str) and section in SECTION_LABELS for section in sections
+            )
+        ):
+            raise forms.ValidationError("Choose valid Member sections.")
+        sections = list(dict.fromkeys(sections))
     if not actor.is_superuser:
         if (
             role != "member"
@@ -172,7 +234,10 @@ def assign_role(actor, user, role, assigned_by, active=True):
         ALL_PERMISSIONS
         if role == "admin"
         else set().union(
-            *(SECTION_PERMISSIONS.get(section, set()) for section in (old.sections if old else []))
+            *(
+                SECTION_PERMISSIONS.get(section, set())
+                for section in (sections if sections is not None else old.sections if old else [])
+            )
         )
     )
     permissions = Permission.objects.filter(
@@ -190,9 +255,12 @@ def assign_role(actor, user, role, assigned_by, active=True):
         active = user.is_active
     user.is_active = active
     user.save(update_fields=["is_staff", "is_active"])
+    membership_defaults = {"role": role, "assigned_by": assigned_by}
+    if sections is not None:
+        membership_defaults["sections"] = sections
     membership, _ = StaffMembership.objects.update_or_create(
         user=user,
-        defaults={"role": role, "assigned_by": assigned_by},
+        defaults=membership_defaults,
     )
     LogEntry.objects.log_actions(
         user_id=actor.pk,
@@ -335,12 +403,19 @@ def install_team(site):
                 try:
                     with transaction.atomic():
                         if action == "add":
-                            user = User.objects.create_user(
-                                username=values["email"],
-                                email=values["email"],
-                                first_name=values["full_name"],
-                                password=secrets.token_urlsafe(48),
+                            actor = User.objects.select_for_update().get(pk=request.user.pk)
+                            if not is_team_admin(actor):
+                                raise PermissionDenied
+                            user = existing_invitation_account(
+                                actor, values["email"], for_update=True
                             )
+                            if user is None:
+                                user = User.objects.create_user(
+                                    username=values["email"],
+                                    email=values["email"],
+                                    first_name=values["full_name"],
+                                    password=secrets.token_urlsafe(48),
+                                )
                         elif action == "assign":
                             user = values["user"]
                         else:
@@ -364,6 +439,11 @@ def install_team(site):
                                 if action == "access"
                                 else values.get("is_active", True)
                             ),
+                            sections=(
+                                ["candidates"]
+                                if action == "add" and values.get("role", "member") == "member"
+                                else None
+                            ),
                         )
                         if action == "add":
                             _send_account_email(
@@ -375,6 +455,7 @@ def install_team(site):
                                 "Choose your password using the link below. Then sign in at "
                                 + request.build_absolute_uri("/workspace/"),
                                 settings.PASSWORD_RESET_TOKEN_TTL_SECONDS,
+                                html_template="emails/team_invitation.html",
                             )
                         if action == "edit":
                             user.first_name = values["full_name"]
