@@ -524,3 +524,27 @@ and rollback files: `/var/lib/enter-job-publishing-20261220-r1/`; public receipt
 previous baseline: `history/enter-job-publishing-20261220-r1/`. See
 `job-publishing-20261220/REVIEW.md` for workflow and local preview details. Future
 work must use this source/baseline rather than replaying an older release helper.
+
+
+## Duplicate job warning — 20 December 2026
+
+Release `enter-job-duplicates-20261220-r1` is live on Mumbai from canonical source
+`1cf1478a0ae90bc1559b56e7c029ecadbd5e5515`. Publishing compares normalized job title,
+location and work mode with the original catalog and admin postings, including draft,
+live and closed snapshots, excluding the posting being edited. A match pauses
+publication without saving changes, retains the form, and displays matching jobs.
+An administrator may explicitly choose **Publish as a separate opening** after review.
+Changed content or matches and expired confirmations require a new review.
+
+Production verification passed 640 backend tests (8 existing skips), 699 frontend
+tests, lint, build and all 387 asset references. Tests include concurrent publication,
+confirmation expiry and permissions. Fresh backup/readback/isolated restore, exact
+pre/post drift and read-only live warning rendering passed. Browser verification
+confirmed the updated live editor. No production job POST was submitted for testing.
+
+All 54 original source jobs, 63 Career applications, 3,812 Opportunity applications
+and 3,017 candidate ownership links were verified unchanged. There were no existing
+admin-managed posting rows at activation. No migrations, sample jobs or emails were
+created. Frontend, workers, all original services, rollback images and Sydney recovery
+data remain unchanged. Evidence: `/var/lib/enter-job-duplicates-20261220-r1/`;
+public receipts: `history/enter-job-duplicates-20261220-r1/`.

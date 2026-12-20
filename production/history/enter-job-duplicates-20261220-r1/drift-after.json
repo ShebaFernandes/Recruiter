@@ -1,0 +1,17 @@
+{
+  "healthy": true,
+  "images": true,
+  "frontend": true,
+  "backend": true,
+  "catalog": true,
+  "compose": true,
+  "gateway": true,
+  "backup": true,
+  "active_api_gateway_routes": true,
+  "active_api_resources_and_health": true,
+  "actual_monitoring_configuration": true,
+  "standby_api_preserved_and_healthy": true,
+  "resume_worker": true,
+  "job_alert_worker": true,
+  "mounted_job_health_helper": true
+}
