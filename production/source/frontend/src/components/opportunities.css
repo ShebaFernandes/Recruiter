@@ -1707,3 +1707,7 @@
 .opportunities-page .opp-match-prompt h2,.opportunities-page .opp-match-prompt p { max-width:600px; margin-left:auto; margin-right:auto; }
 .opportunities-page .opp-match-prompt .opp-network-button { min-width:160px; max-width:100%; margin:16px auto 0; }
 @media(max-width:600px) { .opportunities-page .opp-match-prompt { padding:18px 4px 4px; } }
+
+.opp-preview-notice{position:relative;padding:14px 24px;margin:0;background:#edf3ee;color:#263c30;font:14px/1.6 Arial,sans-serif;z-index:80}.opp-preview-notice a{color:inherit;text-decoration:underline;margin-left:16px}
+
+.opp-preview-label{display:block;font:12px/1.5 Arial,sans-serif;color:#56685a;margin-bottom:12px;flex-basis:100%}

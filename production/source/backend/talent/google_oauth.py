@@ -2,6 +2,7 @@
 
 import hashlib
 import logging
+import re
 import secrets
 from datetime import timedelta
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -83,14 +84,24 @@ def destination(value):
     if not isinstance(value, str) or not value.startswith("/") or value.startswith("//"):
         return "/"
     url = urlsplit(value)
-    if url.scheme or url.netloc or url.fragment or url.path != "/opportunities":
+    match = re.fullmatch(r"/opportunities/([a-z0-9-]+)/?", url.path)
+    if url.scheme or url.netloc or url.fragment or (url.path != "/opportunities" and not match):
         return "/"
     query = parse_qs(url.query, keep_blank_values=True)
     if set(query) - {"role", "apply"} or any(len(v) != 1 for v in query.values()):
         return "/"
-    role = query.get("role", [None])[0]
+    path_role = match[1] if match else None
+    if path_role == "head-of-ai":
+        path_role = "head-of-ai-document-legal-ai"
+    role = query.get("role", [path_role])[0]
+    if path_role and role != path_role:
+        return "/"
+    known = role in OPPORTUNITY_IDS if role else True
+    if not known and re.fullmatch(r"job-[a-z0-9-]+-[a-f0-9]{12}", role or ""):
+        from .models import OpportunityPosting
+        known = OpportunityPosting.objects.filter(reference=role, state="published").exists()
     apply = query.get("apply", [None])[0]
-    if (role is not None and role not in OPPORTUNITY_IDS) or (
+    if (role is not None and not known) or (
         apply is not None and (apply != "1" or not role)
     ):
         return "/"

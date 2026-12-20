@@ -43,7 +43,6 @@ from .candidate_admin_filters import (
     applied_filter_chips,
 )
 from .contact_fields import display_lpa
-from .opportunity_views import OPPORTUNITY_IDS
 from .serializers import CandidateProfileSerializer
 from .staff_sections import candidate_scope
 
@@ -1478,9 +1477,9 @@ class InternalAdmin(TechnicalAdmin):
 # Opportunity listings are a published source catalog, not a mutable DB model.
 # Reuse a generated, test-verified display map; never synthesize titles from candidate data.
 def catalog_title(reference):
-    from .opportunity_catalog import OPPORTUNITY_TITLES
+    from .opportunity_catalog import opportunity_title
 
-    return OPPORTUNITY_TITLES.get(reference, reference)
+    return opportunity_title(reference)
 
 
 def install_workspace(site):
@@ -1527,6 +1526,7 @@ def install_workspace(site):
 
     @require_GET
     def opportunities(request):
+        from .candidate_discovery import catalog
         if not permitted(request, models.OpportunityApplication):
             raise PermissionDenied
         return TemplateResponse(
@@ -1535,7 +1535,7 @@ def install_workspace(site):
             {
                 **site.each_context(request),
                 "title": "Opportunities (published catalog)",
-                "rows": [(i, catalog_title(i)) for i in OPPORTUNITY_IDS],
+                "rows": [(row["id"], row["title"]) for row in catalog()],
             },
         )
 

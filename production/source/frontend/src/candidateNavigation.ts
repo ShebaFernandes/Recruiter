@@ -1,11 +1,12 @@
 import { opportunityIdFromPath } from './opportunityRoutes'
 import { api } from './api'
+import { isManagedOpportunityId } from './publishedOpportunities'
 import { opportunityIds } from './opportunityIds'
 import type { Candidate, User } from './types'
 
 export type CandidateTab = 'profile' | 'opportunities'
 const landingKey = 'enter-candidate-landing'
-const roleExists = (id: string) => opportunityIds.some(role => role === id)
+const roleExists = (id: string) => (opportunityIds.some(role => role === id) || isManagedOpportunityId(id))
 
 // Only public opportunity identifiers and UI intent are accepted; never an arbitrary return URL.
 export function safeCandidateDestination(value: string | null | undefined) {

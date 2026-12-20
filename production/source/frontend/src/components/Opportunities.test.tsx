@@ -6,6 +6,7 @@ import { api } from '../api'
 import type { Candidate } from '../types'
 
 beforeEach(()=>{
+ vi.spyOn(api, 'publishedOpportunities').mockResolvedValue({jobs:[]})
  window.history.replaceState({}, '', '/opportunities')
  vi.spyOn(window,'scrollTo').mockImplementation(()=>{})
  vi.spyOn(api,'candidateRoleWatch').mockResolvedValue({enabled:false,channel:'email',alerts:[]})

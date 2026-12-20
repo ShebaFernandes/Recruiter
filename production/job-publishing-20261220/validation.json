@@ -1,0 +1,28 @@
+{
+  "status": "prepared-not-deployed",
+  "backend_full_passed": 624,
+  "backend_existing_skips": 8,
+  "frontend_full_passed": 699,
+  "focused_publishing_login_and_filter_passed": 145,
+  "ruff_changed_service_and_tests": "PASS",
+  "frontend_lint": "PASS",
+  "typescript": "PASS",
+  "production_build": "PASS",
+  "built_asset_references": 387,
+  "missing_assets": 0,
+  "source_gate": "PASS",
+  "migration_model_check": "PASS",
+  "production_drift_unchanged": "PASS",
+  "original_54_catalog_and_contract_files": "byte-identical-to-main",
+  "migration": "0082 creates only two new tables",
+  "browser_local_workflow": [
+    "save private draft",
+    "preview actual website layout",
+    "publish local sample",
+    "browse and filter local listing",
+    "close local sample",
+    "verify original catalog count 54"
+  ],
+  "production_writes": false,
+  "emails_sent": 0
+}

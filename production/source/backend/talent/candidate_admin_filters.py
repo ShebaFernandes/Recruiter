@@ -121,8 +121,8 @@ class CandidateFilterForm(forms.Form):
             queryset = queryset.filter(submitted_at__date__lte=data["sheet_date_to"])
         if data["sheet_job"]:
             from .models import OpportunityApplication
-            from .opportunity_catalog import OPPORTUNITY_TITLES
-            references = [key for key, title in OPPORTUNITY_TITLES.items()
+            from .opportunity_catalog import all_opportunity_titles
+            references = [key for key, title in all_opportunity_titles().items()
                           if data["sheet_job"].casefold() in title.casefold()]
             queryset = queryset.filter(pk__in=OpportunityApplication.objects.filter(
                 opportunity_id__in=references).values("candidate_id"))
@@ -151,10 +151,10 @@ class CandidateFilterForm(forms.Form):
             queryset = queryset.filter(notice_period_days=int(data["notice"]))
         if data["role_term"]:
             from .models import OpportunityApplication
-            from .opportunity_catalog import OPPORTUNITY_TITLES
+            from .opportunity_catalog import all_opportunity_titles
 
             term = data["role_term"]
-            references = [key for key, title in OPPORTUNITY_TITLES.items()
+            references = [key for key, title in all_opportunity_titles().items()
                           if term.casefold() in title.casefold()]
             applicants = OpportunityApplication.objects.filter(
                 opportunity_id__in=references

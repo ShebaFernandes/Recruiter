@@ -159,12 +159,12 @@ def filter_roles(queryset, group, specialty=""):
     if pattern is None:
         return queryset.none()
     from .models import OpportunityApplication
-    from .opportunity_catalog import OPPORTUNITY_TITLES
+    from .opportunity_catalog import all_opportunity_titles
 
     def evidence(pattern):
         # PostgreSQL uses \m/\M for word boundaries; Python uses \b.
         compiled = re.compile(pattern.replace(r"\m", r"\b").replace(r"\M", r"\b"), re.I)
-        jobs = [key for key, title in OPPORTUNITY_TITLES.items() if compiled.search(title)]
+        jobs = [key for key, title in all_opportunity_titles().items() if compiled.search(title)]
         applicants = OpportunityApplication.objects.filter(opportunity_id__in=jobs).values(
             "candidate_id"
         )

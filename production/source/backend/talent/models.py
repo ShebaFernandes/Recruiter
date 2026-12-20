@@ -1005,3 +1005,33 @@ class ResumeServiceRequest(models.Model):
     privacy_sha256 = models.CharField(max_length=64)
     followup_queued_at = models.DateTimeField(null=True, blank=True)
     received_at = models.DateTimeField(auto_now_add=True)
+
+
+class OpportunityPosting(models.Model):
+    """Admin-authored additions; source-catalog IDs and application rows are never rewritten."""
+
+    reference = models.SlugField(max_length=100, unique=True, editable=False)
+    draft = models.JSONField(default=dict)
+    published = models.JSONField(null=True, blank=True)
+    state = models.CharField(
+        max_length=12,
+        default="draft",
+        choices=[("draft", "Draft"), ("published", "Published"), ("closed", "Closed")],
+    )
+    version = models.PositiveIntegerField(default=1)
+    updated_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    published_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-updated_at", "-pk"]
+
+
+class OpportunityPublicationEvent(models.Model):
+    posting = models.ForeignKey(OpportunityPosting, on_delete=models.PROTECT, related_name="events")
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
+    action = models.CharField(max_length=16)
+    version = models.PositiveIntegerField()
+    payload = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)

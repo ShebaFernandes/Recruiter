@@ -115,6 +115,8 @@ async function request<T>(path: string, options: RequestInit = {}, binary = fals
 }
 
 export const api = {
+  publishedOpportunities: () => request<unknown>('/opportunities/published/', {credentials: 'omit', cache: 'no-store'}),
+  previewOpportunity: (reference: string) => request<{job: unknown; preview: boolean}>(`/opportunities/preview/${encodeURIComponent(reference)}/`),
   googleConfig: () => request<{ enabled: boolean; simple_signup?: boolean; signup_notice?: { text: string; version: string; challenge: string; terms_url: string; privacy_url: string } }>('/auth/google/config/', { cache: 'no-store' }),
   googleStart: (next = '/', notice?: { challenge: string; version: string }) => request<{ url: string }>('/auth/google/start/', { method: 'POST', body: JSON.stringify({ next, notice_challenge: notice?.challenge, notice_version: notice?.version }) }),
   googlePending: () => request<{ stage: 'signup' | 'link' | 'confirm_link'; email: string; full_name: string; signup_available?: boolean; account_issue?: {code:string;detail:string}|null }>('/auth/google/pending/', { cache: 'no-store' }),

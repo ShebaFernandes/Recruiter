@@ -8,7 +8,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import connection
 
-from .candidate_discovery import catalog
+from .candidate_discovery import source_catalog as catalog
 
 
 def check_job_alerts(real_delivery=False):

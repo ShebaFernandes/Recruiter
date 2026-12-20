@@ -110,3 +110,11 @@ urlpatterns += [
     path("candidate/role-watch/", candidate_discovery.role_watch),
     path("candidate/job-alerts/unsubscribe/", job_alert_unsubscribe.unsubscribe),
 ]
+
+
+from . import job_publishing
+
+urlpatterns += [
+    path("opportunities/published/", job_publishing.public_jobs),
+    path("opportunities/preview/<slug:reference>/", job_publishing.preview_job),
+]

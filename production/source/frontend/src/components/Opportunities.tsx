@@ -15,6 +15,7 @@ import EnterLogo from './EnterLogo'
 import './opportunities.css'
 import { matchesOpportunityExperience, opportunityLocations } from './opportunityFilters'
 
+import { readPublishedJobs, isManagedOpportunityId, type PublicOpportunity } from '../publishedOpportunities'
 import { roles as catalogRoles } from './opportunityRoles'
 import publicationManifest from '../../catalog/opportunity-publication.json'
 import { approvedPublicOpportunityIds } from '../publicationContract'
@@ -69,7 +70,7 @@ function mixedOpportunityOrder<T>(items: T[]): T[] {
  }
  return mixed
 }
-const roles = mixedOpportunityOrder(approvedRoles)
+const originalRoles = mixedOpportunityOrder(approvedRoles)
 const opportunityCompanies = ["Nurix", "CRED", "MobiKwik", "Nanonets", "CoinDCX", "Navi", "MPL", "Shiprocket", "Dream11", "Truefoundry", "Kindred Group", "Curefit", "Practo", "Arintra", "Orange Health", "Zepto", "District", "Spiny", "CoinSwitch", "Pagarbook", "HackerEarth", "JustAnswer", "Shield", "Mindtickle", "CommerceIQ", "Satsure", "SpiceJet", "Signeasy", "Locus", "SpotOn", "Parspec", "Sentisum", "WazirX"]
 const directions = [
  { id:'zero', title:'Build from zero', subtitle:'Founding & 0→1', icon:Rocket },
@@ -78,7 +79,8 @@ const directions = [
  { id:'ai', title:'Frontier AI', subtitle:'AI & research', icon:BrainCircuit },
 ]
 
-function industry(role: (typeof roles)[number]) {
+function industry(role: PublicOpportunity) {
+ if (role.industry) return role.industry
  // Use explicit role titles; do not infer an employer sector from skills or candidate requirements.
  if (/healthtech/i.test(role.title)) return 'Healthcare & Healthtech'
  if (/AI.*strateg|strateg.*AI/i.test(role.title)) return 'AI Strategy'
@@ -91,7 +93,7 @@ function industry(role: (typeof roles)[number]) {
 function filterLocations(value: string) {
  return [...new Set(opportunityLocations(value).filter(place => place !== 'Remote').map(place => /^(Delhi|Gurugram|Gurgaon|Noida)$/i.test(place) ? 'Delhi/NCR' : place))]
 }
-type Opportunity = (typeof roles)[number]
+type Opportunity = PublicOpportunity
 function OpportunityFacts({ role }: { role: Opportunity }) {
  return <div className="opp-inline-facts" aria-label="Role details">
   <span><MapPin size={14} aria-hidden="true" />{role.location || 'Location not specified'}</span>
@@ -100,6 +102,36 @@ function OpportunityFacts({ role }: { role: Opportunity }) {
  </div>
 }
 export default function Opportunities({loggedIn, onLogin, embedded = false, onDetailClose, applicationDetails = false}: {loggedIn:boolean;onLogin:()=>void;embedded?:boolean;onDetailClose?:()=>void;applicationDetails?:boolean}) {
+ const [roles, setRoles] = useState<PublicOpportunity[]>(originalRoles)
+ const [jobsError, setJobsError] = useState('')
+ const [jobsLoaded, setJobsLoaded] = useState(false)
+ const [previewReference] = useState(() => new URLSearchParams(window.location.search).get('preview-job'))
+ const previewMode = Boolean(previewReference)
+ const jobsAdminUrl = import.meta.env.DEV && ['127.0.0.1', 'localhost'].includes(window.location.hostname)
+  ? 'http://127.0.0.1:8010/admin/jobs/' : '/admin/jobs/'
+ useEffect(() => {
+  let active = true
+  async function loadJobs() {
+   try {
+    if (previewReference) {
+     if (!isManagedOpportunityId(previewReference)) throw new Error('Invalid preview')
+     const response = await api.previewOpportunity(previewReference)
+     if (!response.preview) throw new Error('Preview unavailable')
+     const preview = readPublishedJobs({jobs: [response.job]})
+     if (preview[0].id !== previewReference) throw new Error('Invalid preview')
+     if (active) setRoles([...originalRoles, ...preview])
+    } else {
+     const additions = readPublishedJobs(await api.publishedOpportunities())
+     if (active) setRoles(mixedOpportunityOrder([...approvedRoles, ...additions]))
+    }
+   } catch {
+    if (active) setJobsError(previewReference ? 'This private preview is unavailable. Sign in to admin and open it again.' : 'Newly published jobs could not be loaded. Please refresh to try again. Existing listings are still available.')
+   } finally { if (active) setJobsLoaded(true) }
+  }
+  void loadJobs()
+  return () => { active = false }
+ }, [previewReference])
+
  useEffect(() => {
   const id = opportunityIdFromPath(window.location.pathname)
   if (!id || window.location.pathname === opportunityPath(id)) return
@@ -296,7 +328,7 @@ export default function Opportunities({loggedIn, onLogin, embedded = false, onDe
  }
  async function apply(){
    sessionStorage.removeItem('enter-talent-network-entry')
-   if (!role || applicationDetails || applicationResults[role.id]?.success) return
+   if (!role || previewMode || applicationDetails || applicationResults[role.id]?.success) return
    const id = role.id
    if (!loggedIn) { sessionStorage.setItem('enter-opportunity-intent', id); sessionStorage.setItem('enter-opportunity-action', 'apply'); const url = new URL(window.location.href); url.searchParams.set('role', id); url.searchParams.set('apply', '1'); window.history.replaceState({}, '', url.pathname + url.search); onLogin(); return }
    setApplying(true)
@@ -304,7 +336,7 @@ export default function Opportunities({loggedIn, onLogin, embedded = false, onDe
 
 
  if (networkFlow && loggedIn) return <OpportunityApplication talentNetwork embedded={embedded} role={{id:'talent-network',title:'ENTER Talent Network'}} onBack={()=>{setNetworkFlow(false);sessionStorage.removeItem('enter-feature-intent');sessionStorage.removeItem('enter-talent-network-entry');sessionStorage.removeItem('enter-application-return-role')}}/>
- if (role && applying && loggedIn) return <OpportunityApplication embedded={embedded} key={role.id} role={role} onBack={() => { setApplying(false); setSelected(null); sessionStorage.removeItem('enter-application-return-role'); sessionStorage.removeItem('enter-opportunity-intent'); sessionStorage.removeItem('enter-opportunity-action'); const url = new URL(window.location.href); url.searchParams.delete('role'); url.searchParams.delete('apply'); url.searchParams.delete('fresh_resume'); window.history.replaceState({}, '', url.pathname + url.search); window.scrollTo(0, 0) }} />
+ if (role && applying && loggedIn && !previewMode) return <OpportunityApplication embedded={embedded} key={role.id} role={role} onBack={() => { setApplying(false); setSelected(null); sessionStorage.removeItem('enter-application-return-role'); sessionStorage.removeItem('enter-opportunity-intent'); sessionStorage.removeItem('enter-opportunity-action'); const url = new URL(window.location.href); url.searchParams.delete('role'); url.searchParams.delete('apply'); url.searchParams.delete('fresh_resume'); window.history.replaceState({}, '', url.pathname + url.search); window.scrollTo(0, 0) }} />
  function closeDetails() {
    setSelected(null); setApplying(false)
    sessionStorage.removeItem('enter-opportunity-intent'); sessionStorage.removeItem('enter-opportunity-action')
@@ -322,6 +354,9 @@ export default function Opportunities({loggedIn, onLogin, embedded = false, onDe
    </fieldset>
  }
  return <main className={`opportunities-page opp-directory-redesign${role ? ' has-opportunity-panel' : ''}`}>
+ {previewMode && <aside className="opp-preview-notice" role="status">Private draft preview · This job is not being published here. Applications are disabled. <a href={jobsAdminUrl}>Back to jobs</a></aside>}
+ {jobsError && <p role="alert" className="opp-preview-notice">{jobsError}</p>}
+ {jobsLoaded && selected && !role && !jobsError && <p role="status" className="opp-preview-notice">This job is unavailable or closed. You can explore other opportunities below.</p>}
  <div className="opp-background" inert={Boolean(role) || Boolean(resumeGuide)}>
  <header className="opp-header"><a href={PUBLIC_HOME} onClick={navigateSmoothly} aria-label="Enter home"><EnterLogo /></a><nav><a className="opp-back-home" href={PUBLIC_HOME} onClick={navigateSmoothly}>Back to enter <LogOut size={16}/></a></nav></header>
  <div className="opp-browse"><section className="opp-hero"><p className="opp-eyebrow">OPPORTUNITIES</p><h1>Find something worth building next.</h1><p>Explore opportunities across Engineering, AI &amp; ML, Founding, Product, Design, Leadership and Business.</p><div className="opp-tools"><Search className="opp-search-icon" size={21} aria-hidden="true" /><input id="opp-role-search" type="search" autoComplete="off" aria-label="Search opportunities" placeholder="Search by role, skills or location" value={search} onChange={event => setSearch(event.target.value)} /><button type="button" className="opp-search-button" onClick={() => document.getElementById('opp-role-search')?.focus()}>Search</button></div>
@@ -364,6 +399,6 @@ export default function Opportunities({loggedIn, onLogin, embedded = false, onDe
  {resumeGuide && <div ref={resumeGuideRef} className="opp-resume-guide" role="dialog" aria-modal="true" aria-label={resumeGuide === 'notify' ? 'Get matching job updates' : 'Upgrade your resume'}><section><button className="opp-guide-close" aria-label="Close resume guide" onClick={() => setResumeGuide(null)}><X size={18}/></button>{resumeGuide === 'notify' ? <><Bell size={24} aria-hidden="true"/><h2>Find jobs that fit your CV.</h2><p>Upload your CV to your candidate profile so we can understand your skills and experience and help you discover matching jobs.</p><p className="opp-guide-note">Sign in securely to upload your CV. After uploading your CV, enable email alerts here for new matching jobs.</p><button className="opp-network-button" onClick={() => {setResumeGuide(null);if(resumeReady){void toggleWatch()}else featureEntry('notify')}}>{resumeReady?'Enable matching-job emails':'Continue to upload CV'}</button></> : null}<button className="opp-text-action" onClick={() => setResumeGuide(null)}>Back to opportunities</button></section></div>}
 
  {role && <div className="opp-modal-backdrop" onClick={closeDetails} aria-hidden="true" />}
- {role && <div className="opp-dialog-stage" onClick={event => { if (event.target === event.currentTarget) closeDetails() }}><div ref={panelRef} tabIndex={-1} className="opp-detail-layout" role="dialog" aria-modal="true" aria-label="Job description"><div className="opp-detail-toolbar"><button type="button" className="opp-panel-close" aria-label="Close job description" onClick={()=>{setSelected(null);setApplying(false);sessionStorage.removeItem('enter-opportunity-intent'); sessionStorage.removeItem('enter-opportunity-action');onDetailClose?.()}}><X size={20}/></button></div><section ref={descriptionRef} tabIndex={-1} className={`opp-detail${applicationDetails ? ' is-application-details' : ''}`} aria-label="Full job description"><div className="opp-detail-heading"><h2 className="opp-detail-title">{role.title}</h2><button className="opp-apply" hidden={applying || applicationDetails} disabled={applicationResults[role.id]?.success} onClick={() => void apply()}>{applicationResults[role.id]?.success ? 'Already applied' : 'Apply now'}</button></div><dl className="enter-job-overview">{[["Compensation",role.salary||"Not specified"],["Location",role.location||"Not specified"],["Experience",role.experience||"Not specified"],["Work mode",role.mode||"Not specified"]].filter(([label,value])=>label !== "Work mode" || value !== "Not specified").map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><h2>The role</h2>{'description' in role ? <p>{role.description}</p> : <p className="opp-detail-note">The available role details are listed below. Join the Talent Network to discuss the opportunity with our team.</p>}<h2>Non-negotiables</h2><div className="opp-tags">{role.skills.map(skill=><span key={skill}>{skill}</span>)}</div>{'standout' in role && <><h2>What will make you stand out</h2><p>{role.standout}</p><h2>{'mismatchHeading' in role ? role.mismatchHeading : 'What’s not working in this search'}</h2><p>{role.mismatch}</p><h2>Interviews are likely to go deep on</h2><div className="opp-tags">{role.interviews?.map(skill=><span key={skill}>{skill}</span>)}</div></>}{'expect' in role && Boolean(role.expect?.length) && <><h2>Expect to discuss</h2><ul className="opp-discussion">{role.expect?.map(topic => <li key={topic}>{role.id === "ml-engineer-voice-ai" && topic.includes(": ") ? <><strong>{topic.split(": ")[0]}:</strong> {topic.slice(topic.indexOf(": ") + 2)}</> : topic}</li>)}</ul></>}{'techEnvironment' in role && Boolean(role.techEnvironment?.length) && <><h2>Tech environment</h2><div className="opp-tags">{role.techEnvironment?.map(item => <span key={item}>{item}</span>)}</div></>}{applicationDetails && <p className="opp-application-result" role="status">Application submitted</p>}{applicationResults[role.id] && applicationResults[role.id].message !== "Already applied" && <p className="opp-application-result" role={applicationResults[role.id].success ? 'status' : 'alert'}>{applicationResults[role.id].message}</p>}</section></div></div>}
+ {role && <div className="opp-dialog-stage" onClick={event => { if (event.target === event.currentTarget) closeDetails() }}><div ref={panelRef} tabIndex={-1} className="opp-detail-layout" role="dialog" aria-modal="true" aria-label="Job description"><div className="opp-detail-toolbar"><button type="button" className="opp-panel-close" aria-label="Close job description" onClick={()=>{setSelected(null);setApplying(false);sessionStorage.removeItem('enter-opportunity-intent'); sessionStorage.removeItem('enter-opportunity-action');onDetailClose?.()}}><X size={20}/></button></div><section ref={descriptionRef} tabIndex={-1} className={`opp-detail${applicationDetails ? ' is-application-details' : ''}`} aria-label="Full job description">{previewMode && <p className="opp-preview-label">Private draft preview</p>}<div className="opp-detail-heading"><h2 className="opp-detail-title">{role.title}</h2><button className="opp-apply" hidden={applying || applicationDetails} disabled={previewMode || applicationResults[role.id]?.success} onClick={() => void apply()}>{applicationResults[role.id]?.success ? 'Already applied' : 'Apply now'}</button></div><dl className="enter-job-overview">{[["Compensation",role.salary||"Not specified"],["Location",role.location||"Not specified"],["Experience",role.experience||"Not specified"],["Work mode",role.mode||"Not specified"]].filter(([label,value])=>label !== "Work mode" || value !== "Not specified").map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><h2>The role</h2>{'description' in role ? <p>{role.description}</p> : <p className="opp-detail-note">The available role details are listed below. Join the Talent Network to discuss the opportunity with our team.</p>}<h2>Non-negotiables</h2><div className="opp-tags">{role.skills.map(skill=><span key={skill}>{skill}</span>)}</div>{'standout' in role && <><h2>What will make you stand out</h2><p>{role.standout}</p><h2>{'mismatchHeading' in role ? role.mismatchHeading : 'What’s not working in this search'}</h2><p>{role.mismatch}</p><h2>Interviews are likely to go deep on</h2><div className="opp-tags">{role.interviews?.map(skill=><span key={skill}>{skill}</span>)}</div></>}{'expect' in role && Boolean(role.expect?.length) && <><h2>Expect to discuss</h2><ul className="opp-discussion">{role.expect?.map(topic => <li key={topic}>{role.id === "ml-engineer-voice-ai" && topic.includes(": ") ? <><strong>{topic.split(": ")[0]}:</strong> {topic.slice(topic.indexOf(": ") + 2)}</> : topic}</li>)}</ul></>}{'techEnvironment' in role && Boolean(role.techEnvironment?.length) && <><h2>Tech environment</h2><div className="opp-tags">{role.techEnvironment?.map(item => <span key={item}>{item}</span>)}</div></>}{applicationDetails && <p className="opp-application-result" role="status">Application submitted</p>}{applicationResults[role.id] && applicationResults[role.id].message !== "Already applied" && <p className="opp-application-result" role={applicationResults[role.id].success ? 'status' : 'alert'}>{applicationResults[role.id].message}</p>}</section></div></div>}
  </main>
 }

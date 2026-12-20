@@ -480,3 +480,7 @@ are preserved. Evidence and original configuration:
 `/var/lib/enter-manual-onboarding-20261220-r3/`; public receipts and prior baseline
 are in `history/enter-manual-onboarding-20261220-r3/`. Future deployments must
 start from this source/baseline rather than restoring an older active route.
+
+## Prepared: admin job publishing — 20 December 2026
+
+Not deployed. `codex/admin-job-publishing` adds structured draft/preview/publish/close controls at `/admin/jobs/` (and the existing staff workspace entrance), restricted to Admins and Superadmins. Published additions use the exact existing Opportunities card, filters and job-description popup. Draft edits are isolated from published content; private preview disables applications. The original 54 jobs, stable references, publication/restoration contracts and applications remain intact. Migration 0082 creates only two new tables. Candidate application validation, login return links, discovery and admin filters accept new published references; closing retains application history. No publisher email, worker scan/replay or deletion action is added. See `job-publishing-20261220/REVIEW.md` for design, verification, isolated local preview and activation requirements. The live baseline remains the deployed manual-onboarding release until separately authorized activation.

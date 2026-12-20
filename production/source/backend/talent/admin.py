@@ -890,6 +890,10 @@ from .staff_team import install_team  # noqa: E402
 
 install_team(admin.site)
 
+from .job_publishing import install_job_publishing  # noqa: E402
+
+install_job_publishing(admin.site)
+
 from .staff_sections import install_section_guards  # noqa: E402
 
 install_section_guards(admin.site)

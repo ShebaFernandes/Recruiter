@@ -1,0 +1,9 @@
+{% extends "admin/base_site.html" %}{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/enter/jobs.css' %}">{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<div class="job-workspace"><div class="job-heading"><div><h1>Jobs</h1><p>Create a draft, preview it on the website, then publish when it’s ready.</p></div><a class="job-primary" href="{% url 'admin:enter_job_add' %}">+ Add job</a></div>
+<section class="job-card"><h2>Your jobs</h2><table><thead><tr><th>Job</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>
+{% for item in postings %}<tr><td><a href="{% url 'admin:enter_job_edit' item.row.reference %}">{{ item.title }}</a></td><td><span class="job-state">{{ item.row.get_state_display }}</span></td><td>{{ item.row.updated_at|date:"d M Y, H:i" }}</td><td><a href="{% url 'admin:enter_job_edit' item.row.reference %}">Edit job →</a></td></tr>{% empty %}<tr><td colspan="4" class="job-empty">Your first job starts here. Drafts are private until you publish them.</td></tr>{% endfor %}</tbody></table></section>
+<details class="job-card"><summary>{{ original_jobs|length }} existing published jobs — preserved</summary><p>These existing listings and their application links are unchanged. New jobs are managed above.</p><ul>{% for job in original_jobs %}<li>{{ job.title }}</li>{% endfor %}</ul></details></div>
+{% endblock %}

@@ -51,6 +51,20 @@ OPPORTUNITY_TITLES = {
 }
 
 # Use the same reviewed publication snapshot as applications, matching and job alerts.
-from .candidate_discovery import catalog  # noqa: E402
+from .candidate_discovery import source_catalog  # noqa: E402
 
-OPPORTUNITY_TITLES.update({role['id']: role['title'] for role in catalog()})
+OPPORTUNITY_TITLES.update({role['id']: role['title'] for role in source_catalog()})
+
+
+def opportunity_title(reference):
+    if reference in OPPORTUNITY_TITLES:
+        return OPPORTUNITY_TITLES[reference]
+    from .models import OpportunityPosting
+    row = OpportunityPosting.objects.filter(reference=reference).first()
+    return (row.published or row.draft).get("title", reference) if row else reference
+
+
+def all_opportunity_titles():
+    from .models import OpportunityPosting
+    return {**OPPORTUNITY_TITLES, **{row.reference: row.published["title"] for row in
+            OpportunityPosting.objects.filter(published__isnull=False)}}

@@ -14,8 +14,13 @@ from .models import CandidateProfile
 from .permissions import IsCandidate
 
 
-def catalog():
+def source_catalog():
     return json.loads((Path(__file__).parent / "data/public_opportunities.json").read_text())
+
+
+def catalog():
+    from .job_publishing import published_additions
+    return source_catalog() + published_additions()
 
 
 ALIASES = {
