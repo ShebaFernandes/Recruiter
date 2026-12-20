@@ -1,0 +1,10 @@
+{
+  "source_revision": "fa8a38cf52b53c146ce3172cf87b7980121184a3",
+  "api_image": "sha256:a40164e66a1dc1139f33dd2b09b1684533b23ece5e8daeea22d320359c3defbb",
+  "frontend_image": "sha256:20f76e02d2f1715523117fd71c961451976e9238adca3a113e4768b4b56d5fd2",
+  "frontend_builder": "sha256:e1070d0981897a5820789b4a5f56b58f228abc3dc0cdc1f671353355a6343508",
+  "api_runtime_inventory_sha256": "fb0ea850cc93eeb46c7c0dc4ba124a6cb53b5129afa0c0cc86debf643d201240",
+  "runtime_packages_unchanged": true,
+  "expected_frontend_files": 977,
+  "retained_previous_assets": true
+}

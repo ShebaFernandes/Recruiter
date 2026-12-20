@@ -481,6 +481,46 @@ are preserved. Evidence and original configuration:
 are in `history/enter-manual-onboarding-20261220-r3/`. Future deployments must
 start from this source/baseline rather than restoring an older active route.
 
-## Prepared: admin job publishing — 20 December 2026
+## Admin job publishing — 20 December 2026
 
-Not deployed. `codex/admin-job-publishing` adds structured draft/preview/publish/close controls at `/admin/jobs/` (and the existing staff workspace entrance), restricted to Admins and Superadmins. Published additions use the exact existing Opportunities card, filters and job-description popup. Draft edits are isolated from published content; private preview disables applications. The original 54 jobs, stable references, publication/restoration contracts and applications remain intact. Migration 0082 creates only two new tables. Candidate application validation, login return links, discovery and admin filters accept new published references; closing retains application history. No publisher email, worker scan/replay or deletion action is added. See `job-publishing-20261220/REVIEW.md` for design, verification, isolated local preview and activation requirements. The live baseline remains the deployed manual-onboarding release until separately authorized activation.
+Deployed `enter-job-publishing-20261220-r1` from reviewed source
+`fa8a38cf52b53c146ce3172cf87b7980121184a3`. Active API is
+`enter-mumbai-test-backend-job-publishing-1`, image
+`sha256:a40164e66a1dc1139f33dd2b09b1684533b23ece5e8daeea22d320359c3defbb`;
+active frontend is `enter-mumbai-test-frontend-job-publishing-1`, image
+`sha256:20f76e02d2f1715523117fd71c961451976e9238adca3a113e4768b4b56d5fd2`.
+
+Admins and Superadmins can use Jobs → Add job → Save draft → Save & preview →
+Publish. Structured fields follow the supplied job-description format. Published
+additions use the existing Opportunities cards, filters, detail popup and application
+flow. Draft edits leave the published snapshot unchanged; private preview disables
+applications. Close removes a job from browsing while retaining its ID, audit history
+and applications. Members' Candidates-only access remains unchanged. No publisher
+mail, worker scan/replay, source-job republishing or deletion action was introduced.
+
+Migration 0082 created only the two posting/audit tables (plus ordinary Django
+migration/permission metadata); no existing business table or record was changed.
+All 54 original source records/IDs and frontend publication/restoration contracts
+remain byte-identical. Pre/post activation fingerprints verified every one of the
+63 existing Career applications and 3,812 Opportunity applications, and all 3,017
+candidate ownership links. Zero jobs were created or published by deployment, and
+zero emails were sent. Candidate/account data, worker images/settings, the 28 held
+notifications, backups and Sydney recovery data were preserved.
+
+Final standard production verification passed 624 backend tests (8 existing skips),
+699 frontend tests, lint, build and all 387 asset references. Exact drift and fresh
+encrypted backup/readback/isolated restore passed before activation. Canonical
+source, full API/frontend runtime configuration, unchanged installed packages,
+nginx/security config and assets were checked before one warm gateway handover.
+Previous frontend assets remain available for already open sessions. Private GET-only
+editor/permission acceptance, public HTTPS/index/catalog, application preservation,
+all original container identities and final independent drift passed after activation.
+The live Add job form and 54-job Opportunities page were verified in the browser
+without submitting any job or invitation.
+
+All original services and rollback images/configuration are retained. Do not reverse
+data-bearing 0082 on rollback. Complete evidence, private application fingerprints
+and rollback files: `/var/lib/enter-job-publishing-20261220-r1/`; public receipts and
+previous baseline: `history/enter-job-publishing-20261220-r1/`. See
+`job-publishing-20261220/REVIEW.md` for workflow and local preview details. Future
+work must use this source/baseline rather than replaying an older release helper.

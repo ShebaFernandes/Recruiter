@@ -1,5 +1,5 @@
 {
-  "status": "prepared-not-deployed",
+  "status": "deployed-and-verified",
   "backend_full_passed": 624,
   "backend_existing_skips": 8,
   "frontend_full_passed": 699,
@@ -23,6 +23,18 @@
     "close local sample",
     "verify original catalog count 54"
   ],
-  "production_writes": false,
-  "emails_sent": 0
+  "production_writes": true,
+  "emails_sent": 0,
+  "release": "enter-job-publishing-20261220-r1",
+  "source_revision": "fa8a38cf52b53c146ce3172cf87b7980121184a3",
+  "production_write_scope": [
+    "additive migration 0082",
+    "guarded API/frontend service and gateway handover"
+  ],
+  "existing_career_applications_preserved": 63,
+  "existing_opportunity_applications_preserved": 3812,
+  "existing_candidate_ownership_links_preserved": 3017,
+  "live_editor_get_verified": true,
+  "live_public_original_job_count": 54,
+  "production_job_posts": 0
 }

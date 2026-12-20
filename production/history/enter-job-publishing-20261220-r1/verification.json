@@ -1,0 +1,16 @@
+{
+  "status": "deployed-and-verified",
+  "source_revision": "fa8a38cf52b53c146ce3172cf87b7980121184a3",
+  "api_image": "sha256:a40164e66a1dc1139f33dd2b09b1684533b23ece5e8daeea22d320359c3defbb",
+  "frontend_image": "sha256:20f76e02d2f1715523117fd71c961451976e9238adca3a113e4768b4b56d5fd2",
+  "original_source_jobs": 54,
+  "existing_career_applications_preserved": 63,
+  "existing_opportunity_applications_preserved": 3812,
+  "existing_candidate_ownerships_preserved": 3017,
+  "migration": "0082_admin_job_publication",
+  "prior_services_and_workers_retained": true,
+  "jobs_published_by_deployment": 0,
+  "emails_sent": 0,
+  "public_health": "PASS",
+  "verified_at_utc": "2026-12-20T08:25:57.081375+00:00"
+}

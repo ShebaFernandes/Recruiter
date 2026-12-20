@@ -1,0 +1,8 @@
+{
+  "migration": "0082_admin_job_publication",
+  "operations": [
+    "CreateModel OpportunityPosting",
+    "CreateModel OpportunityPublicationEvent"
+  ],
+  "existing_business_tables_modified": false
+}
