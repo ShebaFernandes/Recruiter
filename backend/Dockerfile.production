@@ -1,18 +1,5 @@
-# Preserve the pinned OS/runtime; apply only hash-verified compatible security patches.
-FROM sha256:545dffc5a55ef6442afb3403b77842134eac7dbc45af17c478dca0c9ab2e6409 AS security-runtime
-USER root
-# Security-only updates within Alpine 3.24; preserve the pinned OS/base.
-RUN apk add --no-cache --upgrade \
-      busybox=1.37.0-r32 busybox-binsh=1.37.0-r32 ssl_client=1.37.0-r32 \
-      krb5-libs=1.22.3-r0 libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 \
-      libexpat=2.11.0-r0 sqlite-libs=3.54.1-r0 zlib=1.4-r0
-COPY production/security-runtime-requirements.txt /tmp/enter-security-requirements.txt
-RUN uv pip install --python /opt/venv/bin/python --no-deps --require-hashes --no-cache \
-      -r /tmp/enter-security-requirements.txt \
-    && uv pip check --python /opt/venv/bin/python \
-    && python -c "import importlib.metadata as m; assert m.version('Django') == '5.2.20'; assert m.version('filelock') == '4.3.0'" \
-    && rm /tmp/enter-security-requirements.txt \
-    && rm -f /usr/local/bin/uv /usr/local/bin/uvx
+# Preserve the exact reviewed runtime already deployed in Mumbai; no package resolution.
+FROM sha256:d60a993de85ed63c12a016168e9e2d1845aa18469b56799805b237d8df6694a6 AS security-runtime
 USER nobody:nogroup
 
 FROM security-runtime AS verify

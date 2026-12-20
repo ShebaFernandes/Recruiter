@@ -1,7 +1,7 @@
 """Approved API-only handover. Holds the deployment lock; preserves all prior services/data."""
 import copy,fcntl,hashlib,json,os,shutil,subprocess,sys,time,urllib.request
 from pathlib import Path
-P=Path('/var/lib/enter-manual-onboarding-20261220-r1')
+P=Path('/var/lib/enter-manual-onboarding-20261220-r2')
 SRC=P/'source'
 sys.path.insert(0,str(SRC/'production/acceptance'))
 from api_baseline_contract import active_checks,role_pin
@@ -101,10 +101,14 @@ def main():
  assert '"backup": "PASS"' in journal and '"restore": "PASS"' in journal,'fresh backup receipt missing'
  print('FRESH_BACKUP_AND_RESTORE_PASS',flush=True)
  safety()
- build=['docker','build','--memory=1073741824','--cpu-quota=100000','-f','backend/Dockerfile.production','-t','enter-backend:manual-invitations-20261220-r1','.']
+ build=['docker','build','--memory=1073741824','--cpu-quota=100000','-f','backend/Dockerfile.production','-t','enter-backend:manual-invitations-20261220-r2','.']
  with (P/'build.log').open('w') as log:subprocess.run(build,cwd=SRC,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=1200)
- image=json.loads(out(['docker','image','inspect','enter-backend:manual-invitations-20261220-r1']))[0]['Id']
- save('built-image.json',{'image_id':image,'source_revision':REV})
+ image=json.loads(out(['docker','image','inspect','enter-backend:manual-invitations-20261220-r2']))[0]['Id']
+ runtime_code="import importlib.metadata as m,json,subprocess,hashlib; v={'packages':sorted((d.metadata['Name'],d.version) for d in m.distributions()),'apk':subprocess.check_output(['apk','info','-vv'],text=True)}; print(hashlib.sha256(json.dumps(v,sort_keys=True).encode()).hexdigest())"
+ old_runtime=out(['docker','exec',OLD,'python','-c',runtime_code])
+ new_runtime=out(['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL','--memory','268435456','--entrypoint','python',image,'-c',runtime_code])
+ assert old_runtime==new_runtime,'runtime package inventory changed'
+ save('built-image.json',{'image_id':image,'source_revision':REV,'runtime_packages_unchanged':True,'runtime_inventory_sha256':old_runtime})
  print('CANONICAL_IMAGE_BUILT',image,flush=True)
  document=json.loads(before_c)
  assert SERVICE not in document['services']
@@ -149,7 +153,7 @@ def main():
   after['manual_onboarding_rollback_api']=copy.deepcopy(BEFORE['active_api'])
   after['compose_sha256']=sha(proposed_c);after['gateway_sha256']=sha(proposed_g)
   after['manual_onboarding_release']={'source_revision':REV,'previous_application_source_revision':BEFORE['source_revision'],'candidate_profiles_preserved':True,'automatic_grants':0,'invitation_submissions':0,'emails_sent':0,'frontend_and_workers_unchanged':True,'migrations_run':False,'evidence_directory':str(P)}
-  after['release']='enter-manual-onboarding-20261220-r1'
+  after['release']='enter-manual-onboarding-20261220-r2'
   # Record the expected state before traffic mutation, never adopt observed drift.
   save('expected-after.json',after)
   validate_gateway(proposed_g);safety();save('drift-immediately-before.json',verify(BEFORE))
