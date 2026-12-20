@@ -1,0 +1,11 @@
+<div class="job-field{% if wide %} job-field-wide{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="job-required" aria-hidden="true">*</span>{% endif %}</label>
+  {{ field.errors }}
+  {% if field.field.widget.input_type == 'select' %}
+  <div class="job-select-control">
+    {{ field }}
+    <span class="job-select-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  {% else %}{{ field }}{% endif %}
+  {% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+</div>

@@ -1,8 +1,49 @@
 {% extends "admin/base_site.html" %}{% load static %}
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/enter/jobs.css' %}">{% endblock %}
 {% block content_title %}{% endblock %}
-{% block content %}<div class="job-workspace"><a class="job-back" href="{% url 'admin:enter_jobs' %}">← All jobs</a><div class="job-heading"><div><h1>{{ title }}</h1><p>{% if posting.state == 'published' %}This job is live. Save draft keeps the live version unchanged; Publish updates it.{% else %}Drafts stay private. Preview uses the same cards and job popup as Opportunities.{% endif %}</p></div>{% if posting %}<span class="job-state">{{ posting.get_state_display }}</span>{% endif %}</div>
-<form method="post" class="job-edit-form">{% csrf_token %}{{ form.version }}{{ form.non_field_errors }}
-<section class="job-card"><h2>Job details</h2><div class="job-fields">{% for field in form.visible_fields %}<div class="job-field{% if field.name == 'description' or field.name == 'skills' or field.name == 'standout' or field.name == 'mismatch' or field.name == 'interviews' or field.name == 'expect' or field.name == 'techEnvironment' %} job-field-wide{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span aria-label="required">*</span>{% endif %}</label>{{ field.errors }}{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>{% endfor %}</div></section>
-<div class="job-save-bar"><div><button name="intent" value="save">Save draft</button><button name="intent" value="preview">Save &amp; preview</button></div><div>{% if posting.state == 'published' %}<button class="job-close" name="intent" value="close">Close job</button>{% endif %}<button class="job-primary" name="intent" value="publish">{% if posting.state == 'published' %}Publish changes{% else %}Publish job{% endif %}</button></div></div>
-<p class="job-note">Only Publish makes this job visible on Opportunities. Closing a job keeps its application history. Publishing does not send emails.</p></form></div>{% endblock %}
+{% block content %}
+<div class="job-workspace job-editor">
+  <a class="job-back" href="{% url 'admin:enter_jobs' %}">← All jobs</a>
+  <header class="job-heading">
+    <div><span class="job-eyebrow">JOB PUBLISHING</span><h1>{{ title }}</h1><p>{% if posting.state == 'published' %}Your job is live. Draft edits stay private until you publish changes.{% else %}Write the role, preview the page, then publish when you’re ready.{% endif %}</p></div>
+    <span class="job-state job-state-{{ posting.state|default:'draft' }}"><span aria-hidden="true"></span>{% if posting %}{{ posting.get_state_display }}{% else %}Draft{% endif %}</span>
+  </header>
+  <form method="post" class="job-edit-form">
+    {% csrf_token %}{{ form.version }}{{ form.non_field_errors }}
+    <section class="job-card" aria-labelledby="job-basics-heading">
+      <div class="job-section-heading"><span class="job-section-number" aria-hidden="true">01</span><div><h2 id="job-basics-heading">Job details</h2><p>The essentials candidates see first.</p></div></div>
+      <div class="job-fields job-fields-basics">
+        {% include 'admin/enter/job_field.html' with field=form.title wide=True %}
+        {% include 'admin/enter/job_field.html' with field=form.salary %}
+        {% include 'admin/enter/job_field.html' with field=form.location %}
+        {% include 'admin/enter/job_field.html' with field=form.experience %}
+        {% include 'admin/enter/job_field.html' with field=form.mode %}
+        {% include 'admin/enter/job_field.html' with field=form.category %}
+        {% include 'admin/enter/job_field.html' with field=form.industry %}
+      </div>
+    </section>
+    <section class="job-card" aria-labelledby="job-description-heading">
+      <div class="job-section-heading"><span class="job-section-number" aria-hidden="true">02</span><div><h2 id="job-description-heading">About the role</h2><p>A clear picture of the work and who will thrive in it.</p></div></div>
+      <div class="job-fields">
+        {% include 'admin/enter/job_field.html' with field=form.description wide=True %}
+        {% include 'admin/enter/job_field.html' with field=form.skills wide=True %}
+        {% include 'admin/enter/job_field.html' with field=form.standout %}
+        {% include 'admin/enter/job_field.html' with field=form.mismatch %}
+      </div>
+    </section>
+    <section class="job-card" aria-labelledby="job-interviews-heading">
+      <div class="job-section-heading"><span class="job-section-number" aria-hidden="true">03</span><div><h2 id="job-interviews-heading">Interview expectations</h2><p>Help candidates prepare for the conversation.</p></div></div>
+      <div class="job-fields">
+        {% include 'admin/enter/job_field.html' with field=form.interviews wide=True %}
+        {% include 'admin/enter/job_field.html' with field=form.expect wide=True %}
+        {% include 'admin/enter/job_field.html' with field=form.techEnvironment wide=True %}
+      </div>
+    </section>
+    <div class="job-save-bar">
+      <div><button class="job-save-draft" name="intent" value="save">Save draft</button><button class="job-preview-button" name="intent" value="preview"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>Save &amp; preview</button></div>
+      <div>{% if posting.state == 'published' %}<button class="job-close" name="intent" value="close">Close job</button>{% endif %}<button class="job-primary" name="intent" value="publish">{% if posting.state == 'published' %}Publish changes{% else %}Publish job{% endif %}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+    <p class="job-note">Only Publish makes this job visible on Opportunities. Closing keeps its applications. Publishing does not send emails.</p>
+  </form>
+</div>
+{% endblock %}

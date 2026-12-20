@@ -1,5 +1,5 @@
 {
-  "review_reference": "admin-job-publishing-20261220-reviewed-local",
+  "review_reference": "admin-job-publishing-ui-polish-20261220",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52e325f5f204eacc01cd2f215818860c6758f023e0a082528f68214440fb2b86",
@@ -354,7 +354,7 @@
     "backend/talent/static/admin/enter/role_chips.css": "d9ea41a5c8b3c03c60c6163292c1f4161e1fde893fe63e9fb01f8df1ce45179d",
     "backend/talent/static/admin/enter/website_analytics.js": "c123d8830c7415b0a0cff69d94818820e6b2477cf915a2fb381177fa7b895afd",
     "backend/talent/static/admin/enter/website_analytics.css": "5253fd223e9748fe8ae139fcb6154fc7993380d20dd12de86e1ac207078cb238",
-    "backend/talent/static/admin/enter/jobs.css": "82ed3cc55a45fc3d8366ef3fcee9ff24846bab3c280add554e13ea2c5c7d384f",
+    "backend/talent/static/admin/enter/jobs.css": "2a4111a3f29d6b071b19c4a35f3fb614e01d345ca4622262359e68e17ebd84f2",
     "backend/talent/static/admin/enter/column_filters.js": "0e2e1aba6ad2e1d139d905e26f21ef6fda5c2d47885f2d2bb721b22cebda7487",
     "backend/talent/management/commands/enforce_candidate_retention.py": "9873a8d0cc807e0348329b3592dad5a89ba1698ab5c1882844bfc7ca6886210a",
     "backend/talent/management/commands/reprocess_career_history.py": "3298b41a69724986d9e8c2cbb7876704493f126dc3b3e7993a551ab00fca3bb9",
@@ -411,10 +411,11 @@
     "backend/templates/admin/enter/top_navigation.html": "430c16051099d1aafd870d66ff2b79eda5c10780d661486e7ecc2847444cf0c1",
     "backend/templates/admin/enter/role_chips.html": "49cccfe051f8e643be46ed85c07addf6952716280bcb51d77554e510ac992dc3",
     "backend/templates/admin/enter/resume_field_review.html": "b218838d7287af6eec554d1b5229178aa641277e6dc87310a3dc4a7a193d91e4",
+    "backend/templates/admin/enter/job_field.html": "5beb2b47f0749f73c210479898e5d5728f57a39ec3891fa50aded6ad7131215d",
     "backend/templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22",
     "backend/templates/admin/enter/resume_row.html": "87549b7f422d97afe700bd691f55ab6effc4c023f691dd67000d186ce9685b1a",
     "backend/templates/admin/enter/resume_actions.html": "532766eee1dab18c38b074e5aa859ca97466dca68678ac4eb6867ef5956fe663",
-    "backend/templates/admin/enter/job_editor.html": "997f6ea3ef4407998001273fed4dacc59843c35e0a61e2d50fcb4d0715bcc31e",
+    "backend/templates/admin/enter/job_editor.html": "429624edb156d7ed539cffdd5918781577fc16ea978b9c1f5de90b98a07f9a58",
     "backend/templates/admin/enter/change_form.html": "47db5f0a3daac01a37784b3175aa3d91ec8151317da952ef46d9431df8ec5670",
     "backend/templates/admin/enter/candidate_resumes_panel.html": "55235ab90b67ba6b26a95646b913fcdbca49be11d3a19b20eacd0db690c291fe",
     "backend/templates/admin/enter/resume_styles.html": "94f882286c8a519463fb877d6cf02a38f0f40bf24ede3efb369990553745e176",
