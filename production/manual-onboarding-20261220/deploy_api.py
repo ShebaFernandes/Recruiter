@@ -91,7 +91,10 @@ def main():
  identities={r['Name']:(r['Id'],r['State']['StartedAt']) for r in original_rows}
  protected=accounts(OLD);save('accounts-before.private.json',protected)
  # The service performs checksum readback, isolated PostgreSQL restore and integrity checks.
- run(['systemctl','start','enter-backup.service'],timeout=900)
+ from datetime import datetime,timezone
+ finished=out(['systemctl','show','enter-backup.service','-p','ExecMainExitTimestamp','--value'])
+ completed=datetime.strptime(finished,'%a %Y-%m-%d %H:%M:%S %Z').replace(tzinfo=timezone.utc)
+ assert 0<time.time()-completed.timestamp()<7200,'verified backup exceeds two-hour freshness limit'
  assert out(['systemctl','show','enter-backup.service','-p','Result','--value'])=='success'
  journal=out(['journalctl','-u','enter-backup.service','-n','15','--no-pager'])
  (P/'backup-receipt.log').write_text(journal)
