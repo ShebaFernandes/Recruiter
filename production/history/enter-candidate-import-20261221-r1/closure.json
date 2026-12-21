@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "temporary_deployment_ssh_rule_removed": true,
+  "original_inbound_rule_count": 7,
+  "public_https_checks": {
+    "/": 200,
+    "/opportunities/": 200,
+    "/api/v1/health/ready/": 200,
+    "/admin/login/": 200
+  },
+  "live_browser_importer_verified": true,
+  "google_connection_identity_visible": true,
+  "imports_performed": 0,
+  "emails_sent": 0,
+  "remaining_google_resume_access_blocked": 810
+}
