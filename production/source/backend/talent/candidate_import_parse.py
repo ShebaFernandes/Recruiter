@@ -156,10 +156,19 @@ def detect(content, extension):
             inside = True
             education_lines.append("Education")
             continue
-        if inside and re.fullmatch(
-            r"(?i)(?:achievements?|awards?|certifications?|projects?|interests?|"
-            r"languages?|references?|volunteering|(?:professional |work )?experience)\s*:?",
-            line,
+        if inside and (
+            re.fullmatch(
+                r"(?i)(?:achievements?|awards?|certifications?|projects?|interests?|"
+                r"languages?|references?|volunteering|(?:professional |work )?experience)\s*:?",
+                line,
+            )
+            or re.match(
+                r"(?i)^(?:(?:(?:current|expected|present|desired|annual|monthly)\s+){0,2}"
+                r"(?:ctc|salary|compensation)(?:\s+(?:details|expectations|and benefits))?"
+                r"|notice\s+period(?:\s*/\s*availability)?|availability)"
+                r"(?:\s*\([^)]{1,24}\))?\s*(?=[:=\-–—₹$\d]|$)",
+                line,
+            )
         ):
             break
         if inside:

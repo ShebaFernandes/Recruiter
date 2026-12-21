@@ -443,3 +443,121 @@ def test_natural_job_history_maps_career_fields_without_colon_labels(client, own
     assert profile.education and profile.summary
     assert profile.current_salary_lpa is None and profile.expected_salary_lpa is None
     assert profile.notice_period_days is None
+
+
+@pytest.mark.parametrize('extension', ['.pdf', '.docx'])
+@pytest.mark.parametrize('boundary', [
+    'Current CTC: 18 LPA',
+    'Expected CTC (LPA): 24',
+    'CTC 18 LPA',
+    'Current salary: 1800000',
+    'Expected salary - 24 LPA',
+    'Annual compensation: 1800000',
+    'Compensation and benefits',
+    'Notice period: 30 days',
+    'NOTICE PERIOD - 30 days',
+    'Notice period/Availability: Immediate',
+    'Availability: Immediately',
+])
+def test_education_stops_before_compensation_and_notice_details(extension, boundary):
+    from talent.candidate_import_parse import detect
+
+    lines = [
+        'Avery Testwood', 'avery@example.test',
+        'SKILLS', 'Python, Django, SQL',
+        'EDUCATION', 'Bachelor of Technology in Computer Science',
+        'Example Institute of Technology | 2016 - 2020',
+        boundary, 'Unrelated trailing details must not become education.',
+    ]
+    content = io.BytesIO()
+    if extension == '.pdf':
+        from reportlab.pdfgen import canvas
+        document = canvas.Canvas(content)
+        for i, line in enumerate(lines):
+            document.drawString(40, 800 - i * 22, line)
+        document.save()
+    else:
+        from docx import Document
+        document = Document()
+        for line in lines:
+            document.add_paragraph(line)
+        document.save(content)
+    data = detect(content.getvalue(), extension)
+    assert 'Bachelor of Technology' in data['education']
+    assert 'Example Institute' in data['education']
+    assert boundary not in data['education']
+    assert 'Unrelated trailing' not in data['education']
+
+
+def test_salary_and_notice_after_education_remain_in_their_own_fields():
+    from docx import Document
+    from talent.candidate_import_parse import detect
+
+    document = Document()
+    for line in [
+        'Avery Testwood', 'avery@example.test', 'SKILLS', 'Python, SQL',
+        'EDUCATION', 'Bachelor of Technology in Computer Science',
+        'Example Institute of Technology | 2016 - 2020',
+        'Current CTC: 18 LPA', 'Expected CTC: 24 LPA', 'Notice period: 30 days',
+    ]:
+        document.add_paragraph(line)
+    content = io.BytesIO()
+    document.save(content)
+    data = detect(content.getvalue(), '.docx')
+    assert data['current_ctc'] == '18 LPA'
+    assert data['expected_ctc'] == '24 LPA'
+    assert data['notice'] == '30 days'
+    assert 'CTC' not in data['education'] and '30 days' not in data['education']
+
+
+def test_education_keeps_degree_and_institution_with_compensation_in_their_names():
+    from docx import Document
+    from talent.candidate_import_parse import detect
+
+    document = Document()
+    for line in [
+        'Avery Testwood', 'avery@example.test', 'SKILLS', 'Python, SQL',
+        'EDUCATION', 'Bachelor of Business Administration',
+        'Salary Management Institute | 2016 - 2020',
+        'Compensation structures thesis, awarded distinction.',
+    ]:
+        document.add_paragraph(line)
+    content = io.BytesIO()
+    document.save(content)
+    education = detect(content.getvalue(), '.docx')['education']
+    assert 'Salary Management Institute' in education
+    assert 'Compensation structures thesis' in education
+
+
+def test_corrected_education_persists_without_mixing_salary_or_notice(client, owner):
+    from docx import Document
+
+    document = Document()
+    for line in [
+        'Avery Testwood', 'avery.education@example.test', 'SKILLS', 'Python, SQL',
+        'EDUCATION', 'Bachelor of Technology in Computer Science',
+        'Example Institute of Technology | 2016 - 2020',
+        'Current CTC: 18 LPA', 'Expected CTC: 24 LPA', 'Notice period: 30 days',
+    ]:
+        document.add_paragraph(line)
+    content = io.BytesIO()
+    document.save(content)
+    client.force_login(owner)
+    target, urls = create_batch(client)
+    with patch('django.core.mail.message.EmailMessage.send', side_effect=AssertionError('No mail')):
+        row = stage(owner, target, SimpleUploadedFile('education.docx', content.getvalue()))
+        assert 'CTC' not in importer.value(row, 'education')
+        target.confirmed_at = timezone.now()
+        target.save()
+        with patch.object(importer, 'scan_enquiry_upload'):
+            result = importer.import_one(owner, target.pk)
+    profile = CandidateProfile.objects.get(pk=result.candidate_id)
+    assert result.state == 'imported'
+    assert 'Example Institute' in ' '.join(profile.education)
+    assert 'CTC' not in ' '.join(profile.education)
+    assert 'Notice' not in ' '.join(profile.education)
+    assert profile.current_salary_lpa == 18
+    assert profile.expected_salary_lpa == 24
+    assert profile.notice_period_days == 30
+    assert not CareerApplication.objects.exists()
+    assert not OpportunityApplication.objects.exists()
