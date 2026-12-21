@@ -124,7 +124,11 @@ def same_originals(ids,names):
 def main():
  os.umask(0o077)
  lock=open('/run/lock/enter-candidate-deploy.lock','a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
- assert not (P/'attempt.json').exists(),'Inspect prior attempt before retry'
+ if (P/'attempt.json').exists():
+  assert sys.argv[1:]==['--resume-test-fixture'], 'Inspect prior attempt before retry'
+  assert (P/'rollback-verification.json').exists() and not (P/'expected-after.json').exists()
+  assert not (P/'attempt-before-fixture-fix.json').exists()
+  (P/'attempt.json').rename(P/'attempt-before-fixture-fix.json')
  save('attempt.json',{'source_revision':REV,'started_at':time.time()})
  safety();save('drift-before.json',verify(BEFORE));public();save('backup-verification.json',backup_receipt())
  before_c=C.read_bytes();before_g=G.read_bytes()
