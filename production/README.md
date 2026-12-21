@@ -603,3 +603,35 @@ attempt stopped before schema/traffic changes and verified the old baseline; its
 evidence is retained. Complete release/rollback evidence:
 `/var/lib/enter-candidate-import-20261221-r1/`; public receipts:
 `history/enter-candidate-import-20261221-r1/`.
+
+## Imported Education field boundary — 21 December 2026
+
+Deployed `enter-import-education-20261221-r1` from canonical application source
+`f848286e4955640342ec181a80a4b9d9d5a199ad`. Active API is
+`enter-mumbai-test-backend-import-education-1`, image
+`sha256:d07072941e6424384252d5ae9476e1eec2ac5a588ba9797a45793005d040dd3a`.
+The importer stops Education at clearly labelled salary/CTC/compensation or
+notice-period/availability details while preserving those separate fields.
+Academic prose and institution names containing related words remain supported.
+Existing profiles, applications, resumes and old import previews are not rewritten;
+the fix applies when preparing a new upload/import preview.
+
+Validation: 721 backend tests passed (8 existing skips), 699 frontend tests, Ruff,
+lint, canonical build and 387 asset references. Fresh verified backup, exact drift,
+runtime parity, source hashes, read-only synthetic subprocess checks and final
+independent drift passed. A fresh live PDF upload through the real scanner/private
+preview path showed only degree/institute/dates in Education and separate salary
+and notice values. The test remained unconfirmed/unimported; it created no profile
+or application and sent no emails. All 3,017 pre-existing profiles, 63 Career
+applications, 3,816 Opportunity applications and the existing preview passed
+post-test preservation comparison. Frontend, both workers, Google credential mount,
+54 original jobs, old APIs and other runtime settings remain unchanged. No migrations
+or historical reprocessing ran.
+
+The first acceptance attempt stopped before traffic activation because its fixture
+needed a PDF-generation package absent from production. The corrected controller
+(`a8b97eff`) builds a minimal synthetic DOCX with the standard library, without
+adding runtime dependencies. Canonical application source/image are unchanged by
+that controller correction. Complete evidence and rollback state:
+`/var/lib/enter-import-education-20261221-r1/`; public receipts:
+`history/enter-import-education-20261221-r1/`.

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-21T07:36:04.535815+00:00",
+  "checks": {
+    "active_api_healthy": true,
+    "exact_image_ids": true,
+    "all_public_files": true,
+    "all_backend_files": true,
+    "all_catalog_records": true,
+    "resume_worker_image_and_source": true,
+    "job_alert_worker_image_source_and_limits": true,
+    "active_api_gateway_routes": true,
+    "active_api_resources_and_health": true,
+    "actual_monitoring_configuration": true,
+    "standby_api_preserved_and_healthy": true,
+    "compose_configuration": true,
+    "workspace_gateway": true,
+    "backup_verifier": true
+  },
+  "compose_sha256": "f352f02e321fc61a29aa354e62002afa0739dca4b276849d0ae30f46bfbb0cb2",
+  "production_writes": false
+}

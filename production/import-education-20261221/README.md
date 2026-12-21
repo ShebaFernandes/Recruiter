@@ -1,4 +1,4 @@
-# Import Education boundary fix — prepared
+# Import Education boundary fix — deployed 21 December 2026
 
 Based on production main `13e25e41`. The only application change is the bounded
 PDF/DOCX importer parser: Education ends at a clearly labelled CTC, salary,
@@ -25,3 +25,8 @@ The unchanged Christmas modal scroll assertion failed once in the first frontend
 run, then passed in isolation and in the full rerun; no frontend source was changed.
 Exact pre-deployment production drift passed. The supplied synthetic PDF was also
 parsed locally with clean Education and unchanged 18/24 LPA and 30-day values.
+
+
+## Verified deployment
+
+Release `enter-import-education-20261221-r1` is live from canonical source `f848286e4955640342ec181a80a4b9d9d5a199ad`; the dependency-free acceptance controller correction is `a8b97eff`. The same synthetic PDF passed a fresh live scan/extraction preview with clean Education and separate salary/notice fields. No import was confirmed and no profile/application or email was created. All existing protected rows, including the original preview, passed post-test preservation checks. Final independent drift passed. Both workers, frontend, Google mount and migrations remain unchanged. Public receipts are retained in `../history/enter-import-education-20261221-r1/`.

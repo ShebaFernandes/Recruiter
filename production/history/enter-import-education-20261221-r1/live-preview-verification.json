@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "backend_tests_passed": 721,
+  "existing_backend_skips": 8,
+  "frontend_tests_passed": 699,
+  "built_asset_references": 387,
+  "missing_assets": 0,
+  "live_pdf_preview_scanned": true,
+  "live_education_excludes_salary_and_notice": true,
+  "salary_and_notice_separate": true,
+  "all_preexisting_protected_rows_preserved_after_test": true,
+  "new_preview_batches": 1,
+  "new_preview_rows": 1,
+  "new_candidate_profiles": 0,
+  "new_applications": 0,
+  "emails_sent": 0,
+  "frontend_and_workers_unchanged": true,
+  "google_credential_mount_preserved": true,
+  "migrations_run": false
+}
