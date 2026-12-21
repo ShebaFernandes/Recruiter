@@ -36,7 +36,7 @@ def test_sheet_edits_persist_with_audit_and_resume_links(settings, model):
     url = reverse(f'admin:talent_{model}_changelist')
     response = client.get(url)
     assert response.status_code == 200
-    assert response.context['cl'].list_per_page == 50
+    assert response.context['cl'].list_per_page == (500 if model == 'candidateprofile' else 50)
     assert b'target="_blank"' in response.content
     data = {'form-TOTAL_FORMS': 1, 'form-INITIAL_FORMS': 1,
             'form-MAX_NUM_FORMS': 1000, 'form-0-id': obj.pk, '_save': 'Save'}
