@@ -45,7 +45,7 @@ def assert_preserved(before,after):
   assert all(key in after[kind] and after[kind][key]==value for key,value in rows.items()), 'Existing business data changed: '+kind
 
 def acceptance(name):
- return json.loads(out(['docker','exec','-i','-w','/app/backend',name,'python','-'],input=(P/'read_acceptance.py').read_text()))
+ return json.loads(out(['docker','exec','-i','-w','/app/backend',name,'python','-'],input=(P/'read_acceptance.py').read_text(),timeout=300))
 
 def file_hashes(name,path,image=False):
  command=['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL','--entrypoint','sh',name,'-c'] if image else ['docker','exec',name,'sh','-c']
