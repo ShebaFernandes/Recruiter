@@ -44,6 +44,25 @@ def assert_preserved(before,after):
  for kind,rows in before.items():
   assert all(key in after[kind] and after[kind][key]==value for key,value in rows.items()), 'Existing business data changed: '+kind
 
+def assert_live_data_equivalent(before):
+ # Candidates can submit while the image builds. Compare both services against
+ # the same live database and retain the old ownership contract.
+ for _ in range(3):
+  active=data_snapshot(OLD);candidate=data_snapshot(NEW)
+  for kind,rows in before.items():
+   assert set(rows).issubset(active[kind]), 'Existing business record disappeared: '+kind
+  assert all(active['candidate_ownership'][key]==value
+             for key,value in before['candidate_ownership'].items()), 'Candidate owner changed'
+  if active==candidate:
+   return {'same_live_business_data':True,
+           'concurrent_profile_updates':sum(
+               active['CandidateProfile'][key]!=value
+               for key,value in before['CandidateProfile'].items()),
+           'new_resumes':len(active['Resume'])-len(before['Resume']),
+           'new_work_experience':len(active['WorkExperience'])-len(before['WorkExperience'])}
+  time.sleep(1)
+ raise AssertionError('Active and warm services disagree on live business data')
+
 def acceptance(name):
  return json.loads(out(['docker','exec','-i','-w','/app/backend',name,'python','-'],input=(P/'read_acceptance.py').read_text(),timeout=300))
 
@@ -159,7 +178,7 @@ def main():
   run(['docker','exec','-w','/app/backend',NEW,'python','manage.py','migrate','--check'],timeout=90)
   run(['docker','exec','-w','/app/backend',NEW,'python','manage.py','makemigrations','--check','--dry-run'],timeout=90)
   save('read-only-acceptance.json',acceptance(NEW))
-  assert_preserved(protected,data_snapshot(NEW))
+  save('business-data-before-switch.json',assert_live_data_equivalent(protected))
   after=copy.deepcopy(BEFORE);after['source_revision']=REV;after['backend_hashes']=hashes
   for entry in after['containers']:
    if entry['name'].lstrip('/')==OLD:entry.update(name='/'+NEW,image_reference=image,image_id=image)
@@ -176,7 +195,8 @@ def main():
   tx.apply();reload(proposed_g)
   for _ in range(6):
    public();assert inspect(NEW)['State']['Health']['Status']=='healthy';time.sleep(2)
-  final=data_snapshot(NEW);assert_preserved(protected,final)
+  save('business-data-after-switch.json',assert_live_data_equivalent(protected))
+  final=data_snapshot(NEW)
   save('data-after.private.json',final);save('drift-after.json',verify(after));same_originals(ids,names)
   summary={'status':'deployed-and-verified','source_revision':REV,'image_id':image,'original_source_jobs':54,'managed_jobs_preserved':len(protected['OpportunityPosting']),'career_applications_preserved':len(protected['CareerApplication']),'opportunity_applications_preserved':len(protected['OpportunityApplication']),'candidate_ownerships_preserved':len(protected['candidate_ownership']),'profiles_preserved':len(protected['CandidateProfile']),'existing_import_rows_preserved':len(protected['CandidateImportRow']),'frontend_and_workers_unchanged':True,'migrations_run':False,'jobs_published_by_deployment':0,'emails_sent':0,'verified_at_utc':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()}
   save('result.json',summary);print(json.dumps(summary),flush=True)
