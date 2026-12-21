@@ -125,3 +125,16 @@ candidate while skipping the second. No real candidate files or production recor
 were imported. Final focused edge-case regression is recorded below.
 
 Final focused bulk/sheet/Member regression: **49 passed** after missing-email correction, tampered-file rejection, frozen-confirmation, preview-deletion cleanup and permanent-resume preservation tests. Ruff and migration consistency checks pass.
+
+
+## Compact importer presentation — prepared follow-up
+
+The importer uses a smaller two-card start page for file uploads and Google Sheets,
+with Google-access help in a disclosure. Compact controls and chevrons, a single
+summary strip, tighter preview rows, collapsible source-column mapping and a bounded
+recent-history list reduce vertical space. The methods stack below 760px; table
+scrolling stays inside the preview. Theme colors and keyboard focus remain supported.
+All form actions, field IDs, upload limits, permissions, explicit confirmation,
+duplicate checks and no-email behavior are unchanged. Existing importer/upload/Member
+regression tests: 49 passed. Desktop browser verified both the start and preview
+layouts and the column-mapping disclosure. No production deployment occurred.
