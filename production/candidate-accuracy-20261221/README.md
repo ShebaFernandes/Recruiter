@@ -49,3 +49,16 @@ execution after approval and a fresh backup: 30–60 minutes for the guarded sma
 batch plus readback and service checks. Human review of uncertain records is a
 separate, larger task. No claim of four-column correctness for all 2,628 records
 is supported by the available evidence.
+
+## Display release result
+
+Release `enter-candidate-accuracy-20261221-r1` activated at 13:12 UTC after a
+fresh verified backup, source/build checks, production drift checks, a warm
+container acceptance pass across all 2,628 submitted profiles, and a guarded
+traffic switch. Live acceptance found 1,950 education institution summaries,
+2,608 nonblank skill summaries, 2,508 showing five skills, 2,389 visible company
+values and 2,297 visible designation values. Frontend and workers were unchanged;
+no migrations, candidate data writes, job publication or emails were performed.
+Concurrent candidate submissions during the release were preserved. Private
+receipts and rollback evidence are stored at
+`/var/lib/enter-candidate-accuracy-20261221-r1/` on the production host.

@@ -721,3 +721,15 @@ permissions, frontend, workers or infrastructure changed. Local suites, fresh
 backup/readback/restore, exact drift, protected-record comparison, live Admin
 acceptance and service health all passed. See
 [release evidence](imported-dates-20261221/README.md).
+
+## Candidate Admin evidence summaries — 21 December 2026
+
+Deployed `enter-candidate-accuracy-20261221-r1` from canonical source commit
+`1d2aeb5075afef619e26179b2e10ec08d9a19425`. Education now suppresses
+ongoing-only qualifications, and the Candidates list ranks up to five saved
+skills using current designation and clean CV evidence. The complete skills
+remain available for search and matching. Read-only live acceptance checked all
+2,628 submitted profiles. Backup/readback/isolated restore, source checks, local
+tests, drift, original-service preservation and post-switch health passed. No
+candidate data was edited by the display release. See
+[accuracy evidence](candidate-accuracy-20261221/README.md).
