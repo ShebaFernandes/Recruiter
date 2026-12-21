@@ -1,8 +1,8 @@
-# Compact Skills and Education columns — local review only
+# Compact Skills and Education columns — deployed
 
-Prepared on top of production main 56c297ca. Not deployed. Live baseline, images,
-models, migrations and existing production records are unchanged. User approval is
-required before activation.
+Prepared on production main 56c297ca and deployed to Mumbai after explicit user
+approval. Runtime source is ba17c6a324f13792ef8fc533781f9f70d894696a. Only the API
+image and gateway target changed; models, migrations and business data are unchanged.
 
 Candidates and Career Applications show up to six supported, role-relevant skills.
 The projection normalizes known aliases, deduplicates display labels and suppresses
@@ -63,3 +63,17 @@ connection, deployment, paid AI call or email was made for this feature.
 Final Education clarification: only the highest qualification’s college/university
 name is shown. If none is identifiable, the cell is blank, without helper text.
 Original degree details stay saved and available on the detail page.
+
+## Verified production result
+
+Deployed enter-compact-columns-20261221-r1. Read-only acceptance rendered every
+existing production row (3,012 Candidates and 63 Career applications). Whole-row
+fingerprints verified preservation of all original records, including 3,816
+Opportunity applications. Search/filter/matching/API sources and search fields
+are unchanged. Live hidden-skill search returned the expected candidate even
+though that skill was absent from the six visible labels. The full 500-row
+Candidates page and all 63 Career rows have uniform 70-pixel heights and no removed
+Skills/Education controls. No business data, emails or paid AI calls were generated.
+753 backend tests passed (8 skips), 702 frontend tests passed, build and all 387
+assets passed, and exact post-deployment drift passed. The old API is retained
+for rollback. Private evidence is on Mumbai; only aggregate receipts are in Git.

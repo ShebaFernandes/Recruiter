@@ -27,3 +27,20 @@ Only allowlisted aggregate receipts and the verified public live baseline may be
 recorded in Git. Candidate contents, data fingerprints, credentials and screenshots
 remain excluded. Browser acceptance must inspect both actual production tables
 without creating synthetic production profiles/applications or submitting edits.
+
+
+## Verified deployment
+
+Release source ba17c6a324f13792ef8fc533781f9f70d894696a; image
+sha256:0975f1995627a709fb33a11cbb7773eebe71ea60e3a627f8420994ab04982457.
+All guards passed on the first activation. Before traffic switched, projections
+rendered all 3,012 Candidate and 63 Career rows in a read-only transaction. Original
+row fingerprints remained intact, including 3,816 Opportunity applications.
+753 backend tests (8 skips), 702 frontend tests, lint/build/assets, fresh verified
+backup/restore, runtime parity and exact drift passed. Browser checks confirmed the
+approved presentation in both live tables, the complete 500-row Candidate page,
+uniform 70-pixel rows, no Skills/Education controls and original hidden-skill search.
+No data changes, paid AI, migrations, imports or emails occurred. Frontend, workers,
+Google mount, old APIs and original 54 source jobs are preserved. Aggregate receipts
+are in production/history/enter-compact-columns-20261221-r1/; private recovery and
+preservation evidence remains in the release directory on Mumbai.

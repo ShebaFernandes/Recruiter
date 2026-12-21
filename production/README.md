@@ -670,3 +670,36 @@ the early-stop baseline was independently verified before the guarded retry. The
 initial source commit is `66d22ea0`; controller-only correction is `8efb6d9f`.
 Complete evidence: `/var/lib/enter-candidate-cleanup-20261221-r1/`; aggregate public
 receipts: `history/enter-candidate-cleanup-20261221-r1/`.
+
+## Compact Skills and highest-college display — 21 December 2026
+
+Deployed `enter-compact-columns-20261221-r1` from canonical source revision
+`ba17c6a324f13792ef8fc533781f9f70d894696a`. Active API is
+`enter-mumbai-test-backend-compact-columns-1`, image
+`sha256:0975f1995627a709fb33a11cbb7773eebe71ea60e3a627f8420994ab04982457`.
+Candidates and Career Applications show up to six supported, normalized,
+role-relevant skills and only the college/university name from the highest
+identifiable qualification. Unknown institutions remain blank. View all skills
+and View education controls are absent; browsing rows stay 70 pixels high.
+Original Skills/Education stay saved, fully searchable/matchable, copyable and
+available on detail pages. No original answer is deleted, overwritten or backfilled.
+
+Warm-up acceptance rendered all 3,012 candidates and 63 career applications in a
+read-only transaction before handover. Private whole-row fingerprints verified
+preservation of all pre-existing profiles, resumes, work history, accounts,
+memberships, imports, notifications, 63 Career applications and 3,816 Opportunity
+applications. Search fields and filter/matching/API source are unchanged. Live
+browser checks confirmed 500 displayed Candidate rows and all 63 Career rows at
+70 pixels, a maximum of six summary skills, no removed controls, and successful
+search for an original skill omitted from the six-skill summary. No record edits
+were submitted. No paid AI, resume reprocessing, migrations, imports or emails ran.
+
+Validation: 753 backend tests passed (8 existing skips), 702 frontend tests passed,
+Ruff/ESLint, canonical build and 387 asset references passed. Exact drift, fresh
+backup/readback/isolated restore, source/runtime/mount parity, protected-data checks,
+warm gateway handover and independent final drift passed. The original 54 source
+jobs, frontend, both workers, read-only Google connection and all old API services
+remain intact. Complete private release/rollback evidence:
+`/var/lib/enter-compact-columns-20261221-r1/`; allowlisted aggregate receipts:
+`history/enter-compact-columns-20261221-r1/`. See
+`compact-admin-columns-20261221.md` for projection behavior and data boundaries.

@@ -1,0 +1,15 @@
+{
+  "supported_six_skill_projection": "PASS",
+  "highest_college_only": "PASS",
+  "no_detail_links": "PASS",
+  "original_lists_unchanged": true,
+  "source_jobs": 54,
+  "google_connection_preserved": true,
+  "business_writes": 0,
+  "new_extraction_calls": 0,
+  "paid_ai_calls": 0,
+  "emails_sent": 0,
+  "existing_row_projection_check": "PASS",
+  "candidate_rows_rendered": 3012,
+  "career_application_rows_rendered": 63
+}
