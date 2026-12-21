@@ -1,5 +1,5 @@
 {
-  "review_reference": "admin-accuracy-display-20261221",
+  "review_reference": "pr1-ci-focus-20261221",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52e325f5f204eacc01cd2f215818860c6758f023e0a082528f68214440fb2b86",
@@ -669,7 +669,7 @@
     "frontend/src/components/RecruiterWorkspace.test.tsx": "737fbeca6ea41a02a03e9a08c7f86c49290c75a115ddfa395ee80d95da50ec70",
     "frontend/src/components/CandidateCareerTimeline.tsx": "06f8c5cb1595e7cf3388a74fe56669fde437355888805959a10ea17e7dddb3e9",
     "frontend/src/components/SettingsAutosave.tsx": "72cdf047c61e3058821566b2ebf509288f9228d84709bcfe428fc160bc55929c",
-    "frontend/src/components/ChristmasAnnouncement.test.tsx": "9d6ff3568a32cbf77ce7acc5174a786a490d28547f0df8bc04e97de01f63fa03",
+    "frontend/src/components/ChristmasAnnouncement.test.tsx": "543cc2264469cbb33e31253eab9fcecd28ff0d011d695d8f1d7bbe35e1e0480c",
     "frontend/src/components/ChristmasAnnouncement.tsx": "3701733d77349edd37f99f11af8699cc75ef5ac1162443ab7bd1455c18bd5213",
     "frontend/src/components/recruiter-results.css": "b7bc466d0dc14d3dc91251091ffabf0bb29a520e9cd11888496f73e2add9fdfc",
     "frontend/src/components/PublishedOpportunities.test.tsx": "c94ae7b3574c6f4c98c7437caf08070edef8316f7ab4aafb0de8e69c1b5a7099",
