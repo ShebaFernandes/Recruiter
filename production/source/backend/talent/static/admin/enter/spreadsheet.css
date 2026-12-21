@@ -77,3 +77,14 @@ body.sheet-resizing,body.sheet-resizing *{cursor:col-resize!important;user-selec
 /* Use column names without the extra spreadsheet letter row. */
 #changelist #result_list.enter-spreadsheet .sheet-letter{display:none}
 #changelist #result_list.enter-spreadsheet thead th{height:36px;padding-top:4px;padding-bottom:4px}
+
+/* Wrap values rather than silently clipping them. Longer cells expand on demand. */
+#changelist #result_list.enter-spreadsheet td{white-space:normal;vertical-align:top}
+#changelist #result_list.enter-spreadsheet .sheet-display{white-space:pre-wrap;overflow-wrap:anywhere;text-overflow:clip;line-height:18px;max-height:54px;overflow:hidden;padding:5px 0}
+#changelist #result_list.enter-spreadsheet .enter-sheet-cell{white-space:normal;overflow-wrap:anywhere;max-height:none;overflow:visible;line-height:18px}
+#changelist #result_list.enter-spreadsheet .sheet-expanded>.sheet-display{max-height:none;overflow:visible}
+#changelist #result_list.enter-spreadsheet .sheet-expand{display:block;border:0;background:transparent;color:var(--link-fg);font:11px/1.5 var(--font-family-primary);padding:1px 0 5px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#changelist #result_list.enter-spreadsheet .sheet-expand:focus-visible{outline:2px solid var(--link-fg);outline-offset:2px;border-radius:2px}
+#changelist #result_list.enter-spreadsheet td.sheet-editing{vertical-align:middle}
+#changelist #result_list.enter-spreadsheet thead .text{height:auto;min-height:26px;white-space:normal;align-items:flex-start}
+#changelist #result_list.enter-spreadsheet thead .text>a{white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;line-height:15px}
