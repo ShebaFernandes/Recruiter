@@ -36,18 +36,19 @@
       if (!batch) batch = await post(form.action, new FormData());
       for (const [index, file] of files.entries()) {
         status.textContent = `Checking resume ${index + 1} of ${files.length}…`;
-        const item = document.createElement('li');
         try {
           if (file.size > 5 * 1024 * 1024 || !/\.(pdf|docx)$/i.test(file.name)) {
             throw new Error('Choose a PDF/DOCX file no larger than 5 MB.');
           }
           const body = new FormData(); body.append('resume', file);
           await post(batch.upload_url, body);
-          item.textContent = `${file.name}: ready for review`;
-        } catch (error) { item.textContent = `${file.name}: ${error.message}`; }
-        results.append(item);
+        } catch (error) {
+          const item = document.createElement('li');
+          item.textContent = `${file.name}: ${error.message}`;
+          results.append(item);
+        }
       }
-      status.textContent = 'Checks finished. Review the detected details and duplicate emails before importing.';
+      status.textContent = 'Upload complete';
       review.href = staffUrl(batch.preview_url); review.hidden = false;
     } catch (error) { status.textContent = error.message; }
     finally { busy = false; button.disabled = false; }

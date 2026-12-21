@@ -1,5 +1,5 @@
 {
-  "review_reference": "natural-resume-import-extraction-20261221",
+  "review_reference": "concise-upload-results-20261221",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52e325f5f204eacc01cd2f215818860c6758f023e0a082528f68214440fb2b86",
@@ -346,7 +346,7 @@
     "backend/talent/data/public_opportunities.json": "df50ad03848e2310d06a86d22e936f35bbc5c998cda12827c49c46eeea2072b0",
     "backend/talent/templates/admin/enter/opportunities.html": "3c246fcab726fa2d0c95a087d427df5e11446e3619a211db89c95456ee0df283",
     "backend/talent/static/admin/enter/spreadsheet.css": "5fe063e510e4c4011f486afed8a0723e968b1e3bbb9e0695b7764d194a52c1d4",
-    "backend/talent/static/admin/enter/candidate_import_uploads.js": "1853d340a5b5d0ca4740d10fea6ec703583550c7166a82a14b91446615472f6d",
+    "backend/talent/static/admin/enter/candidate_import_uploads.js": "1223250f5e18faf4f6cc9a1661634ba8b50ec024635e6d331347bab9265b953b",
     "backend/talent/static/admin/enter/email_copy.css": "8016b54cfdae7a6ce5e99cd74af52542f0fb99439e9346e3299a40f37d5043d6",
     "backend/talent/static/admin/enter/account.css": "d768b4b085ffd16cf1b9fb21c6f60f4d9ec9b501c3033573f73e8490725b4437",
     "backend/talent/static/admin/enter/ivory.css": "b96d8fbb0514dae16c409edd4541a99ab9856c05e13cb8909e39850405bdc16a",
