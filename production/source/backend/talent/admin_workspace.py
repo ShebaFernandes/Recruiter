@@ -45,6 +45,7 @@ from .candidate_admin_filters import (
     applied_filter_chips,
 )
 from .contact_fields import display_lpa
+from .employment_reconciliation import trusted_rows
 from .serializers import CandidateProfileSerializer
 from .staff_sections import candidate_scope
 
@@ -270,12 +271,7 @@ class CandidateAdmin(
         }
         response = super().changelist_view(request, extra_context=context)
         if getattr(response, "context_data", None) and "cl" in response.context_data:
-            from .candidate_discovery import catalog
-            role_map = {role["id"]: role for role in catalog()}
             for obj in response.context_data["cl"].result_list:
-                obj._admin_skill_role = role_map.get(
-                    getattr(obj, "latest_applied_opportunity", ""), {}
-                )
                 obj._admin_visible_preferences = (
                     obj.career_preferences
                     if request.user.has_perm("talent.view_private_career_preferences")
@@ -481,15 +477,25 @@ class CandidateAdmin(
     @admin.display(description="Skills")
     def skills_display(self, obj):
         strongest = getattr(obj, '_admin_visible_preferences', {}).get('strongest_skills', [])
-        role = getattr(obj, '_admin_skill_role', None)
-        if role is None:
-            from .candidate_discovery import catalog
-            reference = getattr(obj, 'latest_applied_opportunity', '')
-            role = (next((row for row in catalog() if row['id'] == reference), {})
-                    if reference else {})
+        data = column_resume_data(obj)
+        quality = data.get('_field_quality') or {}
+        rejected = quality.get('rejected') or {}
+        cv_skills = data.get('skills') if 'skills' not in rejected else []
+        cv_skills = [skill for skill in cv_skills if isinstance(skill, str)] if isinstance(
+            cv_skills, list
+        ) else []
+        current_work = [
+            row for row in trusted_rows(data)
+            if row.get('is_current') is True and not row.get('end_date')
+            and row.get('confidence_status') == 'supported'
+        ]
+        experience_text = ' '.join(
+            str(row.get(field) or '') for row in current_work
+            for field in ('role', 'description', 'detail_evidence', 'source_evidence')
+        )
         return compact_column(obj.skills, kind='skills', designation=self.designation_display(obj),
-                              applied_role=role.get('title', ''), strongest=strongest,
-                              applied_skills=role.get('skills', []))
+                              strongest=strongest, max_skills=5, cv_skills=cv_skills,
+                              experience_text=experience_text)
 
     @admin.display(description="Education")
     def education_display(self, obj):

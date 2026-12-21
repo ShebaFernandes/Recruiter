@@ -2,6 +2,7 @@ from copy import deepcopy
 from unittest.mock import patch
 
 import pytest
+from django.contrib import admin
 from django.contrib.auth.models import Permission, User
 from django.urls import reverse
 from talent.admin_compact_columns import compact_column, institution_summary, top_skills
@@ -97,7 +98,7 @@ def test_full_values_remain_in_inert_escaped_template_without_mutation():
 
 
 @pytest.mark.django_db
-def test_candidate_table_ranks_applied_role_and_preserves_search_full_data_and_applications(
+def test_candidate_table_preserves_search_full_data_and_applications(
     settings,
 ):
     settings.STORAGES = {
@@ -171,6 +172,43 @@ def test_specific_applied_ai_role_does_not_promote_unrelated_backend_languages()
         applied_role="ML Engineer",
     )
     assert selected == ["Python", "Machine Learning"]
+
+
+def test_candidate_skill_preview_uses_current_role_and_cv_evidence_with_five_maximum():
+    saved = ["React", "Python", "SQL", "Kafka", "Docker", "Go", "F1 score"]
+    selected = top_skills(
+        saved, designation="Backend Engineer", limit=5,
+        cv_skills=["Kafka", "Go"], experience_text="Built Kafka pipelines in Go",
+    )
+    assert len(selected) == 5
+    assert "Kafka" in selected and "Go" in selected
+    assert "React" not in selected and "F1 score" not in selected
+    assert saved == ["React", "Python", "SQL", "Kafka", "Docker", "Go", "F1 score"]
+
+
+def test_completed_qualification_outranks_ongoing_higher_degree():
+    assert institution_summary([
+        "MBA | Future University | 2024–Present",
+        "B.Tech | Completed College | 2022",
+        "Class XII | Secondary School | 2018",
+    ]) == "Completed College"
+    assert institution_summary(["MBA | Future University | 2024–Present"]) == ""
+
+
+def test_candidate_admin_ignores_applied_role_and_keeps_full_skill_list():
+    saved = ["React", "Python", "SQL", "Kafka", "Docker", "Go", "Redis"]
+    profile = CandidateProfile(
+        pk=1, headline="Backend Engineer", skills=saved, education=[],
+    )
+    profile.admin_column_resumes = []
+    profile._admin_visible_preferences = {}
+    profile._admin_skill_role = {"title": "Frontend Engineer", "skills": ["React"]}
+
+    html = str(admin.site._registry[CandidateProfile].skills_display(profile))
+    summary = html.split("<template", 1)[0]
+    assert summary.count('class="sheet-skill"') == 5
+    assert "React" not in summary
+    assert "React" in html  # The full saved list remains available for search and review.
 
 
 def test_highest_degree_uses_clear_latest_completion_and_does_not_guess_ties():
