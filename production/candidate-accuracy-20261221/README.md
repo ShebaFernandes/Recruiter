@@ -62,3 +62,25 @@ no migrations, candidate data writes, job publication or emails were performed.
 Concurrent candidate submissions during the release were preserved. Private
 receipts and rollback evidence are stored at
 `/var/lib/enter-candidate-accuracy-20261221-r1/` on the production host.
+
+## Historical correction result
+
+Original private CV files were read for all 17 preliminary blank company/title
+proposals. Three title values lacked matching original evidence and were excluded.
+The existing guarded dry run rejected three company proposals because the current
+Admin supplement disagreed and one title proposal because exact stored text
+evidence was missing. The remaining **10 blank designation fields in 10
+profiles** passed original-CV and current application guards. They were applied
+in one row-locked transaction after the verified 13:01 UTC backup. A full
+before/after fingerprint comparison confirmed only those 10 profile fields
+changed; no resumes, applications, accounts, memberships, timestamps or other
+candidate values changed. No emails were sent. Those titles were already visible
+through the evidence-bound Admin fallback, so the visible designation count did
+not rise.
+
+Post-correction read-only Admin acceptance still checked all 2,628 submitted
+rows: 1,950 education summaries, 2,389 company values, 2,297 designation
+values and 2,608 nonblank skill summaries (2,508 showing five). Exact live
+drift passed, and all 23 running containers remained up with zero unhealthy.
+The seven excluded blank fields and 245 profiles with nonblank company/title CV
+disagreements remain for human review; no unsupported values were invented.
