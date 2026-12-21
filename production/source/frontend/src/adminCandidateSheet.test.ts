@@ -3,14 +3,18 @@ import { readFileSync } from 'node:fs'
 const script = readFileSync('../backend/talent/static/admin/enter/spreadsheet.js', 'utf8')
 const innerTextDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'innerText')
 let frames: FrameRequestCallback[] = []
-function mount(compact = false) {
+function mount(compact = false, education = false) {
   frames = []
   Object.defineProperty(HTMLElement.prototype, 'innerText', { configurable: true, get() { return this.textContent } })
   document.body.innerHTML = `<div class="results"><table id="result_list"><thead><tr>
   <th class="column-skills_display"><span class="text">Skills</span></th>
   <th class="column-company_display"><span class="text">Company</span></th></tr></thead>
-  <tbody><tr style="height:70px"><td>${compact ? `<div class="sheet-compact-values"><div>Python · SQL</div><template class="sheet-original-details"><ul><li data-sheet-original-item>Python</li><li data-sheet-original-item>SQL</li><li data-sheet-original-item>Hidden rare skill</li></ul></template></div>` : 'Python, SQL, Django, distributed systems and long detailed skills'}</td>
+  <tbody><tr style="height:70px"><td>${compact ? `<div class="sheet-compact-values"><div class="sheet-skill-summary"><span class="sheet-skill">Python</span><span class="sheet-skill">SQL</span></div><template class="sheet-original-details"><ul><li data-sheet-original-item>Python</li><li data-sheet-original-item>SQL</li><li data-sheet-original-item>Hidden rare skill</li></ul></template></div>` : 'Python, SQL, Django, distributed systems and long detailed skills'}</td>
   <td>Example Labs</td></tr></tbody></table></div>`
+  if (education) {
+    const cell = document.querySelector('td')!
+    cell.innerHTML = `<div class="sheet-compact-values"><div class="sheet-institution-summary">Maharaja Agrasen Himalayan Garhwal University</div><template class="sheet-original-details"><ul><li data-sheet-original-item>Diploma in Computer Science — Maharaja Agrasen Himalayan Garhwal University, 2020–2023 · Full Stack Open — Modern Web Development, University of Helsinki · Python &amp; Django Full Stack Bootcamp, Udemy.</li></ul></template></div>`
+  }
   vi.stubGlobal('requestAnimationFrame', vi.fn((cb: FrameRequestCallback) => { frames.push(cb); return 1 }))
   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('sheet-display') ? 36 : 0 })
   vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (this: HTMLElement) {
@@ -44,7 +48,7 @@ it('shows full long values in a popover without expanding the row or making requ
 })
 it('keeps all original skills for copying without adding Skills or Education controls', () => {
   mount(true)
-  expect((document.querySelector('.sheet-value') as HTMLInputElement).value).toBe('Python, SQL, Hidden rare skill')
+  expect((document.querySelector('.sheet-value') as HTMLInputElement).value).toBe('Python, SQL')
   const cell = document.querySelector('td') as HTMLElement
   cell.focus()
   const copy = new Event('copy', { bubbles: true, cancelable: true })
@@ -64,4 +68,22 @@ it('does not duplicate controls on resize, and closes detached popovers on grid 
   window.dispatchEvent(new Event('resize'))
   for (const cb of frames.splice(0)) cb(0)
   expect(document.querySelectorAll('.sheet-expand')).toHaveLength(1)
+})
+
+it('shows only the highest college in the selected-value bar and preserves original education', () => {
+  mount(false, true)
+  const bar = document.querySelector('.sheet-value') as HTMLInputElement
+  expect(bar.value).toBe('Maharaja Agrasen Himalayan Garhwal University')
+  expect(bar.value).not.toMatch(/Diploma|Helsinki|Udemy|2020/)
+  const cell = document.querySelector('td') as HTMLElement
+  cell.focus()
+  const copy = new Event('copy', { bubbles: true, cancelable: true })
+  const setData = vi.fn()
+  Object.defineProperty(copy, 'clipboardData', { value: { setData } })
+  document.dispatchEvent(copy)
+  expect(setData).toHaveBeenCalledWith('text/plain', 'Maharaja Agrasen Himalayan Garhwal University')
+  const original = document.querySelector('template')!.content.textContent!
+  expect(original).toContain('University of Helsinki')
+  expect(original).toContain('Udemy')
+  expect(fetch).not.toHaveBeenCalled()
 })

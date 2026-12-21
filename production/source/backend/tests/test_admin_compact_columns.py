@@ -187,3 +187,14 @@ def test_education_summary_is_only_highest_college_or_blank():
     assert "Institution not identified" not in html
     assert summary.endswith('title="">')
     assert "View education" not in html
+
+
+def test_reported_diploma_and_courses_show_only_the_highest_college():
+    values = [
+        "Diploma in Computer Science — Maharaja Agrasen Himalayan Garhwal University, "
+        "2020–2023 · Full Stack Open — Modern Web Development, University of Helsinki · "
+        "Python & Django Full Stack Bootcamp, Udemy."
+    ]
+    before = deepcopy(values)
+    assert institution_summary(values) == "Maharaja Agrasen Himalayan Garhwal University"
+    assert values == before

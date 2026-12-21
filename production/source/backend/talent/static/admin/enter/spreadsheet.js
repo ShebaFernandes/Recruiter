@@ -23,11 +23,21 @@
    });
   }
   function text(cell){
+   const highestCollege=cell.querySelector('.sheet-institution-summary');
+   if(highestCollege)return highestCollege.textContent.trim();
    const full=cell.querySelector('.sheet-original-details');
    if(full)return [...full.content.querySelectorAll('[data-sheet-original-item]')].map(e=>e.textContent).join('\n');
    const links=cell.querySelector('.enter-profile-links');
    if(links)return [...links.querySelectorAll('a')].map(link=>(link.getAttribute('aria-label')||link.title).replace(/^[^:]+:\s*/, '')).join(' | ');
    return (cell.querySelector('.sheet-display')?.innerText||'').trim();
+  }
+  function displayText(cell){
+   const institution=cell.querySelector('.sheet-institution-summary');
+   if(institution)return institution.textContent.trim();
+   const summary=cell.querySelector('.sheet-skill-summary');
+   if(summary)return [...summary.querySelectorAll('.sheet-skill')].map(e=>e.textContent.trim()).join(', ');
+   if(cell.querySelector('.sheet-compact-values'))return cell.querySelector('.sheet-summary-muted')?.textContent.trim()||'';
+   return text(cell);
   }
   const toolbar=document.createElement('div');toolbar.className='sheet-toolbar';
   const coordinate=document.createElement('span');coordinate.className='sheet-coordinate';coordinate.textContent='A1';
@@ -131,7 +141,7 @@
    selected.forEach(cell=>{if(!next.has(cell)){cell.classList.remove('sheet-selected');cell.setAttribute('aria-selected','false');}});
    next.forEach(cell=>{cell.classList.add('sheet-selected');cell.setAttribute('aria-selected','true');});selected=next;
    table.querySelector('.sheet-active')?.classList.remove('sheet-active');const cell=matrix[r][c];cell.classList.add('sheet-active');matrix.flat().forEach(item=>item.tabIndex=item===cell?0:-1);
-   coordinate.textContent=selected.size===1?ref(active):ref({r:Math.min(anchor.r,r),c:Math.min(anchor.c,c)})+':'+ref({r:Math.max(anchor.r,r),c:Math.max(anchor.c,c)});valueBar.value=text(cell).replace(/\n/g,', ');edit.disabled=selected.size!==1||!canEdit||!editable.has(columns[c])||!rows[r].dataset.sheetId;
+   coordinate.textContent=selected.size===1?ref(active):ref({r:Math.min(anchor.r,r),c:Math.min(anchor.c,c)})+':'+ref({r:Math.max(anchor.r,r),c:Math.max(anchor.c,c)});valueBar.value=displayText(cell).replace(/\n/g,', ');edit.disabled=selected.size!==1||!canEdit||!editable.has(columns[c])||!rows[r].dataset.sheetId;
    status.textContent=selected.size===1?(!edit.disabled?'Double-click or F2 to edit · Enter to confirm · Esc to cancel':'View-only cell · Select and copy'):selected.size+' cells selected · Ctrl/Cmd+C to copy';
    if(focus){cell.focus({preventScroll:true});const bounds=cell.getBoundingClientRect(),view=viewport.getBoundingClientRect();if(bounds.right>view.right)viewport.scrollLeft+=bounds.right-view.right+4;const frozen=40;if(bounds.left<view.left+frozen)viewport.scrollLeft-=view.left+frozen-bounds.left;if(bounds.bottom>view.bottom)viewport.scrollTop+=bounds.bottom-view.bottom+4;const headerHeight=table.tHead.getBoundingClientRect().height;if(bounds.top<view.top+headerHeight)viewport.scrollTop-=view.top+headerHeight-bounds.top;}
   }
@@ -163,7 +173,7 @@
     const token=document.querySelector('[name=csrfmiddlewaretoken]')?.value||'';
     try{const response=await fetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRFToken':token},body:JSON.stringify({column,value,version:data.version})});let result;try{result=await response.json();}catch{throw Error('Could not save. Refresh the page and try again.');}if(!response.ok)throw Error(result.detail||'Could not save this cell.');
      const display=cell.querySelector('.sheet-display');display.innerHTML=result.html;wirePhone(cell);const control=native(cell);if(control){control.value=result.value??'';if('defaultValue'in control)control.defaultValue=control.value;}
-     refreshContent();valueBar.value=text(cell).replace(/\n/g,', ');status.textContent=ref({r,c})+' saved';saving=false;close(true);
+     refreshContent();valueBar.value=displayText(cell).replace(/\n/g,', ');status.textContent=ref({r,c})+' saved';saving=false;close(true);
     }catch(error){errorBox.textContent=error.message;saving=false;save.disabled=false;cancel.disabled=false;save.textContent='Save cell';}
    });
    if(inline){
