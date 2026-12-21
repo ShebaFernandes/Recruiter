@@ -74,8 +74,12 @@ def test_pagination_preserves_filters_and_permissions(admin_search):
     response = client.get(url, {"skill_terms": "Java", "min_years": 3, "max_years": 6,
                                "p": 2})
     assert response.context["cl"].result_count == 501
-    assert len(response.context["cl"].result_list) == 1
+    assert len(response.context["cl"].result_list) == 50
     assert "skill_terms=Java" in response.context["cl"].get_query_string({"p": 0})
+    last = client.get(url, {"skill_terms": "Java", "min_years": 3, "max_years": 6,
+                            "p": 11})
+    assert last.context["cl"].result_count == 501
+    assert len(last.context["cl"].result_list) == 1
     client.force_login(User.objects.create_user("no-view", is_staff=True))
     assert client.get(url, {"skill_terms": "Java"}).status_code == 403
 

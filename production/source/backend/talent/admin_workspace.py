@@ -181,7 +181,8 @@ class CandidateAdmin(
     CompactListAdminMixin,
     ImmutableAdmin,
 ):
-    list_per_page = 500
+    list_per_page = 50
+    list_max_show_all = 50
     empty_value_display = ""
     list_editable = ("recruiter_comments", "change_reason", "screening_status")
     change_list_template = "admin/enter/candidate_change_list.html"
@@ -629,7 +630,7 @@ class CandidateAdmin(
                 "profile_status", "visibility", "submitted_at", "profile_updated_at",
                 "current_salary_lpa", "expected_salary_lpa", "talent_network_role",
                 "email", "career_preferences", "total_experience", "experience_provenance",
-                "phone", "current_company", "headline", "notice_period_days",
+                "phone", "location", "current_company", "headline", "notice_period_days",
                 "work_preferences", "skills", "education", "linkedin_url", "github_url",
                 "summary", "industry", "company_type", "build_lead_preference",
                 "meaningful_work", "employment_type",
@@ -1073,7 +1074,8 @@ class CareersAdmin(
             item for item in filters if item != "created_at"
         )
 
-    list_per_page = 500
+    list_per_page = 50
+    list_max_show_all = 50
     empty_value_display = ""
     change_list_template = "admin/enter/candidate_change_list.html"
     list_editable = ("internal_note", "change_reason", "review_status")

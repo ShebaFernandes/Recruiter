@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-21T10:35:31.730763+00:00",
+  "deployment_lock_available": true,
+  "disk_above_5_gib": true,
+  "memory_above_1280_mib": true,
+  "required_services_healthy": true,
+  "rollback_images_retained": true,
+  "backup_readback": "PASS",
+  "isolated_restore": "PASS",
+  "backup_completed_at_utc": "2026-12-21T10:11:42+00:00",
+  "production_writes": false,
+  "activation_performed": false
+}

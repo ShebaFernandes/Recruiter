@@ -12,7 +12,11 @@
   let widths={};try{widths=JSON.parse(localStorage.getItem(storageKey)||'{}');}catch{/* Defaults work without local storage. */}
   let anchor={r:0,c:0},active={r:0,c:0},selected=new Set(),editor=null,saving=false;
   const letter=index=>{let value='';for(let n=index+1;n;n=Math.floor((n-1)/26))value=String.fromCharCode(65+(n-1)%26)+value;return value;};
-  const ref=cell=>letter(cell.c)+((page-1)*500+cell.r+1);
+  const pagination=document.getElementById('enter-sheet-page');
+  const pageSize=Math.max(1,Number(pagination?.dataset.pageSize)||50);
+  const page=Math.max(1,Number(pagination?.dataset.pageNumber)||1);
+  const rowNumber=r=>(page-1)*pageSize+r+1;
+  const ref=cell=>letter(cell.c)+rowNumber(cell.r);
   const native=cell=>cell.querySelector('textarea,select,input:not([type=hidden])');
   function wirePhone(cell){
    cell.querySelectorAll('a[href^="tel:"]').forEach(link=>{
@@ -69,11 +73,10 @@
    handle.addEventListener('pointerdown',event=>{event.preventDefault();event.stopPropagation();const start=event.clientX,width=parseFloat(colNodes[c].style.width);handle.setPointerCapture(event.pointerId);document.body.classList.add('sheet-resizing');const move=e=>resize(width+e.clientX-start);const finish=()=>{handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',finish);handle.removeEventListener('pointercancel',finish);document.body.classList.remove('sheet-resizing');remember();};handle.addEventListener('pointermove',move);handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);});
    handle.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();resize(parseFloat(colNodes[c].style.width)+(event.key==='ArrowRight'?16:-16));remember();}});
   });
-  const page=Math.max(1,Number(new URLSearchParams(location.search).get('p'))||1);
   rows.forEach((row,r)=>{
    const id=row.querySelector('input[name$="-id"]')?.value||[...row.querySelectorAll('a')].map(a=>{try{return new URL(a.href).pathname.slice(location.pathname.length).match(/^(\d+)\//)?.[1];}catch{return null;}}).find(Boolean);
    row.dataset.sheetId=id||'';
-   const number=document.createElement('th');number.className='sheet-row-number';number.scope='row';number.textContent=String((page-1)*500+r+1);number.addEventListener('click',()=>{anchor={r,c:0};choose(r,headers.length-1,true,false);});row.prepend(number);
+   const number=document.createElement('th');number.className='sheet-row-number';number.scope='row';number.textContent=String(rowNumber(r));number.addEventListener('click',()=>{anchor={r,c:0};choose(r,headers.length-1,true,false);});row.prepend(number);
    matrix[r].forEach((cell,c)=>{
     const control=native(cell),content=document.createElement('div');content.className='sheet-display';
     if(control){content.textContent=control.tagName==='SELECT'?control.selectedOptions[0]?.textContent||'':control.value;control.classList.add('sheet-source');cell.append(content);}else{while(cell.firstChild)content.append(cell.firstChild);cell.append(content);}

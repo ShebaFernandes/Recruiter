@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs'
 const script = readFileSync('../backend/talent/static/admin/enter/spreadsheet.js', 'utf8')
 const innerTextDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'innerText')
 let frames: FrameRequestCallback[] = []
-function mount(compact = false, education = false) {
+function mount(compact = false, education = false, page = 1) {
   frames = []
   Object.defineProperty(HTMLElement.prototype, 'innerText', { configurable: true, get() { return this.textContent } })
-  document.body.innerHTML = `<div class="results"><table id="result_list"><thead><tr>
+  document.body.innerHTML = `<span hidden id="enter-sheet-page" data-page-size="50" data-page-number="${page}"></span><div class="results"><table id="result_list"><thead><tr>
   <th class="column-skills_display"><span class="text">Skills</span></th>
   <th class="column-company_display"><span class="text">Company</span></th></tr></thead>
   <tbody><tr style="height:70px"><td>${compact ? `<div class="sheet-compact-values"><div class="sheet-skill-summary"><span class="sheet-skill">Python</span><span class="sheet-skill">SQL</span></div><template class="sheet-original-details"><ul><li data-sheet-original-item>Python</li><li data-sheet-original-item>SQL</li><li data-sheet-original-item>Hidden rare skill</li></ul></template></div>` : 'Python, SQL, Django, distributed systems and long detailed skills'}</td>
@@ -45,6 +45,12 @@ it('shows full long values in a popover without expanding the row or making requ
   expect(document.activeElement).toBe(button)
   expect(fetch).not.toHaveBeenCalled()
   expect(document.querySelector('.sheet-editor')).toBeNull()
+})
+it('continues row numbers and cell references on the next page', () => {
+  mount(false, false, 2)
+  expect(document.querySelector('.sheet-row-number')?.textContent).toBe('51')
+  expect(document.querySelector('.sheet-expand')?.getAttribute('aria-label')).toBe('View full value in A51')
+  expect(fetch).not.toHaveBeenCalled()
 })
 it('keeps all original skills for copying without adding Skills or Education controls', () => {
   mount(true)

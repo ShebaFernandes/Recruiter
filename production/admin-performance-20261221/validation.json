@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "backend_passed": 758,
+  "backend_skipped": 8,
+  "frontend_passed": 704,
+  "frontend_lint": "PASS",
+  "new_backend_test_lint": "PASS",
+  "production_build": "PASS",
+  "built_asset_references": 387,
+  "missing_assets": 0,
+  "source_manifest": "PASS",
+  "browser_pagination": "PASS",
+  "browser_search_beyond_first_page": "PASS",
+  "full_database_search_and_filter_regressions": "PASS",
+  "candidate_data_unchanged_by_search_and_filters": "PASS",
+  "production_activation": false
+}

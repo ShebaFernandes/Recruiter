@@ -1,0 +1,48 @@
+{
+  "previous": {
+    "samples": [
+      {
+        "seconds": 0.9473,
+        "queries": 509,
+        "html_bytes": 1115636,
+        "rows": 500
+      },
+      {
+        "seconds": 0.8907,
+        "queries": 509,
+        "html_bytes": 1115636,
+        "rows": 500
+      },
+      {
+        "seconds": 0.9713,
+        "queries": 509,
+        "html_bytes": 1115636,
+        "rows": 500
+      }
+    ],
+    "median_seconds": 0.9473
+  },
+  "optimized": {
+    "samples": [
+      {
+        "seconds": 0.0502,
+        "queries": 9,
+        "html_bytes": 132905,
+        "rows": 50
+      },
+      {
+        "seconds": 0.053,
+        "queries": 9,
+        "html_bytes": 132905,
+        "rows": 50
+      },
+      {
+        "seconds": 0.0558,
+        "queries": 9,
+        "html_bytes": 132905,
+        "rows": 50
+      }
+    ],
+    "median_seconds": 0.053
+  }
+}
