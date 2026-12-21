@@ -12,6 +12,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from django.http import HttpResponseForbidden, HttpResponseNotFound, HttpResponseRedirect
 
 ROUTES = (
+    ("/workspace/candidate-import/", "/admin/candidate-import/"),
     ("/workspace/jobs/", "/admin/jobs/"),
     ("/workspace/candidates/", "/admin/talent/candidateprofile/"),
     ("/workspace/career-applications/", "/admin/talent/careerapplication/"),

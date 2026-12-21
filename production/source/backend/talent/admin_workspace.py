@@ -244,6 +244,8 @@ class CandidateAdmin(
         return CandidateChangeList
 
     def changelist_view(self, request, extra_context=None):
+        from .staff_sections import can_import_candidates
+
         form = CandidateFilterForm(request.GET)
         form.is_valid()
         preserved = [(key, value) for key, values in request.GET.lists()
@@ -251,6 +253,7 @@ class CandidateAdmin(
                      for value in values]
         context = {
             **(extra_context or {}), **role_chip_context(request), "candidate_filters": form,
+            "can_import_candidates": can_import_candidates(request.user),
             "candidate_filter_preserved": preserved,
             "candidate_filter_clear": "?" + urlencode([
                 (k, v) for k, v in preserved if k not in FILTER_KEYS

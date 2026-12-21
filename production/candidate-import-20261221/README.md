@@ -4,9 +4,9 @@ Canonical source is based on GitHub main `8876cbc6`. Root unfinished development
 
 ## Workflow
 
-Superadmin opens Candidates → Import candidates, pastes a Google Sheets tab URL, and loads a private snapshot. Only that gid is read. The first row supplies unique column names. Common headings from the supplied Hiring Drive form are pre-matched; all mappings are reviewable. Changing a mapping requires a refreshed preview before confirmation. Original formatted cell values, headings, source row numbers, timestamps and resolved rich-text resume links are retained in private receipts, including unmapped columns. Preview is paginated at 50 rows, bounded to 5,000 candidates/60 columns/8 MiB per snapshot. Larger sheets must be split explicitly; no silent truncation.
+A Superadmin or a Member with Candidates section access opens Candidates → Import candidates, pastes a Google Sheets tab URL, and loads a private snapshot. Only that gid is read. The first row supplies unique column names. Common headings from the supplied Hiring Drive form are pre-matched; all mappings are reviewable. Changing a mapping requires a refreshed preview before confirmation. Original formatted cell values, headings, source row numbers, timestamps and resolved rich-text resume links are retained in private receipts, including unmapped columns. Preview is paginated at 50 rows, bounded to 5,000 candidates/60 columns/8 MiB per snapshot. Larger sheets must be split explicitly; no silent truncation.
 
-The preview shows duplicate email, invalid and ready counts. Confirmation records the acting Superadmin and time, then Start import sends one CSRF-protected row request at a time. The admin can pause/return, review results and retry failed files. An interrupted row can be reclaimed after a ten-minute lease; concurrent requests cannot process the same batch row. A transaction advisory lock serializes final writes across batches. Duplicate email checks include case-insensitive login names, account emails and profile emails, run both before download and immediately before creation; the unique login name protects a simultaneous website signup. Existing accounts/profiles are skipped, even if they have no profile. Existing application records are never edited, linked, replaced or created by this workflow.
+The preview shows duplicate email, invalid and ready counts. Confirmation records the acting staff user and time, then Start import sends one CSRF-protected row request at a time. The admin can pause/return, review results and retry failed files. An interrupted row can be reclaimed after a ten-minute lease; concurrent requests cannot process the same batch row. A transaction advisory lock serializes final writes across batches. Duplicate email checks include case-insensitive login names, account emails and profile emails, run both before download and immediately before creation; the unique login name protects a simultaneous website signup. Existing accounts/profiles are skipped, even if they have no profile. Existing application records are never edited, linked, replaced or created by this workflow.
 
 Each new candidate requires an accessible PDF/DOCX Drive resume that passes the platform's size/signature and fail-closed malware scanning checks. Failed download/scan means no new candidate. Clean originals are copied into existing private storage and made available through existing permission-scoped View/Download actions. No external resume extraction, AI processing, email, verification, invitation, notification or job application is triggered. Google Docs/folders/unsupported formats are reported for correction. Drive sharing and download restrictions are honored; arbitrary user URLs/redirects are never fetched.
 
@@ -40,3 +40,32 @@ Validation results are recorded below after the complete production suite finish
 - Changed importer Python/test files pass Ruff; Django check and `makemigrations --check --dry-run` pass.
 - Local browser verified the Candidates import link, connection-setup state, matched dropdowns, original answers, ready/duplicate/invalid preview counts and explicit confirmation. Screenshot uses synthetic candidate data only.
 - No production activation, business imports, existing-data deletion, Drive sharing change or emails. Real Google credentials and a real API integration test remain prerequisites before live use.
+
+
+## Candidates section includes Member importing — follow-up
+
+Following the clarified requirement, there is **no separate Import candidates checkbox**.
+Giving a Member Candidates access through the existing Team → Access controls also
+allows importing. The Import candidates action is shown **only inside the Candidates
+list**, not as a separate main navigation item or on Career applications. No existing
+Member grants are changed automatically by source preparation.
+
+Authorization requires an active staff account, a Member membership containing the
+Candidates section, and its current candidate-view/resume-download permissions.
+Superadmins retain access. Existing Admin eligibility is unchanged. All checks use
+fresh database state, covering direct workspace URLs and every load/preview/confirm/
+import/retry request. A final locked check after downloading/scanning prevents new
+candidate creation if access was removed during the request. Members can access
+only their own import batches. They cannot grant themselves section access.
+
+Staff URLs use `/workspace/candidate-import/`; Superadmins use `/admin/candidate-import/`.
+Existing grant management, duplicate skipping, profile/application preservation,
+private storage/scanning, source-answer retention and no-email behavior remain intact.
+No additional schema migration or new group-wide grant is needed for this follow-up.
+Real Google setup and a separately authorized production deployment are still pending.
+
+Focused importer/team/workspace regression: 80 passed. Full backend regression is
+recorded after completion below. Shared frontend assets remain unchanged from the
+previous verified 699-test frontend/lint/build run.
+
+Final follow-up backend result: **673 passed, 8 existing skips**. Manifest check passes for 54 original jobs and 1,028 canonical files. No production activation, data import, grant mutation or email occurred.

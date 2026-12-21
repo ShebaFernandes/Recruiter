@@ -121,6 +121,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 {% endblock %}
 
 {% block object-tools-items %}
-{% if request.user.is_superuser and opts.model_name == "candidateprofile" %}<li><a href="{% url 'admin:enter_candidate_import' %}">Import candidates</a></li>{% endif %}
+{% if can_import_candidates and opts.model_name == "candidateprofile" %}<li><a href="{% url 'admin:enter_candidate_import' %}">Import candidates</a></li>{% endif %}
 {{ block.super }}
 {% endblock %}

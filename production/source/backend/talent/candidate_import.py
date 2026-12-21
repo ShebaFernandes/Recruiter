@@ -25,6 +25,7 @@ from .account_recovery import recovery_quarantined
 from .candidate_import_google import GoogleReader, ImportProblem, connection_email, drive_reference
 from .enquiry_uploads import scan_enquiry_upload
 from .models import CandidateImportBatch, CandidateImportRow, CandidateProfile, Resume, UserRole
+from .staff_sections import can_import_candidates
 from .storage_cleanup import store_private_upload
 
 FIELDS = {
@@ -65,7 +66,7 @@ ALIASES = {
 
 
 def authorized(user):
-    return user.is_authenticated and user.is_active and user.is_staff and user.is_superuser
+    return can_import_candidates(user)
 
 
 def require_importer(user):
@@ -299,6 +300,8 @@ def import_one(user, batch_id, reader_factory=GoogleReader):
                 # Outside the account transaction: the durable cleanup receipt survives a crash.
                 stored = store_private_upload(uploaded, "candidate-imports", uploaded.name)
                 with transaction.atomic():
+                    User.objects.select_for_update().get(pk=user.pk)
+                    require_importer(user)
                     locked = CandidateImportRow.objects.select_for_update().get(pk=row.pk)
                     if locked.state != "processing" or locked.started_at != row.started_at:
                         raise ImportProblem(

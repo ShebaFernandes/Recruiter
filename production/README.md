@@ -552,8 +552,8 @@ public receipts: `history/enter-job-duplicates-20261220-r1/`.
 
 ## Prepared candidate sheet importer — 21 December 2026 (not deployed)
 
-The `codex/admin-candidate-import` branch adds a Superadmin-only Candidates →
-Import candidates workflow for a Google Sheets tab link, column matching, original
+The `codex/admin-candidate-import` branch adds a Candidates → Import candidates workflow for
+Superadmins and Members with Candidates section access for a Google Sheets tab link, column matching, original
 answer preview, duplicate-email skipping and resumable import of accessible, scanned
 Drive PDF/DOCX resumes. Existing profiles/accounts and applications are never
 overwritten, and no email or external resume processing is triggered. Migration

@@ -45,6 +45,26 @@ SECTION_PERMISSIONS = {
 ALL_PERMISSIONS = set().union(*SECTION_PERMISSIONS.values())
 
 
+def can_import_candidates(user):
+    """Candidates section access includes importing; always recheck current grants."""
+    from django.contrib.auth.models import User
+
+    if (not user.is_authenticated or not user.pk
+            or not user.is_active or not user.is_staff):
+        return False
+    fresh = User.objects.filter(pk=user.pk, is_active=True, is_staff=True).first()
+    if fresh is None:
+        return False
+    if fresh.is_superuser:
+        return True
+    membership = StaffMembership.objects.filter(user=fresh, role="member").first()
+    return bool(
+        membership and "candidates" in membership.sections
+        and fresh.has_perm("talent.view_candidateprofile")
+        and fresh.has_perm("talent.download_candidate_resume")
+    )
+
+
 def allowed_sections(user):
     if not user.is_authenticated:
         return set()
@@ -83,8 +103,13 @@ def request_allowed(request):
     if sections is None:
         return True
     path = request.path.removeprefix("/admin/")
-    if path in {"", "talent/", "team/", "account/", "logout/", "password_change/", "password_change/done/"}:
+    if path in {
+        "", "talent/", "team/", "account/", "logout/",
+        "password_change/", "password_change/done/",
+    }:
         return True
+    if path.startswith("candidate-import/"):
+        return can_import_candidates(request.user)
     if path == "opportunities/":
         return "candidates" in sections
     model = path.split("/")[1] if path.startswith("talent/") else ""
