@@ -710,3 +710,14 @@ Mumbai now uses source `a6f2c28cbd8345b7c0d3b67d6bab17a36844c85b`.
 Education cells, selected-value bars and copied Education values show only the
 highest identified qualification institution. Full source data remains unchanged.
 See [release evidence](education-display-20261221/README.md) and the current live baseline.
+
+## Imported candidate dates — 21 December 2026
+
+Deployed `enter-imported-dates-20261221-r1` from canonical source
+`3d7ca0853c465045638292360445238df7b04a4a`. The Candidates list labels
+the existing import receipt time as **Imported** for profiles without a real
+submission date; genuine submission dates remain unchanged. No candidate data,
+permissions, frontend, workers or infrastructure changed. Local suites, fresh
+backup/readback/restore, exact drift, protected-record comparison, live Admin
+acceptance and service health all passed. See
+[release evidence](imported-dates-20261221/README.md).
