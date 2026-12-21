@@ -33,6 +33,11 @@ before/after loading-time comparison and live filter verification must be
 recorded after activation. The local timings above are synthetic measurements,
 not claims about production network or browser loading time.
 
+Read-only live server render before activation: 3,015 candidate results, 50
+rows, 0.854 seconds, 5 SQL queries and 291,580 HTML bytes. This measures
+server rendering inside the active production container, excluding network and
+browser rendering. The same timing script will be run after activation.
+
 ## Release gates
 
 The release controller in `release/deploy_admin_filters.py` is prepared for a
