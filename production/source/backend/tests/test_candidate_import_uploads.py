@@ -321,3 +321,74 @@ def test_cleanup_expiry_never_deletes_a_committed_resume(client, owner, pdf):
     FileCleanupJob.objects.filter(name=resume.file.name).update(available_at=timezone.now())
     drain_cleanup()
     assert default_storage.exists(resume.file.name)
+
+
+@pytest.mark.parametrize("extension", ["pdf", "docx"])
+def test_non_resume_document_is_rejected_before_storage(client, owner, extension):
+    from docx import Document
+    from reportlab.pdfgen import canvas
+
+    stream = io.BytesIO()
+    if extension == "pdf":
+        drawing = canvas.Canvas(stream)
+        drawing.drawString(50, 800, "Invoice for Alice Example")
+        drawing.drawString(50, 775, "billing@example.com")
+        drawing.drawString(50, 750, "Payment due: 10000 INR")
+        drawing.save()
+    else:
+        document = Document()
+        document.add_paragraph("An ordinary letter")
+        document.add_paragraph("contact@example.com")
+        document.add_paragraph("Please find our meeting notes attached.")
+        document.save(stream)
+    client.force_login(owner)
+    target, urls = create_batch(client)
+    with (
+        pytest.raises(ImportProblem, match="could not be verified as a resume"),
+        patch.object(uploads, "store_private_upload") as store,
+    ):
+        stage(owner, target, SimpleUploadedFile("document." + extension, stream.getvalue()))
+    store.assert_not_called()
+    assert not target.rows.exists() and not CandidateProfile.objects.exists()
+
+
+def test_docx_with_embedded_binary_is_rejected(client, owner, docx):
+    from zipfile import ZipFile
+
+    stream = io.BytesIO(docx.read())
+    with ZipFile(stream, "a") as archive:
+        archive.writestr("word/embeddings/payload.bin", b"not a resume attachment")
+    client.force_login(owner)
+    target, urls = create_batch(client)
+    with pytest.raises(ImportProblem):
+        stage(owner, target, SimpleUploadedFile("disguised.docx", stream.getvalue()))
+    assert not target.rows.exists()
+
+
+def test_pdf_with_embedded_attachment_is_rejected(client, owner, pdf):
+    from pypdf import PdfReader, PdfWriter
+
+    writer = PdfWriter()
+    writer.append(PdfReader(pdf))
+    writer.add_attachment("extra.txt", b"not part of the resume")
+    stream = io.BytesIO()
+    writer.write(stream)
+    client.force_login(owner)
+    target, urls = create_batch(client)
+    with pytest.raises(ImportProblem):
+        stage(owner, target, SimpleUploadedFile("attached.pdf", stream.getvalue()))
+    assert not target.rows.exists()
+
+
+def test_blank_pdf_is_not_accepted_as_a_resume(client, owner):
+    from reportlab.pdfgen import canvas
+
+    stream = io.BytesIO()
+    drawing = canvas.Canvas(stream)
+    drawing.showPage()
+    drawing.save()
+    client.force_login(owner)
+    target, urls = create_batch(client)
+    with pytest.raises(ImportProblem, match="could not be verified as a resume"):
+        stage(owner, target, SimpleUploadedFile("empty.pdf", stream.getvalue()))
+    assert not target.rows.exists()

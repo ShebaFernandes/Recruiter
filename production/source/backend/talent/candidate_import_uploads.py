@@ -55,6 +55,11 @@ def local_details(uploaded):
         if len(result.stdout) > 32000:
             raise ValueError("Preview too large")
         data = json.loads(result.stdout)
+        if data.get("_rejected") == "not_resume":
+            raise ImportProblem(
+                "This file could not be verified as a resume. "
+                "Upload a text-based PDF/DOCX CV with career or skills information."
+            )
         return {key: str(data.get(key, ""))[:2000] for key in FIELDS}
     except (subprocess.SubprocessError, ValueError) as error:
         raise ImportProblem(

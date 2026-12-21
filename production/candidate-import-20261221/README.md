@@ -90,7 +90,7 @@ receipt. Basic details are detected locally in an isolated subprocess (15-second
 wall timeout, Linux CPU/address-space limits), with no credentials, database access,
 network or AI provider. PDF text detection is limited to the first eight pages
 (maximum 30-page PDF); DOCX ZIP/XML sizes are bounded. Encrypted, malformed or oversized
-files are reported. Image-only/textless files may require manual name/email entry.
+files are reported. Image-only/textless files cannot pass resume-content verification and must be replaced with a readable text-based CV.
 No OCR or comprehensive resume interpretation is promised by this preview path.
 
 Review/Edit details lets an authorized batch owner correct the name, email and
@@ -138,3 +138,28 @@ All form actions, field IDs, upload limits, permissions, explicit confirmation,
 duplicate checks and no-email behavior are unchanged. Existing importer/upload/Member
 regression tests: 49 passed. Desktop browser verified both the start and preview
 layouts and the column-mapping disclosure. No production deployment occurred.
+
+
+## Resume-only document screening — prepared follow-up
+
+Both uploaded and Drive-linked files now pass the same bounded local screening
+before candidate creation. The accepted formats remain PDF/DOCX, with signature,
+structure, size, timeout/resource limits and malware scanning. DOCX package types,
+macro/binary payloads and embedded attachments are checked; ordinary printer-setting
+metadata is permitted. PDF forms, script/action payloads and embedded attachments
+are rejected. Valid resume hyperlinks are retained.
+
+Readable text must contain a plausible candidate name and resume section evidence
+(skills, experience, education, projects or certifications), plus contact information
+or additional section evidence. Ordinary invoice/letter samples and blank documents
+are rejected before any profile write. This is conservative screening, not a proof
+of document intent: real resumes in unsupported layouts/languages or image-only scans
+may be rejected, and an unrelated document deliberately made to look like a CV can
+still evade semantic screening. Human review/confirmation therefore remains required.
+No AI/external classifier or email is used, and existing profiles/applications remain
+unchanged. Newly detected details never overwrite the submitted sheet answers.
+
+Focused importer/upload/Member suite: 54 passed, including unrelated PDF/DOCX,
+blank-file and embedded-payload rejection. Full backend verification recorded below.
+
+Final full backend regression for resume-only screening: **694 passed, 8 existing skips**. Ruff, manifest verification and local UI wording verification passed. Production remains unchanged; live deployment is still pending.

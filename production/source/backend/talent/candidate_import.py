@@ -303,6 +303,10 @@ def import_one(user, batch_id, reader_factory=GoogleReader):
                 else:
                     uploaded = reader_factory().resume(value(row, "resume", link=True))
                 scan_enquiry_upload(uploaded)
+                # Apply the same resume-only screening to direct uploads and Drive files.
+                from .candidate_import_uploads import local_details
+
+                local_details(uploaded)
             except Exception as error:
                 row.state = "failed"
                 row.detail = (

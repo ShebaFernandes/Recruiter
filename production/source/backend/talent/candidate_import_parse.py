@@ -8,6 +8,28 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 
+class NotResume(ValueError):
+    pass
+
+
+def resume_evidence(text, name, emails, phone, linkedin):
+    """Conservative screening, not proof of identity or document intent."""
+    headings = [
+        r"(?:technical |professional |core |key )?(?:skills|competencies)",
+        r"(?:(?:work|professional|employment|relevant|career|internship) )?experience",
+        r"(?:employment|work|career) history",
+        r"(?:education|academic qualifications?|educational qualifications?)",
+        r"(?:(?:personal|selected|academic|key) )?projects",
+        r"(?:certifications?|professional qualifications?)",
+    ]
+    signals = sum(
+        bool(re.search(rf"(?im)^\s*(?:{heading})\s*(?::|$)", text)) for heading in headings
+    )
+    contact = bool(emails or phone or linkedin)
+    if not name or not signals or (signals < 2 and not contact):
+        raise NotResume("Resume evidence missing")
+
+
 def detect(content, extension):
     if extension == ".pdf":
         from pypdf import PdfReader
@@ -15,6 +37,38 @@ def detect(content, extension):
         reader = PdfReader(io.BytesIO(content))
         if reader.is_encrypted or len(reader.pages) > 30:
             raise ValueError("Unsupported PDF")
+        root = reader.trailer["/Root"]
+        names = root.get("/Names", {})
+        if hasattr(names, "get_object"):
+            names = names.get_object()
+        if (
+            "/AcroForm" in root
+            or "/AA" in root
+            or "/EmbeddedFiles" in names
+            or "/JavaScript" in names
+        ):
+            raise ValueError("Active/attached content is not accepted")
+        action = root.get("/OpenAction", {})
+        if hasattr(action, "get_object"):
+            action = action.get_object()
+        if isinstance(action, dict) and action.get("/S") not in {None, "/GoTo"}:
+            raise ValueError("Active content is not accepted")
+        for page in reader.pages:
+            if "/AA" in page:
+                raise ValueError("Active content is not accepted")
+            for reference in page.get("/Annots", []):
+                annotation = reference.get_object()
+                action = annotation.get("/A", {})
+                if hasattr(action, "get_object"):
+                    action = action.get_object()
+                if (
+                    "/AA" in annotation
+                    or annotation.get("/Subtype") in {"/FileAttachment", "/RichMedia"}
+                    or (
+                        isinstance(action, dict) and action.get("/S") not in {None, "/URI", "/GoTo"}
+                    )
+                ):
+                    raise ValueError("Active/attached content is not accepted")
         text = "\n".join((page.extract_text() or "")[:12000] for page in reader.pages[:8])
     else:
         with ZipFile(io.BytesIO(content)) as archive:
@@ -25,6 +79,20 @@ def detect(content, extension):
                 or any(item.flag_bits & 1 for item in entries)
             ):
                 raise ValueError("Unsupported DOCX")
+            names = {item.filename.lower() for item in entries}
+            required = {"[content_types].xml", "_rels/.rels", "word/document.xml"}
+            if not required.issubset(names) or any(
+                (name.endswith(".bin") and not name.startswith("word/printersettings/"))
+                or name.endswith((".exe", ".js", ".pdf"))
+                or "/embeddings/" in name
+                for name in names
+            ):
+                raise ValueError("Not a plain DOCX document")
+            types = archive.read("[Content_Types].xml")
+            if b"macroenabled" in types.lower() or b"vba" in types.lower():
+                raise ValueError("Macros are not accepted")
+            if b"wordprocessingml.document.main+xml" not in types:
+                raise ValueError("Not a DOCX document")
             xml = archive.read("word/document.xml")
             if len(xml) > 5 * 1024 * 1024:
                 raise ValueError("DOCX too large")
@@ -47,6 +115,8 @@ def detect(content, extension):
             if match:
                 return match[1].strip()[:500]
         return ""
+
+    resume_evidence(text, name, emails, phone, linkedin)
 
     years = re.search(r"(?i)(\d+(?:\.\d+)?)\s*(?:years?|yrs?)\s+(?:of\s+)?experience", text)
     return {
@@ -75,7 +145,11 @@ def main():
     content = sys.stdin.buffer.read(5 * 1024 * 1024 + 1)
     if len(content) > 5 * 1024 * 1024 or sys.argv[1] not in {".pdf", ".docx"}:
         raise ValueError("Invalid input")
-    print(json.dumps(detect(content, sys.argv[1]), ensure_ascii=True))
+    try:
+        details = detect(content, sys.argv[1])
+    except NotResume:
+        details = {"_rejected": "not_resume"}
+    print(json.dumps(details, ensure_ascii=True))
 
 
 if __name__ == "__main__":

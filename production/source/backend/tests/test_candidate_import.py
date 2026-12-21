@@ -1,4 +1,6 @@
 import copy
+import io
+from functools import lru_cache
 from unittest.mock import patch
 
 import pytest
@@ -75,12 +77,24 @@ def owner():
     return User.objects.create_superuser("owner", "owner@example.com", "local-test-password")
 
 
+@lru_cache(maxsize=1)
+def synthetic_resume_bytes():
+    from reportlab.pdfgen import canvas
+
+    stream = io.BytesIO()
+    document = canvas.Canvas(stream)
+    for i, line in enumerate(["Sample Candidate", "new@example.com", "Skills: Python, SQL"]):
+        document.drawString(50, 800 - i * 25, line)
+    document.save()
+    return stream.getvalue()
+
+
 class Reader:
     def snapshot(self, spreadsheet_id, gid):
         return "Hiring Drive", [(HEADERS, {}), (VALUES, {"13": RESUME})]
 
     def resume(self, url):
-        return SimpleUploadedFile("candidate.pdf", b"%PDF-synthetic test only", "application/pdf")
+        return SimpleUploadedFile("candidate.pdf", synthetic_resume_bytes(), "application/pdf")
 
 
 def batch(owner, values=None):
@@ -512,7 +526,7 @@ def test_imported_resume_uses_existing_private_admin_download(client, owner):
     resume = row.candidate.resumes.get()
     response = client.get(reverse("admin:talent_resume_private", args=[resume.pk]))
     assert response.status_code == 200
-    assert b"".join(response.streaming_content) == b"%PDF-synthetic test only"
+    assert b"".join(response.streaming_content) == synthetic_resume_bytes()
     anonymous = type(client)()
     assert (
         anonymous.get(reverse("admin:talent_resume_private", args=[resume.pk])).status_code == 302
