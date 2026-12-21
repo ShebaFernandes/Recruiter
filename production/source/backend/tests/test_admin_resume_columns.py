@@ -105,7 +105,8 @@ def test_admin_columns_show_skills_and_recovered_education_without_mutating_prof
     assert response.status_code == 200
     html = response.content.decode()
     assert "Candidate preferences" not in html
-    assert "Java, SQL" in html and "B.Tech · Example University" in html
+    assert "sheet-skill-summary" in html and "Java" in html and "SQL" in html
+    assert "B.Tech · Example University" in html and "sheet-institution-summary" in html
     assert "No application yet" in html
     candidate.refresh_from_db()
     assert candidate.education == [] and candidate.skills == ["SQL", "Java"]

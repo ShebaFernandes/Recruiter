@@ -88,3 +88,19 @@ body.sheet-resizing,body.sheet-resizing *{cursor:col-resize!important;user-selec
 #changelist #result_list.enter-spreadsheet td.sheet-editing{vertical-align:middle}
 #changelist #result_list.enter-spreadsheet thead .text{height:auto;min-height:26px;white-space:normal;align-items:flex-start}
 #changelist #result_list.enter-spreadsheet thead .text>a{white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;line-height:15px}
+
+/* Browsing rows have a consistent height. Full values live outside the table. */
+#changelist #result_list.enter-spreadsheet tbody td,#changelist #result_list.enter-spreadsheet .sheet-row-number{height:70px}
+#changelist #result_list.enter-spreadsheet td:not(.sheet-editing)>.sheet-display:not(:has(.sheet-compact-values)){max-height:36px;min-height:0;overflow:hidden;line-height:18px;box-sizing:content-box;padding:5px 0}
+#changelist #result_list.enter-spreadsheet .sheet-display:has(.sheet-compact-values){max-height:none;padding:0;overflow:visible}
+#changelist #result_list.enter-spreadsheet .sheet-display .sheet-compact-values{height:58px;display:flex;flex-direction:column;gap:3px;padding:5px 0;box-sizing:border-box;white-space:normal}
+#changelist #result_list.enter-spreadsheet .sheet-display .sheet-skill-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:18px;gap:2px 5px;height:38px}
+.sheet-skill{font-size:11px;line-height:18px;padding:0 4px;border-radius:3px;background:var(--darkened-bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#changelist #result_list.enter-spreadsheet .sheet-display .sheet-institution-summary{display:block;font-size:12px;line-height:18px;max-height:36px;overflow:hidden;overflow-wrap:anywhere}
+.sheet-summary-muted{font-size:11px;color:var(--body-quiet-color)}
+.sheet-detail-popover button:focus-visible{outline:2px solid var(--link-fg);outline-offset:2px;border-radius:2px}
+.sheet-detail-popover{position:fixed;z-index:1000;box-sizing:border-box;max-height:min(380px,calc(100dvh - 24px));overflow:auto;border:1px solid var(--hairline-color);border-radius:9px;background:var(--body-bg);color:var(--body-fg);box-shadow:0 8px 30px #0002;padding:13px;font:12px/1.6 var(--font-family-primary)}
+.sheet-detail-popover header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
+.sheet-detail-popover header strong{font-size:13px}
+.sheet-detail-popover header button{border:0;border-radius:4px;background:var(--darkened-bg);color:var(--body-fg);font-size:20px;line-height:22px;width:26px;cursor:pointer}
+.sheet-detail-popover ul{padding:0 0 0 17px;margin:0}.sheet-detail-popover li{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}.sheet-full-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}

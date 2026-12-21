@@ -30,8 +30,9 @@ from .admin import (
 from .admin import (
     OpportunityApplicationAdmin as OriginalApplicationAdmin,
 )
+from .admin_compact_columns import compact_column
 from .admin_email_copy import EmailCopyAdminMixin
-from .admin_resume_columns import ordered_skills, resume_column_values
+from .admin_resume_columns import resume_column_values
 from .admin_resume_extraction import ExtractionReviewAdminMixin
 from .admin_role_chips import role_chip_context
 from .admin_sheet_editing import SpreadsheetEditingMixin
@@ -267,7 +268,12 @@ class CandidateAdmin(
         }
         response = super().changelist_view(request, extra_context=context)
         if getattr(response, "context_data", None) and "cl" in response.context_data:
+            from .candidate_discovery import catalog
+            role_map = {role["id"]: role for role in catalog()}
             for obj in response.context_data["cl"].result_list:
+                obj._admin_skill_role = role_map.get(
+                    getattr(obj, "latest_applied_opportunity", ""), {}
+                )
                 obj._admin_visible_preferences = (
                     obj.career_preferences
                     if request.user.has_perm("talent.view_private_career_preferences")
@@ -331,7 +337,9 @@ class CandidateAdmin(
         if not request.user.is_superuser:
             columns.remove("profile_status")
             columns.remove("submitted_at")
-        application_path = request.GET.get("application_type") or request.GET.get("application_path")
+        application_path = (
+            request.GET.get("application_type") or request.GET.get("application_path")
+        )
         if application_path == "opportunity":
             columns.insert(columns.index("profile_links") + 1, "applied_jobs")
         elif application_path == "network":
@@ -461,12 +469,28 @@ class CandidateAdmin(
     @admin.display(description="Skills")
     def skills_display(self, obj):
         strongest = getattr(obj, '_admin_visible_preferences', {}).get('strongest_skills', [])
-        return self.readable(ordered_skills(obj.skills, strongest)) or ""
+        role = getattr(obj, '_admin_skill_role', None)
+        if role is None:
+            from .candidate_discovery import catalog
+            reference = getattr(obj, 'latest_applied_opportunity', '')
+            role = (next((row for row in catalog() if row['id'] == reference), {})
+                    if reference else {})
+        return compact_column(obj.skills, kind='skills', designation=self.designation_display(obj),
+                              applied_role=role.get('title', ''), strongest=strongest,
+                              applied_skills=role.get('skills', []))
 
     @admin.display(description="Education")
     def education_display(self, obj):
         values = self.resume_value(obj, "education") or []
-        return format_html_join("", "<div>{}</div>", [(item,) for item in values]) or ""
+        return compact_column(values, kind='education', extracted=column_resume_data(obj))
+
+    @admin.display(description="Skills")
+    def skills_full_display(self, obj):
+        return self.readable(obj.skills) if obj.skills else ""
+
+    @admin.display(description="Education")
+    def education_full_display(self, obj):
+        return format_html_join("", "<div>{}</div>", [(item,) for item in obj.education]) or ""
 
     @admin.display(description="Candidate preferences")
     def preferences_display(self, obj):
@@ -515,7 +539,9 @@ class CandidateAdmin(
         for field in ("headline", "current_company", "summary", "skills",
                       "education", "company_type", "industry", "linkedin_url", "github_url"):
             if obj and self.filled(getattr(obj, field)):
-                display_field = {"skills": "skills_display", "education": "education_display"}
+                display_field = {
+                    "skills": "skills_full_display", "education": "education_full_display",
+                }
                 profile_fields.append(display_field.get(field, field))
         groups.append(("Profile and Career Journey", {"fields": tuple(profile_fields)}))
         preference_fields = [
@@ -1062,6 +1088,12 @@ class CareersAdmin(
             raise PermissionDenied
         queryset = super().get_queryset(request)
         if request.path_info == reverse("admin:talent_careerapplication_changelist"):
+            queryset = queryset.prefetch_related(Prefetch(
+                'resume_versions', queryset=models.Resume.objects.only(
+                    'id', 'career_application_id', 'processing_status', 'scan_status',
+                    'extracted_data',
+                ).order_by('-uploaded_at', '-pk')[:1], to_attr='admin_column_resumes',
+            ))
             queryset = CandidateFilterForm(request.GET).filter_careers_queryset(
                 queryset, can_view_profiles=request.user.has_perm("talent.view_candidateprofile"),
                 submitted_only=not request.user.is_superuser
@@ -1079,6 +1111,14 @@ class CareersAdmin(
                        for k, vs in request.GET.lists() for v in vs
                        if k not in (*FILTER_KEYS, "p", "e")]), **(extra_context or {})}
         response = super().changelist_view(request, extra_context=context)
+        if getattr(response, "context_data", None) and "cl" in response.context_data:
+            from .candidate_discovery import catalog
+            roles = {}
+            for role in catalog():
+                key = role['title'].casefold()
+                roles[key] = None if key in roles else role
+            for row in response.context_data['cl'].result_list:
+                row._admin_skill_role = roles.get(self.applied_position(row).casefold()) or {}
         if (getattr(response, "context_data", None) and "cl" in response.context_data
                 and request.user.has_perm("talent.view_candidateprofile")):
             rows = list(response.context_data["cl"].result_list)
@@ -1134,23 +1174,26 @@ class CareersAdmin(
 
     @admin.display(description="Total experience")
     def experience_display(self, obj):
-        return f"{obj.total_experience:g} years" if obj.total_experience is not None else self.profile_column(obj, "experience_display")
+        return (f"{obj.total_experience:g} years" if obj.total_experience is not None
+                else self.profile_column(obj, "experience_display"))
 
     @admin.display(description="Notice period")
     def notice_display(self, obj):
-        return ("Immediately available" if obj.notice_period_days == 0 else f"{obj.notice_period_days} days") if obj.notice_period_days is not None else self.profile_column(obj, "notice_display")
+        if obj.notice_period_days is None:
+            return self.profile_column(obj, "notice_display")
+        return ("Immediately available" if obj.notice_period_days == 0
+                else f"{obj.notice_period_days} days")
 
     @admin.display(description="Skills")
     def skills_display(self, obj):
-        return ", ".join(obj.skills) if obj.skills else ""
+        role = getattr(obj, '_admin_skill_role', {})
+        return compact_column(obj.skills, kind='skills', designation=obj.headline,
+                              applied_role=self.applied_position(obj),
+                              applied_skills=role.get('skills', []))
 
     @admin.display(description="Education")
     def education_display(self, obj):
-        return (
-            format_html_join("", "<div>{}</div>", [(x,) for x in obj.education])
-            if obj.education
-            else ""
-        )
+        return compact_column(obj.education, kind='education', extracted=column_resume_data(obj))
 
     @admin.display(description="Current CTC")
     def current_ctc_lpa(self, obj):
@@ -1639,3 +1682,18 @@ def install_workspace(site):
         return sorted(result, key=lambda app: priority.get(app["name"], 4))
 
     site.get_app_list = MethodType(app_list, site)
+
+
+def column_resume_data(obj):
+    """Only this row's clean completed evidence, already in its authorized queryset."""
+    versions = getattr(obj, 'admin_column_resumes', [])
+    if not versions:
+        return {}
+    resume = versions[0]
+    owned = (resume.candidate_id == obj.pk if isinstance(obj, models.CandidateProfile)
+             else resume.career_application_id == obj.pk)
+    data = resume.extracted_data if isinstance(resume.extracted_data, dict) else {}
+    if (not owned or resume.scan_status != 'clean' or resume.processing_status != 'completed'
+            or data.get('_identity_issue') or data.get('_blocked_proposals')):
+        return {}
+    return data
