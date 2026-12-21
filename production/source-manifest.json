@@ -1,5 +1,5 @@
 {
-  "review_reference": "compact-candidate-import-ui-20261221",
+  "review_reference": "simplify-import-header-20261221",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52e325f5f204eacc01cd2f215818860c6758f023e0a082528f68214440fb2b86",
@@ -431,7 +431,7 @@
     "backend/templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22",
     "backend/templates/admin/enter/resume_row.html": "87549b7f422d97afe700bd691f55ab6effc4c023f691dd67000d186ce9685b1a",
     "backend/templates/admin/enter/resume_actions.html": "532766eee1dab18c38b074e5aa859ca97466dca68678ac4eb6867ef5956fe663",
-    "backend/templates/admin/enter/candidate_import.html": "5604d09fc80baa07540f15546e6228ddb63f184db631f1782637693f8291a1c0",
+    "backend/templates/admin/enter/candidate_import.html": "c2548bdd836ca409d848bb544c1d42215eff21d081c10789de91709ab8ea1c5c",
     "backend/templates/admin/enter/job_editor.html": "fdbb78ee31c259cb0fa03fdca7b63950853a4b8e6bb6e7a0ed8f43ecd5c893ef",
     "backend/templates/admin/enter/change_form.html": "47db5f0a3daac01a37784b3175aa3d91ec8151317da952ef46d9431df8ec5670",
     "backend/templates/admin/enter/candidate_resumes_panel.html": "55235ab90b67ba6b26a95646b913fcdbca49be11d3a19b20eacd0db690c291fe",
