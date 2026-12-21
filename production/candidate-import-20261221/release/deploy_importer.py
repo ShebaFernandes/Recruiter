@@ -29,15 +29,24 @@ def clonecheck(old,new,image):
  mount=next(m for m in after['Mounts'] if m['Destination']==TARGET)
  assert mount['Source']==str(SECRET) and not mount['RW']
  expected['Mounts'].append(mount)
- hmount=next(m for m in after['HostConfig']['Mounts'] if m['Target']==TARGET)
- assert hmount['Source']==str(SECRET) and hmount['ReadOnly'] is True
- expected['HostConfig'].setdefault('Mounts',[]).append(hmount)
+ if 'Mounts' in after['HostConfig']:
+  hmount=next(m for m in after['HostConfig']['Mounts'] if m['Target']==TARGET)
+  assert hmount['Source']==str(SECRET) and hmount['ReadOnly'] is True
+  expected['HostConfig'].setdefault('Mounts',[]).append(hmount)
+ else:
+  binding=str(SECRET)+':'+TARGET+':ro'
+  assert after['HostConfig'].get('Binds',[]).count(binding)==1
+  expected['HostConfig'].setdefault('Binds',[]).append(binding)
  b.validate_replacement(expected,after,image);return after
 
 def main():
  os.umask(0o077)
  lock=open('/run/lock/enter-candidate-deploy.lock','a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
- assert not (P/'attempt.json').exists(),'Inspect any earlier attempt before retry'
+ if (P/'attempt.json').exists():
+  assert sys.argv[1:]==['--resume-mount-representation'], 'Inspect any earlier attempt before retry'
+  assert (P/'rollback-verification.json').exists() and not (P/'schema-plan.json').exists()
+  assert not (P/'attempt-before-mount-fix.json').exists()
+  (P/'attempt.json').rename(P/'attempt-before-mount-fix.json')
  save('attempt.json',{'source_revision':b.REV,'started_at':time.time()})
  b.safety();save('drift-before.json',b.verify(BEFORE));b.public();save('backup-verification.json',b.backup_receipt())
  before_c=C.read_bytes();before_g=G.read_bytes();(P/'compose.before.private.json').write_bytes(before_c);(P/'gateway.before.private').write_bytes(before_g)
