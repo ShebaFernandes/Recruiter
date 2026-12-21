@@ -29,7 +29,7 @@ Additive migration `0083_candidate_sheet_import` creates two new receipt tables 
 
 ## Local preview
 
-`scripts/run_candidate_import_preview.py` reads the approved root preview settings, forces local database `enter_candidate_import_preview`, disables external processing/email and Google credentials, and uses only `http://127.0.0.1:8010/admin/`. No alternate website preview port is opened. Run migrate/check/backend subcommands with the already installed locked production environment. Local screenshots use synthetic rows only.
+`scripts/run_candidate_import_preview.py` reads the approved root preview settings, forces local database `enter_candidate_import_preview`, disables external processing/email and accepts Google access only through the explicitly configured `CANDIDATE_IMPORT_GOOGLE_CREDENTIALS` file, and uses only `http://127.0.0.1:8010/admin/`. No alternate website preview port is opened. Run migrate/check/backend subcommands with the already installed locked production environment. Local screenshots use synthetic rows only.
 
 Validation results are recorded below after the complete production suite finishes. Real Google credentials were unavailable in this preparation, so Google access is tested with mocked responses; real private Google integration remains a setup/acceptance requirement, not a verified claim.
 
@@ -191,3 +191,5 @@ Validation: 56 focused importer/upload/Member tests; full backend **696 passed,
 regression covers dated jobs without colon labels, a self-declared total, explicit
 location, scheme-less LinkedIn, education boundaries and final field persistence.
 Browser verified the corrected local Candidates row. Live deployment remains pending.
+
+Private Google setup preparation: the local launcher now honors an explicitly configured importer credential path instead of unconditionally clearing it. No credential has been provisioned yet. Google Cloud account verification is required to continue setup; no sharing permissions, production configuration or business records were changed during this preparation.
