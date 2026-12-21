@@ -1,6 +1,6 @@
-# Admin candidate importer — prepared, not deployed
+# Admin candidate importer — deployed 21 December 2026
 
-Canonical source is based on GitHub main `8876cbc6`. Root unfinished development work is preserved. This feature has not been activated on Mumbai, and no real sheet submissions, resumes or production business records were imported during preparation.
+Deployed as `enter-candidate-import-20261221-r1` from canonical source `ac30283196a8fcb55688b9c1be8d873a696c7ea6`, based on production main `8876cbc6`. Root unfinished development work is preserved. The private Google connection is verified from Mumbai. No real candidates were imported and no emails were sent during deployment. The preparation notes below are retained as implementation history; the current release and public receipts are recorded in production/README.md and production/history/enter-candidate-import-20261221-r1/.
 
 ## Workflow
 
@@ -193,3 +193,8 @@ location, scheme-less LinkedIn, education boundaries and final field persistence
 Browser verified the corrected local Candidates row. Live deployment remains pending.
 
 Private Google setup preparation: the local launcher now honors an explicitly configured importer credential path instead of unconditionally clearing it. No credential has been provisioned yet. Google Cloud account verification is required to continue setup; no sharing permissions, production configuration or business records were changed during this preparation.
+
+
+## Verified live activation
+
+The live importer and separate private Google connection are active on Mumbai. All existing profile/application fingerprints and 54 original jobs passed preservation checks. Google Sheet reads passed from the API container. Of the 822 linked resumes checked at setup, 12 were already readable; 810 require their owners to grant access. No sharing requests, sharing notifications, import POSTs or emails were sent. The first rollout stopped safely on a Docker mount-representation check before migrations or traffic changes; its corrected controller and all evidence are retained. Public receipts are in `../history/enter-candidate-import-20261221-r1/`.

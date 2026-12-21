@@ -571,3 +571,35 @@ metadata only. Production activation remains pending, and must include the updat
 cleanup-worker source to preserve staging files and expire them safely. Existing
 jobs/applications and the live baseline remain unchanged. See the importer README
 for limits, retention, test evidence and deployment requirements.
+
+## Candidate bulk importer and private Google connection — 21 December 2026
+
+Deployed `enter-candidate-import-20261221-r1` from canonical application source
+`ac30283196a8fcb55688b9c1be8d873a696c7ea6`, with the reviewed mount-check controller
+correction `3018a34d`. The live API is `enter-mumbai-test-backend-candidate-import-1`;
+the resume worker received only the import models, staging-file protection and
+imported-profile retention changes on its retained runtime. Existing extraction,
+worker configuration, job-alert worker, frontend and rollback services are preserved.
+
+Candidates → Import candidates supports PDF/DOCX batches or a Google Sheets tab,
+private review, duplicate-email skipping and explicit confirmed import. Members with
+Candidates access can use their own batches without a new permission checkbox.
+The separate private Google service-account credential is mounted read-only; both
+read-only API scopes and the supplied Hiring Drive sheet were verified from Mumbai.
+At setup, 12 linked resumes were already readable; 810 require owner access. No
+sharing requests/notifications or real import POSTs were submitted during activation.
+
+Migrations 0083–0084 add import receipt tables/fields only. All 3,017 pre-existing
+profiles, 63 Career applications, 3,816 Opportunity applications, resumes, accounts
+and 54 original source jobs passed preservation checks. No emails were sent. Do not
+reverse these receipt migrations after real imports. Private credentials, uploaded
+files, business fingerprints and other private receipts must stay out of Git.
+
+Validation: 696 backend tests passed (8 existing skips), 699 frontend tests, lint,
+production build and 387 asset references. Fresh encrypted backup/readback/isolated
+restore, pre/post live drift, strict runtime/mount comparison, Google read access,
+GET-only importer acceptance and the live browser UI passed. The first mount-check
+attempt stopped before schema/traffic changes and verified the old baseline; its
+evidence is retained. Complete release/rollback evidence:
+`/var/lib/enter-candidate-import-20261221-r1/`; public receipts:
+`history/enter-candidate-import-20261221-r1/`.
