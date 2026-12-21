@@ -111,3 +111,11 @@ html[data-theme="dark"] .import-state-invalid, html[data-theme="dark"] .import-s
 .import-upload-details { margin: -3px 0 14px; }
 .import-upload-details summary { justify-content: flex-start; gap: 8px; font-size: 11px; font-weight: 500; color: var(--job-muted); }
 .import-upload-details p { margin: 8px 0 0; font-size: 11px; color: var(--job-muted); line-height: 1.5; }
+
+.import-methods { position: relative; column-gap: 38px; }
+.import-method-or { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); color: var(--job-muted); font-size: 10px; font-weight: 600; letter-spacing: .05em; }
+.import-method-or span { background: var(--body-bg); padding: 7px 3px; }
+@media (max-width: 760px) {
+  .import-method-or { position: static; transform: none; display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 14px; }
+  .import-method-or::before, .import-method-or::after { content: ''; height: 1px; background: var(--job-border); flex: 1; }
+}
