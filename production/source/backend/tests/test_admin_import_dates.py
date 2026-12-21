@@ -10,7 +10,10 @@ from talent.models import CandidateImportBatch, CandidateImportRow, CandidatePro
 pytestmark = pytest.mark.django_db
 
 
-def test_import_date_is_labelled_without_inventing_candidate_submission():
+def test_import_date_is_labelled_without_inventing_candidate_submission(settings):
+    settings.STORAGES = {**settings.STORAGES, "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    }}
     owner = User.objects.create_superuser("owner", "owner@example.test", "local-password")
     imported = CandidateProfile.objects.create(
         user=User.objects.create_user("imported@example.test"),
@@ -54,3 +57,9 @@ def test_import_date_is_labelled_without_inventing_candidate_submission():
     submitted.refresh_from_db()
     assert imported.submitted_at is None
     assert submitted.submitted_at is not None
+
+    imported_date = client.get(
+        reverse("admin:talent_candidateprofile_changelist"),
+        {"sheet_date_from": "2026-12-21", "sheet_date_to": "2026-12-21"},
+    )
+    assert [row.pk for row in imported_date.context["cl"].result_list] == [imported.pk]

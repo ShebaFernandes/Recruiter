@@ -733,3 +733,15 @@ remain available for search and matching. Read-only live acceptance checked all
 tests, drift, original-service preservation and post-switch health passed. No
 candidate data was edited by the display release. See
 [accuracy evidence](candidate-accuracy-20261221/README.md).
+
+## Admin filters with 50-row pagination — 21 December 2026
+
+Deployed `enter-admin-filters-20261221-r2` from canonical source revision
+`273f455fdd50c077c28107217def5393766a51fa`. Career Applications has a
+searchable database-backed Role / Designation dropdown. Candidate filters,
+combined filtering, search, sorting and Clear all work over the full permitted
+database while retaining 50 rows per page. Live browser and read-only database
+checks passed; the verified backup, protected-record checks, post-switch drift
+and production health passed. Server render was 0.854 seconds before and 1.055
+seconds after (50 rows and 5 SQL queries both times). Existing data, frontend
+and workers remained intact. See [release evidence](admin-filters-20261221/README.md).

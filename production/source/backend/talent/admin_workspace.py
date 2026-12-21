@@ -2,7 +2,6 @@
 
 import json
 from types import MethodType
-from urllib.parse import urlencode
 
 from django.contrib import admin
 from django.contrib.admin.models import CHANGE, LogEntry
@@ -38,11 +37,13 @@ from .admin_resume_extraction import ExtractionReviewAdminMixin
 from .admin_role_chips import role_chip_context
 from .admin_sheet_editing import SpreadsheetEditingMixin
 from .candidate_admin_filters import (
-    FILTER_KEYS,
     SIDEBAR_FILTER_KEYS,
     CandidateChangeList,
     CandidateFilterForm,
+    CareerApplicationFilterForm,
     applied_filter_chips,
+    career_role_catalog,
+    career_role_label,
 )
 from .contact_fields import display_lpa
 from .employment_reconciliation import trusted_rows
@@ -259,9 +260,7 @@ class CandidateAdmin(
             **(extra_context or {}), **role_chip_context(request), "candidate_filters": form,
             "can_import_candidates": can_import_candidates(request.user),
             "candidate_filter_preserved": preserved,
-            "candidate_filter_clear": "?" + urlencode([
-                (k, v) for k, v in preserved if k not in FILTER_KEYS
-            ]),
+            "candidate_filter_clear": request.path,
             "candidate_sidebar_preserved": [
                 (k, v) for k, values in request.GET.lists() for v in values
                 if k not in (*SIDEBAR_FILTER_KEYS, "p", "e")
@@ -367,7 +366,7 @@ class CandidateAdmin(
         "talent_network_role", "skills", "location",
     )
     list_select_related = ("user",)
-    ordering = ("-profile_updated_at",)
+    ordering = ("-profile_updated_at", "-pk")
     inlines = ()
 
     @staticmethod
@@ -1050,11 +1049,7 @@ class ApplicationAdmin(ReviewAdmin, OriginalApplicationAdmin):
 
 def career_position_title(value):
     title, separator, details = value.partition(" · ")
-    title = {
-        "Senior Strategic Partnership – Lead": "Sr. Strategic Partnership",
-        "Strategic Partnership – Lead": "Sr. Strategic Partnership",
-    }.get(title, title)
-    return title + separator + details
+    return career_role_label(title) + separator + details
 
 
 class CareerPositionFilter(admin.SimpleListFilter):
@@ -1107,6 +1102,13 @@ class CareersAdmin(
     def get_changelist(self, request, **kwargs):
         return CandidateChangeList
 
+    def available_roles(self, request):
+        if not hasattr(request, "_enter_career_role_catalog"):
+            request._enter_career_role_catalog = career_role_catalog(
+                super().get_queryset(request)
+            )
+        return request._enter_career_role_catalog
+
     def get_queryset(self, request):
         if not request.user.is_superuser and any(
             key.startswith("profile_status") for key in request.GET
@@ -1120,22 +1122,28 @@ class CareersAdmin(
                     'extracted_data',
                 ).order_by('-uploaded_at', '-pk')[:1], to_attr='admin_column_resumes',
             ))
-            queryset = CandidateFilterForm(request.GET).filter_careers_queryset(
+            queryset = CareerApplicationFilterForm(
+                request.GET, role_catalog=self.available_roles(request),
+            ).filter_careers_queryset(
                 queryset, can_view_profiles=request.user.has_perm("talent.view_candidateprofile"),
                 submitted_only=not request.user.is_superuser
             )
         return queryset
 
     def changelist_view(self, request, extra_context=None):
-        form = CandidateFilterForm(request.GET, auto_id="sidebar_%s")
+        catalog = self.available_roles(request)
+        form = CareerApplicationFilterForm(
+            request.GET, auto_id="sidebar_%s", role_catalog=catalog,
+        )
         form.is_valid()
         context = {"candidate_filters": form, "candidate_sidebar_filters": form,
+                   "career_role_options": sorted(
+                       (entry["label"] for entry in catalog.values()), key=str.casefold,
+                   ),
                    "candidate_sidebar_preserved": [(k, v) for k, vs in request.GET.lists()
                        for v in vs if k not in (*SIDEBAR_FILTER_KEYS, "p", "e")],
                    "candidate_applied_chips": applied_filter_chips(request.GET),
-                   "candidate_filter_clear": "?" + urlencode([(k, v)
-                       for k, vs in request.GET.lists() for v in vs
-                       if k not in (*FILTER_KEYS, "p", "e")]), **(extra_context or {})}
+                   "candidate_filter_clear": request.path, **(extra_context or {})}
         response = super().changelist_view(request, extra_context=context)
         if getattr(response, "context_data", None) and "cl" in response.context_data:
             from .candidate_discovery import catalog

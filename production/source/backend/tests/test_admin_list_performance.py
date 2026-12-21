@@ -47,6 +47,25 @@ def test_candidate_page_has_bounded_database_queries(admin_client):
     assert len(queries) <= 25
 
 
+def test_full_database_college_filter_is_bounded_and_finds_last_candidate(admin_client):
+    objects = candidates(2628)
+    oldest = objects[0]
+    CandidateProfile.objects.filter(pk=oldest.pk).update(
+        education=["MBA | Latest University | 2024", "B.Tech | Rare College | 2018"],
+    )
+    started = perf_counter()
+    with CaptureQueriesContext(connection) as queries:
+        response = admin_client.get(
+            "/admin/talent/candidateprofile/", {"college": "Rare College"},
+        )
+    print(f"all_candidate_college_filter: {perf_counter() - started:.3f}s, "
+          f"{len(queries)} queries, {len(response.content)} bytes")
+    assert response.status_code == 200
+    assert response.context["cl"].result_count == 1
+    assert [row.pk for row in response.context["cl"].result_list] == [oldest.pk]
+    assert len(queries) <= 25
+
+
 @pytest.mark.parametrize("model", ["candidateprofile", "careerapplication"])
 def test_sheet_pages_keep_every_record_searchable_and_accessible(admin_client, model):
     if model == "candidateprofile":
@@ -77,7 +96,7 @@ def test_sheet_pages_keep_every_record_searchable_and_accessible(admin_client, m
 
 
 def test_filters_find_candidates_beyond_the_first_two_pages_without_writes(admin_client):
-    objects = candidates(101)
+    objects = candidates(151)
     target = objects[0]
     CandidateProfile.objects.filter(pk=target.pk).update(
         location="Pune", skills=["Rust"], education=["Last Page University"],
@@ -88,7 +107,7 @@ def test_filters_find_candidates_beyond_the_first_two_pages_without_writes(admin
     url = "/admin/talent/candidateprofile/"
     first = admin_client.get(url)
     assert target.pk not in {row.pk for row in first.context["cl"].result_list}
-    third = admin_client.get(url, {"p": "3"})
+    third = admin_client.get(url, {"p": "4"})
     assert [row.pk for row in third.context["cl"].result_list] == [target.pk]
     before = list(CandidateProfile.objects.order_by("pk").values())
     filters = [
