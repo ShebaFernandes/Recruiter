@@ -491,7 +491,7 @@ class CandidateAdmin(
             return []
         return super().get_inline_instances(request, obj)
 
-    @admin.display(description="Original sheet submission")
+    @admin.display(description="Original import details")
     def imported_submission(self, obj):
         from .candidate_import import original_submission
         return original_submission(obj)
@@ -510,7 +510,7 @@ class CandidateAdmin(
         if private_answers and obj and self.filled(obj.meaningful_work):
             groups.append(("Candidate's answer", {"fields": ("meaningful_work_answer",)}))
         if private_answers and obj and obj.sheet_imports.filter(state="imported").exists():
-            groups.append(("Original sheet submission", {"fields": ("imported_submission",)}))
+            groups.append(("Original import details", {"fields": ("imported_submission",)}))
         profile_fields = ["experience_display", "application_locations"]
         for field in ("headline", "current_company", "summary", "skills",
                       "education", "company_type", "industry", "linkedin_url", "github_url"):

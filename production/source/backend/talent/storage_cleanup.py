@@ -14,6 +14,7 @@ from storages.utils import clean_name
 
 from .account_recovery import recovery_quarantined
 from .models import (
+    CandidateImportRow,
     CandidatePhoto,
     CareerApplication,
     EmployeeTransitionEnquiry,
@@ -111,6 +112,21 @@ def drain_cleanup(limit=20):
                    .filter(available_at__lte=timezone.now()).order_by("available_at").first())
             if not job:
                 break
+            # Upload previews are private, temporary references. Imported Resume rows
+            # below always protect the permanent original, regardless of preview expiry.
+            staged = CandidateImportRow.objects.filter(uploaded_file=job.name).select_related("batch").first()
+            if staged and not Resume.objects.filter(file=job.name).exists():
+                expires = staged.batch.created_at + timedelta(days=7)
+                busy = (staged.state == "processing" and staged.started_at
+                        and staged.started_at > timezone.now() - timedelta(minutes=10))
+                if expires > timezone.now() or busy:
+                    job.available_at = max(expires, timezone.now() + timedelta(minutes=10))
+                    job.save(update_fields=["available_at"])
+                    continue
+                CandidateImportRow.objects.filter(pk=staged.pk).update(
+                    uploaded_file="", state="failed",
+                    detail="Upload preview expired. Upload the resume again.",
+                )
             # Never remove an object still referenced by a live record.
             if (CareerApplication.objects.filter(resume=job.name).exists()
                     or Resume.objects.filter(file=job.name).exists()

@@ -153,6 +153,10 @@ def row_problem(row, seen=None, existing=None):
                 "invalid",
                 f"{FIELDS[field]} is too long. Correct it in the sheet and preview again.",
             )
+    if row.batch.source == "files":
+        if not row.uploaded_file or not row.file_sha256:
+            return "invalid", "Upload a resume file before importing this candidate."
+        return "ready", "Resume scanned. Check the details and email before confirming."
     resume_url = value(row, "resume", link=True)
     if not resume_url:
         return "invalid", "A Drive resume link is required; no incomplete profile will be created."
@@ -233,7 +237,12 @@ def profile_fields(row):
         result[field] = decimal_value(value(row, source), Decimal("99999.99"))
     experience = decimal_value(value(row, "experience"), Decimal("99.9"))
     if experience is not None and experience.as_tuple().exponent >= -1:
-        result.update(total_experience=experience, experience_provenance="sheet_import")
+        result.update(
+            total_experience=experience,
+            experience_provenance="resume_import"
+            if row.batch.source == "files"
+            else "sheet_import",
+        )
     skills = value(row, "skills")
     result["skills"] = [part.strip() for part in re.split(r"[,;·\n]", skills) if part.strip()]
     linkedin = value(row, "linkedin", link=True)
@@ -287,7 +296,12 @@ def import_one(user, batch_id, reader_factory=GoogleReader):
             row.state, row.detail = "skipped", detail
         else:
             try:
-                uploaded = reader_factory().resume(value(row, "resume", link=True))
+                if batch.source == "files":
+                    from .candidate_import_uploads import staged_resume
+
+                    uploaded = staged_resume(row)
+                else:
+                    uploaded = reader_factory().resume(value(row, "resume", link=True))
                 scan_enquiry_upload(uploaded)
             except Exception as error:
                 row.state = "failed"
@@ -338,7 +352,9 @@ def import_one(user, batch_id, reader_factory=GoogleReader):
                                     scan_status="clean",
                                     processing_status="completed",
                                     extracted_data={
-                                        "_source": "sheet_import",
+                                        "_source": "bulk_resume_import"
+                                        if batch.source == "files"
+                                        else "sheet_import",
                                         "_not_ai_processed": True,
                                     },
                                 )
@@ -353,9 +369,30 @@ def import_one(user, batch_id, reader_factory=GoogleReader):
                                 "imported",
                                 "Imported with scanned resume; no email sent.",
                             )
+                    if row.state == "imported" and row.uploaded_file:
+                        from .storage_cleanup import schedule_cleanup
+
+                        preview_key = row.uploaded_file.name
+                        row.uploaded_file = ""
+
+                        def finish_preview():
+                            try:
+                                schedule_cleanup(preview_key)
+                            except Exception:
+                                # The staging cleanup receipt already survives independently.
+                                pass
+
+                        transaction.on_commit(finish_preview)
                     row.completed_at = timezone.now()
                     row.save(
-                        update_fields=["email", "state", "detail", "candidate", "completed_at"]
+                        update_fields=[
+                            "email",
+                            "state",
+                            "detail",
+                            "candidate",
+                            "completed_at",
+                            "uploaded_file",
+                        ]
                     )
                 keep_file = row.state == "imported"
                 return row
@@ -527,9 +564,30 @@ def install_candidate_import(site):
     from types import MethodType
 
     previous = site.get_urls
+    from . import candidate_import_uploads as uploads
 
     def get_urls(self):
         return [
+            path(
+                "candidate-import/uploads/",
+                self.admin_view(uploads.create),
+                name="enter_candidate_import_upload_create",
+            ),
+            path(
+                "candidate-import/<uuid:batch_id>/upload/",
+                self.admin_view(uploads.upload),
+                name="enter_candidate_import_upload",
+            ),
+            path(
+                "candidate-import/<uuid:batch_id>/files/<int:row_id>/edit/",
+                self.admin_view(uploads.edit),
+                name="enter_candidate_import_upload_edit",
+            ),
+            path(
+                "candidate-import/<uuid:batch_id>/files/<int:row_id>/resume/",
+                self.admin_view(uploads.preview_file),
+                name="enter_candidate_import_upload_resume",
+            ),
             path("candidate-import/", self.admin_view(start), name="enter_candidate_import"),
             path(
                 "candidate-import/<uuid:batch_id>/",
@@ -554,7 +612,7 @@ def install_candidate_import(site):
 def original_submission(obj):
     row = obj.sheet_imports.select_related("batch").filter(state="imported").first()
     if not row:
-        return "Not imported from a sheet."
+        return "No import record."
     pairs = zip(row.batch.headers, row.values, strict=False)
     return format_html(
         "<p>Imported from {} · source row {}. Original answers below; "

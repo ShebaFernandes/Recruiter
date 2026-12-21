@@ -69,3 +69,59 @@ recorded after completion below. Shared frontend assets remain unchanged from th
 previous verified 699-test frontend/lint/build run.
 
 Final follow-up backend result: **673 passed, 8 existing skips**. Manifest check passes for 54 original jobs and 1,028 canonical files. No production activation, data import, grant mutation or email occurred.
+
+
+## Bulk PDF/DOCX upload — prepared follow-up
+
+Candidates → Import candidates now includes **Upload resumes** alongside Google
+Sheets. Direct file uploads require no Google account or Drive sharing. The same
+Superadmin/Member Candidates-access rules apply; there is no separate import grant.
+
+Select up to 25 PDF/DOCX resumes (5 MiB per file, 50 MiB per batch). The browser sends
+one file per CSRF-protected request and reports each file's result; a failed file
+does not stop the others. Retrying the same file within a batch is idempotent by
+content digest. Nothing creates candidate accounts/profiles during this upload or
+preview phase. The first confirm step freezes the reviewed data; Start import then
+uses the existing resumable, duplicate-checked final creation path.
+
+Each upload passes the existing fail-closed malware scanner before storage or
+preview extraction. The original is held in private storage with a durable cleanup
+receipt. Basic details are detected locally in an isolated subprocess (15-second
+wall timeout, Linux CPU/address-space limits), with no credentials, database access,
+network or AI provider. PDF text detection is limited to the first eight pages
+(maximum 30-page PDF); DOCX ZIP/XML sizes are bounded. Encrypted, malformed or oversized
+files are reported. Image-only/textless files may require manual name/email entry.
+No OCR or comprehensive resume interpretation is promised by this preview path.
+
+Review/Edit details lets an authorized batch owner correct the name, email and
+other mapped details, and open the privately scanned original. Multiple/missing
+emails are left blank for correction rather than guessed. Confirmation still
+requires explicit review. Existing account/profile emails are skipped, including
+case variants and new duplicates appearing after preview. Imported profiles are
+Submitted with no invented email verification, website-consent record or job
+application. Original scanned bytes are copied to the existing private Resume
+storage, with normal View/Download permissions. No mail, external extraction,
+recruiter notifications or paid API calls are triggered.
+
+Temporary, unimported upload originals expire after seven days. The durable cleanup
+worker defers live preview references, expires only their staging references and
+never deletes a file referenced by an imported Resume. Permanent resume copies and
+existing candidate/application files remain protected. Uploaded receipts are labelled
+Original import details; source sheets continue to retain their original answers.
+
+Additive migration **0084_candidate_import_resume_uploads** adds source/staging fields
+to the new import receipt tables only; it does not alter pre-existing business
+records. **Production rollout must update the private-file cleanup worker source as
+well as the API** so staged upload references are recognized. Keep the live runtime,
+scanner, private-storage policy, jobs/applications, backups and baseline checks intact.
+No production activation is included in this preparation. Direct bulk files can be
+activated independently of configuring the optional Google import connection.
+
+Verification: standard production check/test/lint/build run passed **684 backend
+tests (8 existing skips), 699 frontend tests and all 387 asset references**. Local
+browser acceptance selected a synthetic PDF and DOCX, detected the shared email,
+showed the duplicate warning, then confirmed and imported exactly one synthetic
+candidate while skipping the second. No real candidate files or production records
+were imported. Final focused edge-case regression is recorded below.
+
+Final focused bulk/sheet/Member regression: **49 passed** after missing-email correction, tampered-file rejection, frozen-confirmation, preview-deletion cleanup and permanent-resume preservation tests. Ruff and migration consistency checks pass.

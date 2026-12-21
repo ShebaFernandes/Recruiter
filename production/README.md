@@ -561,3 +561,13 @@ overwritten, and no email or external resume processing is triggered. Migration
 are pending; the live baseline is intentionally unchanged. See
 `candidate-import-20261221/README.md` for private connection setup, limitations,
 local preview and rollout requirements.
+
+
+Prepared bulk-resume follow-up on the same branch adds direct multiple PDF/DOCX
+uploads inside Candidates → Import candidates, with private scanning, local detail
+preview/correction, duplicate checks and the same Member Candidates-access rule.
+Direct uploads need no Google connection. Additive 0084 changes import receipt
+metadata only. Production activation remains pending, and must include the updated
+cleanup-worker source to preserve staging files and expire them safely. Existing
+jobs/applications and the live baseline remain unchanged. See the importer README
+for limits, retention, test evidence and deployment requirements.

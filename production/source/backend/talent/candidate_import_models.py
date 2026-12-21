@@ -9,6 +9,7 @@ from django.db import models
 class CandidateImportBatch(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    source = models.CharField(max_length=16, default="sheet")
     spreadsheet_id = models.CharField(max_length=200)
     sheet_id = models.BigIntegerField()
     sheet_title = models.CharField(max_length=200)
@@ -23,6 +24,13 @@ class CandidateImportRow(models.Model):
     row_number = models.PositiveIntegerField()
     values = models.JSONField(default=list)
     links = models.JSONField(default=dict)
+    uploaded_file = models.FileField(
+        max_length=512, blank=True, upload_to="candidate-import-previews/"
+    )
+    original_name = models.CharField(max_length=255, blank=True)
+    file_sha256 = models.CharField(max_length=64, blank=True)
+    file_size = models.PositiveIntegerField(default=0)
+    upload_note = models.CharField(max_length=255, blank=True)
     email = models.CharField(max_length=254, blank=True)
     state = models.CharField(max_length=20, default="pending")
     detail = models.CharField(max_length=255, blank=True)
@@ -43,3 +51,15 @@ class CandidateImportRow(models.Model):
                 name="candidate_import_batch_row_unique",
             )
         ]
+
+
+from django.db.models.signals import post_delete  # noqa: E402
+from django.dispatch import receiver  # noqa: E402
+
+
+@receiver(post_delete, sender=CandidateImportRow)
+def cleanup_import_upload(sender, instance, **kwargs):
+    if instance.uploaded_file:
+        from .storage_cleanup import schedule_cleanup
+
+        schedule_cleanup(instance.uploaded_file.name)
