@@ -127,7 +127,10 @@ def main():
  before_c=C.read_bytes();before_g=G.read_bytes()
  (P/'compose.before.private.json').write_bytes(before_c);(P/'gateway.before.private').write_bytes(before_g)
  names=out(['docker','ps','-q']).split();rows=json.loads(out(['docker','inspect',*names]))
- ids={row['Name']:(row['Id'],row['State']['StartedAt']) for row in rows}
+ # A warm candidate from a stopped pre-activation attempt is not an original service.
+ names=[row['Id'] for row in rows if row['Name']!='/'+NEW]
+ ids={row['Name']:(row['Id'],row['State']['StartedAt']) for row in rows
+      if row['Name']!='/'+NEW}
  protected=data_snapshot(OLD);save('data-before.private.json',protected)
  print('DRIFT_BACKUP_AND_EXISTING_JOBS_APPLICATIONS_PASS',flush=True)
  image=build_image('enter-candidate-accuracy:20261221-r1','backend/Dockerfile.production')
