@@ -548,3 +548,16 @@ admin-managed posting rows at activation. No migrations, sample jobs or emails w
 created. Frontend, workers, all original services, rollback images and Sydney recovery
 data remain unchanged. Evidence: `/var/lib/enter-job-duplicates-20261220-r1/`;
 public receipts: `history/enter-job-duplicates-20261220-r1/`.
+
+
+## Prepared candidate sheet importer — 21 December 2026 (not deployed)
+
+The `codex/admin-candidate-import` branch adds a Superadmin-only Candidates →
+Import candidates workflow for a Google Sheets tab link, column matching, original
+answer preview, duplicate-email skipping and resumable import of accessible, scanned
+Drive PDF/DOCX resumes. Existing profiles/accounts and applications are never
+overwritten, and no email or external resume processing is triggered. Migration
+0083 creates receipt tables only. Production activation and real Google integration
+are pending; the live baseline is intentionally unchanged. See
+`candidate-import-20261221/README.md` for private connection setup, limitations,
+local preview and rollout requirements.

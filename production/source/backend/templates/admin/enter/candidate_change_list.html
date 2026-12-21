@@ -119,3 +119,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 <footer class="enter-filter-actions"><a href="{{ candidate_filter_clear }}">Clear all</a><button type="submit">Apply filters</button></footer>
 </form></nav>
 {% endblock %}
+
+{% block object-tools-items %}
+{% if request.user.is_superuser and opts.model_name == "candidateprofile" %}<li><a href="{% url 'admin:enter_candidate_import' %}">Import candidates</a></li>{% endif %}
+{{ block.super }}
+{% endblock %}

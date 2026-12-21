@@ -893,3 +893,6 @@ LOCAL_DUAL_ROLE_EMAILS = set()
 
 if RESUME_HYBRID_AI_ENABLED and (not RESUME_HYBRID_ENABLED or RESUME_AI_PROVIDER != "gemini"):
     raise ImproperlyConfigured("Hybrid AI requires the shared engine and Gemini provider.")
+
+# Optional read-only service account, mounted privately; never put credentials in the UI/database.
+CANDIDATE_IMPORT_GOOGLE_CREDENTIALS = os.getenv("CANDIDATE_IMPORT_GOOGLE_CREDENTIALS", "")

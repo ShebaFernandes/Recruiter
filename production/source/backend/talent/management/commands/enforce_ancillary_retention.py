@@ -19,6 +19,8 @@ def candidates(now):
         candidate_profile__email_verified_at=None,
         date_joined__lte=unverified_cutoff,
     ).exclude(
+        candidate_profile__sheet_imports__state="imported",
+    ).exclude(
         candidate_profile__resumes__processing_job__state__in=[
             ResumeProcessingJob.State.QUEUED,
             ResumeProcessingJob.State.PROCESSING,

@@ -1035,3 +1035,5 @@ class OpportunityPublicationEvent(models.Model):
     version = models.PositiveIntegerField()
     payload = models.JSONField(default=dict)
     created_at = models.DateTimeField(auto_now_add=True)
+
+from .candidate_import_models import CandidateImportBatch, CandidateImportRow  # noqa: E402,F401

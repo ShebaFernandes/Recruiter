@@ -897,3 +897,7 @@ install_job_publishing(admin.site)
 from .staff_sections import install_section_guards  # noqa: E402
 
 install_section_guards(admin.site)
+
+from .candidate_import import install_candidate_import  # noqa: E402
+
+install_candidate_import(admin.site)
