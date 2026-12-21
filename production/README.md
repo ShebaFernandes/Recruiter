@@ -635,3 +635,38 @@ adding runtime dependencies. Canonical application source/image are unchanged by
 that controller correction. Complete evidence and rollback state:
 `/var/lib/enter-import-education-20261221-r1/`; public receipts:
 `history/enter-import-education-20261221-r1/`.
+
+## Confirmed candidate blanks and readable admin text — 21 December 2026
+
+Deployed `enter-candidate-cleanup-20261221-r1` from canonical source revision
+`8efb6d9f72f3b39769a20179590efe0976d7a49a`. Active API is
+`enter-mumbai-test-backend-candidate-cleanup-1`, image
+`sha256:f1d7fca94ba30810d4efe6458983210568ec3c17918d1ced0b77b2310fb6ce73`.
+Candidate spreadsheet cells and headers wrap instead of silently using ellipsis;
+long values use compact three-line previews and read-only Show more / Show less.
+Live browser checks confirmed wrapping, complete expanded text and keyboard collapse.
+No table edit, application, import or email request is made by expansion.
+
+A separate authorized guarded transaction filled 31 confirmed blank fields across
+29 profiles from exact stored resume evidence. All nonblank answers, known edited
+fields, unresolved conflicts and uncertain findings were left unchanged. Fresh full
+profile/latest-resume digests, edit history, row locks and current admin supplements
+were rechecked before updates. Full before/after fingerprints and expected-row
+comparisons confirmed only those fields changed, retaining timestamps, ownership,
+all 3,012 profiles, 3,135 resumes, 4,560 work-history rows, 63 Career applications,
+3,816 Opportunity applications, accounts, memberships and import records. No mails,
+notifications, historical reprocessing, migrations or new applications were created.
+The original 54 source jobs, frontend, both workers, private Google mount and previous
+API services remain intact. Private plans, recovery receipts and candidate records
+stay outside Git in restricted local backups and server evidence.
+
+Validation: 735 backend tests passed (8 existing skips), 702 frontend tests passed,
+lint/Ruff, canonical build and all 387 asset references passed. Exact drift, fresh
+backup/readback/isolated restore, unchanged runtime packages, read-only acceptance,
+protected-data checks, warm handover and independent post-release drift passed.
+The first attempt stopped before build or traffic changes because a preservation
+probe used the old TeamMembership name. The corrected probe uses StaffMembership;
+the early-stop baseline was independently verified before the guarded retry. The
+initial source commit is `66d22ea0`; controller-only correction is `8efb6d9f`.
+Complete evidence: `/var/lib/enter-candidate-cleanup-20261221-r1/`; aggregate public
+receipts: `history/enter-candidate-cleanup-20261221-r1/`.

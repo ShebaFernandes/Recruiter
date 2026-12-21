@@ -31,3 +31,20 @@ verified backup/readback/isolated restore, image runtime parity, source/asset
 checks and protected-data fingerprints before handover. Data corrections are a
 separate guarded operation after UI deployment, with private before/after receipts.
 Rollback retains the prior API and backup. No migrations run.
+
+## Verified live result
+
+Deployed from `8efb6d9f72f3b39769a20179590efe0976d7a49a`, image
+`sha256:f1d7fca94ba30810d4efe6458983210568ec3c17918d1ced0b77b2310fb6ce73`.
+All 31 selected fields in 29 profiles passed fresh guards and were applied; zero
+were skipped. Only approved blanks changed. All 3,012 profiles, 63 Career and 3,816
+Opportunity applications remain. No emails were sent. Known edits, nonblank answers,
+uncertain findings, resumes, work history, timestamps, accounts and memberships were
+preserved. Live UI checks verified wrapping, full expansion and keyboard collapse.
+735 backend tests passed (8 existing skips), 702 frontend tests passed, canonical
+build and 387 asset references passed. Exact drift, fresh verified backup/restore,
+source/runtime parity and post-release integrity checks passed. The initial
+preservation-probe naming error stopped before building or touching traffic and was
+fixed in a controller-only commit, with unchanged baseline verification before retry.
+Private receipts and recovery information remain on Mumbai in the release directory;
+only explicitly validated aggregate receipts are checked into production/history.
