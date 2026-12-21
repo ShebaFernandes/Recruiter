@@ -26,7 +26,8 @@ The separately tested 500-row release was rolled back after live server render
 time rose from 0.854 seconds at 50 rows to 6.325–8.393 seconds at 500 rows.
 Independent drift confirmed restoration of the previous Admin and all running
 services. The 500-row performance work is separate. The revised 50-row source
-requires focused tests, reviewed source check and GitHub check before activation.
+passed 40 focused tests, Ruff, the reviewed source check and GitHub's required
+canonical-source check before activation.
 
 Read-only live server render before activation: 3,015 candidate results, 50
 rows, 0.854 seconds, 5 SQL queries and 291,580 HTML bytes. This measures
@@ -45,3 +46,31 @@ This branch descends from the exact deployed source. Protected `main` merges
 remain subject to repository checks and are separate from this validated
 release-branch activation. No data migration, candidate update, email,
 frontend change or AWS resource increase is part of this release.
+
+## Production result
+
+Deployed `enter-admin-filters-20261221-r2` in Mumbai from source revision
+`273f455fdd50c077c28107217def5393766a51fa` after a fresh verified backup,
+readback and isolated restore. The guarded activation, post-switch drift and
+public health checks passed. The original frontend and workers stayed running;
+no migrations, candidate edits, job posts or emails occurred. All 3,015
+candidate profiles, 63 Career Applications, 3,824 Opportunity Applications,
+822 import rows and 54 source jobs were preserved. Private release and rollback
+evidence is under `/var/lib/enter-admin-filters-20261221-r2/`.
+
+Live browser checks confirmed the database-backed searchable role dropdown,
+correct selected-role result, the Submitted filter (2,629 results), a distinct
+second 50-row page, combined Submitted + Opportunities not listed filtering
+(148 results), and Clear all restoring 3,015 results. A read-only production
+filter matrix also passed status, application type, notice, location, full
+skills, education, role, experience bounds, current and expected CTC, search,
+sorting and a three-filter combination. Results and pagination were evaluated
+over the full database. Production acceptance confirmed the underlying skill
+filter found a saved skill beyond page one and 6 normalized Career role options.
+
+The same read-only server-render measurement was 0.854 seconds before and
+1.055 seconds after activation, with 5 SQL queries and 50 rows in both cases.
+The 0.201-second increase is a single-run observation, not a load-test result.
+The public readiness endpoint and Admin login both returned HTTP 200 in about
+0.09 seconds after activation. All production containers were running, with
+the active backend and other health-checked services healthy.
