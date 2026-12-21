@@ -2,6 +2,7 @@
 import json
 import os
 from collections import Counter
+from html import unescape
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 import django
@@ -37,7 +38,7 @@ with transaction.atomic():
             candidate_admin.resume_value(profile, "education") or [], data,
         )
         if expected_institution:
-            assert expected_institution in str(education).split("<template", 1)[0]
+            assert expected_institution in unescape(str(education).split("<template", 1)[0])
         else:
             assert not education or (
                 '<div class="sheet-institution-summary" title=""></div>'
