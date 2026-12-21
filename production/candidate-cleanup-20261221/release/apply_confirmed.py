@@ -22,7 +22,7 @@ plan = json.load(__import__('sys').stdin)
 assert isinstance(plan, list) and len(plan) <= 31
 names = ['CandidateProfile', 'Resume', 'WorkExperience', 'CareerApplication',
          'OpportunityApplication', 'OpportunityPosting', 'OpportunityPublicationEvent',
-         'CandidateImportBatch', 'CandidateImportRow', 'TeamMembership', 'UserRole',
+         'CandidateImportBatch', 'CandidateImportRow', 'StaffMembership', 'UserRole',
          'EnquiryNotification', 'CandidateUpdateNotification', 'User']
 
 

@@ -10,7 +10,7 @@ result={}
 with transaction.atomic():
  with connection.cursor() as c:
   c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
-  for name in ['CandidateProfile','CareerApplication','OpportunityApplication','OpportunityPosting','OpportunityPublicationEvent','Resume','TeamMembership','UserRole','CandidateImportBatch','CandidateImportRow','CandidateUpdateNotification','EnquiryNotification','User']:
+  for name in ['CandidateProfile','CareerApplication','OpportunityApplication','OpportunityPosting','OpportunityPublicationEvent','Resume','WorkExperience','StaffMembership','UserRole','CandidateImportBatch','CandidateImportRow','CandidateUpdateNotification','EnquiryNotification','User']:
    model=User if name=='User' else getattr(models,name)
    c.execute('SELECT id, md5(row_to_json(t)::text) FROM '+connection.ops.quote_name(model._meta.db_table)+' t ORDER BY id')
    result[name]={str(pk):value for pk,value in c}
