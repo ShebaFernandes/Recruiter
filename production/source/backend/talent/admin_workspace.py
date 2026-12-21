@@ -8,11 +8,12 @@ from django.contrib import admin
 from django.contrib.admin.models import CHANGE, LogEntry
 from django.core.exceptions import PermissionDenied
 from django.db.models import Exists, OuterRef, Prefetch, Subquery
+from django.db.models.functions import Coalesce
 from django.http import FileResponse, Http404, HttpResponse, HttpResponseRedirect
 from django.template.loader import render_to_string
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
-from django.utils import timezone
+from django.utils import formats, timezone
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_GET
@@ -330,14 +331,14 @@ class CandidateAdmin(
         "application_locations", "experience_display", "current_ctc_display",
         "expected_ctc_display", "notice_display",
         "skills_display", "education_display",
-        "profile_status", "submitted_at", "latest_opportunity",
+        "profile_status", "submission_or_import_date", "latest_opportunity",
         "recruiter_comments", "change_reason", "screening_status",
     )
     def get_list_display(self, request):
         columns = list(super().get_list_display(request))
         if not request.user.is_superuser:
             columns.remove("profile_status")
-            columns.remove("submitted_at")
+            columns.remove("submission_or_import_date")
         application_path = (
             request.GET.get("application_type") or request.GET.get("application_path")
         )
@@ -462,6 +463,16 @@ class CandidateAdmin(
         if obj.notice_period_days == 0:
             return "Immediately available"
         return f"{obj.notice_period_days} days"
+
+    @admin.display(description="Submitted / imported at", ordering="recorded_at")
+    def submission_or_import_date(self, obj):
+        if obj.submitted_at:
+            return formats.date_format(timezone.localtime(obj.submitted_at), "DATETIME_FORMAT")
+        imported_at = getattr(obj, "import_completed_at", None)
+        if imported_at:
+            date = formats.date_format(timezone.localtime(imported_at), "DATETIME_FORMAT")
+            return f"Imported {date}"
+        return ""
 
     @admin.display(description="Work preferences")
     def work_preferences_display(self, obj):
@@ -607,6 +618,13 @@ class CandidateAdmin(
                 models.OpportunityApplication.objects.filter(candidate_id=OuterRef("pk"))
                 .order_by("-created_at", "-pk").values("opportunity_id")[:1]
             ),
+            import_completed_at=Subquery(
+                models.CandidateImportRow.objects.filter(
+                    candidate_id=OuterRef("pk"), state="imported",
+                ).order_by("-completed_at", "-pk").values("completed_at")[:1]
+            ),
+        ).annotate(
+            recorded_at=Coalesce("submitted_at", "import_completed_at"),
         )
         if self.is_list_request(request):
             queryset = CandidateFilterForm(request.GET).filter_queryset(queryset)
