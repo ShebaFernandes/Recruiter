@@ -261,8 +261,8 @@ def compact_column(
         institution = institution_summary(full, extracted)
         preview = format_html(
             '<div class="sheet-institution-summary" title="{}">{}</div>',
-            institution or "Institution not identified",
-            institution or "Institution not identified",
+            institution,
+            institution,
         )
     items = format_html_join("", "<li data-sheet-original-item>{}</li>", [(v,) for v in full])
     return format_html(

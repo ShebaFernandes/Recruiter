@@ -16,7 +16,7 @@ Education shows only the institution from the highest identifiable qualification
 It reuses deterministic Education parsing and compatible existing structured
 extraction, with exact support in the current saved answer. Clear completion years
 resolve equal-level qualifications; unresolved ties or institutions remain
-unidentified rather than guessed. Secondary schools, dates, grades and descriptions
+blank rather than guessed. Secondary schools, dates, grades and descriptions
 are excluded from the summary. A degree-granting business/engineering school is
 retained as an institution, not confused with secondary schooling.
 
@@ -59,3 +59,7 @@ controls and uniform 70-pixel rows. The user's open local Candidates tab was
 refreshed after confirming no inline editor was active. Local fictional profile
 and application fingerprints match before/after browser checks. No production
 connection, deployment, paid AI call or email was made for this feature.
+
+Final Education clarification: only the highest qualification’s college/university
+name is shown. If none is identifiable, the cell is blank, without helper text.
+Original degree details stay saved and available on the detail page.

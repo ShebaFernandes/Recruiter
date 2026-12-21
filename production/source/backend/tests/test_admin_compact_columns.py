@@ -179,3 +179,11 @@ def test_highest_degree_uses_clear_latest_completion_and_does_not_guess_ties():
         == "New University"
     )
     assert institution_summary(["MSc | Old University", "MBA | New University"]) == ""
+
+
+def test_education_summary_is_only_highest_college_or_blank():
+    html = str(compact_column(["B.Tech"], kind="education"))
+    summary = html.split('class="sheet-institution-summary"', 1)[1].split("</div>", 1)[0]
+    assert "Institution not identified" not in html
+    assert summary.endswith('title="">')
+    assert "View education" not in html

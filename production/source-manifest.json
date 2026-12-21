@@ -1,5 +1,5 @@
 {
-  "review_reference": "compact-admin-columns-local-review-highest-education-no-detail-links-awaiting-approval",
+  "review_reference": "compact-admin-columns-local-review-highest-college-only-no-links-awaiting-approval",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52e325f5f204eacc01cd2f215818860c6758f023e0a082528f68214440fb2b86",
@@ -122,7 +122,7 @@
     "backend/tests/test_hybrid_resume_fields.py": "9f11bfb08a481c52ef9eca69fa6877c1f0f2ff72276114099a815bad79d272f8",
     "backend/tests/test_admin_sheet_editing.py": "3258d07457d1e552f88050d2be1d2f774b7e280d8412f0222d421c2812705907",
     "backend/tests/test_candidate_import_uploads.py": "90213dfba45f603d1f1ff97f34f5ff260f7fda24e137abd4c980e4629ec8cd07",
-    "backend/tests/test_admin_compact_columns.py": "06e324d7dea4ea288a86ff876090ba61fe0bb4cc6b544fd20525699abefe2365",
+    "backend/tests/test_admin_compact_columns.py": "2ac896caf70a6017dc010f24cd5195f6758727b9fd13d52ed9b572cabd61c716",
     "backend/tests/test_enquiry_notification_reliability.py": "52e29f226c86c07e824d32867fe5dbd48e5a5d43807b735e7538d89a4049d263",
     "backend/tests/test_admin_email_copy.py": "250315faf9a678752226ab02b92bae1dfceded254108e0f524a03a3f9e006c37",
     "backend/tests/test_opportunity_admin_display.py": "4b40e34388d615231a86f63231ce1b5ce6bb0720c6235ccd34b499cd5c575920",
@@ -184,7 +184,7 @@
     "backend/talent/throttling.py": "9e7b38e5ed465be9246611e9873f3bfb4d69ee1498993cfea97302cdda963310",
     "backend/talent/legal_views.py": "1a7f2c48d7ea3e1d2d3005bdea98c9302f75041ba4c54aa2e3992cfccd1aacf9",
     "backend/talent/engineering_source_context.py": "2009141b250f4dda03993ee139320347931d74d74f8640b41143917799a8f415",
-    "backend/talent/admin_compact_columns.py": "3dc533f8be6e2187f2e9985f9de34045091727a3939e283906871735067cc971",
+    "backend/talent/admin_compact_columns.py": "00986939ea27b8f841123020f6bc05dfceaaea4ff85b34501b2e0685dc8d626d",
     "backend/talent/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
     "backend/talent/search_grounding.py": "71917c832ddb3285abf0a790ca4a81ac96f530fe33ee45cfdc9e9867ab49664e",
     "backend/talent/candidate_import_parse.py": "170f28554caaa81b980259b608dcfb286b21c9edb6cd888f8f1217a47afc7d01",
