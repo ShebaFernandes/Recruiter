@@ -703,3 +703,10 @@ remain intact. Complete private release/rollback evidence:
 `/var/lib/enter-compact-columns-20261221-r1/`; allowlisted aggregate receipts:
 `history/enter-compact-columns-20261221-r1/`. See
 `compact-admin-columns-20261221.md` for projection behavior and data boundaries.
+
+### Education selection and clipboard consistency — 21 December 2026
+
+Mumbai now uses source `a6f2c28cbd8345b7c0d3b67d6bab17a36844c85b`.
+Education cells, selected-value bars and copied Education values show only the
+highest identified qualification institution. Full source data remains unchanged.
+See [release evidence](education-display-20261221/README.md) and the current live baseline.

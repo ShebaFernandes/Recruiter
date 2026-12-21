@@ -21,3 +21,14 @@ The controller preserves frontend/workers/old APIs and all records, executes pur
 acceptance on every existing row, never sends emails or invokes paid AI, and
 retains rollback configuration. Private fingerprints and screenshots stay outside
 Git; record only allowlisted aggregate receipts after verification.
+
+## Verified live release
+
+Deployed source `a6f2c28cbd8345b7c0d3b67d6bab17a36844c85b` to Mumbai.
+Backend: 754 passed, 8 skipped. Frontend: 703 passed. Lint, build,
+manifest, fresh backup/restore and pre/post drift gates passed. Read-only
+projection acceptance covered all 3,012 candidates and 63 Career Applications.
+Live browser verification confirmed the reported university alone in both the
+Education cell and selected-value bar, with no editor or submitted record change.
+All original records and applications were preserved; no migrations or emails.
+Aggregate receipts are in `production/history/enter-education-display-20261221-r1/`.
