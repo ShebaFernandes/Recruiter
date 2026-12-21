@@ -69,20 +69,22 @@ def test_invalid_ranges_show_errors_not_all_candidates(admin_search, params):
 
 
 def test_pagination_preserves_filters_and_permissions(admin_search):
-    for i in range(501):
+    for i in range(101):
         candidate(f"Java Person {i}", 3, ["Java"])
     client, url = admin_search
     response = client.get(url, {"skill_terms": "Java", "min_years": 3, "max_years": 6,
-                               "p": 2})
-    assert response.context["cl"].result_count == 501
+                               "p": 3})
+    assert response.context["cl"].result_count == 101
     assert len(response.context["cl"].result_list) == 1
     assert "skill_terms=Java" in response.context["cl"].get_query_string({"p": 0})
     first = client.get(url, {"skill_terms": "Java", "min_years": 3, "max_years": 6})
-    assert len(first.context["cl"].result_list) == 500
+    assert len(first.context["cl"].result_list) == 50
     ordered_first = client.get(url, {"skill_terms": "Java", "o": "0"})
     ordered_second = client.get(url, {"skill_terms": "Java", "o": "0", "p": "2"})
+    ordered_third = client.get(url, {"skill_terms": "Java", "o": "0", "p": "3"})
     actual = [row.full_name for row in ordered_first.context["cl"].result_list]
     actual += [row.full_name for row in ordered_second.context["cl"].result_list]
+    actual += [row.full_name for row in ordered_third.context["cl"].result_list]
     assert actual == sorted(actual)
     client.force_login(User.objects.create_user("no-view", is_staff=True))
     assert client.get(url, {"skill_terms": "Java"}).status_code == 403

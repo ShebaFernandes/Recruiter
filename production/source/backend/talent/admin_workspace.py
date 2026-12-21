@@ -184,8 +184,8 @@ class CandidateAdmin(
     CompactListAdminMixin,
     ImmutableAdmin,
 ):
-    list_per_page = 500
-    list_max_show_all = 500
+    list_per_page = 50
+    list_max_show_all = 50
     empty_value_display = ""
     list_editable = ("recruiter_comments", "change_reason", "screening_status")
     change_list_template = "admin/enter/candidate_change_list.html"

@@ -1,7 +1,7 @@
-"""Authorized Admin filter and 500-row pagination release with guarded rollback."""
+"""Authorized Admin filter release with guarded rollback and 50-row pages."""
 import copy,fcntl,hashlib,json,os,shutil,subprocess,sys,time,urllib.request
 from pathlib import Path
-P=Path('/var/lib/enter-admin-filters-500-20261221-r1')
+P=Path('/var/lib/enter-admin-filters-20261221-r2')
 SRC=P/'source'
 sys.path.insert(0,str(SRC/'production/acceptance'))
 from api_baseline_contract import active_checks,role_pin
@@ -11,8 +11,8 @@ from job_alert_replacement import validate_replacement
 C=Path('/opt/enter/Recruiter/compose.mumbai-test.json')
 G=Path('/var/lib/enter-mumbai-final-cutover-20261120/Caddyfile.production')
 OLD='enter-mumbai-test-backend-candidate-accuracy-1'
-NEW='enter-mumbai-test-backend-admin-filters-500-1'
-SERVICE='backend-admin-filters-500'
+NEW='enter-mumbai-test-backend-admin-filters-1'
+SERVICE='backend-admin-filters'
 EDGE='enter-mumbai-test-edge-1'
 BEFORE=json.loads((P/'before.json').read_text())
 MANIFEST=json.loads((SRC/'production/source-manifest.json').read_text())['source_files']
@@ -91,9 +91,9 @@ def safety():
   r=inspect(name);assert r['State']['Running'] and r['State'].get('Health',{}).get('Status','healthy')=='healthy',name
 
 def validate_gateway(data):
- run(['docker','exec','-i',EDGE,'sh','-c','umask 077; cat > /tmp/enter-admin-filters-500.Caddyfile'],input=data.decode())
- run(['docker','exec',EDGE,'caddy','validate','--config','/tmp/enter-admin-filters-500.Caddyfile','--adapter','caddyfile'])
- adapted=json.loads(out(['docker','exec',EDGE,'caddy','adapt','--config','/tmp/enter-admin-filters-500.Caddyfile','--adapter','caddyfile']))
+ run(['docker','exec','-i',EDGE,'sh','-c','umask 077; cat > /tmp/enter-admin-filters.Caddyfile'],input=data.decode())
+ run(['docker','exec',EDGE,'caddy','validate','--config','/tmp/enter-admin-filters.Caddyfile','--adapter','caddyfile'])
+ adapted=json.loads(out(['docker','exec',EDGE,'caddy','adapt','--config','/tmp/enter-admin-filters.Caddyfile','--adapter','caddyfile']))
  assert adapted.get('admin',{}).get('disabled') is True
  return adapted
 
@@ -152,7 +152,7 @@ def main():
       if row['Name']!='/'+NEW}
  protected=data_snapshot(OLD);save('data-before.private.json',protected)
  print('DRIFT_BACKUP_AND_EXISTING_JOBS_APPLICATIONS_PASS',flush=True)
- image=build_image('enter-admin-filters-500:20261221-r1','backend/Dockerfile.production')
+ image=build_image('enter-admin-filters:20261221-r2','backend/Dockerfile.production')
  runtime_code="import importlib.metadata as m,json,subprocess,hashlib;v={'packages':sorted((d.metadata['Name'],d.version) for d in m.distributions()),'apk':subprocess.check_output(['apk','info','-vv'],text=True)};print(hashlib.sha256(json.dumps(v,sort_keys=True).encode()).hexdigest())"
  runtime=out(['docker','exec',OLD,'python','-c',runtime_code])
  assert out(['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL','--memory','268435456','--entrypoint','python',image,'-c',runtime_code])==runtime
@@ -185,13 +185,13 @@ def main():
   after['active_api']=role_pin(row,hashes);after['active_api']['gateway_upstream']=SERVICE
   after['admin_filters_rollback_api']=copy.deepcopy(BEFORE['active_api'])
   after['compose_sha256']=sha(proposed_c);after['gateway_sha256']=sha(proposed_g)
-  after['release']='enter-admin-filters-500-20261221-r1'
+  after['release']='enter-admin-filters-20261221-r2'
   after['admin_filters_release']={'source_revision':REV,'evidence_directory':str(P),'no_migrations':True,'original_source_jobs':54,'existing_jobs_and_applications_preserved':True,'frontend_and_workers_unchanged':True,'job_posts_by_deployment':0,'emails_sent':0}
   save('expected-after.json',after)
   validate_gateway(proposed_g);safety();public();save('drift-immediately-before.json',verify(BEFORE));same_originals(ids,names)
   assert C.read_bytes()==before_c and G.read_bytes()==before_g
   tx=GatewayFile(G,before_g,proposed_g,P/'gateway-transaction')
-  pending=C.with_name(C.name+'.admin-filters-500.pending');pending.write_bytes(proposed_c);os.chmod(pending,0o600);os.replace(pending,C);published=True
+  pending=C.with_name(C.name+'.admin-filters.pending');pending.write_bytes(proposed_c);os.chmod(pending,0o600);os.replace(pending,C);published=True
   tx.apply();reload(proposed_g)
   for _ in range(6):
    public();assert inspect(NEW)['State']['Health']['Status']=='healthy';time.sleep(2)
@@ -204,7 +204,7 @@ def main():
   if tx is not None:tx.restore();reload(before_g)
   if published:
    assert C.read_bytes()==proposed_c
-   pending=C.with_name(C.name+'.admin-filters-500.rollback');pending.write_bytes(before_c);os.chmod(pending,0o600);os.replace(pending,C)
+   pending=C.with_name(C.name+'.admin-filters.rollback');pending.write_bytes(before_c);os.chmod(pending,0o600);os.replace(pending,C)
   public();save('rollback-verification.json',verify(BEFORE));raise
 
 if __name__=='__main__':main()

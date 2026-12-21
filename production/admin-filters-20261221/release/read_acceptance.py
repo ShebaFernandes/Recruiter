@@ -1,4 +1,4 @@
-"""Read-only live acceptance for Admin filters and 500-row candidate pages."""
+"""Read-only live acceptance for Admin filters and 50-row candidate pages."""
 import json
 import os
 import time
@@ -36,17 +36,17 @@ with transaction.atomic():
     submitted = CandidateProfile.objects.filter(profile_status="submitted").count()
     baseline, first, first_seconds = listing(CandidateProfile)
     assert baseline.result_count == total
-    assert len(first) == min(total, 500)
+    assert len(first) == min(total, 50)
     assert len({row.pk for row in first}) == len(first)
-    assert baseline.paginator.num_pages == max(1, (total + 499) // 500)
+    assert baseline.paginator.num_pages == max(1, (total + 49) // 50)
     filtered, submitted_rows, filtered_seconds = listing(
         CandidateProfile, {"profile_status__exact": "submitted"},
     )
     assert filtered.result_count == submitted
-    assert len(submitted_rows) == min(submitted, 500)
-    if submitted > 500:
+    assert len(submitted_rows) == min(submitted, 50)
+    if submitted > 50:
         second_page, second_rows, _ = listing(
-            CandidateProfile, {"profile_status__exact": "submitted", "p": "1"},
+            CandidateProfile, {"profile_status__exact": "submitted", "p": "2"},
         )
         assert second_page.result_count == submitted
         assert not ({row.pk for row in submitted_rows} & {row.pk for row in second_rows})
