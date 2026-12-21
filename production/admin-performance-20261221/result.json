@@ -1,0 +1,17 @@
+{
+  "status": "deployed-and-verified",
+  "source_revision": "c97194c50d9907243a85bf9f49622d6f8a9bfdbd",
+  "image_id": "sha256:01bbf648364e4586bbfdb96b21be597730148d103e4e63a25772a7ad8ac87e05",
+  "original_source_jobs": 54,
+  "managed_jobs_preserved": 0,
+  "career_applications_preserved": 63,
+  "opportunity_applications_preserved": 3816,
+  "candidate_ownerships_preserved": 3012,
+  "profiles_preserved": 3012,
+  "existing_import_rows_preserved": 0,
+  "frontend_and_workers_unchanged": true,
+  "migrations_run": false,
+  "jobs_published_by_deployment": 0,
+  "emails_sent": 0,
+  "verified_at_utc": "2026-12-21T10:43:55.625944+00:00"
+}

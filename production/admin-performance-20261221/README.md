@@ -87,3 +87,28 @@ fictional records. The source manifest changes exactly seven application/test
 files; no job catalogs, models, migrations, dependency locks or runtime settings
 changed. Full logs and the local preview screenshot remain in ignored
 `backups/admin-performance-preview/`.
+
+## Verified Mumbai release
+
+Deployed source `c97194c50d9907243a85bf9f49622d6f8a9bfdbd` on 21 December
+2026 using the guarded backend replacement. The fresh backup/readback/isolated
+restore, exact pre/post drift, image/source, no-migration and record preservation
+gates passed. All production services are healthy. The frontend, workers,
+existing running services and rollback API remain available with their previous
+images and resource limits.
+
+Live admin browser verification: the first authenticated `/admin/` navigation
+completed in 7.243 seconds, then three Candidates reloads took 1.378, 1.506 and
+0.799 seconds (median 1.378 seconds). The previous successful reload sample
+was 8.253 seconds. Browser automation overhead and differing cache conditions
+limit that single-sample before/after comparison; the controlled local benchmark
+above showed the server work reduction. The Candidates page shows 50 rows,
+page two starts at row 51, search finds a candidate from page two, and the
+Engineering filter and editing controls work. The live edit path was exercised;
+private record fingerprints show zero candidate, application or resume changes
+during verification.
+
+The final post-release drift gate passed across image IDs, public/backend files,
+catalog, gateway, Compose configuration, worker sources and limits, monitoring,
+standby API and backup verifier. Aggregate release results are in `result.json`
+and `live-verification.json`; private data fingerprints remain off Git.
