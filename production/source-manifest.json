@@ -1,5 +1,5 @@
 {
-  "review_reference": "minimal-import-title-20261221",
+  "review_reference": "simple-upload-guidance-20261221",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52e325f5f204eacc01cd2f215818860c6758f023e0a082528f68214440fb2b86",
@@ -360,7 +360,7 @@
     "backend/talent/static/admin/enter/candidate_filters.css": "73ea9256fc5fc11dcee6cb267cb7c3de96b75915c6661a86b4348467e65c3ca7",
     "backend/talent/static/admin/enter/candidate_filters.js": "59e7fb22aecb98c4434441182461da26ba3f450e4c9fd4afc45da6eaa36c6361",
     "backend/talent/static/admin/enter/enter-wordmark.svg": "90ecc460ed335919b94201bbe71d5cc9e689eac405d095988a6dfbfb16047627",
-    "backend/talent/static/admin/enter/candidate_import.css": "5689ea41bea558f846f1ef77f73af20fbb22016bada14482b7a72dbd621cf2c8",
+    "backend/talent/static/admin/enter/candidate_import.css": "5e4071d3b82e9b191504e519c3ca56bcf1b6af05b6cea2e40fc46f8bb08006a3",
     "backend/talent/static/admin/enter/filter_toggle.js": "0d719573f723ee42b4c06c9dabb1cc0a3728a45b700654e15c2a0c432d26811c",
     "backend/talent/static/admin/enter/candidate_sheet.css": "a3f167105a2eac5980931cad80813ac04a974ad2fe6d1ba6b074e985deac67db",
     "backend/talent/static/admin/enter/brand.css": "376569f82dfc2be9e87fac4bd221ec9b638ee45eb438de243ea0d271c8000c24",
@@ -431,7 +431,7 @@
     "backend/templates/admin/enter/candidate_change_form.html": "973316387a1f3960ac63e6e00b2a68a8777dd478fa307859c37bf1b16333ee22",
     "backend/templates/admin/enter/resume_row.html": "87549b7f422d97afe700bd691f55ab6effc4c023f691dd67000d186ce9685b1a",
     "backend/templates/admin/enter/resume_actions.html": "532766eee1dab18c38b074e5aa859ca97466dca68678ac4eb6867ef5956fe663",
-    "backend/templates/admin/enter/candidate_import.html": "8dedd44f98783d1c06be25322566a2259a1b1ace626f7a63f6d749bafc99174b",
+    "backend/templates/admin/enter/candidate_import.html": "96a3376ec265a6dda2077c6968d36b81b776eaa50576bc0175fdc5c4eb0611c4",
     "backend/templates/admin/enter/job_editor.html": "fdbb78ee31c259cb0fa03fdca7b63950853a4b8e6bb6e7a0ed8f43ecd5c893ef",
     "backend/templates/admin/enter/change_form.html": "47db5f0a3daac01a37784b3175aa3d91ec8151317da952ef46d9431df8ec5670",
     "backend/templates/admin/enter/candidate_resumes_panel.html": "55235ab90b67ba6b26a95646b913fcdbca49be11d3a19b20eacd0db690c291fe",
