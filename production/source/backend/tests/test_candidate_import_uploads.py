@@ -392,3 +392,54 @@ def test_blank_pdf_is_not_accepted_as_a_resume(client, owner):
     with pytest.raises(ImportProblem, match="could not be verified as a resume"):
         stage(owner, target, SimpleUploadedFile("empty.pdf", stream.getvalue()))
     assert not target.rows.exists()
+
+
+def test_natural_job_history_maps_career_fields_without_colon_labels(client, owner):
+    from reportlab.pdfgen import canvas
+
+    content = io.BytesIO()
+    document = canvas.Canvas(content)
+    lines = [
+        "Jordan Example",
+        "Senior Backend Engineer",
+        "jordan@example.com | linkedin.com/in/jordan-example | India",
+        "PROFESSIONAL SUMMARY",
+        "Backend engineer with 6 years building reliable distributed services.",
+        "TECHNICAL SKILLS",
+        "Python, Go, SQL, Kubernetes",
+        "PROFESSIONAL EXPERIENCE",
+        "Senior Software Engineer (Squad Lead) — Current Example Apr 2024 – Present",
+        "Built reliable services and mentored engineers.",
+        "Software Engineer — Previous Example Jan 2021 – Apr 2024",
+        "Built Python APIs and data pipelines.",
+        "EDUCATION",
+        "Bachelor of Technology, Computer Science",
+        "Example Institute of Technology | 2016 – 2020",
+        "ACHIEVEMENTS",
+        "Won a software engineering competition.",
+    ]
+    for i, line in enumerate(lines):
+        document.drawString(40, 800 - i * 25, line)
+    document.save()
+    client.force_login(owner)
+    target, urls = create_batch(client)
+    row = stage(owner, target, SimpleUploadedFile("career.pdf", content.getvalue()))
+    assert importer.value(row, "company") == "Current Example"
+    assert importer.value(row, "role") == "Senior Software Engineer (Squad Lead)"
+    assert importer.value(row, "experience") == "6"
+    assert importer.value(row, "location") == "India"
+    assert importer.value(row, "linkedin") == "https://linkedin.com/in/jordan-example"
+    assert "Example Institute" in importer.value(row, "education")
+    assert "competition" not in importer.value(row, "education")
+    target.confirmed_at = timezone.now()
+    target.save()
+    with patch.object(importer, "scan_enquiry_upload"):
+        imported = importer.import_one(owner, target.pk)
+    profile = imported.candidate
+    assert profile.current_company == "Current Example"
+    assert profile.headline == "Senior Software Engineer (Squad Lead)"
+    assert profile.location == "India"
+    assert profile.total_experience == 6
+    assert profile.education and profile.summary
+    assert profile.current_salary_lpa is None and profile.expected_salary_lpa is None
+    assert profile.notice_period_days is None

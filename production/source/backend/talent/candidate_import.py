@@ -43,6 +43,10 @@ FIELDS = {
     "resume": "Drive resume link",
     "answer": "Meaningful work answer",
     "timestamp": "Original submission time",
+    "location": "Current location",
+    "education": "Education",
+    "github": "GitHub",
+    "summary": "Professional summary",
 }
 ALIASES = {
     "name": ["your name", "full name", "name"],
@@ -62,6 +66,10 @@ ALIASES = {
         "what is the most meaningful thing you've built?",
     ],
     "timestamp": ["timestamp", "submitted at"],
+    "location": ["current location", "location", "current city"],
+    "education": ["education", "qualifications"],
+    "github": ["github", "github profile"],
+    "summary": ["professional summary", "summary"],
 }
 
 
@@ -229,6 +237,11 @@ def profile_fields(row):
         "meaningful_work": value(row, "answer"),
         "visibility": "",
         "profile_status": "submitted",
+        "location": value(row, "location")[:120],
+        "summary": value(row, "summary"),
+        "education": [
+            part.strip() for part in value(row, "education").splitlines() if part.strip()
+        ],
     }
     for source, field in [
         ("current_ctc", "current_salary_lpa"),
@@ -255,6 +268,14 @@ def profile_fields(row):
         and len(linkedin) <= 200
     ):
         result["linkedin_url"] = linkedin
+    github = value(row, "github", link=True)
+    parsed_github = urlsplit(github)
+    if (
+        parsed_github.scheme == "https"
+        and parsed_github.netloc in {"github.com", "www.github.com"}
+        and len(github) <= 200
+    ):
+        result["github_url"] = github
     notice = value(row, "notice")
     if normalize(notice) in {"immediate", "immediately", "immediate joiner"}:
         result["notice_period_days"] = 0
@@ -469,7 +490,9 @@ def batch_view(request, batch_id):
                 batch = CandidateImportBatch.objects.select_for_update().get(pk=batch.pk)
                 if batch.confirmed_at:
                     raise PermissionDenied
-                unchanged_mapping = form.cleaned_data == batch.mapping
+                unchanged_mapping = all(
+                    text == batch.mapping.get(key, "") for key, text in form.cleaned_data.items()
+                )
                 batch.mapping = form.cleaned_data
                 if (
                     request.POST.get("intent") == "confirm"

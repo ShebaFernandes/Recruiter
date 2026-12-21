@@ -169,7 +169,7 @@ class ResumeDetailsForm(forms.Form):
                     required=key in {"name", "email"},
                     max_length=2000,
                     widget=forms.Textarea(attrs={"rows": 3})
-                    if key in {"skills", "answer"}
+                    if key in {"skills", "answer", "education", "summary"}
                     else forms.TextInput(),
                 )
         self.fields["name"] = forms.CharField(max_length=180, label="Full name")

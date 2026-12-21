@@ -531,3 +531,18 @@ def test_imported_resume_uses_existing_private_admin_download(client, owner):
     assert (
         anonymous.get(reverse("admin:talent_resume_private", args=[resume.pk])).status_code == 302
     )
+
+
+def test_old_batch_mapping_remains_confirmable_after_optional_fields_added(client, owner):
+    client.force_login(owner)
+    target = importer.create_snapshot(owner, URL, Reader())
+    for key in ("location", "education", "github", "summary"):
+        target.mapping.pop(key, None)
+    target.save()
+    response = client.post(
+        reverse("admin:enter_candidate_import_batch", args=[target.pk]),
+        {**target.mapping, "intent": "confirm", "reviewed": "yes"},
+    )
+    assert response.status_code == 302
+    target.refresh_from_db()
+    assert target.confirmed_at

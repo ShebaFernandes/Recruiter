@@ -101,7 +101,7 @@ def detect(content, extension):
                 "".join(node.itertext()) for node in root.iter() if node.tag.endswith("}p")
             )
     text = text.replace("\x00", "")[:60000]
-    from .services import KNOWN_SKILLS, _header_name
+    from .services import LOCATIONS, _education_rows, _header_name, _parse_resume_text, _profile_url
 
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     emails = list(dict.fromkeys(re.findall(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", text)))
@@ -118,21 +118,71 @@ def detect(content, extension):
 
     resume_evidence(text, name, emails, phone, linkedin)
 
-    years = re.search(r"(?i)(\d+(?:\.\d+)?)\s*(?:years?|yrs?)\s+(?:of\s+)?experience", text)
+    # The canonical deterministic career parser handles ordinary dated job headings.
+    career = _parse_resume_text(text, "resume" + extension, [], {}, [])
+    summary = str(career.get("summary") or "")
+    declared = re.search(
+        r"(?i)\b(?:with|over|around|about|approximately|total(?: of)?)\s+"
+        r"(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)\b",
+        summary,
+    )
+    experience = declared[1] if declared else career.get("total_experience")
+    location = label("Current location", "Location", "Based in") or career.get("location", "")
+    if not location:
+        # Explicit header location only; never infer current city from a college/job.
+        known = {place.casefold() for place in LOCATIONS} | {
+            "india",
+            "singapore",
+            "united states",
+            "united kingdom",
+            "canada",
+            "australia",
+            "germany",
+            "united arab emirates",
+            "uae",
+        }
+        for line in lines[:5]:
+            for part in line.split("|"):
+                if part.strip().casefold() in known:
+                    location = part.strip()
+                    break
+            if location:
+                break
+    # Bound education before later achievements, awards and other sections.
+    education_lines = []
+    inside = False
+    for line in lines:
+        if re.fullmatch(r"(?i)(?:education|academic background|qualifications)\s*:?", line):
+            inside = True
+            education_lines.append("Education")
+            continue
+        if inside and re.fullmatch(
+            r"(?i)(?:achievements?|awards?|certifications?|projects?|interests?|"
+            r"languages?|references?|volunteering|(?:professional |work )?experience)\s*:?",
+            line,
+        ):
+            break
+        if inside:
+            education_lines.append(line)
+    education = (
+        _education_rows("\n".join(education_lines), education_lines) if education_lines else []
+    )
     return {
         "name": name[:180],
         "email": emails[0].lower() if len(emails) == 1 else "",
         "phone": phone[0].strip()[:40] if phone else "",
-        "company": label("Current company", "Company"),
-        "role": label("Current designation", "Role", "Title"),
-        "experience": years[1] if years else "",
+        "company": str(career.get("current_company") or label("Current company", "Company"))[:180],
+        "role": str(career.get("headline") or label("Current designation", "Role", "Title"))[:240],
+        "experience": str(experience) if experience is not None else "",
         "current_ctc": label("Current CTC"),
         "expected_ctc": label("Expected CTC"),
         "notice": label("Notice period", "Availability"),
-        "linkedin": linkedin[0].rstrip(".,)")[:200] if linkedin else "",
-        "skills": ", ".join(
-            skill for skill in KNOWN_SKILLS if re.search(rf"\b{re.escape(skill)}\b", text, re.I)
-        ),
+        "linkedin": _profile_url(text, "linkedin.com")[:200],
+        "github": _profile_url(text, "github.com")[:200],
+        "location": str(location)[:120],
+        "summary": summary[:2000],
+        "education": "\n".join(education)[:2000],
+        "skills": ", ".join(career.get("skills") or []),
     }
 
 

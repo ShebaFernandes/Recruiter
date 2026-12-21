@@ -163,3 +163,31 @@ Focused importer/upload/Member suite: 54 passed, including unrelated PDF/DOCX,
 blank-file and embedded-payload rejection. Full backend verification recorded below.
 
 Final full backend regression for resume-only screening: **694 passed, 8 existing skips**. Ruff, manifest verification and local UI wording verification passed. Production remains unchanged; live deployment is still pending.
+
+
+## Natural career layouts and complete field mapping — prepared fix
+
+The original compact detector required literal Company:/Role: labels and missed
+ordinary dated employment headings and summary phrases such as “with 6 years building”.
+The bounded child now reuses the canonical deterministic career parser for current
+employment and dated experience, and reads explicit summary totals. No AI/provider,
+network or worker parsing side effects are introduced. Education stops before later
+achievements/awards. Explicit header country/city values and profile links without a
+URL scheme are supported; college/job locations are not substituted for current city.
+
+New optional reviewed fields include current location, education, GitHub and
+professional summary; these persist to CandidateProfile as well as import receipts.
+Old saved mappings remain confirmable without needing an extra confirmation click.
+Compensation and notice period remain blank when not stated in the source.
+
+The reported local imported record was repaired by filling missing career/location/
+education/summary/LinkedIn/experience fields from its unchanged original resume only.
+Its identity, existing nonblank values, other profiles and all application rows were
+preserved, and the correction was logged. No real resume content or personal identity
+was added to Git. No emails or production mutations occurred.
+
+Validation: 56 focused importer/upload/Member tests; full backend **696 passed,
+8 existing skips**; Ruff, manifest and Django checks passed. Synthetic natural-layout
+regression covers dated jobs without colon labels, a self-declared total, explicit
+location, scheme-less LinkedIn, education boundaries and final field persistence.
+Browser verified the corrected local Candidates row. Live deployment remains pending.
