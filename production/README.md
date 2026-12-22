@@ -772,6 +772,9 @@ retained. Rollback evidence, original Compose and gateway bytes, original monito
 source and protected-data snapshots are under
 `/var/lib/enter-google-signup-v19-20261222-r2/`. Roll back routing, Compose and
 monitor source from those exact retained files; leave candidate data and consent
-history intact. The original backend remains healthy as standby. Live OAuth
-registration and login with real candidate identities require user sign-in and
-were not simulated by monitoring.
+history intact. The original backend remains healthy as standby. Sheba reported
+successful live tests of new Google registration, existing Google login and
+email login. A read-only check of the resulting Google registration audit record
+at 06:20 UTC confirmed the v1.9 Privacy Policy hash, approval hash and actual
+account creation; no Terms acceptance or age declaration was inferred. The
+routine monitor creates no candidate accounts.
