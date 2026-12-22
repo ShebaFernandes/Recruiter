@@ -745,3 +745,36 @@ checks passed; the verified backup, protected-record checks, post-switch drift
 and production health passed. Server render was 0.854 seconds before and 1.055
 seconds after (50 rows and 5 SQL queries both times). Existing data, frontend
 and workers remained intact. See [release evidence](admin-filters-20261221/README.md).
+
+## Consolidated Privacy Policy v1.9 and Google registration — 22 December 2026
+
+Deployed `enter-google-signup-v19-20261222-r2` from protected GitHub `main`
+`cdde70adede60ed1f4c53d5d94ee88adb7836f2e`. The exact v1.9 Privacy
+Policy and Terms v1.7 hashes are pinned to Dikshita's consolidated management
+approval and subsequent amendment. New Google candidate registration is ready
+under the approved no-notice mechanism; the existing frontend and candidate
+journey are unchanged. No Terms acceptance or age declaration is inferred from
+Google identity verification. Historical consent records were not modified.
+
+The first staged attempt stopped before traffic switched because its loopback
+Google-configuration probe omitted the production Host header. PR #4 corrected
+the probe and retained its assertions. The guarded r2 activation passed the
+staged and public signup gates, exact source and runtime checks, migration check,
+read-only Admin acceptance, fresh encrypted backup with checksum readback and
+isolated restore, protected-record comparison and independent post-switch drift.
+At activation, 3,015 candidate profiles, 3,825 opportunity applications,
+63 career applications and 822 imported rows were preserved. No migration,
+candidate data update, email, frontend image or worker replacement occurred.
+
+The existing monitor timer remains active and now checks the public read-only
+signup readiness endpoint. Its source was updated atomically with prior bytes
+retained. Rollback evidence, original Compose and gateway bytes, original monitor
+source and protected-data snapshots are under
+`/var/lib/enter-google-signup-v19-20261222-r2/`. Roll back routing, Compose and
+monitor source from those exact retained files; leave candidate data and consent
+history intact. The original backend remains healthy as standby. Sheba reported
+successful live tests of new Google registration, existing Google login and
+email login. A read-only check of the resulting Google registration audit record
+at 06:20 UTC confirmed the v1.9 Privacy Policy hash, approval hash and actual
+account creation; no Terms acceptance or age declaration was inferred. The
+routine monitor creates no candidate accounts.
