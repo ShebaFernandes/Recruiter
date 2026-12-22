@@ -45,9 +45,11 @@ def require_container(container, *, probe_public_configuration=True):
              "signup_release_evidence_missing")
     if probe_public_configuration:
         code = (
-            "import hashlib,json,urllib.request; "
+            "import hashlib,json,os,urllib.request; "
             "u='http://127.0.0.1:8000/api/v1/auth/google/config/'; "
-            "r=urllib.request.urlopen(u,timeout=15); "
+            "h={'Host':os.environ['ALLOWED_HOSTS'].split(',')[0],"
+            "'X-Forwarded-Proto':'https'}; "
+            "r=urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=15); "
             "d=json.load(r); n=d.get('signup_notice') or {}; "
             "print(json.dumps({'status':r.status,'enabled':d.get('enabled'),"
             "'challenge':bool(n.get('challenge')),'notice_version':n.get('version'),"

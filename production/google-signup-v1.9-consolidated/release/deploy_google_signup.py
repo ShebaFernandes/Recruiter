@@ -1,7 +1,7 @@
 """Approved v1.9 Google registration handover with guarded rollback."""
 import copy,fcntl,hashlib,json,os,shutil,subprocess,sys,time,urllib.request
 from pathlib import Path
-P=Path('/var/lib/enter-google-signup-v19-20261222-r1')
+P=Path('/var/lib/enter-google-signup-v19-20261222-r2')
 SRC=P/'source'
 sys.path.insert(0,str(SRC/'production/acceptance'))
 from api_baseline_contract import active_checks,role_pin
@@ -158,7 +158,7 @@ def main():
       if row['Name']!='/'+NEW}
  protected=data_snapshot(OLD);save('data-before.private.json',protected)
  print('DRIFT_BACKUP_AND_EXISTING_JOBS_APPLICATIONS_PASS',flush=True)
- image=build_image('enter-google-signup-v19:20261222-r1','backend/Dockerfile.production')
+ image=build_image('enter-google-signup-v19:20261222-r2','backend/Dockerfile.production')
  runtime_code="import importlib.metadata as m,json,subprocess,hashlib;v={'packages':sorted((d.metadata['Name'],d.version) for d in m.distributions()),'apk':subprocess.check_output(['apk','info','-vv'],text=True)};print(hashlib.sha256(json.dumps(v,sort_keys=True).encode()).hexdigest())"
  runtime=out(['docker','exec',OLD,'python','-c',runtime_code])
  assert out(['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL','--memory','268435456','--entrypoint','python',image,'-c',runtime_code])==runtime
@@ -214,7 +214,7 @@ def main():
   after['active_api']=role_pin(row,hashes);after['active_api']['gateway_upstream']=SERVICE
   after['google_signup_rollback_api']=copy.deepcopy(BEFORE['active_api'])
   after['compose_sha256']=sha(proposed_c);after['gateway_sha256']=sha(proposed_g)
-  after['release']='enter-google-signup-v19-20261222-r1'
+  after['release']='enter-google-signup-v19-20261222-r2'
   after['google_signup_release']={'source_revision':REV,'evidence_directory':str(P),'no_migrations':True,'original_source_jobs':54,'existing_jobs_and_applications_preserved':True,'frontend_and_workers_unchanged':True,'job_posts_by_deployment':0,'emails_sent':0}
   save('expected-after.json',after)
   validate_gateway(proposed_g);safety();public();save('drift-immediately-before.json',verify(BEFORE));same_originals(ids,names)
