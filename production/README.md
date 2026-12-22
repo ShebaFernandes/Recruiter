@@ -778,3 +778,19 @@ email login. A read-only check of the resulting Google registration audit record
 at 06:20 UTC confirmed the v1.9 Privacy Policy hash, approval hash and actual
 account creation; no Terms acceptance or age declaration was inferred. The
 routine monitor creates no candidate accounts.
+
+## Shareable hiring and testimonials links — 22 December 2026
+
+Deployed `enter-share-links-20261222-r1` from canonical main
+`67e4ebb078de35cec0ba0ec3fe09fdb0d9b950fe`. `/#hire-talent` opens the
+existing hiring enquiry popup; closing restores `#enter-home` without reloading.
+`/#testimonials` scrolls to the existing heading without opening a popup.
+Direct entry, refresh and history navigation work on desktop and mobile.
+
+Only the frontend image reference changed. The Google signup fix, Privacy Policy
+v1.9, backend, workers, monitoring and existing records remain preserved.
+Exclusive lock, exact pre/post drift, staged runtime parity, signup readiness,
+fresh encrypted backup/readback/isolated restore and protected-record comparison
+passed. Validation: 706 frontend tests, 773 backend tests (8 existing skips),
+67 release-safeguard tests, full lint, canonical build and 387 asset references.
+See [release record](share-links-20261222/README.md).
