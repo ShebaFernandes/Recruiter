@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "record_type": "user_supplied_whatsapp_amendment_evidence",
+  "source_image_sha256": "912003890a6e72fbbf1f22a9f7b6e9d2c0123b35d839e3aa7b61dc3e5dadbe9b",
+  "source_image_archived_in_repository": false,
+  "source_image_reference": "User attachment codex-clipboard-1fc07dfc-688e-40a4-b678-ec7453e522fc.png in the 22 December 2026 Codex conversation",
+  "contact_display_name": "Dikshita ENTER Verma",
+  "identity_basis": "Sheba identifies the WhatsApp contact as Dikshita Verma; the screenshot alone does not independently verify account control.",
+  "question_text": "Hi Dikshita, can you please confirm that we can proceed with the approved v1.9 Privacy Policy and existing Google signup flow without requiring a separate written legal opinion, subject to applicable legal requirements?",
+  "question_time_display": "2026-12-22 11:00 Asia/Kolkata",
+  "followup_text": "🙏 Please approve",
+  "followup_time_display": "2026-12-22 11:01 Asia/Kolkata",
+  "reply_text": "Okay",
+  "reply_time_display": "2026-12-22 11:01 Asia/Kolkata",
+  "time_precision": "minute shown in user-supplied WhatsApp screenshot; seconds unavailable",
+  "interpretation": "Dikshita amends the separate-written-legal-opinion condition for the already approved consolidated v1.9 policy and existing Google signup flow. Applicable legal requirements and technical release checks remain mandatory. The reply does not assert Terms acceptance, age verification, or legal clearance for any processing not covered by the approved request.",
+  "original_management_decision_path": "review/google-signup-v1.9-consolidated/MANAGEMENT_APPROVAL.json",
+  "original_review_manifest_sha256": "a21de5b29d0430a0ed27e257785ecacd2b25c9663698615551d32c38e010a1cf",
+  "production_changes": false
+}

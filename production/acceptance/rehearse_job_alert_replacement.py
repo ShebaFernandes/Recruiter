@@ -66,6 +66,9 @@ class LocalAdapter:
         procedure.require(self.path.is_file() and not self.path.is_symlink(), "unsafe_config")
         self.safety_gate()
 
+    def signup_gate(self):
+        procedure.require(self.project.startswith("enter-local-job-alert-"), "nonlocal_project")
+
     def proposed(self, image):
         before = json.loads(self.path.read_bytes())
         changed = copy.deepcopy(before)

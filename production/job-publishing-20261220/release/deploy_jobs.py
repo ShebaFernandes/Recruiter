@@ -7,6 +7,7 @@ sys.path.insert(0,str(SRC/'production/acceptance'))
 from api_baseline_contract import active_checks,role_pin
 from active_api_contract import api_target,frontend_target
 from warm_api_handover import GatewayFile,gateway_proposal
+from auth_signup_gate import require_container,require_public
 from job_alert_replacement import validate_replacement
 C=Path('/opt/enter/Recruiter/compose.mumbai-test.json')
 G=Path('/var/lib/enter-mumbai-final-cutover-20261120/Caddyfile.production')
@@ -215,10 +216,10 @@ def main():
   save('expected-after.json',after)
   validate_gateway(proposed_g);safety();public();save('drift-immediately-before.json',verify(BEFORE));same_originals(identities,names)
   assert C.read_bytes()==before_c and G.read_bytes()==before_g
-  tx=GatewayFile(G,before_g,proposed_g,P/'gateway-transaction')
+  tx=GatewayFile(G,before_g,proposed_g,P/'gateway-transaction', lambda: require_container(NEW))
   pending=C.with_name(C.name+'.job-publishing.pending');pending.write_bytes(proposed_c);os.chmod(pending,0o600);os.replace(pending,C);published=True
   tx.apply();assert out(['docker','exec',EDGE,'cat','/etc/caddy/Caddyfile']).encode().strip()==proposed_g.strip()
-  reload(proposed_g)
+  reload(proposed_g);require_public()
   for _ in range(6):
    public()
    with urllib.request.urlopen('https://enter.careers/',timeout=15) as r:assert sha(r.read())==built_assets['index.html']

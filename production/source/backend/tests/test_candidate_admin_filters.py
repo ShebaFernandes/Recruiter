@@ -1,8 +1,9 @@
 import pytest
 from django.contrib.auth.models import Permission, User
-from tests.workspace_client import WorkspaceClient as Client
 from django.urls import reverse
 from talent.models import CandidateProfile
+
+from tests.workspace_client import WorkspaceClient as Client
 
 pytestmark = pytest.mark.django_db
 
@@ -68,25 +69,31 @@ def test_invalid_ranges_show_errors_not_all_candidates(admin_search, params):
 
 
 def test_pagination_preserves_filters_and_permissions(admin_search):
-    for i in range(501):
+    for i in range(101):
         candidate(f"Java Person {i}", 3, ["Java"])
     client, url = admin_search
     response = client.get(url, {"skill_terms": "Java", "min_years": 3, "max_years": 6,
-                               "p": 2})
-    assert response.context["cl"].result_count == 501
-    assert len(response.context["cl"].result_list) == 50
+                               "p": 3})
+    assert response.context["cl"].result_count == 101
+    assert len(response.context["cl"].result_list) == 1
     assert "skill_terms=Java" in response.context["cl"].get_query_string({"p": 0})
-    last = client.get(url, {"skill_terms": "Java", "min_years": 3, "max_years": 6,
-                            "p": 11})
-    assert last.context["cl"].result_count == 501
-    assert len(last.context["cl"].result_list) == 1
+    first = client.get(url, {"skill_terms": "Java", "min_years": 3, "max_years": 6})
+    assert len(first.context["cl"].result_list) == 50
+    ordered_first = client.get(url, {"skill_terms": "Java", "o": "0"})
+    ordered_second = client.get(url, {"skill_terms": "Java", "o": "0", "p": "2"})
+    ordered_third = client.get(url, {"skill_terms": "Java", "o": "0", "p": "3"})
+    actual = [row.full_name for row in ordered_first.context["cl"].result_list]
+    actual += [row.full_name for row in ordered_second.context["cl"].result_list]
+    actual += [row.full_name for row in ordered_third.context["cl"].result_list]
+    assert actual == sorted(actual)
     client.force_login(User.objects.create_user("no-view", is_staff=True))
     assert client.get(url, {"skill_terms": "Java"}).status_code == 403
 
 
 def test_business_filters_combined_and_candidate_selected_location(admin_search):
     match = candidate('Combined Match', 4, ['Java'], education=['B.Tech, Example University'],
-        notice_period_days=15, location='Bengaluru', career_preferences={'preferred_locations': ['Mumbai']},
+        notice_period_days=15, location='Bengaluru',
+        career_preferences={'preferred_locations': ['Mumbai']},
         headline='Backend Engineer', current_salary_lpa=20, expected_salary_lpa=30)
     candidate('Resume Location Only', 4, ['Java'], education=['Example University'],
         location='Pune', notice_period_days=15, headline='Backend Engineer',
@@ -131,7 +138,50 @@ def test_roles_match_job_applications_without_duplicate_candidates(admin_search)
     assert list(response.context['cl'].queryset) == [match]
 
 
-def test_status_filter_combines_with_skills_and_clear_preserves_search(admin_search):
+def test_skills_and_college_filters_use_complete_saved_values(admin_search):
+    match = candidate(
+        "Deep Skill", 5,
+        ["Python", "SQL", "Django", "Docker", "AWS", "Kafka", "Rust"],
+        education=["MBA | Higher University | 2024", "B.Tech | Earlier College | 2019"],
+        headline="Backend Engineer",
+    )
+    candidate("Display Only", 5, ["Python", "SQL"], education=["Higher University"])
+    client, url = admin_search
+    response = client.get(url, {"skill_terms": "Rust", "college": "Earlier College",
+                                "min_years": "5", "max_years": "5", "q": "Deep"})
+    assert response.context["cl"].result_count == 1
+    assert [row.pk for row in response.context["cl"].result_list] == [match.pk]
+    summary = response.content.split(b"sheet-institution-summary", 1)[1].split(
+        b"<template", 1,
+    )[0]
+    assert b"Earlier College" not in summary
+
+
+def test_latest_job_filter_excludes_previous_application_and_clear_all(admin_search):
+    from talent.models import OpportunityApplication
+    from talent.opportunity_catalog import all_opportunity_titles
+
+    titles = list(all_opportunity_titles().items())
+    first_id, first_title = titles[0]
+    second_id, second_title = next(
+        (key, title) for key, title in titles
+        if first_title.casefold() not in title.casefold()
+        and title.casefold() not in first_title.casefold()
+    )
+    match = candidate("Latest Job", 4, ["Java"])
+    OpportunityApplication.objects.create(candidate=match, opportunity_id=first_id)
+    OpportunityApplication.objects.create(candidate=match, opportunity_id=second_id)
+    client, url = admin_search
+    assert client.get(url, {"sheet_job": first_title}).context["cl"].result_count == 0
+    latest = client.get(url, {"sheet_job": second_title})
+    assert [row.pk for row in latest.context["cl"].result_list] == [match.pk]
+    filtered = client.get(url, {"application_path": "opportunity", "sheet_job": second_title,
+                                "skill_terms": "Java", "q": "Latest", "o": "1"})
+    assert filtered.context["cl"].result_count == 1
+    assert filtered.context["candidate_filter_clear"] == url
+
+
+def test_status_filter_combines_with_skills_and_clear_removes_search(admin_search):
     submitted = candidate('Java Submitted', 4, ['Java'])
     draft = candidate('Java Draft', 4, ['Java'])
     draft.profile_status = 'draft'
@@ -153,8 +203,7 @@ def test_status_filter_combines_with_skills_and_clear_preserves_search(admin_sea
         if status:
             page_query = response.context['cl'].get_query_string({'p': 1})
             assert f'profile_status__exact={status}' in page_query
-        assert 'profile_status__exact' not in response.context['candidate_filter_clear']
-        assert 'q=Java' in response.context['candidate_filter_clear']
+        assert response.context['candidate_filter_clear'] == url
         status_field = response.context['candidate_sidebar_filters']['profile_status__exact']
         assert status_field.value() == status
     assert not client.get(url, {'profile_status__exact': 'invalid'}).context['cl'].queryset.exists()

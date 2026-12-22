@@ -1,0 +1,37 @@
+{
+  "status": "DRAFT_NOT_SENT_OR_APPROVED",
+  "purpose": "Approve publication of the contact-address-corrected Privacy Policy and production Google candidate signup against its exact public text.",
+  "requested_decision": "Explicitly approve or reject publication of the v1.8-contact Privacy Policy with joel@enterrecruitment.com in all five contact references, and new Google candidate registration against that exact policy and the other pinned consent documents.",
+  "mechanism_id": "enter-google-signup-no-notice-production-v1",
+  "notice_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "review_package_sha256": "e769d63851f2399b90de0f05c33fe4b2bb9ef4107190b310ebb282abd99ed3cb",
+  "documents": {
+    "terms": {
+      "version": "enter-candidate-terms-v1.6",
+      "sha256": "b011074f8b0faa8fbab9a823c5c896f5b4fdf6a97ab04e1f49c59cb38eb20404"
+    },
+    "privacy": {
+      "version": "enter-candidate-privacy-v1.8-contact",
+      "sha256": "578698c8c40734130964bda428c308c4568828c29d524fe1069c94e8d101e2e4"
+    },
+    "age": {
+      "version": "enter-candidate-age-v1.0",
+      "sha256": "66b79e5cc63ddd3760ed02abb947604bf28ca152fc991dd09e59e5711e960bdf"
+    },
+    "submission": {
+      "version": "enter-candidate-submission-v1.0",
+      "sha256": "d1beaf60fbea2b351f039dc64f37a54e76d8e42083fe216da199ece72b1b70ba"
+    }
+  },
+  "approval_record_required": [
+    "reviewer_name",
+    "reviewer_role",
+    "decision_reference",
+    "approved_at",
+    "decision",
+    "conditions"
+  ],
+  "instructions": "This is an unsent request, not approval. The earlier pending v1.7 request does not cover this changed text. Record the authorised reviewer’s actual decision and reference; never copy a past decision or date.",
+  "privacy_source": "production/source/deploy/PRIVACY_POLICY_V1_8_CONTACT_DRAFT.txt",
+  "supersedes_pending_request": "production/google-signup-v1.7/APPROVAL_REQUEST.json"
+}

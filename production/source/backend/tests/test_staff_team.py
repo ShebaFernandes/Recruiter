@@ -399,7 +399,7 @@ def test_only_superadmin_can_read_drafts_in_lists_details_resumes_or_cells(team,
         assert b"Private Draft Person" not in response.content
         assert b"Visible Submitted Person" in response.content
         assert b"Filter Profile status" not in response.content
-        assert b"column-submitted_at" not in response.content
+        assert b"column-submission_or_import_date" not in response.content
         assert b"Filter Submitted at" not in response.content
     assert (
         client.get(
@@ -411,7 +411,7 @@ def test_only_superadmin_can_read_drafts_in_lists_details_resumes_or_cells(team,
     assert client.get(reverse("admin:talent_resume_private", args=[resume.pk])).status_code == 404
     assert client.get(url, {"profile_status__exact": "draft"}).status_code == 403
     owner_response = client_for(owner).get(url)
-    assert b"column-submitted_at" in owner_response.content
+    assert b"column-submission_or_import_date" in owner_response.content
     assert b"Private Draft Person" in owner_response.content
     assert b"Visible Submitted Person" in owner_response.content
 

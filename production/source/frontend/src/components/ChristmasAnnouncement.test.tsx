@@ -18,7 +18,7 @@ it('opens the Christmas form and restores focus and scrolling after Escape', asy
   expect(screen.getByText('24 Hours')).toBeVisible()
   fireEvent.keyDown(document, { key: 'Escape' })
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-  expect(opener).toHaveFocus()
+  await waitFor(() => expect(opener).toHaveFocus())
   expect(document.body.style.overflow).not.toBe('hidden')
 })
 it('uses the existing validated hiring submission with its JD attachment', async () => {

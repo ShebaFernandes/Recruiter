@@ -57,7 +57,7 @@ def test_staff_workspace_reuses_permissions_and_keeps_links_in_workspace(workspa
     assert response.status_code == 200
     assert b"Shared Submitted" in response.content
     assert b"Private Draft" not in response.content
-    assert b"column-submitted_at" not in response.content
+    assert b"column-submission_or_import_date" not in response.content
     assert b'href="/workspace/team/"' in response.content
     assert b'href="/workspace/candidates/"' in response.content
     assert b'href="/admin/' not in response.content

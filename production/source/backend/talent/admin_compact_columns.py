@@ -116,8 +116,11 @@ def canonical_skill(value):
     return CANONICAL.get(accepted.casefold(), accepted) if accepted else None
 
 
-def top_skills(values, designation="", applied_role="", strongest=(), applied_skills=()):
-    """Rank only evidence already supplied in the original list; never pad to six."""
+def top_skills(
+    values, designation="", applied_role="", strongest=(), applied_skills=(),
+    *, limit=6, cv_skills=(), experience_text="",
+):
+    """Rank only saved skills, using role and CV evidence without adding new values."""
     seen, candidates = set(), []
     for original in originals(values):
         for part in re.split(r"[,;|\n](?![^()]*\))", original):
@@ -146,10 +149,17 @@ def top_skills(values, designation="", applied_role="", strongest=(), applied_sk
                     scores[key] = max(scores.get(key, 0), weight + max(1, 24 - index))
     direct = {canonical_skill(s).casefold() for s in applied_skills if canonical_skill(s)}
     preferred = {canonical_skill(s).casefold() for s in strongest if canonical_skill(s)}
+    evidenced = {canonical_skill(s).casefold() for s in cv_skills if canonical_skill(s)}
+    experience = (experience_text or "")[:12000]
+    in_experience = {
+        label.casefold() for label in candidates
+        if re.search(r"(?<!\w)" + re.escape(label) + r"(?!\w)", experience, re.I)
+    }
     eligible = [
         label
         for label in candidates
         if not matched_role or label.casefold() in scores or label.casefold() in direct
+        or label.casefold() in evidenced or label.casefold() in in_experience
     ]
     return sorted(
         eligible,
@@ -158,9 +168,11 @@ def top_skills(values, designation="", applied_role="", strongest=(), applied_sk
                 scores.get(label.casefold(), 0)
                 + (90 if label.casefold() in direct else 0)
                 + (5 if label.casefold() in preferred else 0)
+                + (12 if label.casefold() in evidenced else 0)
+                + (24 if label.casefold() in in_experience else 0)
             )
         ),
-    )[:6]
+    )[:limit]
 
 
 def qualification_rank(degree):
@@ -203,7 +215,8 @@ def institution_summary(values, extracted=None):
         return ""
     # Split only presentation delimiters. This parser is local and cannot call AI.
     text = re.sub(r"\s*[|·]\s*|\s+[–—]\s+|,\s*", "\n", full)
-    records, _ = extract_education("Education\n" + text)
+    parsed_records, _ = extract_education("Education\n" + text)
+    records = [row for row in parsed_records if row.get("ongoing") is not True]
     cached = (extracted or {}).get("_hybrid_fields") or {}
     cached = cached if isinstance(cached, dict) else {}
     for row in cached.get("education") or []:
@@ -213,8 +226,11 @@ def institution_summary(values, extracted=None):
             and row.get("degree")
             and row["institution"].casefold() in full.casefold()
             and row["degree"].casefold() in full.casefold()
+            and row.get("ongoing") is not True
         ):
             records.append(row)
+    if parsed_records and not records:
+        return ""
     if records:
         highest = max(qualification_rank(row["degree"]) for row in records)
         if highest <= 0:
@@ -243,12 +259,18 @@ def compact_column(
     strongest=(),
     applied_skills=(),
     extracted=None,
+    max_skills=6,
+    cv_skills=(),
+    experience_text="",
 ):
     full = originals(values)
     if not full:
         return ""
     if kind == "skills":
-        summary = top_skills(full, designation, applied_role, strongest, applied_skills)
+        summary = top_skills(
+            full, designation, applied_role, strongest, applied_skills,
+            limit=max_skills, cv_skills=cv_skills, experience_text=experience_text,
+        )
         content = format_html_join(
             "", '<span class="sheet-skill" title="{}">{}</span>', [(item, item) for item in summary]
         )

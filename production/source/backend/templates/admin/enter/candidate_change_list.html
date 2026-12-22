@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <section><h3>Profile &amp; Skills</h3>
 {% if request.user.is_superuser %}<div>{{ f.profile_status__exact.label_tag }}<span class="enter-filter-select">{{ f.profile_status__exact }}</span>{{ f.profile_status__exact.errors }}</div>{% endif %}
 {% if opts.model_name == "candidateprofile" %}<div>{{ f.application_type.label_tag }}<span class="enter-filter-select">{{ f.application_type }}</span>{{ f.application_type.errors }}</div>{% endif %}
-<div><label for="{{ f.role_term.id_for_label }}">Role / designation</label>{{ f.role_term }}{{ f.role_term.errors }}</div>
+<div><label for="{{ f.role_term.id_for_label }}">Role / designation</label>{{ f.role_term }}{% if opts.model_name == "careerapplication" %}<datalist id="enter-career-role-options">{% for role in career_role_options %}<option value="{{ role }}"></option>{% endfor %}</datalist>{% endif %}{{ f.role_term.errors }}</div>
 <div>{{ f.skill_terms.label_tag }}{{ f.skill_terms }}{{ f.skill_terms.errors }}<small id="enter-skill-help">Match all skills. Java excludes JavaScript.</small></div>
 </section>
 <section><h3>Experience &amp; Availability</h3>

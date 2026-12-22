@@ -155,6 +155,9 @@ class FakeAdapter:
     def admission_gate(self, image):
         m.require(image == "new", "invalid_target")
 
+    def signup_gate(self):
+        pass  # Synthetic readiness; production adapters must inspect the staged release.
+
     def proposed(self, image):
         return image.encode()
 
@@ -329,6 +332,14 @@ def test_admission_failure_does_not_invoke_compose(tmp_path):
     a = FakeAdapter(tmp_path / "compose")
     with pytest.raises(m.GateError):
         m.replace(a, "unapproved-image")
+    assert a.up_calls == 0 and a.path.read_text() == "old"
+
+
+def test_missing_signup_gate_keeps_worker_and_compose_unchanged(tmp_path):
+    a = FakeAdapter(tmp_path / "compose")
+    a.signup_gate = None
+    with pytest.raises(m.GateError, match="signup_gate_missing"):
+        m.replace(a, "new")
     assert a.up_calls == 0 and a.path.read_text() == "old"
 
 

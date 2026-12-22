@@ -1,5 +1,6 @@
 """Read-only candidate list filters, separate from private career preferences."""
 import re
+from collections import Counter
 
 from django import forms
 from django.contrib.admin.views.main import ChangeList
@@ -13,6 +14,45 @@ COLUMN_FILTER_KEYS = ("sheet_name", "sheet_contact", "sheet_company", "sheet_des
                       "sheet_comments", "sheet_reason", "sheet_status", "sheet_job",
                       "sheet_date_from", "sheet_date_to")
 FILTER_KEYS = SIDEBAR_FILTER_KEYS + COLUMN_FILTER_KEYS + ("role_group", "role_specialty")
+
+
+def career_role_label(value):
+    """Use established role aliases, retaining different titles and seniority."""
+    title = re.split(r"\s+·\s+", value or "", maxsplit=1)[0]
+    title = re.sub(r"\s+", " ", title).strip()
+    key = re.sub(r"\s*[–—-]\s*", "-", title).casefold()
+    if key in {
+        "senior strategic partnership-lead", "strategic partnership-lead",
+        "sr. strategic partnership",
+    }:
+        return "Sr. Strategic Partnership"
+    return title
+
+
+def career_role_key(value):
+    """Collapse formatting duplicates without collapsing different role families."""
+    return re.sub(r"\s*[–—-]\s*", "-", career_role_label(value)).casefold()
+
+
+def career_role_catalog(queryset):
+    """One scoped database read supplies searchable role choices and exact match aliases."""
+    catalog = {}
+    for position, headline in queryset.order_by().values_list("position", "headline"):
+        for field, raw in (("position", position), ("headline", headline)):
+            label = career_role_label(raw)
+            if not label:
+                continue
+            key = career_role_key(label)
+            entry = catalog.setdefault(key, {
+                "labels": Counter(), "positions": set(), "headlines": set(),
+            })
+            entry["labels"][label] += 1
+            entry["positions" if field == "position" else "headlines"].add(raw)
+    for entry in catalog.values():
+        entry["label"] = sorted(
+            entry["labels"], key=lambda label: (-entry["labels"][label], label.casefold()),
+        )[0]
+    return catalog
 
 
 
@@ -116,16 +156,14 @@ class CandidateFilterForm(forms.Form):
         if data["sheet_status"]:
             queryset = queryset.filter(screening_status=data["sheet_status"])
         if data["sheet_date_from"]:
-            queryset = queryset.filter(submitted_at__date__gte=data["sheet_date_from"])
+            queryset = queryset.filter(recorded_at__date__gte=data["sheet_date_from"])
         if data["sheet_date_to"]:
-            queryset = queryset.filter(submitted_at__date__lte=data["sheet_date_to"])
+            queryset = queryset.filter(recorded_at__date__lte=data["sheet_date_to"])
         if data["sheet_job"]:
-            from .models import OpportunityApplication
             from .opportunity_catalog import all_opportunity_titles
             references = [key for key, title in all_opportunity_titles().items()
                           if data["sheet_job"].casefold() in title.casefold()]
-            queryset = queryset.filter(pk__in=OpportunityApplication.objects.filter(
-                opportunity_id__in=references).values("candidate_id"))
+            queryset = queryset.filter(latest_applied_opportunity__in=references)
         if data["profile_status__exact"]:
             queryset = queryset.filter(profile_status=data["profile_status__exact"])
         for skill in data["skill_terms"].split(","):
@@ -183,10 +221,13 @@ class CandidateFilterForm(forms.Form):
             ("sheet_company", "current_company"), ("sheet_designation", "headline"),
             ("college", "education")) if self.cleaned_data[key]]
         matching = []
-        rows = queryset.prefetch_related(Prefetch(
-            "resumes", queryset=Resume.objects.order_by("-uploaded_at", "-pk")[:1],
+        rows = queryset.only("id", "current_company", "headline", "education")
+        rows = rows.prefetch_related(Prefetch(
+            "resumes", queryset=Resume.objects.only(
+                "id", "candidate_id", "processing_status", "scan_status", "extracted_data",
+            ).order_by("-uploaded_at", "-pk")[:1],
             to_attr="filter_column_resumes"))
-        for profile in rows:
+        for profile in rows.iterator(chunk_size=250):
             resume = next(iter(profile.filter_column_resumes), None)
             values = resume_column_values(profile, resume)
             if all(self.cleaned_data[key].casefold() in str(
@@ -230,10 +271,18 @@ class CandidateFilterForm(forms.Form):
             if data["max_ctc"] is not None:
                 queryset = queryset.filter(sheet_ctc_value__lte=data["max_ctc"])
         # These fields belong to the application itself, never an email-linked profile.
-        for key, field in (("college", "education"), ("role_term", "headline"),
+        for key, field in (("college", "education"),
                            ("sheet_designation", "headline")):
             if data[key]:
                 queryset = queryset.filter(**{field + "__icontains": data[key]})
+        if data["role_term"]:
+            entry = getattr(self, "role_catalog", {}).get(career_role_key(data["role_term"]))
+            if entry is None:
+                queryset = queryset.none()
+            else:
+                queryset = queryset.filter(
+                    Q(position__in=entry["positions"]) | Q(headline__in=entry["headlines"])
+                )
         for skill in data["skill_terms"].split(","):
             if skill.strip():
                 pattern = r"(?i)(?<![a-z0-9])" + re.escape(skill.strip()) + r"(?![a-z0-9])"
@@ -251,6 +300,27 @@ class CandidateFilterForm(forms.Form):
                 profiles = profiles.filter(profile_status="submitted")
             queryset = queryset.filter(email__in=profiles.values("email"))
         return queryset
+
+
+class CareerApplicationFilterForm(CandidateFilterForm):
+    role_term = forms.ChoiceField(
+        required=False, label="Role / designation",
+        widget=forms.TextInput(attrs={
+            "list": "enter-career-role-options", "placeholder": "Search and choose a role",
+            "role": "combobox", "aria-autocomplete": "list",
+            "aria-controls": "enter-career-role-options",
+        }),
+    )
+
+    def __init__(self, *args, role_catalog=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.role_catalog = role_catalog or {}
+        self.fields["role_term"].choices = [
+            ("", "Any role"),
+            *((entry["label"], entry["label"]) for entry in sorted(
+                self.role_catalog.values(), key=lambda entry: entry["label"].casefold()
+            )),
+        ]
 
 
 class CandidateChangeList(ChangeList):
@@ -277,7 +347,8 @@ def applied_filter_chips(query):
                                if x.strip()))
     for index, skill in enumerate(skills):
         add(skill, ['skill_terms'], skills[:index] + skills[index + 1:])
-    for key, label in [('application_type', 'Application type'), ('profile_status__exact', 'Status'), ('role_term', 'Role'),
+    for key, label in [('application_type', 'Application type'),
+                       ('profile_status__exact', 'Status'), ('role_term', 'Role'),
                        ('location_term', 'Location'), ('notice', 'Notice'), ('college', 'College'),
                        ('sheet_name', 'Name'), ('sheet_contact', 'Contact'),
                        ('sheet_company', 'Company'), ('sheet_designation', 'Designation'),

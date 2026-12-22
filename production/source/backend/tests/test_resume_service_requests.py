@@ -118,6 +118,25 @@ def test_old_upload_or_changed_policy_cannot_be_authorised(configuration, settin
     assert request(resume, user) is None
 
 
+def test_later_approved_privacy_policy_keeps_new_service_requests(configuration, settings):
+    user, _, resume = owner_resume()
+    starts = timezone.now() - timedelta(seconds=5)
+    settings.RESUME_SERVICE_STARTS_AT = starts.isoformat()
+    settings.LEGAL_PRIVACY_EFFECTIVE_DATE = timezone.localdate().isoformat()
+    settings.LEGAL_PRIVACY_VERSION = "fictional-privacy-v2"
+    settings.LEGAL_PRIVACY_SHA256 = "e" * 64
+    settings.LEGAL_RESUME_SERVICE_PRIVACY_SHA256 = "e" * 64
+    legal.documents()["privacy"].update(
+        version=settings.LEGAL_PRIVACY_VERSION,
+        sha256=settings.LEGAL_PRIVACY_SHA256,
+    )
+    event = request(resume, user)
+    assert event is not None
+    assert event.privacy_version == "fictional-privacy-v2"
+    assert event.privacy_sha256 == "e" * 64
+    assert service_request_allowed(resume)
+
+
 def test_refusal_persists_and_replacement_requires_own_action(configuration):
     user, owner, resume = owner_resume()
     assert request(resume, user)

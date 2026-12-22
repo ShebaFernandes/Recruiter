@@ -1,0 +1,49 @@
+{
+  "record_type": "user_supplied_whatsapp_decision_evidence",
+  "status": "AUTHORISED_MANAGEMENT_DECISION_RECORDED_LEGAL_CONFIRMATION_PENDING",
+  "observed_reply_text": "Yes approved",
+  "observed_reply_time": "2026-12-22 10:41 Asia/Kolkata (minute shown in screenshot)",
+  "contact_display_name": "Dikshita ENTER Verma",
+  "identity_basis": "Sheba supplied the screenshot and identifies this WhatsApp contact as Dikshita Verma; exclusive control of the account or phone number is not independently verified by this screenshot.",
+  "question_shown_before_reply": [
+    "can u please approve this email",
+    "this will help me fix the sign up issue"
+  ],
+  "email_message_id": "1a29c27f9ba5e502",
+  "email_subject": "Decision requested: Privacy Policy v1.9, Terms and Google signup",
+  "email_attachments": [
+    "PRIVACY_POLICY_V1_9_CONSOLIDATED_DRAFT.txt",
+    "TERMS_V1_7_REGISTRATION_ACCURACY_DRAFT.txt",
+    "CONSOLIDATED_APPROVAL_REQUEST.md"
+  ],
+  "request_manifest_sha256": "a21de5b29d0430a0ed27e257785ecacd2b25c9663698615551d32c38e010a1cf",
+  "document_public_hashes": {
+    "terms": {
+      "version": "enter-candidate-terms-v1.7-registration-accuracy",
+      "sha256": "520556574ebf915fe4ee6e9040505a03c6d01e914ea478fc138300cd79448f2f"
+    },
+    "privacy": {
+      "version": "enter-candidate-privacy-v1.9-consolidated",
+      "sha256": "62ff0d420cf62efc65281cacf416cae0799828c00ff1a9e37071683316f6e7ac"
+    },
+    "age": {
+      "version": "enter-candidate-age-v1.0",
+      "sha256": "66b79e5cc63ddd3760ed02abb947604bf28ca152fc991dd09e59e5711e960bdf"
+    },
+    "submission": {
+      "version": "enter-candidate-submission-v1.0",
+      "sha256": "d1beaf60fbea2b351f039dc64f37a54e76d8e42083fe216da199ece72b1b70ba"
+    },
+    "resume_processing": {
+      "version": "enter-resume-processing-service-v1.0",
+      "sha256": "0fc1268b040d98b079e58ad92a05a3725f7f45999e3283352697588d5b32a59b"
+    }
+  },
+  "source_image_sha256": "d1f52e50fd36641e0c11a6a855ffefc7e96cb227ec32f57aac8b31d219ef16f9",
+  "source_image_archived_in_repository": false,
+  "source_image_note": "The image also displays a password. Never copy or commit the image or the password into the repository or approval record.",
+  "decision_interpretation": "Sheba confirms Dikshita approved the entire consolidated v1.9 request by replying Yes approved to the displayed email. The reply does not itself document qualified legal confirmation of Terms and 18-plus handling.",
+  "qualified_legal_review_evidence": null,
+  "release_authorization": false,
+  "production_changes": false
+}

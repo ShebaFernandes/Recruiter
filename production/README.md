@@ -710,3 +710,38 @@ Mumbai now uses source `a6f2c28cbd8345b7c0d3b67d6bab17a36844c85b`.
 Education cells, selected-value bars and copied Education values show only the
 highest identified qualification institution. Full source data remains unchanged.
 See [release evidence](education-display-20261221/README.md) and the current live baseline.
+
+## Imported candidate dates — 21 December 2026
+
+Deployed `enter-imported-dates-20261221-r1` from canonical source
+`3d7ca0853c465045638292360445238df7b04a4a`. The Candidates list labels
+the existing import receipt time as **Imported** for profiles without a real
+submission date; genuine submission dates remain unchanged. No candidate data,
+permissions, frontend, workers or infrastructure changed. Local suites, fresh
+backup/readback/restore, exact drift, protected-record comparison, live Admin
+acceptance and service health all passed. See
+[release evidence](imported-dates-20261221/README.md).
+
+## Candidate Admin evidence summaries — 21 December 2026
+
+Deployed `enter-candidate-accuracy-20261221-r1` from canonical source commit
+`1d2aeb5075afef619e26179b2e10ec08d9a19425`. Education now suppresses
+ongoing-only qualifications, and the Candidates list ranks up to five saved
+skills using current designation and clean CV evidence. The complete skills
+remain available for search and matching. Read-only live acceptance checked all
+2,628 submitted profiles. Backup/readback/isolated restore, source checks, local
+tests, drift, original-service preservation and post-switch health passed. No
+candidate data was edited by the display release. See
+[accuracy evidence](candidate-accuracy-20261221/README.md).
+
+## Admin filters with 50-row pagination — 21 December 2026
+
+Deployed `enter-admin-filters-20261221-r2` from canonical source revision
+`273f455fdd50c077c28107217def5393766a51fa`. Career Applications has a
+searchable database-backed Role / Designation dropdown. Candidate filters,
+combined filtering, search, sorting and Clear all work over the full permitted
+database while retaining 50 rows per page. Live browser and read-only database
+checks passed; the verified backup, protected-record checks, post-switch drift
+and production health passed. Server render was 0.854 seconds before and 1.055
+seconds after (50 rows and 5 SQL queries both times). Existing data, frontend
+and workers remained intact. See [release evidence](admin-filters-20261221/README.md).

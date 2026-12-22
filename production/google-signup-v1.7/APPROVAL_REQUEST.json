@@ -1,0 +1,35 @@
+{
+  "status": "PENDING_AUTHORISATION",
+  "purpose": "Reauthorise production Google candidate signup against the published Privacy Policy v1.7-resume-service without changing the no-notice signup mechanism or inferred consent rules.",
+  "requested_decision": "Explicitly approve or reject Google candidate signup using the exact document versions and SHA-256 hashes below for production at https://enter.careers.",
+  "mechanism_id": "enter-google-signup-no-notice-production-v1",
+  "notice_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "review_package_sha256": "e769d63851f2399b90de0f05c33fe4b2bb9ef4107190b310ebb282abd99ed3cb",
+  "documents": {
+    "terms": {
+      "version": "enter-candidate-terms-v1.6",
+      "sha256": "b011074f8b0faa8fbab9a823c5c896f5b4fdf6a97ab04e1f49c59cb38eb20404"
+    },
+    "privacy": {
+      "version": "enter-candidate-privacy-v1.7-resume-service",
+      "sha256": "4ecc6c1b49a536fc350091a0a11d4285aa94bc8ad2c75d497663c433d492b818"
+    },
+    "age": {
+      "version": "enter-candidate-age-v1.0",
+      "sha256": "66b79e5cc63ddd3760ed02abb947604bf28ca152fc991dd09e59e5711e960bdf"
+    },
+    "submission": {
+      "version": "enter-candidate-submission-v1.0",
+      "sha256": "d1beaf60fbea2b351f039dc64f37a54e76d8e42083fe216da199ece72b1b70ba"
+    }
+  },
+  "approval_record_required": [
+    "reviewer_name",
+    "reviewer_role",
+    "decision_reference",
+    "approved_at",
+    "decision",
+    "conditions"
+  ],
+  "instructions": "This request is not an approval and must never be used as GOOGLE_SIGNUP_APPROVAL_FILE. Record the authorised reviewer's actual decision and reference; never copy the v1.6 approval's decision or date."
+}

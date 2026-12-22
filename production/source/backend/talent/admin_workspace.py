@@ -2,17 +2,17 @@
 
 import json
 from types import MethodType
-from urllib.parse import urlencode
 
 from django.contrib import admin
 from django.contrib.admin.models import CHANGE, LogEntry
 from django.core.exceptions import PermissionDenied
 from django.db.models import Exists, OuterRef, Prefetch, Subquery
+from django.db.models.functions import Coalesce
 from django.http import FileResponse, Http404, HttpResponse, HttpResponseRedirect
 from django.template.loader import render_to_string
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
-from django.utils import timezone
+from django.utils import formats, timezone
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_GET
@@ -37,13 +37,16 @@ from .admin_resume_extraction import ExtractionReviewAdminMixin
 from .admin_role_chips import role_chip_context
 from .admin_sheet_editing import SpreadsheetEditingMixin
 from .candidate_admin_filters import (
-    FILTER_KEYS,
     SIDEBAR_FILTER_KEYS,
     CandidateChangeList,
     CandidateFilterForm,
+    CareerApplicationFilterForm,
     applied_filter_chips,
+    career_role_catalog,
+    career_role_label,
 )
 from .contact_fields import display_lpa
+from .employment_reconciliation import trusted_rows
 from .serializers import CandidateProfileSerializer
 from .staff_sections import candidate_scope
 
@@ -257,9 +260,7 @@ class CandidateAdmin(
             **(extra_context or {}), **role_chip_context(request), "candidate_filters": form,
             "can_import_candidates": can_import_candidates(request.user),
             "candidate_filter_preserved": preserved,
-            "candidate_filter_clear": "?" + urlencode([
-                (k, v) for k, v in preserved if k not in FILTER_KEYS
-            ]),
+            "candidate_filter_clear": request.path,
             "candidate_sidebar_preserved": [
                 (k, v) for k, values in request.GET.lists() for v in values
                 if k not in (*SIDEBAR_FILTER_KEYS, "p", "e")
@@ -269,12 +270,7 @@ class CandidateAdmin(
         }
         response = super().changelist_view(request, extra_context=context)
         if getattr(response, "context_data", None) and "cl" in response.context_data:
-            from .candidate_discovery import catalog
-            role_map = {role["id"]: role for role in catalog()}
             for obj in response.context_data["cl"].result_list:
-                obj._admin_skill_role = role_map.get(
-                    getattr(obj, "latest_applied_opportunity", ""), {}
-                )
                 obj._admin_visible_preferences = (
                     obj.career_preferences
                     if request.user.has_perm("talent.view_private_career_preferences")
@@ -330,14 +326,14 @@ class CandidateAdmin(
         "application_locations", "experience_display", "current_ctc_display",
         "expected_ctc_display", "notice_display",
         "skills_display", "education_display",
-        "profile_status", "submitted_at", "latest_opportunity",
+        "profile_status", "submission_or_import_date", "latest_opportunity",
         "recruiter_comments", "change_reason", "screening_status",
     )
     def get_list_display(self, request):
         columns = list(super().get_list_display(request))
         if not request.user.is_superuser:
             columns.remove("profile_status")
-            columns.remove("submitted_at")
+            columns.remove("submission_or_import_date")
         application_path = (
             request.GET.get("application_type") or request.GET.get("application_path")
         )
@@ -370,7 +366,7 @@ class CandidateAdmin(
         "talent_network_role", "skills", "location",
     )
     list_select_related = ("user",)
-    ordering = ("-profile_updated_at",)
+    ordering = ("-profile_updated_at", "-pk")
     inlines = ()
 
     @staticmethod
@@ -463,6 +459,16 @@ class CandidateAdmin(
             return "Immediately available"
         return f"{obj.notice_period_days} days"
 
+    @admin.display(description="Submitted / imported at", ordering="recorded_at")
+    def submission_or_import_date(self, obj):
+        if obj.submitted_at:
+            return formats.date_format(timezone.localtime(obj.submitted_at), "DATETIME_FORMAT")
+        imported_at = getattr(obj, "import_completed_at", None)
+        if imported_at:
+            date = formats.date_format(timezone.localtime(imported_at), "DATETIME_FORMAT")
+            return f"Imported {date}"
+        return ""
+
     @admin.display(description="Work preferences")
     def work_preferences_display(self, obj):
         return self.readable(obj.work_preferences) if obj.work_preferences else ""
@@ -470,15 +476,25 @@ class CandidateAdmin(
     @admin.display(description="Skills")
     def skills_display(self, obj):
         strongest = getattr(obj, '_admin_visible_preferences', {}).get('strongest_skills', [])
-        role = getattr(obj, '_admin_skill_role', None)
-        if role is None:
-            from .candidate_discovery import catalog
-            reference = getattr(obj, 'latest_applied_opportunity', '')
-            role = (next((row for row in catalog() if row['id'] == reference), {})
-                    if reference else {})
+        data = column_resume_data(obj)
+        quality = data.get('_field_quality') or {}
+        rejected = quality.get('rejected') or {}
+        cv_skills = data.get('skills') if 'skills' not in rejected else []
+        cv_skills = [skill for skill in cv_skills if isinstance(skill, str)] if isinstance(
+            cv_skills, list
+        ) else []
+        current_work = [
+            row for row in trusted_rows(data)
+            if row.get('is_current') is True and not row.get('end_date')
+            and row.get('confidence_status') == 'supported'
+        ]
+        experience_text = ' '.join(
+            str(row.get(field) or '') for row in current_work
+            for field in ('role', 'description', 'detail_evidence', 'source_evidence')
+        )
         return compact_column(obj.skills, kind='skills', designation=self.designation_display(obj),
-                              applied_role=role.get('title', ''), strongest=strongest,
-                              applied_skills=role.get('skills', []))
+                              strongest=strongest, max_skills=5, cv_skills=cv_skills,
+                              experience_text=experience_text)
 
     @admin.display(description="Education")
     def education_display(self, obj):
@@ -607,6 +623,13 @@ class CandidateAdmin(
                 models.OpportunityApplication.objects.filter(candidate_id=OuterRef("pk"))
                 .order_by("-created_at", "-pk").values("opportunity_id")[:1]
             ),
+            import_completed_at=Subquery(
+                models.CandidateImportRow.objects.filter(
+                    candidate_id=OuterRef("pk"), state="imported",
+                ).order_by("-completed_at", "-pk").values("completed_at")[:1]
+            ),
+        ).annotate(
+            recorded_at=Coalesce("submitted_at", "import_completed_at"),
         )
         if self.is_list_request(request):
             queryset = CandidateFilterForm(request.GET).filter_queryset(queryset)
@@ -1026,11 +1049,7 @@ class ApplicationAdmin(ReviewAdmin, OriginalApplicationAdmin):
 
 def career_position_title(value):
     title, separator, details = value.partition(" · ")
-    title = {
-        "Senior Strategic Partnership – Lead": "Sr. Strategic Partnership",
-        "Strategic Partnership – Lead": "Sr. Strategic Partnership",
-    }.get(title, title)
-    return title + separator + details
+    return career_role_label(title) + separator + details
 
 
 class CareerPositionFilter(admin.SimpleListFilter):
@@ -1083,6 +1102,13 @@ class CareersAdmin(
     def get_changelist(self, request, **kwargs):
         return CandidateChangeList
 
+    def available_roles(self, request):
+        if not hasattr(request, "_enter_career_role_catalog"):
+            request._enter_career_role_catalog = career_role_catalog(
+                super().get_queryset(request)
+            )
+        return request._enter_career_role_catalog
+
     def get_queryset(self, request):
         if not request.user.is_superuser and any(
             key.startswith("profile_status") for key in request.GET
@@ -1096,22 +1122,28 @@ class CareersAdmin(
                     'extracted_data',
                 ).order_by('-uploaded_at', '-pk')[:1], to_attr='admin_column_resumes',
             ))
-            queryset = CandidateFilterForm(request.GET).filter_careers_queryset(
+            queryset = CareerApplicationFilterForm(
+                request.GET, role_catalog=self.available_roles(request),
+            ).filter_careers_queryset(
                 queryset, can_view_profiles=request.user.has_perm("talent.view_candidateprofile"),
                 submitted_only=not request.user.is_superuser
             )
         return queryset
 
     def changelist_view(self, request, extra_context=None):
-        form = CandidateFilterForm(request.GET, auto_id="sidebar_%s")
+        catalog = self.available_roles(request)
+        form = CareerApplicationFilterForm(
+            request.GET, auto_id="sidebar_%s", role_catalog=catalog,
+        )
         form.is_valid()
         context = {"candidate_filters": form, "candidate_sidebar_filters": form,
+                   "career_role_options": sorted(
+                       (entry["label"] for entry in catalog.values()), key=str.casefold,
+                   ),
                    "candidate_sidebar_preserved": [(k, v) for k, vs in request.GET.lists()
                        for v in vs if k not in (*SIDEBAR_FILTER_KEYS, "p", "e")],
                    "candidate_applied_chips": applied_filter_chips(request.GET),
-                   "candidate_filter_clear": "?" + urlencode([(k, v)
-                       for k, vs in request.GET.lists() for v in vs
-                       if k not in (*FILTER_KEYS, "p", "e")]), **(extra_context or {})}
+                   "candidate_filter_clear": request.path, **(extra_context or {})}
         response = super().changelist_view(request, extra_context=context)
         if getattr(response, "context_data", None) and "cl" in response.context_data:
             from .candidate_discovery import catalog

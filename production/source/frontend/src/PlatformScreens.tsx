@@ -310,15 +310,7 @@ function LegalPlaceholder({ kind }: { kind: 'privacy' | 'terms' }) {
   return <main className="legal-page"><nav><Brand /><a href={PUBLIC_HOME} onClick={navigateSmoothly}>Back to Enter</a></nav><article>
     <h1>{title}</h1>
     {isPrivacy ? <>
-      <p>ENTER Recruitment (&quot;we&quot;, &quot;our&quot;, &quot;ENTER&quot;) takes the privacy of candidates and clients seriously. This page describes how we collect and use your information.</p>
-      <h2>Information we collect</h2>
-      <p>We collect information you provide directly — such as your name, email address, phone number, LinkedIn profile, CV/resume, and work history — when you create a profile, apply for a role, or contact us.</p>
-      <h2>How we use your information</h2>
-      <p>We use your information to match candidates with relevant opportunities, communicate with you about your application, and improve our platform. We do not sell your personal data to third parties.</p>
-      <h2>Data retention</h2>
-      <p>Candidate profiles and application data are retained for the duration your account is active. You may request deletion at any time by contacting us.</p>
-      <h2>Contact</h2>
-      <p>For privacy inquiries, email <a href="mailto:joel@enterrecruitment.com">joel@enterrecruitment.com</a>.</p>
+      <p role="status">The approved Privacy Policy is temporarily unavailable. Please try again later.</p>
     </> : <>
       <p>By accessing or using the ENTER platform you agree to these terms.</p>
       <h2>Use of the platform</h2>

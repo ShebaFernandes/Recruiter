@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "documents": {
+    "age": {
+      "version": "enter-candidate-age-v1.0",
+      "sha256": "66b79e5cc63ddd3760ed02abb947604bf28ca152fc991dd09e59e5711e960bdf"
+    },
+    "privacy": {
+      "version": "enter-candidate-privacy-v1.9-consolidated",
+      "sha256": "62ff0d420cf62efc65281cacf416cae0799828c00ff1a9e37071683316f6e7ac"
+    },
+    "resume_processing": {
+      "version": "enter-resume-processing-service-v1.0",
+      "sha256": "0fc1268b040d98b079e58ad92a05a3725f7f45999e3283352697588d5b32a59b"
+    },
+    "submission": {
+      "version": "enter-candidate-submission-v1.0",
+      "sha256": "d1beaf60fbea2b351f039dc64f37a54e76d8e42083fe216da199ece72b1b70ba"
+    },
+    "terms": {
+      "version": "enter-candidate-terms-v1.7-registration-accuracy",
+      "sha256": "520556574ebf915fe4ee6e9040505a03c6d01e914ea478fc138300cd79448f2f"
+    }
+  }
+}

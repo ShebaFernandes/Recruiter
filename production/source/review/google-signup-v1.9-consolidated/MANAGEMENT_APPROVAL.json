@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "record_type": "authorised_management_decision",
+  "decision": "approved",
+  "status": "APPROVED_WITH_RELEASE_CONDITION_PENDING",
+  "approver_name": "Dikshita Verma",
+  "approver_role": "CEO of ENTER",
+  "identity_basis": "User Sheba identifies the WhatsApp contact as Dikshita Verma; screenshot alone does not independently verify control of the account.",
+  "decision_text": "Yes approved",
+  "decision_time_display": "2026-12-22 10:41 Asia/Kolkata",
+  "time_precision": "minute shown in user-supplied WhatsApp screenshot; seconds unavailable",
+  "decision_reference": "WhatsApp reply to screenshot of sent Gmail message 1a29c27f9ba5e502, user-confirmed to cover entire consolidated v1.9 request",
+  "sent_email_id": "1a29c27f9ba5e502",
+  "review_manifest_path": "review/google-signup-v1.9-consolidated/review-manifest.json",
+  "review_manifest_sha256": "a21de5b29d0430a0ed27e257785ecacd2b25c9663698615551d32c38e010a1cf",
+  "documents": {
+    "terms": {
+      "version": "enter-candidate-terms-v1.7-registration-accuracy",
+      "sha256": "520556574ebf915fe4ee6e9040505a03c6d01e914ea478fc138300cd79448f2f"
+    },
+    "privacy": {
+      "version": "enter-candidate-privacy-v1.9-consolidated",
+      "sha256": "62ff0d420cf62efc65281cacf416cae0799828c00ff1a9e37071683316f6e7ac"
+    },
+    "age": {
+      "version": "enter-candidate-age-v1.0",
+      "sha256": "66b79e5cc63ddd3760ed02abb947604bf28ca152fc991dd09e59e5711e960bdf"
+    },
+    "submission": {
+      "version": "enter-candidate-submission-v1.0",
+      "sha256": "d1beaf60fbea2b351f039dc64f37a54e76d8e42083fe216da199ece72b1b70ba"
+    },
+    "resume_processing": {
+      "version": "enter-resume-processing-service-v1.0",
+      "sha256": "0fc1268b040d98b079e58ad92a05a3725f7f45999e3283352697588d5b32a59b"
+    }
+  },
+  "mechanism_id": "enter-google-signup-no-notice-production-v1",
+  "notice_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "conditions": [
+    "Obtain qualified Indian legal confirmation that direct no-notice Google registration without Terms acceptance or age/country declaration satisfies applicable requirements and ENTER adult-only registration policy, or reject release.",
+    "Complete reviewed source manifest, canonical GitHub integration, staged release gates and separate deployment approval."
+  ],
+  "legal_confirmation_evidence": null,
+  "release_authorization": false,
+  "whatsapp_evidence_path": "review/google-signup-v1.9-consolidated/WHATSAPP_DECISION_EVIDENCE.json",
+  "whatsapp_evidence_sha256": "4e3b7bdd6fedc7d98de345241e19564f54d1058281f531a320778fd50a119d92",
+  "source_image_sha256": "d1f52e50fd36641e0c11a6a855ffefc7e96cb227ec32f57aac8b31d219ef16f9",
+  "source_image_archived_in_repository": false
+}
