@@ -1,0 +1,23 @@
+{
+  "schema": 2,
+  "status": "PENDING_AUTHORISED_DECISION_NOT_APPROVED",
+  "mechanism_id": "enter-google-signup-no-notice-production-v1",
+  "notice_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "privacy": {
+    "version": "enter-candidate-privacy-v1.9-consolidated",
+    "sha256": "62ff0d420cf62efc65281cacf416cae0799828c00ff1a9e37071683316f6e7ac"
+  },
+  "terms": {
+    "version": "enter-candidate-terms-v1.7-registration-accuracy",
+    "sha256": "520556574ebf915fe4ee6e9040505a03c6d01e914ea478fc138300cd79448f2f"
+  },
+  "resume_processing": {
+    "version": "enter-resume-processing-service-v1.0",
+    "sha256": "0fc1268b040d98b079e58ad92a05a3725f7f45999e3283352697588d5b32a59b"
+  },
+  "draft_files": {
+    "../../deploy/PRIVACY_POLICY_V1_9_CONSOLIDATED_DRAFT.txt": "186100a08329b5efd556974fa4ee29f808f57dfec48aa2ccd29558d4edf5cba6",
+    "../../deploy/TERMS_V1_7_REGISTRATION_ACCURACY_DRAFT.txt": "13c903fdd3e22bf44139d4faae6c7b28de42513fd4cc2851059b2a55fd179093",
+    "../../deploy/RESUME_PROCESSING_PUBLICATION.txt": "d2ef6fec77db6828c82b4d18bf7d313e976423ac151cfdab071f3c3d6f1ac2ee"
+  }
+}

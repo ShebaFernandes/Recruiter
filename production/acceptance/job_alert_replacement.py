@@ -360,6 +360,8 @@ def restore(adapter, before_bytes, proposed, baseline, target, timeout=120, coun
 
 def replace(adapter, image, count=6, timeout=300):
     adapter.admission_gate(image)
+    require(callable(getattr(adapter, "signup_gate", None)), "signup_gate_missing")
+    adapter.signup_gate()  # Fail before writing Compose or replacing any worker.
     before = adapter.path.read_bytes()
     baseline = adapter.snapshot()
     target = next(row for row in baseline if row["Name"] == adapter.target)

@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 import warnings
@@ -660,12 +661,40 @@ LEGAL_AGE_SHA256 = os.getenv("LEGAL_AGE_SHA256", "")
 LEGAL_SUBMISSION_SHA256 = os.getenv("LEGAL_SUBMISSION_SHA256", "")
 LEGAL_RESUME_AI_SHA256 = os.getenv("LEGAL_RESUME_AI_SHA256", "")
 # Option 1 is a separately classified service request, never inferred AI consent.
-LEGAL_RESUME_SERVICE_APPROVED = os.getenv("LEGAL_RESUME_SERVICE_APPROVED", "false").lower() == "true"
+LEGAL_RESUME_SERVICE_APPROVED = (
+    os.getenv("LEGAL_RESUME_SERVICE_APPROVED", "false").lower() == "true"
+)
 LEGAL_RESUME_SERVICE_VERSION = os.getenv("LEGAL_RESUME_SERVICE_VERSION", "")
 LEGAL_RESUME_SERVICE_SHA256 = os.getenv("LEGAL_RESUME_SERVICE_SHA256", "")
 LEGAL_RESUME_SERVICE_PRIVACY_SHA256 = os.getenv("LEGAL_RESUME_SERVICE_PRIVACY_SHA256", "")
 LEGAL_RESUME_SERVICE_DECISION_REFERENCE = os.getenv("LEGAL_RESUME_SERVICE_DECISION_REFERENCE", "")
 RESUME_SERVICE_STARTS_AT = os.getenv("RESUME_SERVICE_STARTS_AT", "")
+# One reviewed manifest pins every published legal version and content hash.
+# Environment values may repeat a pin for operational compatibility, but cannot
+# override it. A document or version change therefore requires a manifest change.
+LEGAL_RELEASE_MANIFEST_PATH = BASE_DIR.parent / "deploy/LEGAL_RELEASE.json"
+try:
+    _legal_release = json.loads(LEGAL_RELEASE_MANIFEST_PATH.read_text(encoding="utf-8"))
+    if _legal_release.get("schema") != 1:
+        raise ValueError("unsupported legal release manifest")
+    _legal_pins = _legal_release["documents"]
+    for _purpose in ("terms", "privacy", "age", "submission", "resume_processing"):
+        _entry = _legal_pins[_purpose]
+        for _suffix, _value in (("VERSION", _entry["version"]), ("SHA256", _entry["sha256"])):
+            _setting_purpose = (
+                "RESUME_SERVICE" if _purpose == "resume_processing" else _purpose.upper()
+            )
+            _name = f"LEGAL_{_setting_purpose}_{_suffix}"
+            if not isinstance(_value, str) or not _value or (
+                _suffix == "SHA256" and (len(_value) != 64 or
+                                        any(c not in "0123456789abcdef" for c in _value))
+            ):
+                raise ValueError("invalid legal release pin")
+            if os.getenv(_name) and os.environ[_name] != _value:
+                raise ValueError("legal environment differs from reviewed manifest")
+            globals()[_name] = _value
+except (OSError, ValueError, KeyError, TypeError) as _legal_error:
+    raise ImproperlyConfigured("Published legal release manifest is invalid.") from _legal_error
 _service_permission_configured = (
     LEGAL_RESUME_SERVICE_APPROVED and LEGAL_CONTENT_APPROVED and not LEGAL_WORKFLOW_PREVIEW
     and LEGAL_RESUME_SERVICE_VERSION and len(LEGAL_RESUME_SERVICE_SHA256) == 64

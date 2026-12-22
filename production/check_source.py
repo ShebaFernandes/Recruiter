@@ -9,6 +9,56 @@ SOURCE = ROOT / 'source'
 MANIFEST = ROOT / 'source-manifest.json'
 
 
+def legal_contract():
+    """Fail a build if active legal text or recorded approval bytes drift."""
+    release = json.loads((SOURCE / 'deploy/LEGAL_RELEASE.json').read_text())
+    assert release.get('schema') == 1, 'Unsupported legal release manifest'
+    for purpose, filename in [('privacy', 'PRIVACY_POLICY_PUBLICATION.txt'),
+                              ('terms', 'TERMS_PUBLICATION.txt')]:
+        document = (SOURCE / 'deploy' / filename).read_text()
+        lines = document.splitlines(keepends=True)
+        assert lines.count('PUBLICATION STATUS: APPROVED\n') == 1, (
+            f'Active {purpose} is not approved'
+        )
+        start = [i for i, line in enumerate(lines) if line.strip() == 'PROPOSED PUBLIC COPY']
+        end = [i for i, line in enumerate(lines) if line.strip() == 'END OF PROPOSED PUBLIC COPY']
+        assert len(start) == len(end) == 1 and start[0] < end[0], (
+            f'{purpose} text is ambiguous'
+        )
+        text = ''.join(lines[start[0] + 1:end[0]]).strip() + '\n'
+        pin = release['documents'][purpose]
+        assert f"Document identifier: {pin['version']}" in document.split('PROPOSED PUBLIC COPY')[0]
+        assert hashlib.sha256(text.encode()).hexdigest() == pin['sha256'], (
+            f'Active {purpose} hash drift'
+        )
+    for pattern in ('PRIVACY_POLICY*_DRAFT.txt', 'TERMS*_DRAFT.txt'):
+        for draft in (SOURCE / 'deploy').glob(pattern):
+            assert 'PUBLICATION STATUS: APPROVED' not in draft.read_text(), (
+                'Draft marked approved'
+            )
+    registry = json.loads((SOURCE / 'deploy/APPROVAL_REGISTRY.json').read_text())
+    assert registry.get('schema') == 1, 'Unsupported approval registry'
+    for entry in registry['approved']['google_candidate_registration']:
+        path = (SOURCE / entry['approval_file']).resolve()
+        assert path.is_relative_to(SOURCE.resolve()), 'Approval path outside source'
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == entry['approval_file_sha256'], (
+            'Registered approval file drift'
+        )
+    for entry in registry.get('management_decisions', []):
+        path = (SOURCE / entry['decision_file']).resolve()
+        assert path.is_relative_to(SOURCE.resolve()), 'Management decision path outside source'
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == entry['decision_file_sha256'], (
+            'Management decision file drift'
+        )
+        decision = json.loads(path.read_text())
+        assert decision.get('decision') == 'approved', 'Unapproved management decision'
+        assert entry.get('release_authorization') is False and (
+            decision.get('release_authorization') is False
+        ), (
+            'Conditional management decision cannot authorize activation'
+        )
+
+
 def fingerprints():
     ignored = {'.venv', 'node_modules', 'dist', '__pycache__', '.pytest_cache', '.ruff_cache'}
     result = {}
@@ -25,6 +75,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--record-reviewed', metavar='REVIEW_REFERENCE')
     args = parser.parse_args()
+    legal_contract()
     catalog = json.loads((SOURCE / 'backend/talent/data/public_opportunities.json').read_text())
     contract = json.loads((SOURCE / 'frontend/catalog/restoration-contract.json').read_text())
     assert catalog == contract, 'Production catalog differs from the reviewed job contract'

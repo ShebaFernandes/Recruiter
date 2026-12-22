@@ -101,11 +101,12 @@ describe('Enter Talent landing', () => {
     expect(document.querySelector('input[name="country_code"]')).not.toBeInTheDocument()
   })
 
-  it('shows privacy page content when legal publication is not configured', async () => {
+  it('does not show an independent policy copy when legal publication is unavailable', async () => {
     window.history.replaceState({}, '', '/privacy')
     render(<App />)
     expect(await screen.findByRole('heading', { name: 'Privacy Policy' })).toBeVisible()
-    expect(screen.getByText(/takes the privacy/i)).toBeVisible()
+    expect(screen.getByRole('status')).toHaveTextContent('The approved Privacy Policy is temporarily unavailable.')
+    expect(screen.queryByText(/takes the privacy/i)).not.toBeInTheDocument()
   })
 
   it('uses the existing transparent headline mark and direct candidate entry', async () => {

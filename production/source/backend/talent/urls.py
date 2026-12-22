@@ -38,6 +38,7 @@ urlpatterns = [
     path("intelligence/assertions/<int:assertion_id>/verify/", intelligence_views.verify),
 
     path("auth/google/config/", google_views.configuration),
+    path("auth/google/readiness/", google_views.signup_readiness),
     path("auth/google/documents/<str:purpose>/", google_views.signup_document),
     path("auth/google/start/", google_views.start),
     path("auth/google/callback/", google_views.callback),

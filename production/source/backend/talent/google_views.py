@@ -26,6 +26,7 @@ from .account_security import local_email_shortcuts_enabled, send_verification_e
 from .authentication import CsrfProtectedPublicAuthentication
 from .models import CandidateProfile, ExternalIdentity, PublishedSignupDocument, UserRole
 from .permissions import IsCandidate
+from .signup_readiness import google_signup_ready
 from .throttling import LoginRateThrottle, SignupRateThrottle
 
 
@@ -58,6 +59,15 @@ def configuration(request):
     if browser:
         google.cookie(response, google.BROWSER_COOKIE, browser)
     return response
+
+
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def signup_readiness(request):
+    """Public operational signal with no OAuth challenge or database writes."""
+    ready = google_signup_ready()
+    return google.private(Response({"ready": ready}, status=200 if ready else 503))
 
 
 @api_view(["GET"])

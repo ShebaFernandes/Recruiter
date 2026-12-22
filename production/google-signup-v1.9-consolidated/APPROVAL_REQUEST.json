@@ -1,0 +1,79 @@
+{
+  "status": "MANAGEMENT_APPROVED_LEGAL_CONFIRMATION_PENDING_NO_DEPLOYMENT_AUTHORIZATION",
+  "requested_approver": {
+    "name": "Dikshita Verma",
+    "role": "CEO of ENTER"
+  },
+  "scope": "one decision for publication of canonical Privacy Policy v1.9, separate Terms v1.7, and new Google candidate registration in production",
+  "mechanism_id": "enter-google-signup-no-notice-production-v1",
+  "candidate_journey": [
+    "Click the existing Continue with Google button without additional on-page notice or controls",
+    "Complete Google OAuth identity verification",
+    "New eligible account is created and candidate proceeds directly to the current candidate platform"
+  ],
+  "actual_signup_evidence": [
+    "server-received signup action ID and timestamp",
+    "Google signup method and approval-file hash",
+    "pinned Privacy Policy version, full text and SHA-256 hash",
+    "empty signup notice and its version"
+  ],
+  "not_recorded_at_google_signup": [
+    "Terms acceptance",
+    "age declaration or verification",
+    "registration country declaration or verification",
+    "recruiter sharing consent",
+    "AI processing consent"
+  ],
+  "decision_required": [
+    "Approve or reject the exact proposed Privacy Policy v1.9 public text and its hash.",
+    "Approve or reject the exact proposed Terms v1.7 public text and its hash, including the accurate statement that no-notice Google signup does not record Terms acceptance.",
+    "Decide, after qualified legal review, whether direct Google account registration and platform access without a Terms acceptance or age declaration can satisfy ENTER registration requirements and applicable law, while the service remains intended for adults in India.",
+    "If that mechanism is not acceptable, reject activation; do not instruct the system to invent acceptance or relax an existing safeguard silently."
+  ],
+  "release_condition": "No production activation unless an actual authorised approval records these exact documents and mechanism, qualified review resolves the 18-plus and Terms questions, and local deployment/readiness checks pass.",
+  "review_manifest_path": "review/google-signup-v1.9-consolidated/review-manifest.json",
+  "review_manifest_sha256": "a21de5b29d0430a0ed27e257785ecacd2b25c9663698615551d32c38e010a1cf",
+  "notice_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "documents": {
+    "terms": {
+      "version": "enter-candidate-terms-v1.7-registration-accuracy",
+      "sha256": "520556574ebf915fe4ee6e9040505a03c6d01e914ea478fc138300cd79448f2f"
+    },
+    "privacy": {
+      "version": "enter-candidate-privacy-v1.9-consolidated",
+      "sha256": "62ff0d420cf62efc65281cacf416cae0799828c00ff1a9e37071683316f6e7ac"
+    },
+    "age": {
+      "version": "enter-candidate-age-v1.0",
+      "sha256": "66b79e5cc63ddd3760ed02abb947604bf28ca152fc991dd09e59e5711e960bdf"
+    },
+    "submission": {
+      "version": "enter-candidate-submission-v1.0",
+      "sha256": "d1beaf60fbea2b351f039dc64f37a54e76d8e42083fe216da199ece72b1b70ba"
+    },
+    "resume_processing": {
+      "version": "enter-resume-processing-service-v1.0",
+      "sha256": "0fc1268b040d98b079e58ad92a05a3725f7f45999e3283352697588d5b32a59b"
+    }
+  },
+  "supersedes_pending_requests": [
+    "production/google-signup-v1.7/APPROVAL_REQUEST.json",
+    "production/google-signup-v1.8-contact/APPROVAL_REQUEST.json"
+  ],
+  "previous_approval_not_reused_for_changed_documents": "v1.6 no-notice approval has different Terms and Privacy hashes; it remains historical evidence only.",
+  "approval_record": "Dikshita management approval recorded against the exact sent v1.9 package. No release-authorizing approval or approval-registry entry until qualified legal confirmation and separate deployment approval.",
+  "sent_email": {
+    "message_id": "1a29c27f9ba5e502",
+    "thread_id": "1a29c27f9ba5e502",
+    "display_url": "https://mail.google.com/mail/u/?authuser=sheba%40enterrecruitment.com#all/1a29c27f9ba5e502",
+    "from": "sheba@enterrecruitment.com",
+    "to": "dikshita@enterrecruitment.com",
+    "attachments": [
+      "PRIVACY_POLICY_V1_9_CONSOLIDATED_DRAFT.txt",
+      "TERMS_V1_7_REGISTRATION_ACCURACY_DRAFT.txt",
+      "CONSOLIDATED_APPROVAL_REQUEST.md"
+    ]
+  },
+  "decision_evidence_file": "production/source/review/google-signup-v1.9-consolidated/WHATSAPP_DECISION_EVIDENCE.json",
+  "management_approval_file": "production/source/review/google-signup-v1.9-consolidated/MANAGEMENT_APPROVAL.json"
+}

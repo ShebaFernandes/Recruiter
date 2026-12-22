@@ -1,4 +1,4 @@
-"""Approved notice-bound Google signup. All release gates default to closed."""
+"""Approval-bound Google signup. All release gates default to closed."""
 
 import hashlib
 import json
@@ -116,6 +116,36 @@ def sha(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
 
+def registered_production_approval(raw, approval):
+    """Only exact, recorded production decisions may authorize a release."""
+    if settings.APP_ENV != "production":
+        return
+    source = settings.BASE_DIR.parent
+    registry = json.loads((source / "deploy/APPROVAL_REGISTRY.json").read_bytes())
+    if registry.get("schema") != 1:
+        raise SignupUnavailable()
+    digest = hashlib.sha256(raw).hexdigest()
+    entries = registry.get("approved", {}).get("google_candidate_registration", [])
+    for entry in entries:
+        relative = Path(entry.get("approval_file", ""))
+        path = (source / relative).resolve()
+        if (
+            relative.is_absolute()
+            or not path.is_relative_to(source.resolve())
+            or entry.get("scope") != "production new Google candidate registration only"
+            or entry.get("approval_file_sha256") != digest
+            or entry.get("reviewer_name") != approval.get("reviewer_name")
+            or entry.get("reviewer_role") != approval.get("reviewer_role")
+            or entry.get("approved_at") != approval.get("approved_at")
+            or entry.get("mechanism_id") != approval.get("mechanism_id")
+            or entry.get("documents") != approval.get("documents")
+        ):
+            continue
+        if hashlib.sha256(path.read_bytes()).hexdigest() == digest:
+            return
+    raise SignupUnavailable()
+
+
 def release():
     if not settings.GOOGLE_SIGNUP_AUTOCREATE_ENABLED:
         raise SignupUnavailable()
@@ -128,6 +158,7 @@ def release():
         if hashlib.sha256(raw).hexdigest() != settings.GOOGLE_SIGNUP_APPROVAL_SHA256:
             raise SignupUnavailable()
         approval = json.loads(raw)
+        registered_production_approval(raw, approval)
         required = [
             "reviewer_name",
             "reviewer_role",
@@ -159,15 +190,38 @@ def release():
             or approval.get("conditions") != "none"
         ):
             raise SignupUnavailable()
-        # Pin the exact review package; an unrelated approval cannot authorize this action.
-        review = settings.BASE_DIR.parent / "review/google-single-button/review-manifest.json"
+        # Pin the exact review package; a later policy needs its own reviewed package.
+        source = settings.BASE_DIR.parent.resolve()
+        relative_review = Path(approval.get(
+            "review_package_path", "review/google-single-button/review-manifest.json"
+        ))
+        review = (source / relative_review).resolve()
+        if relative_review.is_absolute() or not review.is_relative_to(source):
+            raise SignupUnavailable()
         if hashlib.sha256(review.read_bytes()).hexdigest() != approval["review_package_sha256"]:
             raise SignupUnavailable()
         manifest = json.loads(review.read_bytes())
         for filename, digest in manifest["draft_files"].items():
-            if hashlib.sha256((review.parent / filename).read_bytes()).hexdigest() != digest:
+            draft = (review.parent / filename).resolve()
+            if (not draft.is_relative_to(source) or
+                    hashlib.sha256(draft.read_bytes()).hexdigest() != digest):
                 raise SignupUnavailable()
         docs = legal.documents()
+        if manifest.get("schema") == 2 and (
+            manifest.get("privacy") != {
+                "version": docs["privacy"]["version"], "sha256": docs["privacy"]["sha256"]
+            }
+            or manifest.get("terms") != {
+                "version": docs["terms"]["version"], "sha256": docs["terms"]["sha256"]
+            }
+            or manifest.get("resume_processing") != {
+                "version": docs["resume_processing"]["version"],
+                "sha256": docs["resume_processing"]["sha256"],
+            }
+            or manifest.get("mechanism_id") != approval.get("mechanism_id")
+            or manifest.get("notice_sha256") != approval.get("notice_sha256")
+        ):
+            raise SignupUnavailable()
         if any(
             approval.get("documents", {}).get(p)
             != {
@@ -179,7 +233,7 @@ def release():
             raise SignupUnavailable()
         return {
             "approval_sha256": settings.GOOGLE_SIGNUP_APPROVAL_SHA256,
-            "notice_sha256": sha(NOTICE),
+            "notice_sha256": sha(notice_text()),
             "documents": docs,
         }
     except SignupUnavailable:

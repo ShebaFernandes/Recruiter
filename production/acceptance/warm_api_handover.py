@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 import application_release_contract as application
+import auth_signup_gate
 import job_alert_replacement as controller
 
 require = controller.require
@@ -96,13 +97,14 @@ def validate_warm_clone(before, after, *, image, service, name):
 class GatewayFile:
     """Journal and retain the inode of a single-file read-only Docker bind mount."""
 
-    def __init__(self, path, before, proposed, journal):
+    def __init__(self, path, before, proposed, journal, readiness_gate=None):
         self.path = Path(path)
         self.before, self.proposed = before, proposed
         self.info = self.path.lstat()
         require(stat.S_ISREG(self.info.st_mode) and self.info.st_nlink == 1, "unsafe_gateway_file")
         require(self.path.read_bytes() == before, "gateway_file_drift")
         self.journal = Path(journal)
+        self.readiness_gate = readiness_gate
         self.journal.mkdir(mode=0o700, exist_ok=False)
         for name, data in (("before.private", before), ("proposed.private", proposed)):
             fd = os.open(self.journal / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -156,6 +158,8 @@ class GatewayFile:
             os.close(fd)
 
     def apply(self):
+        require(callable(self.readiness_gate), "signup_gate_missing")
+        self.readiness_gate()
         self.write(self.before, self.proposed)
         self.record("file_written_not_reloaded")
 
@@ -193,12 +197,14 @@ def switch(adapter):
     adapter.validate_gateway(gateway.proposed)
     adapter.safety_gate()
     try:
+        gateway.readiness_gate = lambda: auth_signup_gate.require_container(warm)
         gateway.apply()
         adapter.verify_mounted_file(gateway.proposed)
         marker = adapter.reload_marker()
         adapter.signal_reload()
         adapter.verify_reload(gateway.proposed, marker)
         adapter.verify_public(warm)
+        auth_signup_gate.require_public()
         adapter.validate_originals(before)
         gateway.record("handover_verified_old_api_retained")
         return {"warm": warm, "gateway": gateway, "originals": before}

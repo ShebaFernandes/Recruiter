@@ -291,6 +291,13 @@ def test_approved_no_notice_signup_does_not_infer_acceptance(client, approved, s
     approved["notice_sha256"] = signup.sha("")
     path.write_text(json.dumps(approved))
     settings.GOOGLE_SIGNUP_APPROVAL_SHA256 = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert signup.release()["notice_sha256"] == signup.sha("")
+    from talent.signup_readiness import signup_release_evidence
+
+    readiness = signup_release_evidence()
+    assert readiness["notice_sha256"] == signup.sha("")
+    assert readiness["privacy_sha256"] == legal.documents()["privacy"]["sha256"]
+    assert readiness["terms_sha256"] == legal.documents()["terms"]["sha256"]
     notice = offered(client)
     assert notice["text"] == ""
     state = start(
