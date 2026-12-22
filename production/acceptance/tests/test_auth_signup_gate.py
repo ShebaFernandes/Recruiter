@@ -40,6 +40,8 @@ def test_staged_release_requires_approved_readiness_and_exact_no_notice_config(m
     monkeypatch.setattr(gate, "_run", result)
     assert gate.require_container("enter-staged-backend")
     assert len(seen) == 2
+    assert "os.environ['ALLOWED_HOSTS'].split(',')[0]" in seen[1][-1]
+    assert "'X-Forwarded-Proto':'https'" in seen[1][-1]
 
 
 def test_staged_notice_change_blocks_traffic_switch(monkeypatch):
