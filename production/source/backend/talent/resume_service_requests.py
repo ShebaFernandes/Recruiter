@@ -30,7 +30,9 @@ def service_configuration():
         and privacy_date
         and service_date <= timezone.localdate()
         and privacy_date <= timezone.localdate()
-        and starts.date() >= max(service_date, privacy_date)
+        # A later approved Privacy Policy must not disable the already approved
+        # requested-service path. New requests still bind the active policy hash.
+        and starts.date() >= service_date
         and starts <= timezone.now()
         and settings.LEGAL_RESUME_SERVICE_VERSION
         and not settings.LEGAL_RESUME_SERVICE_VERSION.lower().startswith(("draft", "unpublished"))

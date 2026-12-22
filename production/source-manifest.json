@@ -1,5 +1,5 @@
 {
-  "review_reference": "google-signup-v1.9-amended-2026-12-22",
+  "review_reference": "google-signup-v1.9-resume-compatibility-2026-12-22",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52e325f5f204eacc01cd2f215818860c6758f023e0a082528f68214440fb2b86",
@@ -130,7 +130,7 @@
     "backend/tests/test_career_admin_resumes.py": "d2df92542c5ad5328a37a1032bc56fe207c868820928617995dcf27e54dbde7e",
     "backend/tests/test_candidate_discovery.py": "36ece91aed89d886568305bf7813924d224dbaae06a6cd1269e399e760a251a4",
     "backend/tests/test_candidate_admin_filters.py": "26cce20bb730f868be321d60aaaec3dff6b680eb136d1d5d0263ebf1dc98384a",
-    "backend/tests/test_resume_service_requests.py": "bf05e5e11f69051c5e0fa94e2fb46e05f9c57f685fcdc98788c05c289be7bf29",
+    "backend/tests/test_resume_service_requests.py": "95e246145a139c01bd931baed4fa8f95f06e24d3c1d8f02756957d19a7852100",
     "backend/tests/test_hybrid_resume_fields.py": "9f11bfb08a481c52ef9eca69fa6877c1f0f2ff72276114099a815bad79d272f8",
     "backend/tests/test_signup_release_readiness.py": "7c1297c835c3b506e5bc96d00cfdbf22b888f72a27c5458068cf581bbba7e5c0",
     "backend/tests/test_admin_sheet_editing.py": "3258d07457d1e552f88050d2be1d2f774b7e280d8412f0222d421c2812705907",
@@ -251,7 +251,7 @@
     "backend/talent/upload_security.py": "810898705b20135c263c249b4d46a67425b0802a84b605187c928e1e0c78e8b5",
     "backend/talent/resume_layout.py": "d6e633d8c69fcb01ba75c219553512e75ac713abaf961afcb0c5b3c4b8a9ce72",
     "backend/talent/career_views.py": "369ceaf5599e2b2f5211fed01bdbb6e0264a22393bb5708f376f82ad2bee10e7",
-    "backend/talent/resume_service_requests.py": "89104e13f3b0879713164573e8d55c744d6f6c3cd41ccc53a3b6b7be2fd626e4",
+    "backend/talent/resume_service_requests.py": "32b979c385976b4e9d31398b6691c8900adb80c47013dd8daba68f4b17172fde",
     "backend/talent/ai_providers.py": "f2fd82c4204cf7c379ce43b1af71bcc523323f2b773ebebfc4427806db2ea76b",
     "backend/talent/intelligence_catalog.py": "dd91cab6c6f2f2e516c4778f5b4cc8e577a717c5c5a62e9287fcb953ce0025d4",
     "backend/talent/urls.py": "7fcac6104ab3b468f0a0c6ff7462a85f88457dc35b2c3d5314885d0d07faf1ea",
