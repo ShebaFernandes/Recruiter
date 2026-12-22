@@ -124,6 +124,35 @@ def registered_production_approval(raw, approval):
     registry = json.loads((source / "deploy/APPROVAL_REGISTRY.json").read_bytes())
     if registry.get("schema") != 1:
         raise SignupUnavailable()
+    if approval.get("record_type") == "approved_google_candidate_registration_release":
+        evidence = {}
+        for name in ("management_decision", "amendment_evidence"):
+            relative = Path(approval.get(f"{name}_path", ""))
+            path = (source / relative).resolve()
+            if relative.is_absolute() or not path.is_relative_to(source.resolve()):
+                raise SignupUnavailable()
+            raw_evidence = path.read_bytes()
+            if hashlib.sha256(raw_evidence).hexdigest() != approval.get(f"{name}_sha256"):
+                raise SignupUnavailable()
+            evidence[name] = json.loads(raw_evidence)
+        management = evidence["management_decision"]
+        amendment = evidence["amendment_evidence"]
+        if (
+            management.get("decision") != "approved"
+            or any(management.get("documents", {}).get(p)
+                   != approval.get("documents", {}).get(p)
+                   for p in ("privacy", "terms", "age", "submission"))
+            or management.get("review_manifest_sha256") != approval.get("review_package_sha256")
+            or amendment.get("record_type") != "user_supplied_whatsapp_amendment_evidence"
+            or amendment.get("original_review_manifest_sha256")
+            != approval.get("review_package_sha256")
+            or "without requiring a separate written legal opinion" not in
+            amendment.get("question_text", "")
+            or "subject to applicable legal requirements" not in
+            amendment.get("question_text", "")
+            or amendment.get("reply_text") != "Okay"
+        ):
+            raise SignupUnavailable()
     digest = hashlib.sha256(raw).hexdigest()
     entries = registry.get("approved", {}).get("google_candidate_registration", [])
     for entry in entries:

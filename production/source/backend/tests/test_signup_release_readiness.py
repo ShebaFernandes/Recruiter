@@ -85,6 +85,32 @@ def test_proposed_v19_and_terms_cannot_reuse_v16_google_approval(tmp_path):
         assert not google_signup_ready()
 
 
+def test_amended_v19_approval_authorizes_exact_existing_journey():
+    root = settings.BASE_DIR.parent
+    approval = root / "review/google-signup-v1.9-consolidated/PRODUCTION_APPROVAL.json"
+    record = json.loads(approval.read_text())
+    values = _old_approval_settings() | {
+        "LEGAL_PRIVACY_VERSION": record["documents"]["privacy"]["version"],
+        "LEGAL_PRIVACY_SHA256": record["documents"]["privacy"]["sha256"],
+        "LEGAL_TERMS_VERSION": record["documents"]["terms"]["version"],
+        "LEGAL_TERMS_SHA256": record["documents"]["terms"]["sha256"],
+        "LEGAL_RESUME_SERVICE_APPROVED": True,
+        "LEGAL_RESUME_SERVICE_VERSION": "enter-resume-processing-service-v1.0",
+        "LEGAL_RESUME_SERVICE_SHA256": (
+            "0fc1268b040d98b079e58ad92a05a3725f7f45999e3283352697588d5b32a59b"
+        ),
+        "GOOGLE_SIGNUP_APPROVAL_FILE": str(approval),
+        "GOOGLE_SIGNUP_APPROVAL_SHA256": hashlib.sha256(approval.read_bytes()).hexdigest(),
+    }
+    with override_settings(**values):
+        release = google_signup.release()
+        assert release["notice_sha256"] == google_signup.sha("")
+        assert release["documents"]["privacy"]["version"] == (
+            "enter-candidate-privacy-v1.9-consolidated"
+        )
+        assert google_signup_ready()
+
+
 def test_synthetic_v19_package_requires_exact_text_and_no_notice(tmp_path):
     root = settings.BASE_DIR.parent
     request = json.loads((root.parent / "google-signup-v1.9-consolidated"

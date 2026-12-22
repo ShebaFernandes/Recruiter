@@ -38,12 +38,17 @@ def legal_contract():
             )
     registry = json.loads((SOURCE / 'deploy/APPROVAL_REGISTRY.json').read_text())
     assert registry.get('schema') == 1, 'Unsupported approval registry'
+    active_google_approval = False
     for entry in registry['approved']['google_candidate_registration']:
         path = (SOURCE / entry['approval_file']).resolve()
         assert path.is_relative_to(SOURCE.resolve()), 'Approval path outside source'
         assert hashlib.sha256(path.read_bytes()).hexdigest() == entry['approval_file_sha256'], (
             'Registered approval file drift'
         )
+        if (entry.get('documents', {}).get('privacy') == release['documents']['privacy']
+                and entry.get('documents', {}).get('terms') == release['documents']['terms']):
+            active_google_approval = True
+    assert active_google_approval, 'Active legal release has no matching Google signup approval'
     for entry in registry.get('management_decisions', []):
         path = (SOURCE / entry['decision_file']).resolve()
         assert path.is_relative_to(SOURCE.resolve()), 'Management decision path outside source'

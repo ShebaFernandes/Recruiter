@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "record_type": "approved_google_candidate_registration_release",
+  "decision": "approved",
+  "status": "APPROVED_FOR_PRODUCTION_SUBJECT_TO_STANDARD_RELEASE_GATES",
+  "reviewer_name": "Dikshita Verma",
+  "reviewer_role": "CEO of ENTER",
+  "approved_at": "2026-12-22T11:01+05:30",
+  "approval_time_precision": "minute shown in WhatsApp screenshot",
+  "decision_reference": "22 December 2026 consolidated v1.9 management approval followed by 11:01 IST WhatsApp Okay to proceeding without a separate written legal opinion, subject to applicable legal requirements",
+  "management_decision_path": "review/google-signup-v1.9-consolidated/MANAGEMENT_APPROVAL.json",
+  "management_decision_sha256": "be8a9ca9068f6a1cd81f86aacdf525f525d8b3311658b3ac7228ccec5a543b3f",
+  "amendment_evidence_path": "review/google-signup-v1.9-consolidated/AMENDMENT_EVIDENCE.json",
+  "amendment_evidence_sha256": "841b4c1251c0753e9d6fb4e420c467fad892f74abd1b737aeb8a712fd9fff193",
+  "conditions": "none",
+  "conditions_note": "The separate written legal-opinion condition was amended. Applicable law, exact document/hash validation, repository protection, backup, staged readiness, and deployment safety checks are not waived.",
+  "mechanism_id": "enter-google-signup-no-notice-production-v1",
+  "notice_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "review_package_path": "review/google-signup-v1.9-consolidated/review-manifest.json",
+  "review_package_sha256": "a21de5b29d0430a0ed27e257785ecacd2b25c9663698615551d32c38e010a1cf",
+  "documents": {
+    "terms": {
+      "version": "enter-candidate-terms-v1.7-registration-accuracy",
+      "sha256": "520556574ebf915fe4ee6e9040505a03c6d01e914ea478fc138300cd79448f2f"
+    },
+    "privacy": {
+      "version": "enter-candidate-privacy-v1.9-consolidated",
+      "sha256": "62ff0d420cf62efc65281cacf416cae0799828c00ff1a9e37071683316f6e7ac"
+    },
+    "age": {
+      "version": "enter-candidate-age-v1.0",
+      "sha256": "66b79e5cc63ddd3760ed02abb947604bf28ca152fc991dd09e59e5711e960bdf"
+    },
+    "submission": {
+      "version": "enter-candidate-submission-v1.0",
+      "sha256": "d1beaf60fbea2b351f039dc64f37a54e76d8e42083fe216da199ece72b1b70ba"
+    }
+  },
+  "actual_signup_records": [
+    "Google signup action and server-received timestamp",
+    "approved mechanism and Privacy Policy version, text, and hash"
+  ],
+  "not_recorded_by_google_signup": [
+    "Terms acceptance",
+    "age or registration-country declaration",
+    "recruiter sharing permission",
+    "AI consent"
+  ],
+  "production_activation_performed": false
+}

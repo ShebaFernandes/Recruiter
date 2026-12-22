@@ -29,10 +29,38 @@
             "sha256": "d1beaf60fbea2b351f039dc64f37a54e76d8e42083fe216da199ece72b1b70ba"
           }
         }
+      },
+      {
+        "decision_reference": "google-signup-v1.9-consolidated-amended-2026-12-22",
+        "approval_file": "review/google-signup-v1.9-consolidated/PRODUCTION_APPROVAL.json",
+        "approval_file_sha256": "be56ac242a8024dff939efb44a9e2960c7e85c3c2b2e33da6c7f6d7cba0d6ffc",
+        "reviewer_name": "Dikshita Verma",
+        "reviewer_role": "CEO of ENTER",
+        "approved_at": "2026-12-22T11:01+05:30",
+        "mechanism_id": "enter-google-signup-no-notice-production-v1",
+        "scope": "production new Google candidate registration only",
+        "documents": {
+          "terms": {
+            "version": "enter-candidate-terms-v1.7-registration-accuracy",
+            "sha256": "520556574ebf915fe4ee6e9040505a03c6d01e914ea478fc138300cd79448f2f"
+          },
+          "privacy": {
+            "version": "enter-candidate-privacy-v1.9-consolidated",
+            "sha256": "62ff0d420cf62efc65281cacf416cae0799828c00ff1a9e37071683316f6e7ac"
+          },
+          "age": {
+            "version": "enter-candidate-age-v1.0",
+            "sha256": "66b79e5cc63ddd3760ed02abb947604bf28ca152fc991dd09e59e5711e960bdf"
+          },
+          "submission": {
+            "version": "enter-candidate-submission-v1.0",
+            "sha256": "d1beaf60fbea2b351f039dc64f37a54e76d8e42083fe216da199ece72b1b70ba"
+          }
+        }
       }
     ]
   },
-  "note": "Management v1.9 approval is preserved separately from release-authorizing approvals. Pending qualified legal confirmation cannot activate Google registration. Historical v1.6 approval remains unchanged.",
+  "note": "The amended v1.9 management decision authorizes its exact Google registration mechanism and documents, subject to applicable law and standard release gates. Historical v1.6 approval and the original conditional management record remain unchanged.",
   "management_decisions": [
     {
       "decision_reference": "google-signup-v1.9-consolidated-2026-12-22",

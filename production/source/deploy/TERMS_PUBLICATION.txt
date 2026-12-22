@@ -1,16 +1,7 @@
 ENTER CANDIDATE PLATFORM — TERMS OF USE
-Document identifier: enter-candidate-terms-v1.6-no-notice-draft
-Base document: enter-candidate-terms-v1.5 (live in production, effective 18 November 2026)
+Document identifier: enter-candidate-terms-v1.7-registration-accuracy
 PUBLICATION STATUS: APPROVED
-
-This file is layered directly on the exact text currently live at
-https://enter.careers/terms (fetched from the production API on 18 November
-2026, SHA-256 6f3195d207a25a1ba46f6ff50dd1446a66ac289e804caffed81f3cad3bfeee74).
-Every clause is unchanged from that live text except the three insertions below,
-each marked [GOOGLE SIGNUP ADDITION]. Nothing about Resume AI / Gemini processing
-is altered. This copy has no effective date, no approved hash, and authorizes
-nothing. See AMENDMENTS_SUMMARY.txt for a clause-by-clause list and the .diff
-file for a literal unified diff against the live text.
+Approval reference: consolidated v1.9 management decision and 22 December 2026 amendment; exact hashes and evidence in APPROVAL_REGISTRY.json.
 
 PROPOSED PUBLIC COPY
 
@@ -24,27 +15,24 @@ operated by ENTER Recruitment Private Limited (“ENTER”, “we”, “us”).
 Registered address: Regent Insignia, KHB Block Koramangala, 5th Block,
 Koramangala, Bengaluru, Karnataka 560034, India.
 Corporate Identity Number: U74999DL2020PTC370862.
-Contact: sheba@enterrecruitment.com.
+Contact: joel@enterrecruitment.com.
 
-New registration is limited to individuals aged 18 or over who select India as
-their registration country. You must separately and affirmatively confirm that
-you are at least 18 and accept the displayed version of these Terms. [GOOGLE
-SIGNUP ADDITION] For a new Google signup, selecting "Continue with Google" is
-itself that affirmative confirmation and acceptance; it does not require a
-separate checkbox or country dropdown. Age and registration country remain the
-candidate's own declarations — this Google sign-in does not provide ENTER with
-verified age or registration-country evidence, and the country declaration is
-not proof of citizenship, residence or physical location. Other registration
-methods retain their own required affirmative signup controls. [END ADDITION] The Privacy
-Policy is provided separately and is not blanket consent. Profile submission is
-a separate confirmation and does not authorize recruiter sharing.
+The candidate service is intended for adults aged 18 or over in India. Email
+registration asks candidates to confirm that they are at least 18 and accept the
+displayed Terms version. The no-notice Google registration flow has no age or
+country declaration and no Terms acceptance control. Selecting "Continue with
+Google" starts authentication and requests an ENTER account; it does not, by
+itself, record acceptance of these Terms or an age declaration. Google does not
+verify age or registration country for ENTER. If you are under 18, do not use
+this service. The Privacy Policy is provided separately and is not blanket
+consent. Profile submission is a separate confirmation and does not authorize
+recruiter sharing.
 
 2. Your account
 
 Provide accurate registration information, verify your email, keep your password
-secure, and notify us if you suspect unauthorized access. [GOOGLE SIGNUP
-ADDITION] You may use Google sign-in instead of creating an ENTER password.
-[END ADDITION] Do not impersonate
+secure, and notify us if you suspect unauthorized access. You may use Google
+sign-in instead of creating an ENTER password. Do not impersonate
 another person, create an account for someone else without authority, transfer an
 account, or use credentials that are not yours.
 
@@ -56,19 +44,23 @@ deletion requests remain available during a restriction.
 3. The candidate service
 
 The service lets you upload a supported resume, receive rule-based extraction,
-and receive the two AI profile insight sections as part of the standard resume
-upload or update. There is no separate AI checkbox or AI-specific upload
-control; the Privacy Policy explains this limited processing. It lets you review and edit your information,
-preview a resume, and save or submit a profile. Review extracted information
+and review or edit your information, preview a resume, and save or submit a
+profile. The two profile insight sections may use the existing approved paid
+Gemini service where applicable; the Privacy Policy explains this processing.
+There is no separate AI checkbox or AI-specific upload control. Review extracted information
 because either method may be incomplete or wrong. ENTER does not guarantee an
 interview, response, placement, job, or uninterrupted service.
 
-The candidate service is free under this version. When you upload or update a
-resume, ENTER may send necessary extracted profile text to Google's paid
-Gemini API solely for ENTER's read on you and What stood out to us. Results are
-saved and reused. Other AI features remain disabled. If AI is unavailable or
-its usage budget is exhausted, ENTER uses rule-based summaries. Recruiter login, search,
-candidate access, and resume downloads remain disabled. Submission does not
+The candidate service is free under this version. For a submitted profile or Career Application, where local extraction is
+insufficient and the approved service arrangement permits it, ENTER may send
+selected relevant resume text to Google's paid Gemini API to help identify
+Current Designation, Education or professional skills. The original resume file
+is not sent through this path. This is not done for every resume; uploads before
+profile confirmation remain rules-only. Results are reviewed against resume
+evidence and may be saved and reused. If AI is unavailable or its usage budget
+is exhausted, ENTER uses rule-based processing. Approved recruiter accounts may
+access only profiles covered by existing recorded sharing consent and visibility
+settings; new candidate submissions do not grant recruiter access. Submission does not
 authorize recruiter access. Before any future recruiter sharing, ENTER will
 request a separate, explicit opt-in describing the approved recipients, purpose,
 visible information, downloads, and withdrawal process.
@@ -87,9 +79,11 @@ support, and recover the candidate service. The permission ends when the content
 is deleted, subject to the limited backup and legal-retention treatment in the
 Privacy Policy.
 
-For a resume you upload or update, that limited service permission
-includes transmitting its extracted text to Google's paid Gemini API and receiving a
-structured extraction solely to create suggestions for your profile.
+For a submitted profile or Career Application, where permitted under the
+approved requested-service arrangement and local extraction is insufficient,
+that limited service permission includes transmitting selected relevant resume
+text to Google's paid Gemini API and receiving a structured extraction for the
+fields described above.
 
 This permission does not authorize public publication, advertising, sale,
 external AI training, or recruiter sharing.
@@ -115,7 +109,7 @@ the Privacy Policy.
 
 Terms acceptance does not waive privacy rights, authorize indefinite retention,
 or authorize recruiter sharing. You may use the authenticated account-deletion
-flow or contact sheba@enterrecruitment.com.
+flow or contact joel@enterrecruitment.com.
 
 7. Restriction, suspension, and service changes
 
@@ -125,7 +119,7 @@ danger to another person, service integrity, or a legal requirement. Urgent
 security restrictions may be immediate. Otherwise, we will give reasonable
 notice and an opportunity to correct the issue where practicable. We will explain
 the general reason unless law or security needs prevent it. You may request review
-at sheba@enterrecruitment.com.
+at joel@enterrecruitment.com.
 
 ENTER may maintain, secure, repair, or update the platform and may pause
 registration or resume uploads. If ENTER discontinues the candidate service, it
@@ -145,7 +139,7 @@ applicable law does not allow to be excluded or limited, including liability for
 fraud, wilful misconduct, or death or personal injury caused by negligence. No
 numerical liability cap applies under this version.
 
-Contact sheba@enterrecruitment.com so ENTER can investigate a complaint. The
+Contact joel@enterrecruitment.com so ENTER can investigate a complaint. The
 parties will try in good faith to resolve a dispute for 30 days after written
 notice, without preventing an urgent court application or privacy or regulatory
 complaint. These Terms are governed by the law of India, and the courts at
@@ -154,19 +148,17 @@ mandatory consumer, privacy, or other right that cannot lawfully be waived.
 
 9. Versions, existing accounts, and changes
 
-ENTER records the candidate identifier, server-side time, immutable Terms
-version, and SHA-256 hash of the exact text accepted. ENTER does not backfill
-acceptance or infer it from previous use, submission, a sharing record, or an
-existing session. [GOOGLE SIGNUP ADDITION] For Google signup, the affirmative
-action is selecting the Continue with Google button, confirmed at ENTER's server
-when the OAuth flow completes; successful Google authentication alone is not
-acceptance, and ENTER does not infer acceptance from a later or routine
-returning-user Google login. [END ADDITION]
+Where a candidate actually accepts these Terms, ENTER records the candidate
+identifier, server-side time, applicable Terms version and SHA-256 hash of the
+accepted text. ENTER does not backfill acceptance or infer it from previous use,
+submission, a sharing record, or an existing session. The no-notice Google
+registration mechanism records the signup action and time, method, approval
+reference and Privacy Policy version and hash, but no age declaration or Terms
+acceptance. A returning Google login does not create a new acceptance record.
 
-An existing candidate who has not accepted this version may sign in to read the
-documents and reach privacy, support, and deletion functions, but must accept
-before a new resume upload or profile submission. Refusal is not acceptance and
-does not authorize recruiter sharing.
+An existing candidate with valid recorded Terms acceptance keeps that evidence.
+Profile submission has its own confirmation and does not authorize recruiter
+sharing. Refusal to make any requested confirmation is not acceptance.
 
 For a material change, ENTER will create a new immutable version, give reasonable
 advance notice, and obtain a new acceptance where required. A Privacy Policy
@@ -183,5 +175,4 @@ ENTER Recruitment Private Limited
 Regent Insignia, KHB Block Koramangala, 5th Block,
 Koramangala, Bengaluru, Karnataka 560034, India
 joel@enterrecruitment.com
-
 END OF PROPOSED PUBLIC COPY

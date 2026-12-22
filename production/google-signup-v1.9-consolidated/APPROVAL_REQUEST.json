@@ -1,5 +1,5 @@
 {
-  "status": "MANAGEMENT_APPROVED_LEGAL_CONFIRMATION_PENDING_NO_DEPLOYMENT_AUTHORIZATION",
+  "status": "MANAGEMENT_APPROVED_WRITTEN_OPINION_CONDITION_AMENDED_RELEASE_CHECKS_PENDING",
   "requested_approver": {
     "name": "Dikshita Verma",
     "role": "CEO of ENTER"
@@ -61,7 +61,8 @@
     "production/google-signup-v1.8-contact/APPROVAL_REQUEST.json"
   ],
   "previous_approval_not_reused_for_changed_documents": "v1.6 no-notice approval has different Terms and Privacy hashes; it remains historical evidence only.",
-  "approval_record": "Dikshita management approval recorded against the exact sent v1.9 package. No release-authorizing approval or approval-registry entry until qualified legal confirmation and separate deployment approval.",
+  "approval_record": "The original conditional management approval and 11:01 IST amendment are separately preserved. The exact v1.9 Google registration approval is pinned in the central registry; production activation still requires repository, backup, staged readiness, and service checks.",
+  "decision_resolution": "Dikshita approved the consolidated request at 10:41 IST and amended its separate written-opinion condition at 11:01 IST on 22 December 2026. The original request language above remains historical; the current release decision is recorded in PRODUCTION_APPROVAL.json and does not waive applicable law or standard gates.",
   "sent_email": {
     "message_id": "1a29c27f9ba5e502",
     "thread_id": "1a29c27f9ba5e502",
@@ -75,5 +76,7 @@
     ]
   },
   "decision_evidence_file": "production/source/review/google-signup-v1.9-consolidated/WHATSAPP_DECISION_EVIDENCE.json",
-  "management_approval_file": "production/source/review/google-signup-v1.9-consolidated/MANAGEMENT_APPROVAL.json"
+  "management_approval_file": "production/source/review/google-signup-v1.9-consolidated/MANAGEMENT_APPROVAL.json",
+  "amendment_evidence_file": "production/source/review/google-signup-v1.9-consolidated/AMENDMENT_EVIDENCE.json",
+  "release_approval_file": "production/source/review/google-signup-v1.9-consolidated/PRODUCTION_APPROVAL.json"
 }

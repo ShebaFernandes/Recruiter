@@ -56,6 +56,14 @@ class SourceGuardTests(unittest.TestCase):
             'schema': 1, 'approved': {'google_candidate_registration': [{
                 'approval_file': 'review/synthetic-approval.json',
                 'approval_file_sha256': hashlib.sha256(self.approval.read_bytes()).hexdigest(),
+                'documents': {
+                    'privacy': {
+                        'version': 'synthetic-v1',
+                        'sha256': hashlib.sha256(b'Synthetic privacy policy\n').hexdigest(),
+                    },
+                    'terms': {'version': 'synthetic-terms-v1',
+                              'sha256': hashlib.sha256(b'Synthetic terms\n').hexdigest()},
+                },
             }]},
             'management_decisions': [{
                 'decision_file': 'review/synthetic-management.json',
@@ -103,6 +111,21 @@ class SourceGuardTests(unittest.TestCase):
     def test_mutated_management_decision_is_rejected(self):
         self.management.write_text('{"decision":"approved","changed":true}')
         self.assertNotEqual(self.run_guard('--record-reviewed', 'unapproved-change').returncode, 0)
+
+    def test_future_policy_with_no_matching_registration_approval_is_rejected(self):
+        changed = 'Unapproved future privacy policy\n'
+        self.policy.write_text(self.policy.read_text().replace('Synthetic privacy policy',
+                                                               changed.strip()))
+        release_file = self.root / 'source/deploy/LEGAL_RELEASE.json'
+        release = json.loads(release_file.read_text())
+        release['documents']['privacy'] = {
+            'version': 'synthetic-v2',
+            'sha256': hashlib.sha256(changed.encode()).hexdigest(),
+        }
+        release_file.write_text(json.dumps(release))
+        self.policy.write_text(self.policy.read_text().replace('synthetic-v1', 'synthetic-v2'))
+        result = self.run_guard('--record-reviewed', 'unapproved-future-policy')
+        self.assertNotEqual(result.returncode, 0)
 
 
 if __name__ == '__main__':

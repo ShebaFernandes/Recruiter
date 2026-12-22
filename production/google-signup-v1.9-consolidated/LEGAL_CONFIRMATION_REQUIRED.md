@@ -1,6 +1,6 @@
 # Outstanding legal confirmation for the approved v1.9 package
 
-**Status:** Pending. This requests a qualified legal conclusion, not a second management approval. Dikshita's management decision is recorded separately and remains in force for the exact package she approved.
+**Status:** Superseded as a separate written-opinion release condition by Dikshita's 22 December 2026, 11:01 IST WhatsApp amendment. This historical review request is retained for audit. Applicable legal requirements remain in force; the amendment is not a legal opinion or fabricated candidate acceptance. See `production/source/review/google-signup-v1.9-consolidated/AMENDMENT_EVIDENCE.json`.
 
 The proposed release keeps the current Google screen and journey unchanged: **Continue with Google → Google authentication → the existing candidate platform**. At registration, ENTER records the signup action and time, its approved mechanism and Privacy Policy version/hash. It does **not** obtain or record Terms acceptance, an age declaration, age verification, or a country declaration. The separate email signup and profile submission confirmations remain as they are.
 
