@@ -9,8 +9,10 @@ from active_api_contract import api_target,frontend_target
 from warm_api_handover import GatewayFile,gateway_proposal
 from auth_signup_gate import require_container,require_public
 from job_alert_replacement import validate_replacement
+from monitor_source_handover import replace_monitor
 C=Path('/opt/enter/Recruiter/compose.mumbai-test.json')
 G=Path('/var/lib/enter-mumbai-final-cutover-20261120/Caddyfile.production')
+MONITOR=Path('/var/lib/enter-mumbai-production-prep/ops/monitor_safe.py')
 OLD='enter-mumbai-test-backend-admin-filters-1'
 NEW='enter-mumbai-test-backend-google-signup-v19-1'
 SERVICE='backend-google-signup-v19'
@@ -27,6 +29,7 @@ def save(name,obj):
  p=P/name;p.write_text(json.dumps(obj,indent=2)+'\n');p.chmod(0o600)
 def inspect(name):return json.loads(out(['docker','inspect',name]))[0]
 def sha(data):return hashlib.sha256(data).hexdigest()
+
 def verify(baseline):
  payload={'frontend_name':frontend_target(baseline),'api_name':api_target(baseline),'active_api':baseline.get('active_api'),'standby_api':baseline.get('standby_api'),'backend_files':list(baseline['backend_hashes']),'resume_worker':baseline.get('resume_worker'),'job_alert_worker':baseline.get('job_alert_worker')}
  obs=json.loads(out(['python3',str(P/'live_probe.py')],input=json.dumps(payload)))
@@ -149,8 +152,12 @@ def main():
  assert not (P/'attempt.json').exists(), 'Inspect any prior attempt before retry'
  save('attempt.json',{'source_revision':REV,'started_at':time.time()})
  safety();save('drift-before.json',verify(BEFORE));public();save('backup-verification.json',backup_receipt())
- before_c=C.read_bytes();before_g=G.read_bytes()
+ before_c=C.read_bytes();before_g=G.read_bytes();before_m=MONITOR.read_bytes()
+ new_m=(SRC/'production/monitoring/monitor_safe.py').read_bytes()
+ assert sha(before_m)==BEFORE['api_monitoring']['monitor_source_sha256']
+ compile(new_m,str(MONITOR),'exec')
  (P/'compose.before.private.json').write_bytes(before_c);(P/'gateway.before.private').write_bytes(before_g)
+ (P/'monitor.before.private.py').write_bytes(before_m)
  names=out(['docker','ps','-q']).split();rows=json.loads(out(['docker','inspect',*names]))
  # A warm candidate from a stopped pre-activation attempt is not an original service.
  names=[row['Id'] for row in rows if row['Name']!='/'+NEW]
@@ -195,7 +202,7 @@ def main():
  proposed_g=gateway_proposal(before_g,OLD_SERVICE,SERVICE)
  candidate=P/'compose.candidate.private.json';candidate.write_bytes(proposed_c)
  run(['docker','compose','--project-directory','/opt/enter/Recruiter','-p','enter-mumbai-test','-f',str(candidate),'up','-d','--no-deps','--no-build','--pull','never',SERVICE],timeout=180)
- tx=None;published=False
+ tx=None;published=False;monitor_published=False
  try:
   until=time.monotonic()+180
   while time.monotonic()<until:
@@ -214,6 +221,7 @@ def main():
   after['active_api']=role_pin(row,hashes);after['active_api']['gateway_upstream']=SERVICE
   after['google_signup_rollback_api']=copy.deepcopy(BEFORE['active_api'])
   after['compose_sha256']=sha(proposed_c);after['gateway_sha256']=sha(proposed_g)
+  after['api_monitoring']['monitor_source_sha256']=sha(new_m)
   after['release']='enter-google-signup-v19-20261222-r2'
   after['google_signup_release']={'source_revision':REV,'evidence_directory':str(P),'no_migrations':True,'original_source_jobs':54,'existing_jobs_and_applications_preserved':True,'frontend_and_workers_unchanged':True,'job_posts_by_deployment':0,'emails_sent':0}
   save('expected-after.json',after)
@@ -224,16 +232,19 @@ def main():
   tx.apply();reload(proposed_g);require_public()
   for _ in range(6):
    public();assert inspect(NEW)['State']['Health']['Status']=='healthy';time.sleep(2)
+  replace_monitor(MONITOR,before_m,new_m);monitor_published=True
+  assert MONITOR.read_bytes()==new_m
   save('business-data-after-switch.json',assert_live_data_equivalent(protected))
   final=data_snapshot(NEW)
   save('data-after.private.json',final);save('drift-after.json',verify(after));same_originals(ids,names)
-  summary={'status':'deployed-and-verified','source_revision':REV,'image_id':image,'original_source_jobs':54,'managed_jobs_preserved':len(protected['OpportunityPosting']),'career_applications_preserved':len(protected['CareerApplication']),'opportunity_applications_preserved':len(protected['OpportunityApplication']),'candidate_ownerships_preserved':len(protected['candidate_ownership']),'profiles_preserved':len(protected['CandidateProfile']),'existing_import_rows_preserved':len(protected['CandidateImportRow']),'frontend_and_workers_unchanged':True,'migrations_run':False,'jobs_published_by_deployment':0,'emails_sent':0,'verified_at_utc':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()}
+  summary={'status':'deployed-and-verified','source_revision':REV,'image_id':image,'original_source_jobs':54,'managed_jobs_preserved':len(protected['OpportunityPosting']),'career_applications_preserved':len(protected['CareerApplication']),'opportunity_applications_preserved':len(protected['OpportunityApplication']),'candidate_ownerships_preserved':len(protected['candidate_ownership']),'profiles_preserved':len(protected['CandidateProfile']),'existing_import_rows_preserved':len(protected['CandidateImportRow']),'frontend_and_workers_unchanged':True,'monitoring_signup_alert_enabled':True,'migrations_run':False,'jobs_published_by_deployment':0,'emails_sent':0,'verified_at_utc':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()}
   save('result.json',summary);print(json.dumps(summary),flush=True)
  except BaseException:
   if tx is not None:tx.restore();reload(before_g)
   if published:
    assert C.read_bytes()==proposed_c
    pending=C.with_name(C.name+'.google-signup-v19.rollback');pending.write_bytes(before_c);os.chmod(pending,0o600);os.replace(pending,C)
+  if monitor_published:replace_monitor(MONITOR,new_m,before_m,require_timer=False)
   public();save('rollback-verification.json',verify(BEFORE));raise
 
 if __name__=='__main__':main()
