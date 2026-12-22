@@ -110,10 +110,10 @@ export default function TestimonialsCarousel() {
     if (section) return observeLandingReveal(section, 0.18)
   }, [])
 
-  return <section ref={sectionRef} className="testimonials-carousel" aria-labelledby="testimonials-heading">
+  return <section id="testimonials" ref={sectionRef} className="testimonials-carousel" aria-labelledby="testimonials-heading">
     <div className="testimonials-carousel__intro">
       <p className="testimonials-carousel__eyebrow">TESTIMONIALS</p>
-      <h2 id="testimonials-heading">Don’t take our word for it.</h2>
+      <h2 id="testimonials-heading" style={{ scrollMarginTop: '110px' }}>Don’t take our word for it.</h2>
       <p className="testimonials-carousel__subtitle">Hear from the teams we’ve built with.</p>
     </div>
     <Marquee className="testimonials-carousel__viewport" speed="normal" aria-label="Client testimonials">

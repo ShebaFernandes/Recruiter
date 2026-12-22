@@ -44,3 +44,27 @@ it('uses the existing validated hiring submission with its JD attachment', async
   expect(body.get('how_soon')).toBe('30 days')
   expect((body.get('jd') as File).name).toBe('synthetic-jd.pdf')
 })
+
+it('opens a direct hiring link and returns to home on close without reloading', async () => {
+  window.history.replaceState(null, '', '/#hire-talent')
+  render(<ChristmasAnnouncement />)
+  expect(await screen.findByRole('dialog')).toBeVisible()
+  fireEvent.keyDown(document, { key: 'Escape' })
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  expect(window.location.hash).toBe('#enter-home')
+})
+
+it('follows hash and history navigation to testimonials without a popup', async () => {
+  window.history.replaceState(null, '', '/#enter-home')
+  const scroll = vi.fn()
+  render(<><ChristmasAnnouncement /><h2 id="testimonials-heading">Testimonials</h2></>)
+  document.getElementById('testimonials-heading')!.scrollIntoView = scroll
+  window.history.pushState(null, '', '#hire-talent')
+  fireEvent(window, new HashChangeEvent('hashchange'))
+  expect(await screen.findByRole('dialog')).toBeVisible()
+  window.history.replaceState(null, '', '#testimonials')
+  fireEvent(window, new PopStateEvent('popstate'))
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  await waitFor(() => expect(scroll).toHaveBeenCalled())
+  window.history.replaceState(null, '', '/')
+})
