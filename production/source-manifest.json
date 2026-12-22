@@ -1,5 +1,5 @@
 {
-  "review_reference": "christmas-async-assertions-for-signup-ci-2026-12-22",
+  "review_reference": "shareable-homepage-links-user-reviewed-20261222",
   "deployed_baseline": "merged-opportunities-20261207-r5",
   "source_files": {
     "uv.lock": "52e325f5f204eacc01cd2f215818860c6758f023e0a082528f68214440fb2b86",
@@ -683,8 +683,8 @@
     "frontend/src/components/RecruiterWorkspace.test.tsx": "737fbeca6ea41a02a03e9a08c7f86c49290c75a115ddfa395ee80d95da50ec70",
     "frontend/src/components/CandidateCareerTimeline.tsx": "06f8c5cb1595e7cf3388a74fe56669fde437355888805959a10ea17e7dddb3e9",
     "frontend/src/components/SettingsAutosave.tsx": "72cdf047c61e3058821566b2ebf509288f9228d84709bcfe428fc160bc55929c",
-    "frontend/src/components/ChristmasAnnouncement.test.tsx": "cdbb685308856131d982dd025ddc1dcdd555e870375af9f2b2a12443ba391ba8",
-    "frontend/src/components/ChristmasAnnouncement.tsx": "3701733d77349edd37f99f11af8699cc75ef5ac1162443ab7bd1455c18bd5213",
+    "frontend/src/components/ChristmasAnnouncement.test.tsx": "29f14761a0deb68a640dd557af2c5d7e98a81dd92661a0da2133122cf30d3454",
+    "frontend/src/components/ChristmasAnnouncement.tsx": "52e90938d9452a9ee99e58ea0f63b6ecd4c9fed5ba5e5aa67703e228939938a4",
     "frontend/src/components/recruiter-results.css": "b7bc466d0dc14d3dc91251091ffabf0bb29a520e9cd11888496f73e2add9fdfc",
     "frontend/src/components/PublishedOpportunities.test.tsx": "c94ae7b3574c6f4c98c7437caf08070edef8316f7ab4aafb0de8e69c1b5a7099",
     "frontend/src/components/ApplicationSelect.test.tsx": "9e8d68c24a7a29578b405999125952d3468c904028bd2bb9399210050298423d",
@@ -808,7 +808,7 @@
     "frontend/src/components/closing-footer.css": "4aee87c4f24c7290bab65acff0510926c33929f85ec2312cd5a02c904926bccb",
     "frontend/src/components/landing.css": "9c951c2436266f69967856be85918d21080831fd47d8882395582c180877bb4e",
     "frontend/src/components/ProfileOverview.tsx": "341cb5979820e6815b2ea43c8d81675b6eb2becc0b75e61290a90c2707a5c8d2",
-    "frontend/src/components/TestimonialsCarousel.tsx": "ca9a3e3058e511ffd58956055db3f266cad5ee4ea1cdfd1cacd79cde38699392",
+    "frontend/src/components/TestimonialsCarousel.tsx": "dafc3ac71686029f06235f966179280bc9fe751bcfb114f0ffad5436a5eba9e8",
     "frontend/src/components/onboarding.css": "d32b973e490823572067ca62b76641565d55ffbbbc22b6018365de0b25ad060f",
     "frontend/src/components/SiteMotion.test.tsx": "b370136541c9670f3ef8752a9a192de1c0ecb2926da2b42c1d76e52c9757e8db",
     "frontend/src/components/opportunityTracks.test.ts": "1fd6e44d0e3f0f3d6fe8ad709a1f7363b47b515bf64b4cc2bcb1038029925ea0",
